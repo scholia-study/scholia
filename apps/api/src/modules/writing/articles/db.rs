@@ -202,6 +202,46 @@ fn article_detail_response(
     }
 }
 
+/// A book quotation embed as the bibliography sees it.
+#[derive(Debug, PartialEq)]
+struct QuotationRef {
+    book_slug: String,
+    node_slug: Option<String>,
+    layers: QuotedLayers,
+}
+
+/// Which layers of a translated book a quotation embed displays — the
+/// directive's `mode`. `book` always names the translation, so its own
+/// source is the translation and `translation_of_id` the original.
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum QuotedLayers {
+    Translation,
+    Source,
+    Both,
+}
+
+impl QuotedLayers {
+    /// A missing or unknown mode renders as the translation in the
+    /// editor, so it cites as one too.
+    fn from_mode(mode: Option<&str>) -> Self {
+        match mode {
+            Some("source") => Self::Source,
+            Some("source+translation") => Self::Both,
+            _ => Self::Translation,
+        }
+    }
+
+    /// The sources a quotation in this mode cites. A book with no
+    /// original can only have been quoted as itself.
+    fn cited_sources(self, book_source: Uuid, original: Option<Uuid>) -> Vec<Uuid> {
+        match (self, original) {
+            (Self::Source, Some(original)) => vec![original],
+            (Self::Both, Some(original)) => vec![original, book_source],
+            _ => vec![book_source],
+        }
+    }
+}
+
 /// Render article markdown to HTML, converting quotation directives to placeholder divs.
 ///
 /// `frontend_url` is the public base URL of the site (e.g.
@@ -215,22 +255,31 @@ pub async fn render_article_markdown(pool: &PgPool, frontend_url: &str, markdown
         crate::modules::writing::article_passage_references::db::quotation_directive_regex();
 
     let mut placeholder_map: Vec<String> = Vec::new();
-    let mut quotation_refs: Vec<(String, Option<String>)> = Vec::new();
+    let mut quotation_refs: Vec<QuotationRef> = Vec::new();
     let processed = directive_re.replace_all(markdown, |caps: &regex::Captures| {
         let attrs_str = &caps[1];
         let idx = placeholder_map.len();
 
-        // Extract book + node slugs for bibliography. The node lets essay
-        // collections resolve the quotation to the exact sub-work cited.
+        // Extract book + node slugs and the display mode for the
+        // bibliography. The node lets essay collections resolve the
+        // quotation to the exact sub-work cited; the mode decides whether
+        // the translation, the original, or both were quoted.
         let book_re = Regex::new(r#"book="([^"]*)""#).expect("Invalid book regex");
         let node_re = Regex::new(r#"node="([^"]*)""#).expect("Invalid node regex");
+        let mode_re = Regex::new(r#"mode="([^"]*)""#).expect("Invalid mode regex");
         if let Some(book_cap) = book_re.captures(attrs_str) {
-            let pair = (
-                book_cap[1].to_string(),
-                node_re.captures(attrs_str).map(|c| c[1].to_string()),
-            );
-            if !quotation_refs.contains(&pair) {
-                quotation_refs.push(pair);
+            let quotation_ref = QuotationRef {
+                book_slug: book_cap[1].to_string(),
+                node_slug: node_re.captures(attrs_str).map(|c| c[1].to_string()),
+                layers: QuotedLayers::from_mode(
+                    mode_re
+                        .captures(attrs_str)
+                        .and_then(|c| c.get(1))
+                        .map(|m| m.as_str()),
+                ),
+            };
+            if !quotation_refs.contains(&quotation_ref) {
+                quotation_refs.push(quotation_ref);
             }
         }
 
@@ -364,7 +413,7 @@ pub async fn render_article_markdown(pool: &PgPool, frontend_url: &str, markdown
     let noded: Vec<(usize, &str, &str)> = quotation_refs
         .iter()
         .enumerate()
-        .filter_map(|(i, (b, n))| n.as_deref().map(|n| (i, b.as_str(), n)))
+        .filter_map(|(i, r)| r.node_slug.as_deref().map(|n| (i, r.book_slug.as_str(), n)))
         .collect();
     if !noded.is_empty() {
         let book_slugs: Vec<&str> = noded.iter().map(|(_, b, _)| *b).collect();
@@ -394,36 +443,37 @@ pub async fn render_article_markdown(pool: &PgPool, frontend_url: &str, markdown
         }
     }
 
-    let fallback_book_slugs: Vec<String> = quotation_refs
+    let fallback: Vec<&QuotationRef> = quotation_refs
         .iter()
         .enumerate()
         .filter(|(i, _)| !resolved.contains_key(i))
-        .map(|(_, (b, _))| b.clone())
-        .collect::<std::collections::HashSet<_>>()
-        .into_iter()
+        .map(|(_, r)| r)
         .collect();
-    if !fallback_book_slugs.is_empty() {
-        // Get source IDs for quoted books, plus their originals (for translations)
-        let rows: Vec<(Uuid, Option<Uuid>)> = sqlx::query_as(
-            "SELECT s.id, s.translation_of_id
+    if !fallback.is_empty() {
+        let book_slugs: Vec<&str> = fallback.iter().map(|r| r.book_slug.as_str()).collect();
+        let rows: Vec<(String, Uuid, Option<Uuid>)> = sqlx::query_as(
+            "SELECT b.slug, s.id, s.translation_of_id
              FROM books b
              JOIN sources s ON s.id = b.source_id
              WHERE b.slug = ANY($1)",
         )
-        .bind(&fallback_book_slugs)
+        .bind(&book_slugs)
         .fetch_all(pool)
         .await
         .unwrap_or_default();
+        let sources_by_slug: HashMap<String, (Uuid, Option<Uuid>)> = rows
+            .into_iter()
+            .map(|(slug, id, original)| (slug, (id, original)))
+            .collect();
 
-        for (source_id, translation_of_id) in rows {
-            if !all_source_ids.contains(&source_id) {
-                all_source_ids.push(source_id);
-            }
-
-            if let Some(orig_id) = translation_of_id
-                && !all_source_ids.contains(&orig_id)
-            {
-                all_source_ids.push(orig_id);
+        for r in fallback {
+            let Some(&(source_id, translation_of_id)) = sources_by_slug.get(&r.book_slug) else {
+                continue;
+            };
+            for id in r.layers.cited_sources(source_id, translation_of_id) {
+                if !all_source_ids.contains(&id) {
+                    all_source_ids.push(id);
+                }
             }
         }
     }
@@ -500,8 +550,9 @@ pub async fn render_article_markdown(pool: &PgPool, frontend_url: &str, markdown
     // *roots* — abstract groupings like the canonical "The Bible" that the
     // import structure uses to link translations together. They aren't
     // independently citable and shouldn't appear as standalone bibliography
-    // entries; we include them in `all_source_ids` upstream only to make
-    // `translation_of_id` walks easier, then filter them out here.
+    // entries. The editor coerces embeds of root-backed translations to
+    // translation mode, but a hand-written `mode="source"` could still
+    // reach one, so they are filtered here.
     let mut bib_entries: Vec<BibEntry> = Vec::new();
     for id in &bibliography_sources {
         if let Some(data) = source_data.get(id) {
@@ -2830,6 +2881,75 @@ mod bibliography_tests {
             format_inline_citation(&entries, &map),
             "(Di Giovanni 2010, 94)"
         );
+    }
+}
+
+#[cfg(test)]
+mod quoted_layers_tests {
+    use super::*;
+
+    fn ids() -> (Uuid, Uuid) {
+        (Uuid::from_u128(1), Uuid::from_u128(2))
+    }
+
+    #[test]
+    fn mode_parsing_defaults_to_translation() {
+        assert_eq!(QuotedLayers::from_mode(None), QuotedLayers::Translation);
+        assert_eq!(
+            QuotedLayers::from_mode(Some("bogus")),
+            QuotedLayers::Translation
+        );
+        assert_eq!(
+            QuotedLayers::from_mode(Some("translation")),
+            QuotedLayers::Translation
+        );
+        assert_eq!(
+            QuotedLayers::from_mode(Some("source")),
+            QuotedLayers::Source
+        );
+        assert_eq!(
+            QuotedLayers::from_mode(Some("source+translation")),
+            QuotedLayers::Both
+        );
+    }
+
+    #[test]
+    fn translation_mode_cites_only_the_translation() {
+        let (translation, original) = ids();
+        assert_eq!(
+            QuotedLayers::Translation.cited_sources(translation, Some(original)),
+            vec![translation]
+        );
+    }
+
+    #[test]
+    fn source_mode_cites_only_the_original() {
+        let (translation, original) = ids();
+        assert_eq!(
+            QuotedLayers::Source.cited_sources(translation, Some(original)),
+            vec![original]
+        );
+    }
+
+    #[test]
+    fn both_mode_cites_both() {
+        let (translation, original) = ids();
+        assert_eq!(
+            QuotedLayers::Both.cited_sources(translation, Some(original)),
+            vec![original, translation]
+        );
+    }
+
+    #[test]
+    fn untranslated_book_cites_itself_in_every_mode() {
+        let (book, _) = ids();
+        for layers in [
+            QuotedLayers::Translation,
+            QuotedLayers::Source,
+            QuotedLayers::Both,
+        ] {
+            assert_eq!(layers.cited_sources(book, None), vec![book]);
+        }
     }
 }
 
