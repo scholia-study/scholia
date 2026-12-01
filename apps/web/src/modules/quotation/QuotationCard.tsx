@@ -23,13 +23,17 @@ interface SpeechRun {
 }
 
 /** A layer's sentences in the shape the trimming overlay works on. */
+/** Footnote markers are dropped: the card never shows the footnotes they
+ *  point to. Trim offsets already ignore them, so saved edits still fit. */
 export function layerSentences(
     sentences: SentenceData[],
     layer: QuotationLayer,
 ) {
     return sentences.flatMap((s) => {
-        const html = layer === "source" ? s.original_html : s.html;
-        return html ? [{ sentence: s, passage: { id: s.id, html } }] : [];
+        const raw = layer === "source" ? s.original_html : s.html;
+        if (!raw) return [];
+        const html = raw.replace(/<sup\b[^>]*>.*?<\/sup>/gs, "");
+        return [{ sentence: s, passage: { id: s.id, html } }];
     });
 }
 

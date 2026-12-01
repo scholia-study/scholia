@@ -174,6 +174,20 @@ describe("QuotationCard drama attribution", () => {
     });
 });
 
+describe("QuotationCard footnote markers", () => {
+    beforeEach(() => batchSentences.mockReset());
+    afterEach(cleanup);
+
+    it("drops them, since the card never shows the footnotes", async () => {
+        const { container } = renderCard(
+            itemWith([sentence(7, "Thought as possible at all.<sup>28</sup>")]),
+        );
+        await within(container).findByText(/possible at all\./);
+        expect(container.querySelector("sup")).toBeNull();
+        expect(container.textContent).not.toContain("28");
+    });
+});
+
 describe("QuotationCard trimming", () => {
     beforeEach(() => batchSentences.mockReset());
     afterEach(cleanup);
