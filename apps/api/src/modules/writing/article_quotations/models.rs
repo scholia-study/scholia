@@ -110,6 +110,8 @@ pub enum UnifiedQuotationResponse {
         /// See `QuotationWithContextResponse::has_source_view`.
         has_source_view: bool,
         note_count: i64,
+        /// Distinct tags across this quotation's notes.
+        tags: Vec<crate::modules::writing::quotations::models::TagResponse>,
         created_at: String,
     },
     #[serde(rename = "article")]
@@ -127,6 +129,8 @@ pub enum UnifiedQuotationResponse {
         #[serde(skip_serializing_if = "Option::is_none")]
         figure_alt: Option<String>,
         note_count: i64,
+        /// Distinct tags across this quotation's notes.
+        tags: Vec<crate::modules::writing::quotations::models::TagResponse>,
         created_at: String,
     },
 }

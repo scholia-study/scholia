@@ -376,6 +376,8 @@ pub async fn list_all_quotations(
         .map_err(|_| AppError::Forbidden("Insufficient permissions".into()))?;
 
     let mut quotations: Vec<UnifiedQuotationResponse> = Vec::new();
+    let mut tags =
+        crate::modules::writing::quotations::db::list_quotation_tags(&state.pool, user.id).await?;
 
     let include_books = params.source_type.as_deref().is_none_or(|t| t == "book");
     let include_articles = params.source_type.as_deref().is_none_or(|t| t == "article");
@@ -389,6 +391,7 @@ pub async fn list_all_quotations(
         .await?;
 
         for q in book_quotations {
+            let quotation_tags = tags.book.remove(&q.id).unwrap_or_default();
             quotations.push(UnifiedQuotationResponse::Book {
                 id: q.id,
                 book_slug: q.book_slug,
@@ -409,6 +412,7 @@ pub async fn list_all_quotations(
                 end_speaker: q.end_speaker,
                 has_source_view: q.has_source_view,
                 note_count: q.note_count,
+                tags: quotation_tags,
                 created_at: q.created_at,
             });
         }
@@ -434,6 +438,7 @@ pub async fn list_all_quotations(
                 figure_src: q.figure_src,
                 figure_alt: q.figure_alt,
                 note_count: q.note_count.unwrap_or(0),
+                tags: tags.article.remove(&q.id).unwrap_or_default(),
                 created_at: q
                     .created_at
                     .format(&time::format_description::well_known::Rfc3339)

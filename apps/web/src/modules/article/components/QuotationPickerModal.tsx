@@ -1,5 +1,6 @@
 import {
     Button,
+    Checkbox,
     Dialog,
     DialogActions,
     DialogContent,
@@ -60,6 +61,7 @@ export function QuotationPickerModal({
     onSelect,
 }: QuotationPickerModalProps) {
     const [bookFilter, setBookFilter] = useState<string>("");
+    const [tagFilter, setTagFilter] = useState<string[]>([]);
     const [search, setSearch] = useState<string>("");
     const [selected, setSelected] = useState<UnifiedQuotationResponse | null>(
         null,
@@ -86,12 +88,27 @@ export function QuotationPickerModal({
         return [...map.entries()].sort((a, b) => a[1].localeCompare(b[1]));
     }, [allQuotations]);
 
+    const availableTags = useMemo(() => {
+        const names = new Set<string>();
+        for (const q of allQuotations) {
+            for (const tag of q.tags) names.add(tag.name);
+        }
+        return [...names].sort((a, b) => a.localeCompare(b));
+    }, [allQuotations]);
+
     const filtered = useMemo(() => {
         const q = search.trim().toLowerCase();
+        const selectedTags = new Set(tagFilter);
         return allQuotations.filter((item) => {
             if (bookFilter) {
                 if (item.source_type !== "book") return false;
                 if (item.book_slug !== bookFilter) return false;
+            }
+            if (
+                selectedTags.size > 0 &&
+                !item.tags.some((t) => selectedTags.has(t.name))
+            ) {
+                return false;
             }
             if (!q) return true;
             if (item.source_type === "book") {
@@ -116,7 +133,7 @@ export function QuotationPickerModal({
                 .toLowerCase();
             return hay.includes(q);
         });
-    }, [allQuotations, bookFilter, search]);
+    }, [allQuotations, bookFilter, tagFilter, search]);
 
     const handleConfirm = () => {
         if (!selected) return;
@@ -163,7 +180,7 @@ export function QuotationPickerModal({
         <Dialog open={open} onClose={handleClose} maxWidth="md" fullWidth>
             <DialogTitle>Insert Quotation</DialogTitle>
             <DialogContent>
-                <div className="flex items-center gap-3 mb-4 mt-1">
+                <div className="flex items-center gap-3 mb-4 mt-3">
                     <TextField
                         size="small"
                         placeholder="Search quotations..."
@@ -186,6 +203,31 @@ export function QuotationPickerModal({
                             ))}
                         </Select>
                     </FormControl>
+                    {availableTags.length > 0 && (
+                        <FormControl size="small" sx={{ minWidth: 160 }}>
+                            <InputLabel>Filter by tag</InputLabel>
+                            <Select<string[]>
+                                multiple
+                                value={tagFilter}
+                                label="Filter by tag"
+                                onChange={(e) =>
+                                    setTagFilter(e.target.value as string[])
+                                }
+                                renderValue={(selected) => selected.join(", ")}
+                            >
+                                {availableTags.map((name) => (
+                                    <MenuItem key={name} value={name}>
+                                        <Checkbox
+                                            size="small"
+                                            checked={tagFilter.includes(name)}
+                                            sx={{ p: 0, mr: 1 }}
+                                        />
+                                        {name}
+                                    </MenuItem>
+                                ))}
+                            </Select>
+                        </FormControl>
+                    )}
                 </div>
 
                 {isLoading && (

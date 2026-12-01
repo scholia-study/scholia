@@ -1,0 +1,57 @@
+{
+    "db_name": "PostgreSQL",
+    "query": "SELECT DISTINCT qn.quotation_id, qn.article_quotation_id,\n                  t.id AS tag_id, t.name AS tag_name\n           FROM quotation_notes qn\n           JOIN quotation_note_tags qnt ON qnt.note_id = qn.id\n           JOIN tags t ON t.id = qnt.tag_id\n           WHERE t.user_id = $1\n           ORDER BY t.name",
+    "describe": {
+        "columns": [
+            {
+                "ordinal": 0,
+                "name": "quotation_id",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "quotation_notes",
+                        "name": "quotation_id"
+                    }
+                }
+            },
+            {
+                "ordinal": 1,
+                "name": "article_quotation_id",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "quotation_notes",
+                        "name": "article_quotation_id"
+                    }
+                }
+            },
+            {
+                "ordinal": 2,
+                "name": "tag_id",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "tags",
+                        "name": "id"
+                    }
+                }
+            },
+            {
+                "ordinal": 3,
+                "name": "tag_name",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "tags",
+                        "name": "name"
+                    }
+                }
+            }
+        ],
+        "parameters": {
+            "Left": ["Uuid"]
+        },
+        "nullable": [true, true, false, false]
+    },
+    "hash": "46c919ac37e037bac61199b649b910c652b159c00dd8d396a1476bae04cd195e"
+}

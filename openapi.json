@@ -9209,6 +9209,7 @@
                             "sentence_kind",
                             "has_source_view",
                             "note_count",
+                            "tags",
                             "created_at",
                             "source_type"
                         ],
@@ -9284,6 +9285,13 @@
                             "start_text_snippet": {
                                 "type": ["string", "null"]
                             },
+                            "tags": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/TagResponse"
+                                },
+                                "description": "Distinct tags across this quotation's notes."
+                            },
                             "translation_label": {
                                 "type": ["string", "null"],
                                 "description": "See `QuotationWithContextResponse::translation_label`."
@@ -9298,6 +9306,7 @@
                             "author_display_name",
                             "text_snippet",
                             "note_count",
+                            "tags",
                             "created_at",
                             "source_type"
                         ],
@@ -9331,6 +9340,13 @@
                             "source_type": {
                                 "type": "string",
                                 "enum": ["article"]
+                            },
+                            "tags": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/TagResponse"
+                                },
+                                "description": "Distinct tags across this quotation's notes."
                             },
                             "text_snippet": {
                                 "type": "string"

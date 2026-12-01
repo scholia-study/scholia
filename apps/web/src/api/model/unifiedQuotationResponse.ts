@@ -5,6 +5,7 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { SentenceKind } from "./sentenceKind.ts";
+import type { TagResponse } from "./tagResponse.ts";
 
 export type UnifiedQuotationResponse =
     | {
@@ -51,6 +52,8 @@ export type UnifiedQuotationResponse =
           start_speaker?: string | null;
           /** @nullable */
           start_text_snippet?: string | null;
+          /** Distinct tags across this quotation's notes. */
+          tags: TagResponse[];
           /**
            * See `QuotationWithContextResponse::translation_label`.
            * @nullable
@@ -74,5 +77,7 @@ export type UnifiedQuotationResponse =
           id: string;
           note_count: number;
           source_type: "article";
+          /** Distinct tags across this quotation's notes. */
+          tags: TagResponse[];
           text_snippet: string;
       };

@@ -1066,3 +1066,41 @@ async fn upsert_and_link_tags(
 
     Ok(tags)
 }
+
+#[derive(Default)]
+pub struct QuotationTags {
+    /// Keyed by the stringified id, matching `QuotationWithContextResponse::id`.
+    pub book: HashMap<String, Vec<TagResponse>>,
+    pub article: HashMap<Uuid, Vec<TagResponse>>,
+}
+
+/// The distinct tags across each quotation's notes, for every quotation
+/// (book and article) the user owns.
+pub async fn list_quotation_tags(pool: &PgPool, user_id: Uuid) -> Result<QuotationTags, AppError> {
+    let rows = sqlx::query!(
+        r#"SELECT DISTINCT qn.quotation_id, qn.article_quotation_id,
+                  t.id AS tag_id, t.name AS tag_name
+           FROM quotation_notes qn
+           JOIN quotation_note_tags qnt ON qnt.note_id = qn.id
+           JOIN tags t ON t.id = qnt.tag_id
+           WHERE t.user_id = $1
+           ORDER BY t.name"#,
+        user_id,
+    )
+    .fetch_all(pool)
+    .await?;
+
+    let mut tags = QuotationTags::default();
+    for r in rows {
+        let tag = TagResponse {
+            id: r.tag_id.to_string(),
+            name: r.tag_name,
+        };
+        if let Some(id) = r.quotation_id {
+            tags.book.entry(id.to_string()).or_default().push(tag);
+        } else if let Some(id) = r.article_quotation_id {
+            tags.article.entry(id).or_default().push(tag);
+        }
+    }
+    Ok(tags)
+}
