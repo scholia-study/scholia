@@ -211,6 +211,10 @@ pub struct BatchSentencesRequest {
 
 #[derive(Debug, Serialize, ToSchema)]
 pub struct SentenceData {
+    /// Sentence row id. Shared by both layers (the source layer's
+    /// `original_html` sits on the same row), so quotation trims anchor
+    /// to it.
+    pub id: String,
     pub sentence_number: i32,
     pub html: String,
     #[serde(skip_serializing_if = "Option::is_none")]

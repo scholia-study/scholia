@@ -10,7 +10,12 @@ export {
 export { invalidateAllNodeQuotations } from "./hooks/invalidateQuotations";
 export { useUnsaveQuotation } from "./hooks/useUnsaveQuotation";
 export { NoteFormModal } from "./NoteFormModal";
-export { asSentenceKind, QuotationCard } from "./QuotationCard";
+export {
+    asSentenceKind,
+    QuotationCard,
+    quotationCardPropsFromAttribs,
+} from "./QuotationCard";
+export { QuotationTrimDialog } from "./QuotationTrimDialog";
 export type { ArticleQuotation } from "./SavedArticleQuotation";
 export {
     ArticleQuotationDetailModal,

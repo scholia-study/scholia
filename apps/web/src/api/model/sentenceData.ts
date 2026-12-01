@@ -7,6 +7,12 @@
 
 export interface SentenceData {
     html: string;
+    /**
+     * Sentence row id. Shared by both layers (the source layer's
+     * `original_html` sits on the same row), so quotation trims anchor
+     * to it.
+     */
+    id: string;
     /** @nullable */
     original_html?: string | null;
     sentence_number: number;

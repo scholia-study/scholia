@@ -6,9 +6,9 @@ import parse, {
 } from "html-react-parser";
 import {
     ArticleQuotationCard,
-    asSentenceKind,
     figureEmbedFromAttribs,
     QuotationCard,
+    quotationCardPropsFromAttribs,
 } from "../../quotation";
 
 /** A sentence-range (or block-level, when start/end are null) anchor. */
@@ -99,31 +99,7 @@ export function SnapshotView({
         if (attrs.class?.includes("quotation-embed")) {
             return wrapEmbed(
                 el,
-                <QuotationCard
-                    book={attrs["data-quotation-book"] ?? ""}
-                    node={attrs["data-quotation-node"] ?? ""}
-                    sid={attrs["data-quotation-sid"]}
-                    sidEnd={attrs["data-quotation-sid_end"]}
-                    start={Number(attrs["data-quotation-start"]) || 0}
-                    end={
-                        attrs["data-quotation-end"]
-                            ? Number(attrs["data-quotation-end"])
-                            : undefined
-                    }
-                    kind={asSentenceKind(attrs["data-quotation-kind"])}
-                    mode={
-                        (attrs["data-quotation-mode"] as
-                            | "source"
-                            | "translation"
-                            | "source+translation") ?? "translation"
-                    }
-                    layout={
-                        (attrs["data-quotation-layout"] as
-                            | "stacked"
-                            | "side-by-side-source-left"
-                            | "side-by-side-source-right") ?? "stacked"
-                    }
-                />,
+                <QuotationCard {...quotationCardPropsFromAttribs(attrs)} />,
             );
         }
 

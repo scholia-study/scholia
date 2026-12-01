@@ -16,8 +16,8 @@ import {
 import {
     ArticleQuotationCard,
     ArticleSentences,
-    asSentenceKind,
     QuotationCard,
+    quotationCardPropsFromAttribs,
 } from "../modules/quotation";
 import {
     articleJsonLd,
@@ -106,32 +106,9 @@ function replaceEmbed(domNode: Element) {
 
     // Book quotation embed
     if (domNode.attribs?.class?.includes("quotation-embed")) {
-        const attrs = domNode.attribs;
         return (
             <QuotationCard
-                book={attrs["data-quotation-book"] ?? ""}
-                node={attrs["data-quotation-node"] ?? ""}
-                sid={attrs["data-quotation-sid"]}
-                sidEnd={attrs["data-quotation-sid_end"]}
-                start={Number(attrs["data-quotation-start"]) || 0}
-                end={
-                    attrs["data-quotation-end"]
-                        ? Number(attrs["data-quotation-end"])
-                        : undefined
-                }
-                kind={asSentenceKind(attrs["data-quotation-kind"])}
-                mode={
-                    (attrs["data-quotation-mode"] as
-                        | "source"
-                        | "translation"
-                        | "source+translation") ?? "translation"
-                }
-                layout={
-                    (attrs["data-quotation-layout"] as
-                        | "stacked"
-                        | "side-by-side-source-left"
-                        | "side-by-side-source-right") ?? "stacked"
-                }
+                {...quotationCardPropsFromAttribs(domNode.attribs)}
             />
         );
     }

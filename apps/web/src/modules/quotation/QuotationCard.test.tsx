@@ -4,6 +4,7 @@ import { cleanup, render, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { BatchSentenceResponseItem, SentenceData } from "../../api/model";
 import { QuotationCard } from "./QuotationCard";
+import { encodeEdits, makeEdit } from "./quotationEdits";
 
 vi.mock("@tanstack/react-router", () => ({
     Link: ({ children }: { children: React.ReactNode }) => (
@@ -28,6 +29,7 @@ function itemWith(sentences: SentenceData[]): BatchSentenceResponseItem {
 
 function sentence(n: number, html: string, speech?: [string, string, string]) {
     return {
+        id: `s${n}`,
         sentence_number: n,
         html,
         original_html: `<i>${html}</i>`,
@@ -41,7 +43,11 @@ function sentence(n: number, html: string, speech?: [string, string, string]) {
     };
 }
 
-function renderCard(item: BatchSentenceResponseItem, mode = "translation") {
+function renderCard(
+    item: BatchSentenceResponseItem,
+    mode = "translation",
+    trim: { edits?: string; showTrimWarning?: boolean } = {},
+) {
     batchSentences.mockResolvedValue({ data: { items: [item] } });
     const qc = new QueryClient({
         defaultOptions: { queries: { retry: false } },
@@ -56,6 +62,7 @@ function renderCard(item: BatchSentenceResponseItem, mode = "translation") {
                 kind="body"
                 mode={mode as "translation" | "source" | "source+translation"}
                 layout="stacked"
+                {...trim}
             />
         </QueryClientProvider>,
     );
@@ -164,5 +171,62 @@ describe("QuotationCard drama attribution", () => {
                 "That all our cognition begins with experience. There is no doubt whatever.",
             ),
         ).toBe(true);
+    });
+});
+
+describe("QuotationCard trimming", () => {
+    beforeEach(() => batchSentences.mockReset());
+    afterEach(cleanup);
+
+    const SOLDIER: [string, string, string] = [
+        "s2",
+        "The soldier.",
+        "Soldaten.",
+    ];
+    const DYER: [string, string, string] = [
+        "s3",
+        "Phocion the dyer.",
+        "Fargeren Fokion.",
+    ];
+    const sentences = [
+        sentence(11, "Don't know.", SOLDIER),
+        sentence(12, "The emperor?", DYER),
+    ];
+    const passage = sentences.map((s) => ({ id: s.id, html: s.html }));
+
+    it("cuts a whole speech, its speaker label with it", async () => {
+        const edit = makeEdit(
+            passage,
+            "translation",
+            { sid: "s11", offset: 0 },
+            { sid: "s11", offset: "Don't know.".length },
+            "",
+        );
+        const { container } = renderCard(itemWith(sentences), "translation", {
+            edits: encodeEdits(edit ? [edit] : []),
+        });
+        await within(container).findByText(/The emperor\?/);
+        expect(speakers(container)).toEqual(["Phocion the dyer."]);
+        expect(container.textContent).toContain("[...]");
+        expect(container.textContent).not.toContain("Don't know.");
+    });
+
+    it("warns the author and shows the full passage when edits no longer match", async () => {
+        const stale = encodeEdits([
+            {
+                layer: "translation",
+                from: { sid: "s12", offset: 0 },
+                to: { sid: "s12", offset: 3 },
+                exact: "Vanished words",
+                text: "",
+            },
+        ]);
+        const { container } = renderCard(itemWith(sentences), "translation", {
+            edits: stale,
+            showTrimWarning: true,
+        });
+        await within(container).findByText(/The emperor\?/);
+        expect(container.textContent).toContain("Trimming no longer matches");
+        expect(container.textContent).toContain("Don't know.");
     });
 });

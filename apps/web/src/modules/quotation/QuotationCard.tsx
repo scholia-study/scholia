@@ -6,6 +6,12 @@ import { Fragment } from "react";
 import type { SentenceData, SentenceKind } from "../../api/model";
 import { batchSentences } from "../../api/sentences/sentences";
 import { formatPassageCitation } from "./citation";
+import {
+    applyEdits,
+    decodeEdits,
+    type QuotationEdit,
+    type QuotationLayer,
+} from "./quotationEdits";
 
 /** A run of consecutive quoted sentences belonging to one drama speech.
  *  Outside drama every sentence carries a null `speech_id`, so the whole
@@ -16,14 +22,49 @@ interface SpeechRun {
     html: string;
 }
 
-function speechRuns(
+/** A layer's sentences in the shape the trimming overlay works on. */
+export function layerSentences(
     sentences: SentenceData[],
-    layer: "translation" | "source",
+    layer: QuotationLayer,
+) {
+    return sentences.flatMap((s) => {
+        const html = layer === "source" ? s.original_html : s.html;
+        return html ? [{ sentence: s, passage: { id: s.id, html } }] : [];
+    });
+}
+
+/** A layer's sentence HTML with its trim edits applied. A wholly cut
+ *  sentence comes back empty, and with it any speaker label of a speech
+ *  cut entirely. */
+function trimmedLayer(
+    sentences: SentenceData[],
+    layer: QuotationLayer,
+    edits: QuotationEdit[] | null,
+) {
+    const entries = layerSentences(sentences, layer);
+    const layerEdits = edits?.filter((e) => e.layer === layer) ?? [];
+    const { htmls, failed } = edits
+        ? applyEdits(
+              entries.map((e) => e.passage),
+              layerEdits,
+          )
+        : { htmls: entries.map((e) => e.passage.html), failed: true };
+    return {
+        sentences: entries.map((e, i) => ({
+            sentence: e.sentence,
+            html: htmls[i],
+        })),
+        failed,
+    };
+}
+
+function speechRuns(
+    sentences: { sentence: SentenceData; html: string }[],
+    layer: QuotationLayer,
 ): SpeechRun[] {
     const runs: SpeechRun[] = [];
     let lastSpeechId: string | null = null;
-    for (const s of sentences) {
-        const html = layer === "source" ? s.original_html : s.html;
+    for (const { sentence: s, html } of sentences) {
         if (!html) continue;
         const speechId = s.speech_id ?? null;
         const previous = runs.at(-1);
@@ -97,9 +138,19 @@ export interface QuotationCardProps {
         | "stacked"
         | "side-by-side-source-left"
         | "side-by-side-source-right";
+    /** The directive's encoded trim edits (`edits` attribute). */
+    edits?: string;
+    /** Tell the author when the edits no longer match the text. */
+    showTrimWarning?: boolean;
 }
 
-export function QuotationCard({
+export type QuotationPassageRef = Pick<
+    QuotationCardProps,
+    "book" | "node" | "start" | "end" | "sid" | "sidEnd" | "kind"
+>;
+
+/** The embed's sentences; shared by the card and the trim dialog. */
+export function useQuotationPassage({
     book,
     node,
     start,
@@ -107,10 +158,8 @@ export function QuotationCard({
     sid,
     sidEnd,
     kind,
-    mode,
-    layout,
-}: QuotationCardProps) {
-    const { data, isPending } = useQuery({
+}: QuotationPassageRef) {
+    return useQuery({
         queryKey: ["quotation-card", book, node, start, end, sid, sidEnd, kind],
         queryFn: () =>
             batchSentences({
@@ -133,6 +182,30 @@ export function QuotationCard({
                 ],
             }),
         staleTime: 5 * 60 * 1000,
+    });
+}
+
+export function QuotationCard({
+    book,
+    node,
+    start,
+    end,
+    sid,
+    sidEnd,
+    kind,
+    mode,
+    layout,
+    edits,
+    showTrimWarning = false,
+}: QuotationCardProps) {
+    const { data, isPending } = useQuotationPassage({
+        book,
+        node,
+        start,
+        end,
+        sid,
+        sidEnd,
+        kind,
     });
 
     const item = data?.data?.items?.[0];
@@ -181,8 +254,20 @@ export function QuotationCard({
     const figureClasses = item.figure_html
         ? " not-prose whitespace-normal [&_figure]:relative [&_figure]:pb-8 [&_figcaption]:absolute [&_figcaption]:right-2 [&_figcaption]:bottom-0 [&_figcaption]:text-right [&_figcaption]:text-sm [&_figcaption]:text-stone-400 [&_ul]:list-none [&_ul]:m-0 [&_ul]:p-0 [&_li]:m-0 [&_li]:p-0"
         : "";
-    const translationRuns = speechRuns(item.sentences, "translation");
-    const sourceRuns = speechRuns(item.sentences, "source");
+    const decodedEdits = decodeEdits(edits);
+    const translation = trimmedLayer(
+        item.sentences,
+        "translation",
+        decodedEdits,
+    );
+    const source = trimmedLayer(item.sentences, "source", decodedEdits);
+    const translationRuns = speechRuns(translation.sentences, "translation");
+    const sourceRuns = speechRuns(source.sentences, "source");
+    const trimFailed =
+        !!edits &&
+        !item.figure_html &&
+        ((showTranslation && translation.failed) ||
+            (showSource && source.failed));
     const hasSource =
         item.figure_original_html != null || sourceRuns.length > 0;
 
@@ -270,6 +355,12 @@ export function QuotationCard({
                 backgroundColor: "#fff",
             }}
         >
+            {showTrimWarning && trimFailed && (
+                <p className="mb-2 text-xs text-amber-700">
+                    Trimming no longer matches the text, so the full passage is
+                    shown. Open Trim to fix it.
+                </p>
+            )}
             {mode === "source+translation" &&
             layout !== "stacked" &&
             hasSource ? (
@@ -360,6 +451,30 @@ export function QuotationCard({
             )}
         </Paper>
     );
+}
+
+/** Card props from a rendered embed's `data-quotation-*` attributes. */
+export function quotationCardPropsFromAttribs(
+    attrs: Record<string, string | undefined>,
+): QuotationCardProps {
+    return {
+        book: attrs["data-quotation-book"] ?? "",
+        node: attrs["data-quotation-node"] ?? "",
+        sid: attrs["data-quotation-sid"],
+        sidEnd: attrs["data-quotation-sid_end"],
+        start: Number(attrs["data-quotation-start"]) || 0,
+        end: attrs["data-quotation-end"]
+            ? Number(attrs["data-quotation-end"])
+            : undefined,
+        kind: asSentenceKind(attrs["data-quotation-kind"]),
+        mode:
+            (attrs["data-quotation-mode"] as QuotationCardProps["mode"]) ??
+            "translation",
+        layout:
+            (attrs["data-quotation-layout"] as QuotationCardProps["layout"]) ??
+            "stacked",
+        edits: attrs["data-quotation-edits"],
+    };
 }
 
 /**

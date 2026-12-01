@@ -8515,10 +8515,14 @@
             },
             "SentenceData": {
                 "type": "object",
-                "required": ["sentence_number", "html"],
+                "required": ["id", "sentence_number", "html"],
                 "properties": {
                     "html": {
                         "type": "string"
+                    },
+                    "id": {
+                        "type": "string",
+                        "description": "Sentence row id. Shared by both layers (the source layer's\n`original_html` sits on the same row), so quotation trims anchor\nto it."
                     },
                     "original_html": {
                         "type": ["string", "null"]

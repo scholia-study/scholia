@@ -23,7 +23,7 @@ import {
     thematicBreakPlugin,
     toolbarPlugin,
 } from "@mdxeditor/editor";
-import { Popover, TextField } from "@mui/material";
+import { Button, Popover, TextField, Tooltip } from "@mui/material";
 import { forwardRef, useImperativeHandle, useRef, useState } from "react";
 import { useGetBook } from "../../../api/books/books";
 import {
@@ -31,6 +31,7 @@ import {
     asSentenceKind,
     FigureEmbed,
     QuotationCard,
+    QuotationTrimDialog,
 } from "../../quotation";
 import { type CitationEntry, CitationPopover } from "./CitationPopover";
 import { imageFileFrom } from "./imageFile";
@@ -49,6 +50,7 @@ function QuotationDirectiveEditor({
 }: DirectiveEditorProps) {
     const attrs = mdastNode.attributes ?? {};
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+    const [trimOpen, setTrimOpen] = useState(false);
 
     const mode = (attrs.mode as QuotationMode) ?? "translation";
     const layout = (attrs.layout as QuotationLayout) ?? "stacked";
@@ -67,13 +69,27 @@ function QuotationDirectiveEditor({
     const hasSourceView = !!bookData?.data?.source_book_slug;
     const effectiveMode: QuotationMode = hasSourceView ? mode : "translation";
 
-    const updateAttr = (key: string, value: string) => {
+    const updateAttr = (key: string, value: string | undefined) => {
+        const { [key]: _previous, ...rest } = attrs;
         parentEditor.update(() => {
             lexicalNode.setMdastNode({
                 ...mdastNode,
-                attributes: { ...attrs, [key]: value },
+                attributes:
+                    value === undefined ? rest : { ...rest, [key]: value },
             });
         });
+    };
+
+    const card = {
+        book: attrs.book ?? "",
+        node: attrs.node ?? "",
+        sid: attrs.sid ?? undefined,
+        sidEnd: attrs.sid_end ?? undefined,
+        start: Number(attrs.start) || 0,
+        end: attrs.end ? Number(attrs.end) : undefined,
+        kind: asSentenceKind(attrs.kind),
+        mode: effectiveMode,
+        layout,
     };
 
     const handleDelete = () => {
@@ -86,15 +102,9 @@ function QuotationDirectiveEditor({
     return (
         <div contentEditable={false} className="group relative">
             <QuotationCard
-                book={attrs.book ?? ""}
-                node={attrs.node ?? ""}
-                sid={attrs.sid ?? undefined}
-                sidEnd={attrs.sid_end ?? undefined}
-                start={Number(attrs.start) || 0}
-                end={attrs.end ? Number(attrs.end) : undefined}
-                kind={asSentenceKind(attrs.kind)}
-                mode={effectiveMode}
-                layout={layout}
+                {...card}
+                edits={attrs.edits ?? undefined}
+                showTrimWarning
             />
             <div className="absolute -top-3 -right-3 flex flex-col gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                 <button
@@ -158,6 +168,32 @@ function QuotationDirectiveEditor({
                 }}
             >
                 <div className="space-y-3 text-xs">
+                    {attrs.kind !== "figure" && (
+                        <div className="border-b border-stone-200 pb-3">
+                            <Tooltip
+                                title="Shorten the quoted passage: omit parts as [...] or alter words in [brackets]. The stored quotation stays whole."
+                                placement="top"
+                            >
+                                <Button
+                                    size="small"
+                                    variant="contained"
+                                    disableElevation
+                                    onClick={() => {
+                                        setAnchorEl(null);
+                                        setTrimOpen(true);
+                                    }}
+                                    sx={{
+                                        textTransform: "none",
+                                        fontSize: 13,
+                                        px: 2,
+                                        py: 0.75,
+                                    }}
+                                >
+                                    {attrs.edits ? "Edit trimming…" : "Trim…"}
+                                </Button>
+                            </Tooltip>
+                        </div>
+                    )}
                     {hasSourceView ? (
                         <>
                             <fieldset>
@@ -239,6 +275,17 @@ function QuotationDirectiveEditor({
                     )}
                 </div>
             </Popover>
+            {trimOpen && (
+                <QuotationTrimDialog
+                    card={card}
+                    edits={attrs.edits ?? undefined}
+                    onSave={(edits) => {
+                        updateAttr("edits", edits);
+                        setTrimOpen(false);
+                    }}
+                    onClose={() => setTrimOpen(false)}
+                />
+            )}
         </div>
     );
 }
@@ -246,7 +293,16 @@ function QuotationDirectiveEditor({
 const quotationDirectiveDescriptor: DirectiveDescriptor = {
     name: "quotation",
     testNode: (node) => node.name === "quotation",
-    attributes: ["book", "node", "start", "end", "kind", "mode", "layout"],
+    attributes: [
+        "book",
+        "node",
+        "start",
+        "end",
+        "kind",
+        "mode",
+        "layout",
+        "edits",
+    ],
     hasChildren: false,
     type: "leafDirective",
     Editor: QuotationDirectiveEditor,

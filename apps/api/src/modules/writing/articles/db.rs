@@ -2093,6 +2093,7 @@ async fn set_article_topics(
 }
 
 struct SentenceRow {
+    id: Uuid,
     sentence_number: Option<i32>,
     html: String,
     original_html: Option<String>,
@@ -2227,7 +2228,8 @@ pub async fn batch_get_sentences(
         };
         let rows = sqlx::query_as!(
             SentenceRow,
-            r#"SELECT s.sentence_number AS "sentence_number?",
+            r#"SELECT s.id AS "id!",
+                      s.sentence_number AS "sentence_number?",
                       s.html AS "html!",
                       COALESCE(s.original_html, src.html) AS original_html,
                       spk.speech_id AS "speech_id?",
@@ -2299,7 +2301,8 @@ pub async fn batch_get_sentences(
     } else if is_body {
         let rows = sqlx::query_as!(
             SentenceRow,
-            r#"SELECT s.sentence_number AS "sentence_number?",
+            r#"SELECT s.id AS "id!",
+                      s.sentence_number AS "sentence_number?",
                       s.html AS "html!",
                       COALESCE(s.original_html, src.html) AS original_html,
                       spk.speech_id AS "speech_id?",
@@ -2338,7 +2341,8 @@ pub async fn batch_get_sentences(
     } else {
         let rows = sqlx::query_as!(
             SentenceRow,
-            r#"SELECT s.sentence_number AS "sentence_number?",
+            r#"SELECT s.id AS "id!",
+                      s.sentence_number AS "sentence_number?",
                       s.html AS "html!",
                       COALESCE(s.original_html, src.html) AS original_html,
                       NULL::UUID AS "speech_id?",
@@ -2557,6 +2561,7 @@ pub async fn batch_get_sentences(
         sentences: rows
             .into_iter()
             .map(|r| SentenceData {
+                id: r.id.to_string(),
                 sentence_number: r.sentence_number.unwrap_or(0),
                 html: r.html,
                 original_html: r.original_html,
