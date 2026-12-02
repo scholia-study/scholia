@@ -815,7 +815,7 @@ export const ArticleEditor = forwardRef<
                     onChange={onChange}
                     readOnly={readOnly}
                     className={colorScheme === "dark" ? "dark-theme" : ""}
-                    contentEditableClassName="!prose !prose-stone max-w-none min-h-[400px] font-serif"
+                    contentEditableClassName="!prose !prose-stone dark:!prose-invert max-w-none min-h-[400px] font-serif"
                     plugins={[
                         headingsPlugin(),
                         listsPlugin(),

@@ -230,6 +230,13 @@
   --color-amber-900: oklch(90% 0.08 85);
 }
 
+/* MDXEditor hardcodes this one to white, with no dark-theme counterpart; it
+   backs the block-type select and its menu. */
+.dark-theme.mdxeditor,
+.dark-theme.mdxeditor-popup-container {
+  --basePageBg: var(--color-stone-100);
+}
+
 /* driver.js (reader tour) ships its own light popover CSS. */
 [data-theme="dark"] .driver-popover,
 [data-theme="dark"] .driver-popover-footer-btn,
@@ -270,6 +277,16 @@
 }
 [data-theme="dark"] .driver-popover-arrow-side-bottom {
   border-bottom-color: var(--color-white);
+}
+
+/* The typography plugin wraps inline code in literal backticks. The editor's
+   `!prose` copy of that rule is !important, which only an !important in an
+   earlier layer can beat. */
+@layer base {
+  :is(.prose, .\!prose) code::before,
+  :is(.prose, .\!prose) code::after {
+    content: none !important;
+  }
 }
 
 [lang="grc"] {
