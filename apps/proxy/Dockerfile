@@ -10,7 +10,7 @@
 # Stock nginx:alpine doesn't include ngx_cache_purge. We build it as a
 # dynamic module here so the runtime layer can load it via `load_module`.
 # Using the same nginx image as the base ensures the module ABI matches.
-FROM nginx:1.29-alpine AS modules
+FROM nginx:1.30-alpine AS modules
 
 RUN apk add --no-cache \
     build-base linux-headers \
@@ -20,6 +20,13 @@ RUN apk add --no-cache \
 
 WORKDIR /tmp/build
 
+# Pinned by tag AND commit: an unpinned clone (plus the GHA layer cache)
+# made the module version depend on when the layer was last rebuilt.
+# v4 changed the PURGE response contract (misses are `200 no_match`, not
+# 412) — check docs/HTTP_RESPONSES.md upstream before bumping.
+ARG NGX_CACHE_PURGE_VERSION=4.0.2
+ARG NGX_CACHE_PURGE_COMMIT=ccb36098b0570b7c30d9be2d22c26ee3440ca304
+
 # `nginx -V` reports both the version and the full configure args used to
 # build the binary in this image. We re-use both: the source must match
 # the binary version, and the configure args must match so the dynamic
@@ -28,7 +35,10 @@ RUN NGX_VERSION=$(nginx -v 2>&1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+') \
     && NGX_CONFIG_ARGS=$(nginx -V 2>&1 | grep -F 'configure arguments:' | sed -e 's/^.*configure arguments: //') \
     && wget -q "https://nginx.org/download/nginx-${NGX_VERSION}.tar.gz" -O nginx.tar.gz \
     && tar -xzf nginx.tar.gz \
-    && git clone --depth 1 https://github.com/nginx-modules/ngx_cache_purge.git \
+    && git -c advice.detachedHead=false clone --depth 1 \
+        --branch "${NGX_CACHE_PURGE_VERSION}" \
+        https://github.com/nginx-modules/ngx_cache_purge.git \
+    && test "$(git -C ngx_cache_purge rev-parse HEAD)" = "${NGX_CACHE_PURGE_COMMIT}" \
     && cd "nginx-${NGX_VERSION}" \
     && eval ./configure ${NGX_CONFIG_ARGS} --add-dynamic-module=../ngx_cache_purge \
     && make -j"$(nproc)" modules \
@@ -36,7 +46,7 @@ RUN NGX_VERSION=$(nginx -v 2>&1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+') \
     && cp objs/ngx_http_cache_purge_module.so /modules/
 
 # --- Stage 2: runtime ---
-FROM nginx:1.29-alpine
+FROM nginx:1.30-alpine
 
 COPY --from=modules /modules/ngx_http_cache_purge_module.so /usr/lib/nginx/modules/
 

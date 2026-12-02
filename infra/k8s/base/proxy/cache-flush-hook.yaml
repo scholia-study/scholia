@@ -24,8 +24,8 @@ spec:
         - name: flush
           image: curlimages/curl:8.11.1
           # Two purges, so a shell. URLs are quoted so the `*` is sent
-          # literally (no glob). No -f: a 412 (empty cache) must not
-          # fail, and `;` runs the api purge even if the html one errors.
+          # literally (no glob). No -f, so one failed purge doesn't fail
+          # the hook; the newline still runs the api purge if the html one errors.
           command:
             - sh
             - -c

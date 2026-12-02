@@ -46,9 +46,8 @@ where
         tokio::spawn(async move {
             match dataduct::cache::send_purge(&client, &base, &path).await {
                 Ok(status) => {
-                    // 412 Precondition Failed = key not in cache. Not
-                    // an error — just nothing to do.
-                    if status.is_success() || status.as_u16() == 412 {
+                    // A key not in cache is `200 no_match` (ngx_cache_purge v4).
+                    if status.is_success() {
                         tracing::debug!(target: "cache", "PURGE {path} → {status}");
                     } else {
                         tracing::warn!(target: "cache", "PURGE {path} → {status}");
