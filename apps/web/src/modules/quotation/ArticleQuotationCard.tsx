@@ -49,7 +49,6 @@ export function ArticleQuotationCard({ id }: ArticleQuotationCardProps) {
                 p: 2,
                 my: 2,
                 borderLeft: "3px solid rgb(180 83 9)",
-                backgroundColor: "#fff",
             }}
         >
             <div

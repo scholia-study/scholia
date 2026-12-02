@@ -253,7 +253,7 @@ export function QuotationPickerModal({
                                 }
                                 onClick={() => setSelected(q)}
                                 badge="Book"
-                                badgeColor="rgb(168 162 158)"
+                                badgeColor="var(--color-stone-400)"
                                 header={`${q.book_title} · ${q.node_label} · ${
                                     q.anchor_block_type === "figure"
                                         ? `Figure ${q.anchor_sentence_start_number}`
@@ -427,10 +427,10 @@ function QuotationRow({
                 cursor: "pointer",
                 border: isSelected
                     ? "2px solid rgb(59 130 246)"
-                    : "1px solid rgb(214 211 209)",
+                    : "1px solid var(--color-stone-300)",
                 transition: "border-color 0.15s",
                 "&:hover": {
-                    borderColor: "rgb(168 162 158)",
+                    borderColor: "var(--color-stone-400)",
                 },
             }}
         >

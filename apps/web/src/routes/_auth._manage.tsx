@@ -130,8 +130,8 @@ function ManageLayout() {
                             position: "relative",
                             width: DRAWER_WIDTH,
                             height: "100%",
-                            bgcolor: "#fafaf9",
-                            borderRight: "1px solid #e7e5e4",
+                            bgcolor: "var(--color-stone-50)",
+                            borderRight: "1px solid var(--color-stone-200)",
                         },
                     },
                 }}
@@ -146,7 +146,12 @@ function ManageLayout() {
                 onClose={() => setMobileOpen(false)}
                 className="md:hidden"
                 slotProps={{
-                    paper: { sx: { width: DRAWER_WIDTH, bgcolor: "#fafaf9" } },
+                    paper: {
+                        sx: {
+                            width: DRAWER_WIDTH,
+                            bgcolor: "var(--color-stone-50)",
+                        },
+                    },
                 }}
             >
                 {nav}

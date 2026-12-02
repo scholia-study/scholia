@@ -488,7 +488,7 @@ function ArticleEditorPage() {
                         input: {
                             sx: {
                                 fontSize: "0.875rem",
-                                color: "rgb(120 113 108)",
+                                color: "var(--color-stone-500)",
                             },
                             disableUnderline: true,
                         },

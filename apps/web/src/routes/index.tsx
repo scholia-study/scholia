@@ -509,16 +509,16 @@ function SpineFace({ spine }: { spine: Spine }) {
     const rule = "pointer-events-none absolute inset-x-1 h-px";
     return (
         <>
-            <span aria-hidden className={`${rule} top-6 bg-amber-100/55`} />
+            <span aria-hidden className={`${rule} top-6 bg-fixed-gilt/55`} />
             <span
                 aria-hidden
-                className={`${rule} top-[1.85rem] bg-amber-100/30`}
+                className={`${rule} top-[1.85rem] bg-fixed-gilt/30`}
             />
             <span
                 aria-hidden
-                className={`${rule} bottom-[1.85rem] bg-amber-100/30`}
+                className={`${rule} bottom-[1.85rem] bg-fixed-gilt/30`}
             />
-            <span aria-hidden className={`${rule} bottom-6 bg-amber-100/55`} />
+            <span aria-hidden className={`${rule} bottom-6 bg-fixed-gilt/55`} />
             <span
                 aria-hidden
                 className="pointer-events-none absolute inset-x-0 top-0 h-2.5 rounded-t-[4px] bg-black/20"
@@ -527,7 +527,7 @@ function SpineFace({ spine }: { spine: Spine }) {
                 aria-hidden
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-2.5 bg-black/25"
             />
-            <span className="[writing-mode:vertical-rl] max-h-[calc(100%-2rem)] overflow-hidden text-ellipsis whitespace-nowrap text-[0.78rem] tracking-[0.06em] text-white/90">
+            <span className="[writing-mode:vertical-rl] max-h-[calc(100%-2rem)] overflow-hidden text-ellipsis whitespace-nowrap text-[0.78rem] tracking-[0.06em] text-fixed-white/90">
                 {spine.lettering}
             </span>
         </>
@@ -1026,8 +1026,8 @@ function AboutBanner({
                 style={{
                     clipPath: BANNER_CLOTH,
                     backgroundImage: [
-                        "linear-gradient(90deg, rgba(28,25,23,0.07), rgba(28,25,23,0) 14%, rgba(28,25,23,0) 86%, rgba(28,25,23,0.07))",
-                        "linear-gradient(180deg, #faf9f7, #f1eee9)",
+                        "linear-gradient(90deg, var(--banner-cloth-edge), transparent 14%, transparent 86%, var(--banner-cloth-edge))",
+                        "linear-gradient(180deg, var(--banner-cloth-from), var(--banner-cloth-to))",
                     ].join(","),
                 }}
             >

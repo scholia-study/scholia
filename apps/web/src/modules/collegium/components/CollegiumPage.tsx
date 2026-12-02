@@ -158,7 +158,10 @@ function CollegiumDetail({
                     {collegium.is_private && (
                         <Tooltip title="Private collegium — joinable via invite link only">
                             <LockOutlined
-                                sx={{ fontSize: 18, color: "#a8a29e" }}
+                                sx={{
+                                    fontSize: 18,
+                                    color: "var(--color-stone-400)",
+                                }}
                             />
                         </Tooltip>
                     )}
@@ -184,7 +187,10 @@ function CollegiumDetail({
                             size="small"
                             color="inherit"
                             onClick={() => setLeaveOpen(true)}
-                            sx={{ textTransform: "none", color: "#78716c" }}
+                            sx={{
+                                textTransform: "none",
+                                color: "var(--color-stone-500)",
+                            }}
                         >
                             Leave
                         </Button>
@@ -305,7 +311,7 @@ function WorkshopQueue({
                         key={item.id}
                         elevation={0}
                         sx={{
-                            border: "1px solid rgb(214 211 209)",
+                            border: "1px solid var(--color-stone-300)",
                             p: 1.5,
                             transition: "box-shadow 0.15s",
                             "&:hover": { boxShadow: 3 },
@@ -480,7 +486,7 @@ function MembersPanel({
                                                 sx={{
                                                     textTransform: "none",
                                                     fontSize: "0.7rem",
-                                                    color: "#78716c",
+                                                    color: "var(--color-stone-500)",
                                                 }}
                                                 disabled={
                                                     roleMutation.isPending
@@ -577,7 +583,7 @@ function JoinRequestsPanel({
                             sx={{
                                 textTransform: "none",
                                 fontSize: "0.7rem",
-                                color: "#78716c",
+                                color: "var(--color-stone-500)",
                             }}
                             disabled={decideMutation.isPending}
                             onClick={() => decide(request.id, "rejected")}
@@ -678,7 +684,7 @@ function InviteLinkPanel({
                         sx={{
                             textTransform: "none",
                             fontSize: "0.7rem",
-                            color: "#78716c",
+                            color: "var(--color-stone-500)",
                         }}
                         disabled={disableMutation.isPending}
                         onClick={disable}

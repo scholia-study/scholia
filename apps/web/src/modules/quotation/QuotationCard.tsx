@@ -218,7 +218,11 @@ export function QuotationCard({
         return (
             <Paper
                 variant="outlined"
-                sx={{ p: 2, my: 2, borderLeft: "3px solid rgb(214 211 209)" }}
+                sx={{
+                    p: 2,
+                    my: 2,
+                    borderLeft: "3px solid var(--color-stone-300)",
+                }}
             >
                 <Skeleton variant="text" width="40%" height={16} />
                 <Skeleton
@@ -355,8 +359,7 @@ export function QuotationCard({
             sx={{
                 p: 2,
                 my: 2,
-                borderLeft: "3px solid rgb(168 162 158)",
-                backgroundColor: "#fff",
+                borderLeft: "3px solid var(--color-stone-400)",
             }}
         >
             {showTrimWarning && trimFailed && (

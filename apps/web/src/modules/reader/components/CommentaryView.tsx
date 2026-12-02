@@ -199,7 +199,7 @@ export function CommentaryView({
                     sx={{
                         color: featuredOnly
                             ? "rgb(202 138 4)"
-                            : "rgb(168 162 158)",
+                            : "var(--color-stone-400)",
                     }}
                 >
                     <StarOutlined fontSize="small" />
@@ -215,7 +215,7 @@ export function CommentaryView({
                     sx={{
                         color: hideOtherEditions
                             ? "rgb(67 56 202)"
-                            : "rgb(168 162 158)",
+                            : "var(--color-stone-400)",
                     }}
                 >
                     <HideSourceOutlined fontSize="small" />

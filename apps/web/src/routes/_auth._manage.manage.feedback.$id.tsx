@@ -121,10 +121,7 @@ function FeedbackDetail() {
                         />
                     </div>
 
-                    <Paper
-                        variant="outlined"
-                        sx={{ p: 2, mb: 3, bgcolor: "#fff" }}
-                    >
+                    <Paper variant="outlined" sx={{ p: 2, mb: 3 }}>
                         <p className="text-sm text-stone-700 whitespace-pre-wrap break-words">
                             {f.body}
                         </p>
@@ -195,7 +192,7 @@ function FeedbackDetail() {
                             <Typography
                                 variant="caption"
                                 sx={{
-                                    color: "rgb(120 113 108)",
+                                    color: "var(--color-stone-500)",
                                     display: "block",
                                     mb: 0.5,
                                 }}

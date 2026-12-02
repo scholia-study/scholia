@@ -125,7 +125,7 @@ function FeedbackRow({ f }: { f: FeedbackResponse }) {
             <Paper
                 elevation={0}
                 sx={{
-                    border: "1px solid rgb(214 211 209)",
+                    border: "1px solid var(--color-stone-300)",
                     p: 1.5,
                     transition: "box-shadow 0.15s",
                     "&:hover": { boxShadow: 3 },
@@ -146,7 +146,7 @@ function FeedbackRow({ f }: { f: FeedbackResponse }) {
                             />
                             <Typography
                                 variant="caption"
-                                sx={{ color: "rgb(120 113 108)" }}
+                                sx={{ color: "var(--color-stone-500)" }}
                             >
                                 {submitter}
                             </Typography>

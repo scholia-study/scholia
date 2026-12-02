@@ -43,7 +43,7 @@ export function SavedArticleQuotation({
                 ? { href: `/articles/by-id/${q.article_id}` }
                 : {})}
             sx={{
-                border: "1px solid rgb(214 211 209)",
+                border: "1px solid var(--color-stone-300)",
                 borderLeft: "3px solid rgb(180 83 9)",
                 p: 1.5,
                 display: "flex",
@@ -113,7 +113,7 @@ export function SavedArticleQuotation({
                                 e.stopPropagation();
                                 onDelete();
                             }}
-                            sx={{ p: 0.5, color: "rgb(168 162 158)" }}
+                            sx={{ p: 0.5, color: "var(--color-stone-400)" }}
                         >
                             <DeleteOutlined sx={{ fontSize: 16 }} />
                         </IconButton>
@@ -179,7 +179,7 @@ export function ArticleQuotationDetailModal({
                         sx={{
                             p: 2,
                             borderLeft: "3px solid rgb(180 83 9)",
-                            backgroundColor: "rgb(255 255 255)",
+                            backgroundColor: "var(--color-white)",
                         }}
                     >
                         <div

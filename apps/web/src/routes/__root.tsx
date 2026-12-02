@@ -1,3 +1,4 @@
+import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
 import { ThemeProvider } from "@mui/material/styles";
 import { PostHogProvider } from "@posthog/react";
 import type { QueryClient } from "@tanstack/react-query";
@@ -11,11 +12,13 @@ import {
 import posthog from "posthog-js";
 import { Toaster } from "react-hot-toast";
 import { getMeQueryKey, getMeQueryOptions } from "../api/auth/auth";
+import { LOC_STORAGE_KEYS } from "../hooks/local-storage";
 import { AuthProvider, isUnauthorized, meRetry } from "../hooks/useAuth";
 import { Footer } from "../layout/Footer";
 import { InfoSubnav } from "../layout/InfoSubnav";
 import { Navbar } from "../layout/Navbar";
 import { ScrollToTop } from "../layout/ScrollToTop";
+import { THEME_MODE_INIT_SCRIPT } from "../layout/ThemeToggle";
 import { UserSubnav } from "../layout/UserSubnav";
 import { FeedbackModal, FeedbackProvider } from "../modules/feedback";
 import {
@@ -24,7 +27,7 @@ import {
     ReaderPreferencesProvider,
 } from "../modules/reader";
 import appCss from "../styles.css?url";
-import { theme } from "../theme";
+import { THEME_ATTRIBUTE, theme } from "../theme";
 
 interface RouterContext {
     queryClient: QueryClient;
@@ -88,6 +91,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
                 },
                 // Apply saved reader display prefs before first paint (no flash).
                 { children: READER_DISPLAY_INIT_SCRIPT },
+                { children: THEME_MODE_INIT_SCRIPT },
             ],
         };
     },
@@ -110,7 +114,12 @@ function RootComponent() {
 
     return (
         <PostHogProvider client={posthog}>
-            <ThemeProvider theme={theme}>
+            <ThemeProvider
+                theme={theme}
+                modeStorageKey={LOC_STORAGE_KEYS.themeMode}
+                colorSchemeStorageKey={LOC_STORAGE_KEYS.themeColorScheme}
+                disableTransitionOnChange
+            >
                 <AuthProvider>
                     <FeedbackProvider>
                         <ReaderPreferencesProvider>
@@ -121,8 +130,12 @@ function RootComponent() {
                                 (body is overflow-hidden), so reserve its
                                 scrollbar space — otherwise content that
                                 toggles between scrollable and short shifts
-                                every centered layout horizontally. */}
-                            <main className="flex-1 overflow-y-auto [scrollbar-gutter:stable]">
+                                every centered layout horizontally. Not on the
+                                reader: main never scrolls there (its panels
+                                do), and the reserved strip would just show. */}
+                            <main
+                                className={`flex-1 overflow-y-auto ${isReader ? "" : "[scrollbar-gutter:stable]"}`}
+                            >
                                 <div
                                     className={`${isReader ? "h-full" : "min-h-full"} flex flex-col`}
                                 >
@@ -134,7 +147,15 @@ function RootComponent() {
                             </main>
                             <ScrollToTop />
                             <FeedbackModal />
-                            <Toaster position="bottom-right" />
+                            <Toaster
+                                position="bottom-right"
+                                toastOptions={{
+                                    style: {
+                                        background: "var(--color-white)",
+                                        color: "var(--color-stone-900)",
+                                    },
+                                }}
+                            />
                         </ReaderPreferencesProvider>
                     </FeedbackProvider>
                 </AuthProvider>
@@ -160,8 +181,19 @@ function NotFound() {
 
 function RootDocument({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en" className="h-[100dvh] overflow-hidden">
+        // suppressHydrationWarning: the color-scheme script sets data-theme on
+        // <html> before hydration, so the server markup never carries it.
+        <html
+            lang="en"
+            className="h-[100dvh] overflow-hidden"
+            suppressHydrationWarning
+        >
             <head>
+                <InitColorSchemeScript
+                    attribute={THEME_ATTRIBUTE}
+                    modeStorageKey={LOC_STORAGE_KEYS.themeMode}
+                    colorSchemeStorageKey={LOC_STORAGE_KEYS.themeColorScheme}
+                />
                 <HeadContent />
                 {/* Critical CSS: size/space the reading column before first paint
                     so a hard refresh doesn't reflow/scroll-shift (see ReaderPreferences). */}

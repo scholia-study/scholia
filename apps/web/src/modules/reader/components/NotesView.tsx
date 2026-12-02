@@ -226,7 +226,7 @@ export function NotesView({
                             size="small"
                             onClick={() => requestUnsave(exactQuotation)}
                             title="Unsave quotation"
-                            sx={{ color: "rgb(168 162 158)" }}
+                            sx={{ color: "var(--color-stone-400)" }}
                         >
                             <FavoriteOutlined fontSize="small" />
                         </IconButton>
@@ -406,8 +406,8 @@ function NoteCard({
                             sx={{
                                 height: 20,
                                 fontSize: "0.65rem",
-                                borderColor: "rgb(214 211 209)",
-                                color: "rgb(120 113 108)",
+                                borderColor: "var(--color-stone-300)",
+                                color: "var(--color-stone-500)",
                             }}
                         />
                     ))}
@@ -435,7 +435,7 @@ function NoteCard({
                         size="small"
                         onClick={onDelete}
                         title="Delete note"
-                        sx={{ p: 0.25, color: "rgb(168 162 158)" }}
+                        sx={{ p: 0.25, color: "var(--color-stone-400)" }}
                     >
                         <DeleteOutlined sx={{ fontSize: 14 }} />
                     </IconButton>

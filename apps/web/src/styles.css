@@ -144,9 +144,132 @@
   src: url("/fonts/roboto-latin-700-normal.woff2") format("woff2");
 }
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   --font-sans: "Libre Baskerville", serif;
   --font-serif: "Libre Baskerville", serif;
+  /* `white` inverts in dark mode (see below); text on a fixed-colour ground
+     (book cloth, accent buttons) needs a white that doesn't. */
+  --color-fixed-white: #fff;
+  --color-fixed-gilt: oklch(96.2% 0.059 95.617); /* light amber-100 */
+}
+
+/* The typography plugin bakes prose-stone's colours in as literals; re-point
+   them at the stone variables so prose follows the dark ramp too. */
+.prose-stone {
+  --tw-prose-body: var(--color-stone-700);
+  --tw-prose-headings: var(--color-stone-900);
+  --tw-prose-lead: var(--color-stone-600);
+  --tw-prose-links: var(--color-stone-900);
+  --tw-prose-bold: var(--color-stone-900);
+  --tw-prose-counters: var(--color-stone-500);
+  --tw-prose-bullets: var(--color-stone-300);
+  --tw-prose-hr: var(--color-stone-200);
+  --tw-prose-quotes: var(--color-stone-900);
+  --tw-prose-quote-borders: var(--color-stone-200);
+  --tw-prose-captions: var(--color-stone-500);
+  --tw-prose-kbd: var(--color-stone-900);
+  --tw-prose-code: var(--color-stone-900);
+  --tw-prose-pre-code: var(--color-stone-200);
+  --tw-prose-pre-bg: var(--color-stone-800);
+  --tw-prose-th-borders: var(--color-stone-300);
+  --tw-prose-td-borders: var(--color-stone-200);
+}
+
+/* The library's hanging banner: linen in light mode, dark cloth in dark. */
+:root {
+  --banner-cloth-from: #faf9f7;
+  --banner-cloth-to: #f1eee9;
+  --banner-cloth-edge: rgba(28, 25, 23, 0.07);
+  /* Reader notes: a cool slate tint, apart from the warm stone surfaces. */
+  --note-bg: oklch(96.8% 0.007 247.896);
+  --note-border: oklch(92.9% 0.013 255.508);
+}
+
+/* Dark mode by re-pointing the palette the app is written in: nearly every
+   surface/text color is a stone-* or white utility, so inverting that ramp
+   flips the UI without per-component dark: variants. The sky and amber
+   accents (selection, saved-passage highlights, badges) get the same
+   treatment: pale tints turn into deep ones and deep text turns pale. `white` becomes the
+   raised-surface tone (cards sit on stone-50 = page background), which also
+   keeps `bg-stone-800 text-white` buttons legible once both sides invert.
+   Keep MUI's dark palette in theme.ts in step with these surfaces. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-white: oklch(21% 0.005 56);
+  --color-stone-50: oklch(17% 0.004 56);
+  --color-stone-100: oklch(24% 0.005 56);
+  --color-stone-200: oklch(30% 0.006 56);
+  --color-stone-300: oklch(37% 0.007 56);
+  --color-stone-400: oklch(50% 0.009 56);
+  --color-stone-500: oklch(62% 0.01 56);
+  --color-stone-600: oklch(72% 0.009 56);
+  --color-stone-700: oklch(80% 0.007 56);
+  --color-stone-800: oklch(87% 0.005 56);
+  --color-stone-900: oklch(92% 0.004 56);
+  --color-stone-950: oklch(96% 0.003 56);
+  --banner-cloth-from: oklch(33% 0.045 305);
+  --banner-cloth-to: oklch(27% 0.035 300);
+  --banner-cloth-edge: rgba(0, 0, 0, 0.25);
+  --note-bg: oklch(25% 0.015 250);
+  --note-border: oklch(33% 0.02 250);
+  --color-sky-50: oklch(25% 0.03 237);
+  --color-sky-100: oklch(29% 0.045 237);
+  --color-sky-200: oklch(34% 0.06 237);
+  --color-sky-300: oklch(45% 0.08 237);
+  --color-sky-700: oklch(78% 0.1 237);
+  --color-amber-50: oklch(27% 0.035 75);
+  --color-amber-100: oklch(32% 0.05 75);
+  --color-amber-200: oklch(38% 0.065 75);
+  --color-amber-300: oklch(48% 0.09 75);
+  --color-amber-400: oklch(60% 0.12 75);
+  --color-amber-600: oklch(75% 0.14 75);
+  --color-amber-700: oklch(80% 0.13 78);
+  --color-amber-800: oklch(85% 0.11 80);
+  --color-amber-900: oklch(90% 0.08 85);
+}
+
+/* driver.js (reader tour) ships its own light popover CSS. */
+[data-theme="dark"] .driver-popover,
+[data-theme="dark"] .driver-popover-footer-btn,
+[data-theme="dark"] .driver-popover-footer .driver-popover-btn-disabled[aria-disabled] {
+  background-color: var(--color-white);
+  color: var(--color-stone-800);
+}
+[data-theme="dark"] .driver-popover {
+  box-shadow: 0 1px 10px #000c;
+  --driver-instruction-background: var(--color-stone-100);
+}
+[data-theme="dark"] .driver-popover-footer-btn {
+  border-color: var(--color-stone-300);
+  text-shadow: none;
+}
+[data-theme="dark"] .driver-popover-footer-btn:hover,
+[data-theme="dark"] .driver-popover-footer-btn:focus-visible {
+  background-color: var(--color-stone-100);
+}
+[data-theme="dark"] .driver-popover-close-btn {
+  color: var(--color-stone-400);
+}
+[data-theme="dark"] .driver-popover-close-btn:hover,
+[data-theme="dark"] .driver-popover-close-btn:focus-visible {
+  color: var(--color-stone-800);
+}
+[data-theme="dark"] .driver-popover-progress-text {
+  color: var(--color-stone-500);
+}
+[data-theme="dark"] .driver-popover-arrow-side-left {
+  border-left-color: var(--color-white);
+}
+[data-theme="dark"] .driver-popover-arrow-side-right {
+  border-right-color: var(--color-white);
+}
+[data-theme="dark"] .driver-popover-arrow-side-top {
+  border-top-color: var(--color-white);
+}
+[data-theme="dark"] .driver-popover-arrow-side-bottom {
+  border-bottom-color: var(--color-white);
 }
 
 [lang="grc"] {

@@ -309,7 +309,7 @@ function ArticleRow({
         <Paper
             elevation={0}
             sx={{
-                border: "1px solid rgb(214 211 209)",
+                border: "1px solid var(--color-stone-300)",
                 p: 1.5,
                 display: "flex",
                 alignItems: "center",

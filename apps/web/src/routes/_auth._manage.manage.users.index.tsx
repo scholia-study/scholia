@@ -277,7 +277,7 @@ function UsersDashboard() {
                         }
                     }}
                     sx={{
-                        border: "1px solid rgb(214 211 209)",
+                        border: "1px solid var(--color-stone-300)",
                         '& .MuiDataGrid-cell[data-field="roles"]': {
                             cursor: "pointer",
                         },

@@ -12,6 +12,7 @@ import { useState } from "react";
 import { getMeQueryKey, useLogout } from "../api/auth/auth";
 import { useAuth } from "../hooks/useAuth";
 import { useFeedback } from "../modules/feedback";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
     const navigate = useNavigate();
@@ -71,7 +72,8 @@ export function Navbar() {
                 </div>
             </div>
 
-            <div className="w-28 flex justify-end">
+            <div className="w-36 flex items-center justify-end gap-1">
+                <ThemeToggle />
                 <Fade in={!isLoading} timeout={300}>
                     <div>
                         {user ? (

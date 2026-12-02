@@ -51,8 +51,8 @@ export function SavedBookQuotation({
             <Paper
                 elevation={0}
                 sx={{
-                    border: "1px solid rgb(214 211 209)",
-                    borderLeft: "3px solid rgb(168 162 158)",
+                    border: "1px solid var(--color-stone-300)",
+                    borderLeft: "3px solid var(--color-stone-400)",
                     p: 1.5,
                     transition: "box-shadow 0.15s",
                     "&:hover": { boxShadow: 3 },
@@ -103,7 +103,10 @@ export function SavedBookQuotation({
                                 <IconButton
                                     size="small"
                                     onClick={onAddNote}
-                                    sx={{ p: 0.5, color: "rgb(168 162 158)" }}
+                                    sx={{
+                                        p: 0.5,
+                                        color: "var(--color-stone-400)",
+                                    }}
                                 >
                                     <AddOutlined sx={{ fontSize: 16 }} />
                                 </IconButton>
@@ -112,7 +115,10 @@ export function SavedBookQuotation({
                                 <IconButton
                                     size="small"
                                     onClick={onUnsave}
-                                    sx={{ p: 0.5, color: "rgb(168 162 158)" }}
+                                    sx={{
+                                        p: 0.5,
+                                        color: "var(--color-stone-400)",
+                                    }}
                                 >
                                     <DeleteOutlined sx={{ fontSize: 16 }} />
                                 </IconButton>
@@ -152,8 +158,8 @@ function NoteCard({
             <Paper
                 elevation={0}
                 sx={{
-                    border: "1px solid rgb(226 232 240)",
-                    backgroundColor: "rgb(241 245 249)",
+                    border: "1px solid var(--note-border)",
+                    backgroundColor: "var(--note-bg)",
                     p: 1.25,
                     display: "flex",
                     alignItems: "flex-start",
@@ -177,9 +183,9 @@ function NoteCard({
                                 sx={{
                                     height: 20,
                                     fontSize: "0.65rem",
-                                    backgroundColor: "rgb(255 255 255)",
-                                    borderColor: "rgb(214 211 209)",
-                                    color: "rgb(120 113 108)",
+                                    backgroundColor: "var(--color-white)",
+                                    borderColor: "var(--color-stone-300)",
+                                    color: "var(--color-stone-500)",
                                 }}
                             />
                         ))}
@@ -201,7 +207,7 @@ function NoteCard({
                         size="small"
                         onClick={onDelete}
                         title="Delete note"
-                        sx={{ p: 0.5, color: "rgb(168 162 158)" }}
+                        sx={{ p: 0.5, color: "var(--color-stone-400)" }}
                     >
                         <DeleteOutlined sx={{ fontSize: 15 }} />
                     </IconButton>

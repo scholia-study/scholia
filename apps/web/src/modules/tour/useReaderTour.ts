@@ -14,7 +14,13 @@ import {
 } from "./tourConfig";
 import { waitForElement } from "./waitForElement";
 
-const OVERLAY_COLOR = "#1c1917"; // stone-900
+// driver.js paints the overlay from this option, not CSS, so read the active
+// scheme when each tour starts.
+function overlayColor(): string {
+    return document.documentElement.dataset.theme === "dark"
+        ? "#000"
+        : "#1c1917"; // stone-900
+}
 
 /** Drives a guided tour of the reader, pinned to the KJV Bible. The tour steers
  *  the reader purely through the router (URL search state) and anchors popovers
@@ -60,7 +66,7 @@ export function useReaderTour() {
         const driverObj = driver({
             showProgress: true,
             smoothScroll: true,
-            overlayColor: OVERLAY_COLOR,
+            overlayColor: overlayColor(),
             stagePadding: 6,
             nextBtnText: "Next",
             prevBtnText: "Back",
@@ -100,7 +106,7 @@ export function useReaderTour() {
         setLocalStorage(TOUR_SEEN_KEY, "1");
 
         const welcome = driver({
-            overlayColor: OVERLAY_COLOR,
+            overlayColor: overlayColor(),
             steps: [
                 {
                     popover: {

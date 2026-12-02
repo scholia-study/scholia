@@ -24,6 +24,7 @@ import {
     toolbarPlugin,
 } from "@mdxeditor/editor";
 import { Button, Popover, TextField, Tooltip } from "@mui/material";
+import { useColorScheme } from "@mui/material/styles";
 import { forwardRef, useImperativeHandle, useRef, useState } from "react";
 import { useGetBook } from "../../../api/books/books";
 import {
@@ -693,6 +694,9 @@ export const ArticleEditor = forwardRef<
         ref,
     ) => {
         const editorRef = useRef<MDXEditorMethods>(null);
+        // MDXEditor themes its toolbar and popups from this class (it also
+        // forwards it to the portalled dialogs), so it follows our scheme.
+        const { colorScheme } = useColorScheme();
         const [citeAnchorEl, setCiteAnchorEl] = useState<HTMLElement | null>(
             null,
         );
@@ -810,6 +814,7 @@ export const ArticleEditor = forwardRef<
                     markdown={markdown}
                     onChange={onChange}
                     readOnly={readOnly}
+                    className={colorScheme === "dark" ? "dark-theme" : ""}
                     contentEditableClassName="!prose !prose-stone max-w-none min-h-[400px] font-serif"
                     plugins={[
                         headingsPlugin(),
