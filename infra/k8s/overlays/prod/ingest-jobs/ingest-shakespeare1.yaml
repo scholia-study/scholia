@@ -3,7 +3,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: ingest-shakespeare1-541dc22088e3
+  name: ingest-shakespeare1-039a29b4ae7d
   labels:
     ingest: shakespeare1
   annotations:
@@ -31,7 +31,7 @@ spec:
             - name: CORPUS
               value: shakespeare1
             - name: DERIVED_HASH
-              value: "541dc22088e3"
+              value: "039a29b4ae7d"
             - name: NTFY_URL
               valueFrom:
                 secretKeyRef:
