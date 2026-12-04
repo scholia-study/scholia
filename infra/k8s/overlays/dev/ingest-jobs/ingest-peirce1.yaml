@@ -3,7 +3,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: ingest-peirce1-0cc9de517016
+  name: ingest-peirce1-c3e14a13ad07
   labels:
     ingest: peirce1
   annotations:
@@ -31,7 +31,7 @@ spec:
             - name: CORPUS
               value: peirce1
             - name: DERIVED_HASH
-              value: "0cc9de517016"
+              value: "c3e14a13ad07"
             - name: NTFY_URL
               valueFrom:
                 secretKeyRef:
