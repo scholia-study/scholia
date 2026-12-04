@@ -18,8 +18,11 @@ overrides:
   brace-expansion@>=2.0.0 <2.0.3: '>=2.0.3'
   esbuild@>=0.27.3 <0.28.1: ^0.28.1
   follow-redirects@<=1.15.11: '>=1.16.0'
+  glob@>=13.0.5 <=14.0.5: ^14.0.6
   js-yaml@>=4.0.0 <4.3.2: ^4.3.2
   marked@>=18.0.0 <=18.0.1: '>=18.0.2'
+  minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  minimatch@>=7.4.0 <=11.0.7: ^11.0.8
   picomatch@<2.3.2: '>=2.3.2'
   picomatch@>=4.0.0 <4.0.4: '>=4.0.4'
   postcss-selector-parser@<7.1.6: ^7.1.6
