@@ -5930,6 +5930,10 @@
                     "sentences"
                 ],
                 "properties": {
+                    "author_date": {
+                        "type": ["string", "null"],
+                        "description": "Chicago author-date text a quotation of this passage cites\n(\"Kant [1787] 2026\"): the source the article bibliography lists for\na translation-mode quotation. Inline quotations put it before the\nlocator in their parenthetical citation."
+                    },
                     "book_slug": {
                         "type": "string"
                     },
@@ -5984,6 +5988,10 @@
                                 "type": "null"
                             }
                         ]
+                    },
+                    "source_author_date": {
+                        "type": ["string", "null"],
+                        "description": "The same for a source-mode quotation (the original edition)."
                     }
                 }
             },
@@ -6120,6 +6128,10 @@
                 "properties": {
                     "first_ref": {
                         "type": "string"
+                    },
+                    "inline_template": {
+                        "type": ["string", "null"],
+                        "description": "The template inside an inline quotation's parenthetical citation,\nwhen the system declares one apart from `template`."
                     },
                     "last_ref": {
                         "type": ["string", "null"]

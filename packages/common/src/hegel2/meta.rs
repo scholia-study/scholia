@@ -43,6 +43,7 @@ pub const GW_SYSTEM_LABEL_EN: &str = "Gesammelte Werke";
 pub const GW_SYSTEM_REF_TYPE: &str = "block";
 pub const GW_CITE_PRIORITY: i16 = 0;
 pub const GW_CITE_TEMPLATE: &str = "{self} · GW {ref}";
+pub const GW_INLINE_CITE_TEMPLATE: &str = "GW {ref}";
 
 pub const BOOK_SLUG_EN: &str = "science-of-logic";
 pub const BOOK_TITLE_EN: &str = "The Science of Logic";

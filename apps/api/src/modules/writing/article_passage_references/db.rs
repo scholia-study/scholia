@@ -24,6 +24,13 @@ pub(crate) fn quotation_directive_regex() -> &'static Regex {
     RE.get_or_init(|| Regex::new(r"::quotation\{([^}]+)\}").expect("directive regex"))
 }
 
+/// The inline `:quote{…}` directive pattern; same attrs as
+/// `::quotation`, shared by the renderer and this index.
+pub(crate) fn inline_quotation_directive_regex() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    RE.get_or_init(|| Regex::new(r":quote\{([^}]+)\}").expect("inline directive regex"))
+}
+
 #[derive(Debug, PartialEq)]
 pub(crate) struct PassageDirective {
     pub book_slug: String,
@@ -60,13 +67,14 @@ fn parse_directive_attrs(attrs_str: &str) -> HashMap<String, String> {
     attrs
 }
 
-/// Extract the passage anchors from an article's `::quotation`
-/// directives. Malformed directives (missing book/start, unparsable
+/// Extract the passage anchors from an article's `::quotation` and
+/// inline `:quote` directives. Malformed directives (missing book/start, unparsable
 /// numbers, unknown kind) are skipped — the renderer tolerates them,
 /// so the index must too.
 pub(crate) fn parse_quotation_directives(markdown: &str) -> Vec<PassageDirective> {
     quotation_directive_regex()
         .captures_iter(markdown)
+        .chain(inline_quotation_directive_regex().captures_iter(markdown))
         .filter_map(|caps| {
             let attrs = parse_directive_attrs(&caps[1]);
             let book_slug = attrs.get("book").filter(|s| !s.is_empty())?.clone();
@@ -565,5 +573,27 @@ Some prose.
             crate::modules::corpus::SentenceKind::Footnote
         );
         assert_eq!(parsed[1].end, Some(8));
+    }
+
+    #[test]
+    fn parses_inline_quote_directives() {
+        let md = r#"As :quote{book="kjv" start=3 end=4} says, and ::quotation{book="kjv" start=9}. Also :quote{book="x" start=oops}."#;
+        let parsed = parse_quotation_directives(md);
+        assert_eq!(parsed.len(), 2);
+        assert!(
+            parsed
+                .iter()
+                .any(|d| d.start == Some(3) && d.end == Some(4))
+        );
+        assert!(parsed.iter().any(|d| d.start == Some(9)));
+    }
+
+    #[test]
+    fn parses_inline_quote_by_sid() {
+        let sid = "6f1f4f5e-3f43-4f4a-9a0e-1d2c3b4a5e6f";
+        let md = format!(r#"x :quote{{book="kant" sid="{sid}"}} y"#);
+        let parsed = parse_quotation_directives(&md);
+        assert_eq!(parsed.len(), 1);
+        assert_eq!(parsed[0].sid, Some(sid.parse().unwrap()));
     }
 }

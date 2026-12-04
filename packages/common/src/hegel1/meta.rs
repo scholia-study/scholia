@@ -35,12 +35,14 @@ pub const PAGE_SYSTEM_LABEL: &str = "Ausgabe 1807";
 pub const PAGE_SYSTEM_LABEL_EN: &str = "1807 edition";
 pub const PAGE_SYSTEM_REF_TYPE: &str = "block";
 pub const PAGE_CITE_TEMPLATE: &str = "{self} · S. {ref}";
+pub const PAGE_INLINE_CITE_TEMPLATE: &str = "{ref}";
 
 pub const GW_SYSTEM_SLUG: &str = "gw9";
 pub const GW_SYSTEM_LABEL: &str = "Gesammelte Werke Bd. 9";
 pub const GW_SYSTEM_LABEL_EN: &str = "Gesammelte Werke vol. 9";
 pub const GW_CITE_PRIORITY: i16 = 0;
 pub const GW_CITE_TEMPLATE: &str = "{self} · GW 9, {ref}";
+pub const GW_INLINE_CITE_TEMPLATE: &str = "GW 9, {ref}";
 pub const GW_MARGIN_PREFIX: &str = "9.";
 
 pub const BOOK_SLUG_EN: &str = "phenomenology-of-spirit";

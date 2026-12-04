@@ -68,7 +68,7 @@ fn node_specs(nodes: Vec<common::drama::Node>) -> Vec<NodeSpec> {
 
 /// The 1873 printed page is drama's default citation (`p. N`); the template
 /// embeds the part + act node labels, e.g. "Cæsars Frafald, Første handling ·
-/// p. 12". The translation edition reuses the source book's system (the
+/// p. 12"; inside an inline quotation's citation it is the bare page. The translation edition reuses the source book's system (the
 /// importer maps markers by slug), so both corpora carry the same config.
 fn page_system() -> Vec<ReferenceSystemData> {
     vec![ReferenceSystemData {
@@ -77,6 +77,7 @@ fn page_system() -> Vec<ReferenceSystemData> {
         ref_type: "block".into(),
         cite_priority: Some(0),
         cite_template: Some("{parent}, {self} · p. {ref}".into()),
+        inline_cite_template: Some("{ref}".into()),
         margin_prefix: None,
     }]
 }
@@ -159,6 +160,7 @@ fn stephanus_system() -> Vec<ReferenceSystemData> {
         ref_type: plato2::meta::PAGE_SYSTEM_REF_TYPE.into(),
         cite_priority: Some(plato2::meta::PAGE_CITE_PRIORITY),
         cite_template: Some(plato2::meta::PAGE_CITE_TEMPLATE.into()),
+        inline_cite_template: None,
         margin_prefix: None,
     }]
 }

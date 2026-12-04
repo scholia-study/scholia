@@ -264,6 +264,7 @@ dependencies = [
  "async-stripe-types",
  "async-stripe-webhook",
  "axum",
+ "base64 0.22.1",
  "common",
  "dataduct",
  "dotenvy",

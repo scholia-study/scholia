@@ -145,6 +145,7 @@ fn systems(aa: SystemSpec, edition: SystemSpec) -> Vec<ReferenceSystemData> {
             ref_type: "block".to_string(),
             cite_priority: aa.priority,
             cite_template: Some(aa.template.to_string()),
+            inline_cite_template: None,
             margin_prefix: aa.margin_prefix.map(str::to_string),
         },
         ReferenceSystemData {
@@ -153,6 +154,7 @@ fn systems(aa: SystemSpec, edition: SystemSpec) -> Vec<ReferenceSystemData> {
             ref_type: "inline".to_string(),
             cite_priority: edition.priority,
             cite_template: Some(edition.template.to_string()),
+            inline_cite_template: None,
             margin_prefix: edition.margin_prefix.map(str::to_string),
         },
     ]
@@ -465,6 +467,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                         ref_type: meta::PAGE_SYSTEM_REF_TYPE.to_string(),
                         cite_priority: None,
                         cite_template: Some(meta::PAGE_CITE_TEMPLATE.to_string()),
+                        inline_cite_template: Some(meta::PAGE_INLINE_CITE_TEMPLATE.to_string()),
                         margin_prefix: None,
                     },
                     ReferenceSystemData {
@@ -477,6 +480,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                         ref_type: "inline".to_string(),
                         cite_priority: Some(meta::GW_CITE_PRIORITY),
                         cite_template: Some(meta::GW_CITE_TEMPLATE.to_string()),
+                        inline_cite_template: Some(meta::GW_INLINE_CITE_TEMPLATE.to_string()),
                         margin_prefix: Some(meta::GW_MARGIN_PREFIX.to_string()),
                     },
                 ],
@@ -578,6 +582,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                     ref_type: meta::GW_SYSTEM_REF_TYPE.to_string(),
                     cite_priority: Some(meta::GW_CITE_PRIORITY),
                     cite_template: Some(meta::GW_CITE_TEMPLATE.to_string()),
+                    inline_cite_template: Some(meta::GW_INLINE_CITE_TEMPLATE.to_string()),
                     margin_prefix: None,
                 }],
                 toc_reviewed: toc::flat_toc_entries(),
@@ -679,6 +684,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                     ref_type: meta::PAGE_SYSTEM_REF_TYPE.to_string(),
                     cite_priority: Some(meta::PAGE_CITE_PRIORITY),
                     cite_template: Some(meta::PAGE_CITE_TEMPLATE.to_string()),
+                    inline_cite_template: Some(meta::PAGE_INLINE_CITE_TEMPLATE.to_string()),
                     margin_prefix: None,
                 }],
                 toc_reviewed: toc::flat_toc_entries(),
@@ -748,6 +754,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                     ref_type: meta::PAGE_SYSTEM_REF_TYPE.to_string(),
                     cite_priority: Some(meta::PAGE_CITE_PRIORITY),
                     cite_template: Some(meta::PAGE_CITE_TEMPLATE.to_string()),
+                    inline_cite_template: Some(meta::PAGE_INLINE_CITE_TEMPLATE.to_string()),
                     margin_prefix: None,
                 }],
                 toc_reviewed: toc::flat_toc_entries(),
@@ -818,6 +825,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                     ref_type: meta::PAGE_SYSTEM_REF_TYPE.to_string(),
                     cite_priority: Some(meta::PAGE_CITE_PRIORITY),
                     cite_template: Some(meta::PAGE_CITE_TEMPLATE.to_string()),
+                    inline_cite_template: Some(meta::PAGE_INLINE_CITE_TEMPLATE.to_string()),
                     margin_prefix: None,
                 }],
                 // Single mode has one curated layer, so both TOCs are the same
@@ -908,6 +916,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                     ref_type: meta::PAGE_SYSTEM_REF_TYPE.to_string(),
                     cite_priority: Some(meta::PAGE_CITE_PRIORITY),
                     cite_template: Some(meta::PAGE_CITE_TEMPLATE.to_string()),
+                    inline_cite_template: None,
                     margin_prefix: None,
                 }],
                 // Single-layer source: both TOCs are the same table and
@@ -1020,6 +1029,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                         ref_type: meta::GW_SYSTEM_REF_TYPE.to_string(),
                         cite_priority: Some(meta::GW_CITE_PRIORITY),
                         cite_template: Some(meta::GW_CITE_TEMPLATE.to_string()),
+                        inline_cite_template: None,
                         margin_prefix: None,
                     },
                     ReferenceSystemData {
@@ -1032,6 +1042,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                         ref_type: meta::PARAGRAPH_SYSTEM_REF_TYPE.to_string(),
                         cite_priority: Some(meta::PARAGRAPH_CITE_PRIORITY),
                         cite_template: Some(meta::PARAGRAPH_CITE_TEMPLATE.to_string()),
+                        inline_cite_template: None,
                         margin_prefix: Some(meta::PARAGRAPH_MARGIN_PREFIX.to_string()),
                     },
                 ],

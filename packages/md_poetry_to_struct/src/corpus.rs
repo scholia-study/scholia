@@ -69,13 +69,18 @@ const MILTON_LICENCE: &str =
 /// *default* citation (Milton: `Some(0)`; the Sonnets stay sentence-cited:
 /// `None`); `cite_template` is always set so the system is citation-capable.
 /// See migration 0008.
-fn line_system(cite_priority: Option<i16>, cite_template: &str) -> Vec<ReferenceSystemData> {
+fn line_system(
+    cite_priority: Option<i16>,
+    cite_template: &str,
+    inline_cite_template: &str,
+) -> Vec<ReferenceSystemData> {
     vec![ReferenceSystemData {
         slug: "line".into(),
         label: "Line".into(),
         ref_type: "block".into(),
         cite_priority,
         cite_template: Some(cite_template.to_string()),
+        inline_cite_template: Some(inline_cite_template.to_string()),
         margin_prefix: None,
     }]
 }
@@ -127,7 +132,7 @@ pub fn shakespeare() -> Corpus {
             licence: SHAKESPEARE_LICENCE.into(),
             nodes_per_page: None,
         },
-        reference_systems: line_system(Some(0), "{self} · {ref}"),
+        reference_systems: line_system(Some(0), "{self} · {ref}", "{self}, {ref}"),
         modernized_dir: "assets/shakespeare1/curated/md_modernized".into(),
         reviewed_dir: "assets/shakespeare1/curated/md_reviewed".into(),
         output_file: "assets/shakespeare1/derived/output.json".into(),
@@ -190,7 +195,7 @@ pub fn milton() -> Corpus {
             // page so a Book-boundary is prefetched before it's reached.
             nodes_per_page: Some(2),
         },
-        reference_systems: line_system(Some(0), "{self} · {ref}"),
+        reference_systems: line_system(Some(0), "{self} · {ref}", "{self}, {ref}"),
         modernized_dir: "assets/milton1/curated/md_modernized".into(),
         reviewed_dir: "assets/milton1/curated/md_reviewed".into(),
         output_file: "assets/milton1/derived/output.json".into(),

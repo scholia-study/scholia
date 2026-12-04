@@ -37,12 +37,14 @@ export type QuotationPickerResult =
               | "stacked"
               | "side-by-side-source-left"
               | "side-by-side-source-right";
+          placement: QuotationPlacement;
       }
     | {
           source_type: "article";
           id: string;
       };
 
+type QuotationPlacement = "block" | "inline";
 type BookDisplayMode = "source" | "translation" | "source+translation";
 type BookLayout =
     | "stacked"
@@ -68,6 +70,7 @@ export function QuotationPickerModal({
     );
     const [mode, setMode] = useState<BookDisplayMode>("translation");
     const [layout, setLayout] = useState<BookLayout>("stacked");
+    const [placement, setPlacement] = useState<QuotationPlacement>("block");
 
     const { data: quotationsData, isLoading } = useListAllQuotations(
         {},
@@ -135,6 +138,11 @@ export function QuotationPickerModal({
         });
     }, [allQuotations, bookFilter, tagFilter, search]);
 
+    const canInline =
+        selected?.source_type === "book" &&
+        selected.anchor_block_type !== "figure";
+    const isInline = canInline && placement === "inline";
+
     const handleConfirm = () => {
         if (!selected) return;
         if (selected.source_type === "book") {
@@ -142,9 +150,11 @@ export function QuotationPickerModal({
             // translation under the canonical "The Bible" root), force
             // mode to "translation" regardless of what the picker UI
             // last held — Source / Both would render empty.
-            const effectiveMode: BookDisplayMode = selected.has_source_view
-                ? mode
-                : "translation";
+            const effectiveMode: BookDisplayMode =
+                selected.has_source_view &&
+                !(isInline && mode === "source+translation")
+                    ? mode
+                    : "translation";
             const unnumbered =
                 selected.anchor_block_type === "figure" ||
                 selected.anchor_block_type === "heading";
@@ -161,6 +171,7 @@ export function QuotationPickerModal({
                 kind: selected.sentence_kind,
                 mode: effectiveMode,
                 layout,
+                placement: isInline ? "inline" : "block",
             });
         } else {
             onSelect({ source_type: "article", id: selected.id });
@@ -173,6 +184,7 @@ export function QuotationPickerModal({
         setSearch("");
         setMode("translation");
         setLayout("stacked");
+        setPlacement("block");
         onClose();
     };
 
@@ -285,6 +297,47 @@ export function QuotationPickerModal({
                     )}
                 </div>
 
+                {selected?.source_type === "book" && (
+                    <div className="border-t border-stone-200 pt-4 mb-2">
+                        <FormControl>
+                            <FormLabel sx={{ fontSize: "0.75rem" }}>
+                                Placement
+                            </FormLabel>
+                            <RadioGroup
+                                value={isInline ? "inline" : "block"}
+                                onChange={(e) =>
+                                    setPlacement(
+                                        e.target.value as QuotationPlacement,
+                                    )
+                                }
+                                row
+                            >
+                                <FormControlLabel
+                                    value="block"
+                                    control={<Radio size="small" />}
+                                    label="Block"
+                                    slotProps={{
+                                        typography: {
+                                            sx: { fontSize: "0.8rem" },
+                                        },
+                                    }}
+                                />
+                                <FormControlLabel
+                                    value="inline"
+                                    disabled={!canInline}
+                                    control={<Radio size="small" />}
+                                    label="Inline, within a sentence"
+                                    slotProps={{
+                                        typography: {
+                                            sx: { fontSize: "0.8rem" },
+                                        },
+                                    }}
+                                />
+                            </RadioGroup>
+                        </FormControl>
+                    </div>
+                )}
+
                 {selected?.source_type === "book" &&
                     selected.has_source_view && (
                         <div className="border-t border-stone-200 pt-4 flex gap-6">
@@ -293,7 +346,12 @@ export function QuotationPickerModal({
                                     Display mode
                                 </FormLabel>
                                 <RadioGroup
-                                    value={mode}
+                                    value={
+                                        isInline &&
+                                        mode === "source+translation"
+                                            ? "translation"
+                                            : mode
+                                    }
                                     onChange={(e) =>
                                         setMode(
                                             e.target.value as BookDisplayMode,
@@ -321,20 +379,22 @@ export function QuotationPickerModal({
                                             },
                                         }}
                                     />
-                                    <FormControlLabel
-                                        value="source+translation"
-                                        control={<Radio size="small" />}
-                                        label="Both"
-                                        slotProps={{
-                                            typography: {
-                                                sx: { fontSize: "0.8rem" },
-                                            },
-                                        }}
-                                    />
+                                    {!isInline && (
+                                        <FormControlLabel
+                                            value="source+translation"
+                                            control={<Radio size="small" />}
+                                            label="Both"
+                                            slotProps={{
+                                                typography: {
+                                                    sx: { fontSize: "0.8rem" },
+                                                },
+                                            }}
+                                        />
+                                    )}
                                 </RadioGroup>
                             </FormControl>
 
-                            {mode === "source+translation" && (
+                            {!isInline && mode === "source+translation" && (
                                 <FormControl>
                                     <FormLabel sx={{ fontSize: "0.75rem" }}>
                                         Layout

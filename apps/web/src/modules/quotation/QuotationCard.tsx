@@ -40,7 +40,7 @@ export function layerSentences(
 /** A layer's sentence HTML with its trim edits applied. A wholly cut
  *  sentence comes back empty, and with it any speaker label of a speech
  *  cut entirely. */
-function trimmedLayer(
+export function trimmedLayer(
     sentences: SentenceData[],
     layer: QuotationLayer,
     edits: QuotationEdit[] | null,
@@ -153,8 +153,7 @@ export type QuotationPassageRef = Pick<
     "book" | "node" | "start" | "end" | "sid" | "sidEnd" | "kind"
 >;
 
-/** The embed's sentences; shared by the card and the trim dialog. */
-export function useQuotationPassage({
+export function quotationPassageQueryKey({
     book,
     node,
     start,
@@ -163,8 +162,14 @@ export function useQuotationPassage({
     sidEnd,
     kind,
 }: QuotationPassageRef) {
+    return ["quotation-card", book, node, start, end, sid, sidEnd, kind];
+}
+
+/** The embed's sentences; shared by the card and the trim dialog. */
+export function useQuotationPassage(ref: QuotationPassageRef) {
+    const { book, node, start, end, sid, sidEnd, kind } = ref;
     return useQuery({
-        queryKey: ["quotation-card", book, node, start, end, sid, sidEnd, kind],
+        queryKey: quotationPassageQueryKey(ref),
         queryFn: () =>
             batchSentences({
                 items: [
@@ -187,6 +192,45 @@ export function useQuotationPassage({
             }),
         staleTime: 5 * 60 * 1000,
     });
+}
+
+/** Reader deep-link key and display label of a passage. Figures use
+ *  `fig{N}`, sid-addressed anchors fall back to the sentence UUID (the
+ *  reader matches ids too), and numbered ranges use `start[-end]`. */
+export function passageKeyAndLabel({
+    sid,
+    start,
+    end,
+    kind,
+    figureNumber,
+    isFigure,
+}: {
+    sid?: string;
+    start: number;
+    end?: number;
+    kind: SentenceKind;
+    figureNumber?: number | null;
+    isFigure: boolean;
+}) {
+    const prefix = kind === "footnote" ? "fn. s." : "s.";
+    const isRange = !!end && end !== start;
+    if (sid) {
+        return figureNumber != null
+            ? {
+                  sentenceKey: `fig${figureNumber}`,
+                  sentenceLabel: `fig. ${figureNumber}`,
+              }
+            : {
+                  sentenceKey: sid,
+                  sentenceLabel: isFigure ? "figure" : "heading",
+              };
+    }
+    return isRange
+        ? {
+              sentenceKey: `${start}-${end}`,
+              sentenceLabel: `${prefix} ${start}\u2013${end}`,
+          }
+        : { sentenceKey: String(start), sentenceLabel: `${prefix} ${start}` };
 }
 
 export function QuotationCard({
@@ -279,28 +323,14 @@ export function QuotationCard({
     const hasSource =
         item.figure_original_html != null || sourceRuns.length > 0;
 
-    // Reader deep-link key: figures use `fig{N}`, sid-addressed anchors
-    // fall back to the sentence UUID (the reader matches ids too), and
-    // numbered ranges use `start[-end]`.
-    const sentenceKey = sid
-        ? item.figure_number != null
-            ? `fig${item.figure_number}`
-            : sid
-        : end && end !== start
-          ? `${start}-${end}`
-          : String(start);
-
-    const isFootnote = kind === "footnote";
-    const prefix = isFootnote ? "fn. s." : "s.";
-    const sentenceLabel = sid
-        ? item.figure_number != null
-            ? `fig. ${item.figure_number}`
-            : item.figure_html
-              ? "figure"
-              : "heading"
-        : end && end !== start
-          ? `${prefix} ${start}\u2013${end}`
-          : `${prefix} ${start}`;
+    const { sentenceKey, sentenceLabel } = passageKeyAndLabel({
+        sid,
+        start,
+        end,
+        kind,
+        figureNumber: item.figure_number,
+        isFigure: !!item.figure_html,
+    });
 
     // Passage locator (after the book title): the book's declared citation
     // systems drive it (e.g. "Romans 13:2", "Paradise Lost \u00b7 Book I \u00b7 42"),

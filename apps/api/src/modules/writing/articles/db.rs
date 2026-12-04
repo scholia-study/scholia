@@ -242,6 +242,160 @@ impl QuotedLayers {
     }
 }
 
+/// Resolve each quoted passage to its enclosing sub-work source — the
+/// deepest toc_node ancestor whose 'chapter' source carries its own
+/// periodical imprint (essay collections, e.g. a Peirce paper). Same
+/// ltree ancestor walk as `corpus::core::resolve_effective_source`, but
+/// gated on the imprint: imprint-less chapter anchors (the per-Bible-book
+/// sources) don't qualify, so Bible quotations keep citing the whole
+/// translation. Unresolved quotations fall back to the book's
+/// bibliographic source below.
+/// Keyed by index into `refs`; a ref whose book is missing has no entry.
+async fn resolve_cited_sources(pool: &PgPool, refs: &[QuotationRef]) -> HashMap<usize, Vec<Uuid>> {
+    let mut cited_by_ref: HashMap<usize, Vec<Uuid>> = HashMap::new();
+    let noded: Vec<(usize, &str, &str)> = refs
+        .iter()
+        .enumerate()
+        .filter_map(|(i, r)| r.node_slug.as_deref().map(|n| (i, r.book_slug.as_str(), n)))
+        .collect();
+    if !noded.is_empty() {
+        let book_slugs: Vec<&str> = noded.iter().map(|(_, b, _)| *b).collect();
+        let node_slugs: Vec<&str> = noded.iter().map(|(_, _, n)| *n).collect();
+        let rows: Vec<(i64, Uuid)> = sqlx::query_as(
+            "SELECT DISTINCT ON (p.ord) p.ord, s.id
+             FROM UNNEST($1::text[], $2::text[])
+                 WITH ORDINALITY AS p(book_slug, node_slug, ord)
+             JOIN books b ON b.slug = p.book_slug
+             JOIN toc_nodes target ON target.book_id = b.id AND target.slug = p.node_slug
+             JOIN toc_nodes anc ON anc.book_id = b.id AND anc.path @> target.path
+             JOIN sources s ON s.id = anc.source_id
+             WHERE s.source_type = 'chapter' AND s.journal_name IS NOT NULL
+             ORDER BY p.ord, anc.depth DESC",
+        )
+        .bind(&book_slugs)
+        .bind(&node_slugs)
+        .fetch_all(pool)
+        .await
+        .unwrap_or_default();
+        for (ord, source_id) in rows {
+            let pair_idx = noded[(ord - 1) as usize].0;
+            cited_by_ref.insert(pair_idx, vec![source_id]);
+        }
+    }
+
+    let fallback: Vec<(usize, &QuotationRef)> = refs
+        .iter()
+        .enumerate()
+        .filter(|(i, _)| !cited_by_ref.contains_key(i))
+        .collect();
+    if !fallback.is_empty() {
+        let book_slugs: Vec<&str> = fallback.iter().map(|(_, r)| r.book_slug.as_str()).collect();
+        let rows: Vec<(String, Uuid, Option<Uuid>)> = sqlx::query_as(
+            "SELECT b.slug, s.id, s.translation_of_id
+             FROM books b
+             JOIN sources s ON s.id = b.source_id
+             WHERE b.slug = ANY($1)",
+        )
+        .bind(&book_slugs)
+        .fetch_all(pool)
+        .await
+        .unwrap_or_default();
+        let sources_by_slug: HashMap<String, (Uuid, Option<Uuid>)> = rows
+            .into_iter()
+            .map(|(slug, id, original)| (slug, (id, original)))
+            .collect();
+
+        for (i, r) in fallback {
+            let Some(&(source_id, translation_of_id)) = sources_by_slug.get(&r.book_slug) else {
+                continue;
+            };
+            cited_by_ref.insert(i, r.layers.cited_sources(source_id, translation_of_id));
+        }
+    }
+
+    cited_by_ref
+}
+
+/// The Chicago author-date text ("Kant [1787] 2026") a quotation of this
+/// passage cites in translation mode and in source mode, resolved exactly
+/// as the article bibliography resolves its sources.
+async fn passage_author_dates(
+    pool: &PgPool,
+    book_slug: &str,
+    node_slug: &str,
+) -> (Option<String>, Option<String>) {
+    let refs: Vec<QuotationRef> = [QuotedLayers::Translation, QuotedLayers::Source]
+        .into_iter()
+        .map(|layers| QuotationRef {
+            book_slug: book_slug.to_string(),
+            node_slug: Some(node_slug.to_string()),
+            layers,
+        })
+        .collect();
+    let cited = resolve_cited_sources(pool, &refs).await;
+    let ids: Vec<Uuid> = cited.values().flatten().copied().collect();
+    if ids.is_empty() {
+        return (None, None);
+    }
+    let source_data = fetch_citation_data(pool, &ids).await;
+    let author_date = |i: usize| {
+        cited.get(&i).map(|ids| {
+            let entries: Vec<(String, String)> = ids
+                .iter()
+                .map(|id| (id.to_string(), String::new()))
+                .collect();
+            author_date_citation(&entries, &source_data)
+        })
+    };
+    (author_date(0), author_date(1))
+}
+
+/// Encodes a quotation directive's attrs as `data-quotation-*`
+/// attributes and records its bibliography ref. Shared by the block
+/// `::quotation` and inline `:quote` embeds.
+fn quotation_data_attrs(attrs_str: &str, quotation_refs: &mut Vec<QuotationRef>) -> String {
+    // Extract book + node slugs and the display mode for the
+    // bibliography. The node lets essay collections resolve the
+    // quotation to the exact sub-work cited; the mode decides whether
+    // the translation, the original, or both were quoted.
+    let book_re = Regex::new(r#"book="([^"]*)""#).expect("Invalid book regex");
+    let node_re = Regex::new(r#"node="([^"]*)""#).expect("Invalid node regex");
+    let mode_re = Regex::new(r#"mode="([^"]*)""#).expect("Invalid mode regex");
+    if let Some(book_cap) = book_re.captures(attrs_str) {
+        let quotation_ref = QuotationRef {
+            book_slug: book_cap[1].to_string(),
+            node_slug: node_re.captures(attrs_str).map(|c| c[1].to_string()),
+            layers: QuotedLayers::from_mode(
+                mode_re
+                    .captures(attrs_str)
+                    .and_then(|c| c.get(1))
+                    .map(|m| m.as_str()),
+            ),
+        };
+        if !quotation_refs.contains(&quotation_ref) {
+            quotation_refs.push(quotation_ref);
+        }
+    }
+
+    let attr_re = Regex::new(r#"(\w+)="([^"]*)""#).expect("Invalid attr regex");
+    let mut data_attrs = String::new();
+    for attr_cap in attr_re.captures_iter(attrs_str) {
+        let key = &attr_cap[1];
+        let val = &attr_cap[2];
+        data_attrs.push_str(&format!(r#" data-quotation-{key}="{val}""#));
+    }
+
+    let num_re = Regex::new(r#"(\w+)=(\d+)"#).expect("Invalid num regex");
+    for num_cap in num_re.captures_iter(attrs_str) {
+        let key = &num_cap[1];
+        let val = &num_cap[2];
+        if !data_attrs.contains(&format!("data-quotation-{key}=")) {
+            data_attrs.push_str(&format!(r#" data-quotation-{key}="{val}""#));
+        }
+    }
+    data_attrs
+}
+
 /// Render article markdown to HTML, converting quotation directives to placeholder divs.
 ///
 /// `frontend_url` is the public base URL of the site (e.g.
@@ -257,55 +411,22 @@ pub async fn render_article_markdown(pool: &PgPool, frontend_url: &str, markdown
     let mut placeholder_map: Vec<String> = Vec::new();
     let mut quotation_refs: Vec<QuotationRef> = Vec::new();
     let processed = directive_re.replace_all(markdown, |caps: &regex::Captures| {
-        let attrs_str = &caps[1];
         let idx = placeholder_map.len();
-
-        // Extract book + node slugs and the display mode for the
-        // bibliography. The node lets essay collections resolve the
-        // quotation to the exact sub-work cited; the mode decides whether
-        // the translation, the original, or both were quoted.
-        let book_re = Regex::new(r#"book="([^"]*)""#).expect("Invalid book regex");
-        let node_re = Regex::new(r#"node="([^"]*)""#).expect("Invalid node regex");
-        let mode_re = Regex::new(r#"mode="([^"]*)""#).expect("Invalid mode regex");
-        if let Some(book_cap) = book_re.captures(attrs_str) {
-            let quotation_ref = QuotationRef {
-                book_slug: book_cap[1].to_string(),
-                node_slug: node_re.captures(attrs_str).map(|c| c[1].to_string()),
-                layers: QuotedLayers::from_mode(
-                    mode_re
-                        .captures(attrs_str)
-                        .and_then(|c| c.get(1))
-                        .map(|m| m.as_str()),
-                ),
-            };
-            if !quotation_refs.contains(&quotation_ref) {
-                quotation_refs.push(quotation_ref);
-            }
-        }
-
-        // Parse key="value" pairs
-        let attr_re = Regex::new(r#"(\w+)="([^"]*)""#).expect("Invalid attr regex");
-        let mut data_attrs = String::new();
-        for attr_cap in attr_re.captures_iter(attrs_str) {
-            let key = &attr_cap[1];
-            let val = &attr_cap[2];
-            data_attrs.push_str(&format!(r#" data-quotation-{key}="{val}""#));
-        }
-
-        // Also parse key=number (no quotes)
-        let num_re = Regex::new(r#"(\w+)=(\d+)"#).expect("Invalid num regex");
-        for num_cap in num_re.captures_iter(attrs_str) {
-            let key = &num_cap[1];
-            let val = &num_cap[2];
-            // Skip if already captured as quoted string
-            if !data_attrs.contains(&format!("data-quotation-{key}=")) {
-                data_attrs.push_str(&format!(r#" data-quotation-{key}="{val}""#));
-            }
-        }
-
-        placeholder_map.push(data_attrs);
+        placeholder_map.push(quotation_data_attrs(&caps[1], &mut quotation_refs));
         format!("\n<!--QUOTATION_PLACEHOLDER_{idx}-->\n")
     });
+
+    // Private-use delimiters rather than an HTML comment: a comment
+    // opening a line starts a CommonMark HTML block, which would emit a
+    // paragraph that begins with an inline quote as raw, unparsed text.
+    let mut inline_placeholder_map: Vec<String> = Vec::new();
+    let processed =
+        crate::modules::writing::article_passage_references::db::inline_quotation_directive_regex()
+            .replace_all(&processed, |caps: &regex::Captures| {
+                let idx = inline_placeholder_map.len();
+                inline_placeholder_map.push(quotation_data_attrs(&caps[1], &mut quotation_refs));
+                format!("\u{E000}INLINE_QUOTATION_{idx}\u{E001}")
+            });
 
     // Pre-process: extract ::article-quotation{...} directives.
     // mdast-util-directive serializes `id="xxx"` as the shorthand `#xxx`,
@@ -401,79 +522,11 @@ pub async fn render_article_markdown(pool: &PgPool, frontend_url: &str, markdown
             },
         );
 
-    // Resolve each quoted passage to its enclosing sub-work source — the
-    // deepest toc_node ancestor whose 'chapter' source carries its own
-    // periodical imprint (essay collections, e.g. a Peirce paper). Same
-    // ltree ancestor walk as `corpus::core::resolve_effective_source`, but
-    // gated on the imprint: imprint-less chapter anchors (the per-Bible-book
-    // sources) don't qualify, so Bible quotations keep citing the whole
-    // translation. Unresolved quotations fall back to the book's
-    // bibliographic source below.
-    let mut resolved: std::collections::HashMap<usize, Uuid> = HashMap::new();
-    let noded: Vec<(usize, &str, &str)> = quotation_refs
-        .iter()
-        .enumerate()
-        .filter_map(|(i, r)| r.node_slug.as_deref().map(|n| (i, r.book_slug.as_str(), n)))
-        .collect();
-    if !noded.is_empty() {
-        let book_slugs: Vec<&str> = noded.iter().map(|(_, b, _)| *b).collect();
-        let node_slugs: Vec<&str> = noded.iter().map(|(_, _, n)| *n).collect();
-        let rows: Vec<(i64, Uuid)> = sqlx::query_as(
-            "SELECT DISTINCT ON (p.ord) p.ord, s.id
-             FROM UNNEST($1::text[], $2::text[])
-                 WITH ORDINALITY AS p(book_slug, node_slug, ord)
-             JOIN books b ON b.slug = p.book_slug
-             JOIN toc_nodes target ON target.book_id = b.id AND target.slug = p.node_slug
-             JOIN toc_nodes anc ON anc.book_id = b.id AND anc.path @> target.path
-             JOIN sources s ON s.id = anc.source_id
-             WHERE s.source_type = 'chapter' AND s.journal_name IS NOT NULL
-             ORDER BY p.ord, anc.depth DESC",
-        )
-        .bind(&book_slugs)
-        .bind(&node_slugs)
-        .fetch_all(pool)
-        .await
-        .unwrap_or_default();
-        for (ord, source_id) in rows {
-            let pair_idx = noded[(ord - 1) as usize].0;
-            resolved.insert(pair_idx, source_id);
-            if !all_source_ids.contains(&source_id) {
-                all_source_ids.push(source_id);
-            }
-        }
-    }
-
-    let fallback: Vec<&QuotationRef> = quotation_refs
-        .iter()
-        .enumerate()
-        .filter(|(i, _)| !resolved.contains_key(i))
-        .map(|(_, r)| r)
-        .collect();
-    if !fallback.is_empty() {
-        let book_slugs: Vec<&str> = fallback.iter().map(|r| r.book_slug.as_str()).collect();
-        let rows: Vec<(String, Uuid, Option<Uuid>)> = sqlx::query_as(
-            "SELECT b.slug, s.id, s.translation_of_id
-             FROM books b
-             JOIN sources s ON s.id = b.source_id
-             WHERE b.slug = ANY($1)",
-        )
-        .bind(&book_slugs)
-        .fetch_all(pool)
-        .await
-        .unwrap_or_default();
-        let sources_by_slug: HashMap<String, (Uuid, Option<Uuid>)> = rows
-            .into_iter()
-            .map(|(slug, id, original)| (slug, (id, original)))
-            .collect();
-
-        for r in fallback {
-            let Some(&(source_id, translation_of_id)) = sources_by_slug.get(&r.book_slug) else {
-                continue;
-            };
-            for id in r.layers.cited_sources(source_id, translation_of_id) {
-                if !all_source_ids.contains(&id) {
-                    all_source_ids.push(id);
-                }
+    let cited_by_ref = resolve_cited_sources(pool, &quotation_refs).await;
+    for i in 0..quotation_refs.len() {
+        for &id in cited_by_ref.get(&i).into_iter().flatten() {
+            if !all_source_ids.contains(&id) {
+                all_source_ids.push(id);
             }
         }
     }
@@ -501,6 +554,12 @@ pub async fn render_article_markdown(pool: &PgPool, frontend_url: &str, markdown
     for (idx, data_attrs) in placeholder_map.iter().enumerate() {
         let placeholder = format!("<!--QUOTATION_PLACEHOLDER_{idx}-->");
         let replacement = format!(r#"<div class="quotation-embed"{data_attrs}></div>"#);
+        html_output = html_output.replace(&placeholder, &replacement);
+    }
+
+    for (idx, data_attrs) in inline_placeholder_map.iter().enumerate() {
+        let placeholder = format!("\u{E000}INLINE_QUOTATION_{idx}\u{E001}");
+        let replacement = format!(r#"<span class="quotation-inline"{data_attrs}></span>"#);
         html_output = html_output.replace(&placeholder, &replacement);
     }
 
@@ -850,6 +909,15 @@ fn format_inline_citation(
     entries: &[(String, String)],
     source_data: &HashMap<Uuid, CitationSourceData>,
 ) -> String {
+    format!("({})", author_date_citation(entries, source_data))
+}
+
+/// The body of a Chicago author-date in-text citation, without the
+/// parentheses: "Kant 1781, A51; Hegel 1807".
+fn author_date_citation(
+    entries: &[(String, String)],
+    source_data: &HashMap<Uuid, CitationSourceData>,
+) -> String {
     let parts: Vec<String> = entries
         .iter()
         .map(|(id_str, pages)| {
@@ -892,7 +960,7 @@ fn format_inline_citation(
         })
         .collect();
 
-    format!("({})", parts.join("; "))
+    parts.join("; ")
 }
 
 /// Format a bibliography entry in Chicago author-date style.
@@ -2378,6 +2446,7 @@ pub async fn batch_get_sentences(
         // the range start, last_ref = at the range end.
         struct CitePartRow {
             template: String,
+            inline_template: Option<String>,
             first_ref: String,
             last_ref: String,
         }
@@ -2395,6 +2464,7 @@ pub async fn batch_get_sentences(
                    WHERE b.slug = $1
                )
                SELECT rs.cite_template AS "template!",
+                      rs.inline_cite_template AS inline_template,
                       f.ref_value AS "first_ref!",
                       l.ref_value AS "last_ref!"
                FROM reference_systems rs
@@ -2429,6 +2499,7 @@ pub async fn batch_get_sentences(
             let last_ref = (r.last_ref != r.first_ref).then_some(r.last_ref);
             citation.push(CitationPart {
                 template: r.template,
+                inline_template: r.inline_template,
                 first_ref: r.first_ref,
                 last_ref,
             });
@@ -2439,12 +2510,14 @@ pub async fn batch_get_sentences(
         struct CiteRow {
             slug: String,
             template: String,
+            inline_template: Option<String>,
             ref_value: String,
         }
         let cite_rows = sqlx::query_as!(
             CiteRow,
             r#"SELECT rs.slug AS "slug!",
                       rs.cite_template AS "template!",
+                      rs.inline_cite_template AS inline_template,
                       pm.ref_value AS "ref_value!"
                FROM sentences s
                JOIN books b ON b.id = s.book_id
@@ -2476,6 +2549,7 @@ pub async fn batch_get_sentences(
                 current_slug = Some(r.slug);
                 citation.push(CitationPart {
                     template: r.template,
+                    inline_template: r.inline_template,
                     first_ref: r.ref_value,
                     last_ref: None,
                 });
@@ -2546,7 +2620,11 @@ pub async fn batch_get_sentences(
         })
     };
 
+    let (author_date, source_author_date) = passage_author_dates(pool, book_slug, node_slug).await;
+
     Ok(BatchSentenceResponseItem {
+        author_date,
+        source_author_date,
         book_slug: book_slug.to_string(),
         book_title: context.book_title,
         language: context.language,
@@ -2778,6 +2856,18 @@ mod bibliography_tests {
         assert_eq!(format_inline_citation(&entries, &map), "(Kant 1911)");
     }
 
+    #[test]
+    fn author_date_citation_has_no_parentheses() {
+        let id = Uuid::nil();
+        let mut map = HashMap::new();
+        let mut e = entry(None, None, vec!["Kant, Immanuel"]);
+        e.original_year = Some(1787);
+        map.insert(id, e);
+
+        let entries = vec![(id.to_string(), String::new())];
+        assert_eq!(author_date_citation(&entries, &map), "Kant [1787] 1911");
+    }
+
     fn slot_entry(names: &[(&str, &str)], suffix: Option<&str>) -> CitationSourceData {
         CitationSourceData {
             title: "The Science of Logic".to_string(),
@@ -2895,6 +2985,46 @@ mod quoted_layers_tests {
 
     fn ids() -> (Uuid, Uuid) {
         (Uuid::from_u128(1), Uuid::from_u128(2))
+    }
+
+    #[test]
+    fn quotation_data_attrs_encodes_attrs_and_records_ref() {
+        let mut refs = Vec::new();
+        let attrs = quotation_data_attrs(
+            r#"book="kjv" node="john-1" mode="source" start=3 end=4"#,
+            &mut refs,
+        );
+        assert_eq!(
+            attrs,
+            r#" data-quotation-book="kjv" data-quotation-node="john-1" data-quotation-mode="source" data-quotation-start="3" data-quotation-end="4""#
+        );
+        assert_eq!(
+            refs,
+            vec![QuotationRef {
+                book_slug: "kjv".into(),
+                node_slug: Some("john-1".into()),
+                layers: QuotedLayers::Source,
+            }]
+        );
+    }
+
+    #[test]
+    fn quotation_data_attrs_dedupes_refs() {
+        let mut refs = Vec::new();
+        quotation_data_attrs(r#"book="kjv" start=1"#, &mut refs);
+        quotation_data_attrs(r#"book="kjv" start=2"#, &mut refs);
+        assert_eq!(refs.len(), 1);
+    }
+
+    #[test]
+    fn inline_quote_directive_becomes_one_ref_and_placeholder() {
+        let re = crate::modules::writing::article_passage_references::db::inline_quotation_directive_regex();
+        let md = r#"As :quote{book="kjv" start=1 mode="source"} says, and ::quotation{book="kjv" start=2}."#;
+        let caps: Vec<_> = re.captures_iter(md).collect();
+        assert_eq!(caps.len(), 1);
+        let mut refs = Vec::new();
+        quotation_data_attrs(&caps[0][1], &mut refs);
+        assert_eq!(refs[0].layers, QuotedLayers::Source);
     }
 
     #[test]

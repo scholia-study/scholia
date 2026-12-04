@@ -246,6 +246,10 @@ pub struct SentenceData {
 #[derive(Debug, Serialize, ToSchema)]
 pub struct CitationPart {
     pub template: String,
+    /// The template inside an inline quotation's parenthetical citation,
+    /// when the system declares one apart from `template`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub inline_template: Option<String>,
     pub first_ref: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub last_ref: Option<String>,
@@ -266,6 +270,15 @@ pub struct SourceContext {
 
 #[derive(Debug, Serialize, ToSchema)]
 pub struct BatchSentenceResponseItem {
+    /// Chicago author-date text a quotation of this passage cites
+    /// ("Kant [1787] 2026"): the source the article bibliography lists for
+    /// a translation-mode quotation. Inline quotations put it before the
+    /// locator in their parenthetical citation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub author_date: Option<String>,
+    /// The same for a source-mode quotation (the original edition).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_author_date: Option<String>,
     pub book_slug: String,
     pub book_title: String,
     /// ISO code of the book the quoted sentences come from (e.g. "grc",

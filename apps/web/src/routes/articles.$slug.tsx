@@ -16,6 +16,8 @@ import {
 import {
     ArticleQuotationCard,
     ArticleSentences,
+    InlineQuotation,
+    inlineQuotationPropsFromAttribs,
     QuotationCard,
     quotationCardPropsFromAttribs,
 } from "../modules/quotation";
@@ -109,6 +111,14 @@ function replaceEmbed(domNode: Element) {
         return (
             <QuotationCard
                 {...quotationCardPropsFromAttribs(domNode.attribs)}
+            />
+        );
+    }
+
+    if (domNode.attribs?.class?.split(/\s+/).includes("quotation-inline")) {
+        return (
+            <InlineQuotation
+                {...inlineQuotationPropsFromAttribs(domNode.attribs)}
             />
         );
     }

@@ -40,6 +40,7 @@ pulldown-cmark = "0.12"
 ammonia = "4"
 slug = "0.1"
 regex = "1"
+base64 = "0.22"
 
 # Stripe (async-stripe v1.0.0-rc.6 — split into per-resource subcrates).
 # Default TLS backend is hyper-tls (matches existing reqwest setup).

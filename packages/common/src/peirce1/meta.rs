@@ -40,6 +40,7 @@ pub const PAGE_SYSTEM_LABEL: &str = "Original publication";
 pub const PAGE_SYSTEM_REF_TYPE: &str = "block";
 pub const PAGE_CITE_PRIORITY: i16 = 0;
 pub const PAGE_CITE_TEMPLATE: &str = "{self} · {ref}";
+pub const PAGE_INLINE_CITE_TEMPLATE: &str = "{ref}";
 
 /// Each paper's original printing, parallel to `filenames::FILENAMES`:
 /// (publication year, periodical, volume). These become per-paper sub-work

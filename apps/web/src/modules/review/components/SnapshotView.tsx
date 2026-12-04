@@ -7,6 +7,8 @@ import parse, {
 import {
     ArticleQuotationCard,
     figureEmbedFromAttribs,
+    InlineQuotation,
+    inlineQuotationPropsFromAttribs,
     QuotationCard,
     quotationCardPropsFromAttribs,
 } from "../../quotation";
@@ -100,6 +102,12 @@ export function SnapshotView({
             return wrapEmbed(
                 el,
                 <QuotationCard {...quotationCardPropsFromAttribs(attrs)} />,
+            );
+        }
+
+        if (attrs.class?.split(/\s+/).includes("quotation-inline")) {
+            return (
+                <InlineQuotation {...inlineQuotationPropsFromAttribs(attrs)} />
             );
         }
 

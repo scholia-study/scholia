@@ -36,6 +36,7 @@ pub const PAGE_SYSTEM_LABEL_EN: &str = "1812 edition";
 pub const PAGE_SYSTEM_REF_TYPE: &str = "block";
 pub const PAGE_CITE_PRIORITY: i16 = 0;
 pub const PAGE_CITE_TEMPLATE: &str = "{self} · S. {ref}";
+pub const PAGE_INLINE_CITE_TEMPLATE: &str = "{ref}";
 
 pub const BOOK_SLUG_EN: &str = "doctrine-of-being-1812";
 pub const BOOK_TITLE_EN: &str = "The Science of Logic. Being (1812)";

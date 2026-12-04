@@ -366,4 +366,15 @@ mod tests {
         let out = annotate_snapshot_html("<p>One.</p>\n<p>Two.</p>");
         assert!(out.contains("</p>\n<p data-block=\"1\">"));
     }
+
+    #[test]
+    fn inline_quotation_placeholder_survives_inside_sentence() {
+        let span = r#"<span class="quotation-inline" data-quotation-book="kjv" data-quotation-start="1"></span>"#;
+        let out = annotate_snapshot_html(&format!("<p>As {span} says. Next.</p>"));
+        assert_eq!(out.matches(span).count(), 1);
+        let s0 = out.find(r#"<span data-s="0">"#).unwrap();
+        let q = out.find(span).unwrap();
+        let s1 = out.find(r#"<span data-s="1">"#).unwrap();
+        assert!(s0 < q && q < s1);
+    }
 }

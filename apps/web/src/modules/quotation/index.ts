@@ -9,6 +9,11 @@ export {
 } from "./FigureEmbed";
 export { invalidateAllNodeQuotations } from "./hooks/invalidateQuotations";
 export { useUnsaveQuotation } from "./hooks/useUnsaveQuotation";
+export {
+    InlineQuotation,
+    type InlineQuotationProps,
+    inlineQuotationPropsFromAttribs,
+} from "./InlineQuotation";
 export { NoteFormModal } from "./NoteFormModal";
 export {
     asSentenceKind,

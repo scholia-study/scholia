@@ -10,6 +10,7 @@ import parse, {
 } from "html-react-parser";
 import {
     createElement,
+    Fragment,
     type JSX,
     type MouseEvent,
     type ReactNode,
@@ -24,11 +25,19 @@ import { useCreateArticleQuotation } from "../../api/article-quotations/article-
 import { FetchError } from "../../api/fetcher";
 import { useAuth } from "../../hooks/useAuth";
 import { figureEmbedFromAttribs } from "./FigureEmbed";
+import {
+    type InlineQuotationProps,
+    inlineQuotationPropsFromAttribs,
+    useInlineQuotationResolver,
+} from "./InlineQuotation";
 
 interface SegmentedSentence {
     key: string;
     text: string;
+    /** Each inline quotation stands as `INLINE_QUOTATION_TOKEN`, filled
+     *  in from `inlineQuotes` (in order) by `resolveSelection`. */
     html: string;
+    inlineQuotes: InlineQuotationProps[];
 }
 
 interface SegmentRange {
@@ -38,6 +47,28 @@ interface SegmentRange {
 }
 
 const MAX_RANGE = 10;
+
+/** An inline quotation's text is not in the article HTML: it is fetched
+ *  for display, so a selection stands each one in as a token and fills it
+ *  from the fetched passage when saved, or elides it if not yet loaded. */
+const INLINE_QUOTATION_TOKEN = "\uE000";
+const INLINE_QUOTATION_ELISION = "\u201c[\u2026]\u201d";
+
+function isInlineQuotation(node: Element): boolean {
+    return !!node.attribs?.class?.split(/\s+/).includes("quotation-inline");
+}
+
+/** Whether an offset belongs to the sentence range [from, to). The text
+ *  stream's final offset belongs to the last range, so a placeholder
+ *  that ends its block is not lost. */
+function offsetInRange(
+    offset: number,
+    from: number,
+    to: number,
+    isLast: boolean,
+): boolean {
+    return offset >= from && (offset < to || (isLast && offset === to));
+}
 
 function segmentText(text: string): string[] {
     if (typeof Intl !== "undefined" && "Segmenter" in Intl) {
@@ -73,13 +104,16 @@ function segmentRanges(text: string): SegmentRange[] {
  * the cut. Without this a sentence would render as the bare text
  * `blockText` flattened it to, silently dropping all inline markup.
  * `cursor` tracks the position in the block's text stream across the
- * whole recursion.
+ * whole recursion. Inline-quotation placeholders carry no text, so they
+ * are placed by offset and rendered through `renderEmbed`.
  */
 function sliceInline(
     nodes: DOMNode[],
     from: number,
     to: number,
     cursor: { pos: number },
+    isLast: boolean,
+    renderEmbed?: (node: Element) => JSX.Element | undefined,
 ): ReactNode[] {
     const out: ReactNode[] = [];
 
@@ -94,12 +128,22 @@ function sliceInline(
         }
         if (!(node instanceof Element)) return;
 
+        if (isInlineQuotation(node)) {
+            const embed = offsetInRange(cursor.pos, from, to, isLast)
+                ? renderEmbed?.(node)
+                : undefined;
+            if (embed) out.push(<Fragment key={`e${i}`}>{embed}</Fragment>);
+            return;
+        }
+
         const start = cursor.pos;
         const children = sliceInline(
             (node.children ?? []) as DOMNode[],
             from,
             to,
             cursor,
+            isLast,
+            renderEmbed,
         );
         // Childless elements (<br>, <img>) carry no text to overlap the
         // range, so place them by their own offset instead.
@@ -166,6 +210,8 @@ function sliceHtml(
     from: number,
     to: number,
     cursor: { pos: number },
+    isLast: boolean,
+    inlineQuotes: Element[],
 ): string {
     let out = "";
 
@@ -181,12 +227,22 @@ function sliceHtml(
         }
         if (!(node instanceof Element)) continue;
 
+        if (isInlineQuotation(node)) {
+            if (offsetInRange(cursor.pos, from, to, isLast)) {
+                inlineQuotes.push(node);
+                out += INLINE_QUOTATION_TOKEN;
+            }
+            continue;
+        }
+
         const start = cursor.pos;
         const inner = sliceHtml(
             (node.children ?? []) as DOMNode[],
             from,
             to,
             cursor,
+            isLast,
+            inlineQuotes,
         );
         const empty = cursor.pos === start;
         if (!inner && !(empty && start >= from && start < to)) continue;
@@ -207,6 +263,39 @@ function sliceHtml(
     }
 
     return out;
+}
+
+function htmlToText(html: string): string {
+    return (
+        new DOMParser().parseFromString(html, "text/html").body.textContent ??
+        ""
+    );
+}
+
+/** The saved text and html of a run of sentences, inline quotations
+ *  filled in by `resolve` (elided where it has nothing). */
+export function resolveSelection(
+    sentences: SegmentedSentence[],
+    resolve: (quote: InlineQuotationProps) => string | undefined,
+): { text: string; html: string } {
+    const resolved = sentences.map((s) => {
+        if (s.inlineQuotes.length === 0) return { text: s.text, html: s.html };
+        let i = 0;
+        const html = s.html.replaceAll(INLINE_QUOTATION_TOKEN, () => {
+            const quote = s.inlineQuotes[i++];
+            return (quote && resolve(quote)) ?? INLINE_QUOTATION_ELISION;
+        });
+        return { text: htmlToText(html).trim(), html };
+    });
+    return {
+        text: resolved.map((s) => s.text).join(" "),
+        // Each slice already carries the whitespace that followed its
+        // sentence, so the pieces concatenate without a joiner.
+        html: resolved
+            .map((s) => s.html)
+            .join("")
+            .trim(),
+    };
 }
 
 function blockText(el: Element): string {
@@ -268,15 +357,26 @@ export function buildSentenceList(html: string): SegmentedSentence[] {
                 ) {
                     const children = (domNode.children ?? []) as DOMNode[];
                     let sentIdx = 0;
-                    for (const range of segmentRanges(blockText(domNode))) {
+                    const ranges = segmentRanges(blockText(domNode));
+                    for (const [i, range] of ranges.entries()) {
                         const trimmed = range.text.trim();
                         if (!trimmed) continue;
+                        const inlineQuotes: Element[] = [];
+                        const html = sliceHtml(
+                            children,
+                            range.from,
+                            range.to,
+                            { pos: 0 },
+                            i === ranges.length - 1,
+                            inlineQuotes,
+                        );
                         sentences.push({
                             key: `b${blockIndex}-s${sentIdx}`,
                             text: trimmed,
-                            html: sliceHtml(children, range.from, range.to, {
-                                pos: 0,
-                            }),
+                            html,
+                            inlineQuotes: inlineQuotes.map((q) =>
+                                inlineQuotationPropsFromAttribs(q.attribs),
+                            ),
                         });
                         sentIdx++;
                     }
@@ -385,6 +485,8 @@ export function ArticleSentences({
         [sentenceKeys],
     );
 
+    const resolveInlineQuotation = useInlineQuotationResolver();
+
     const getSelectedText = useCallback(() => {
         if (!selectedRange) return { text: "", html: "" };
         const startIdx = sentenceKeys.indexOf(selectedRange.start);
@@ -393,16 +495,11 @@ export function ArticleSentences({
             : startIdx;
         const lo = Math.min(startIdx, endIdx);
         const hi = Math.max(startIdx, endIdx);
-        const selected = allSentences.slice(lo, hi + 1);
-        const text = selected.map((s) => s.text).join(" ");
-        // Each slice already carries the whitespace that followed its
-        // sentence, so the pieces concatenate without a joiner.
-        const html = selected
-            .map((s) => s.html)
-            .join("")
-            .trim();
-        return { text, html };
-    }, [selectedRange, sentenceKeys, allSentences]);
+        return resolveSelection(
+            allSentences.slice(lo, hi + 1),
+            resolveInlineQuotation,
+        );
+    }, [selectedRange, sentenceKeys, allSentences, resolveInlineQuotation]);
 
     const handleSave = useCallback(async () => {
         const { text, html: selectedHtml } = getSelectedText();
@@ -500,7 +597,8 @@ export function ArticleSentences({
             // callback
             if (
                 domNode.attribs?.class?.includes("quotation-embed") ||
-                domNode.attribs?.class?.includes("article-quotation-embed")
+                domNode.attribs?.class?.includes("article-quotation-embed") ||
+                isInlineQuotation(domNode)
             ) {
                 return replaceEmbed?.(domNode) ?? undefined;
             }
@@ -523,13 +621,18 @@ export function ArticleSentences({
                 const ranges = segmentRanges(blockText(domNode));
                 const currentBlock = blockIndex;
                 blockIndex++;
+                // No sentence of the block's own (empty, or only inline
+                // quotations): render it as-is so embeds still appear.
+                if (!ranges.some((range) => range.text.trim())) {
+                    return undefined;
+                }
 
                 const Tag = tag as keyof React.JSX.IntrinsicElements;
                 let sentIdx = 0;
 
                 return (
                     <Tag>
-                        {ranges.map((range) => {
+                        {ranges.map((range, rangeIdx) => {
                             if (!range.text.trim()) return null;
                             const key = `b${currentBlock}-s${sentIdx}`;
                             sentIdx++;
@@ -565,6 +668,8 @@ export function ArticleSentences({
                                         range.from,
                                         range.to,
                                         { pos: 0 },
+                                        rangeIdx === ranges.length - 1,
+                                        replaceEmbed,
                                     )}
                                 </span>
                             );

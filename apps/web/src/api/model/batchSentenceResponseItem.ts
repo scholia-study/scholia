@@ -9,6 +9,14 @@ import type { SentenceData } from "./sentenceData.ts";
 import type { SourceContext } from "./sourceContext.ts";
 
 export interface BatchSentenceResponseItem {
+    /**
+     * Chicago author-date text a quotation of this passage cites
+     * ("Kant [1787] 2026"): the source the article bibliography lists for
+     * a translation-mode quotation. Inline quotations put it before the
+     * locator in their parenthetical citation.
+     * @nullable
+     */
+    author_date?: string | null;
     book_slug: string;
     book_title: string;
     /**
@@ -49,4 +57,9 @@ export interface BatchSentenceResponseItem {
     parent_node_label?: string | null;
     sentences: SentenceData[];
     source?: SourceContext | null;
+    /**
+     * The same for a source-mode quotation (the original edition).
+     * @nullable
+     */
+    source_author_date?: string | null;
 }

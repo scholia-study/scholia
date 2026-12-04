@@ -210,7 +210,14 @@ pub async fn create_article_quotation(
             // text to another author (the snapshot freezes that author's
             // name) and, once embedded in a published article, serve it
             // publicly.
-            if !quote_text_occurs_in_html(&meta.html, text) {
+            // An inline quotation's words are not in the stored HTML (the
+            // reader fetches them), so a quote spanning one is checked
+            // against the article with each filled in as readers see it.
+            if !quote_text_occurs_in_html(&meta.html, text)
+                && !super::inline::expand_inline_quotations(pool, &meta.html)
+                    .await
+                    .is_some_and(|html| quote_text_occurs_in_html(&html, text))
+            {
                 return Err(AppError::BadRequest(
                     "Quotation text was not found in the cited article.".into(),
                 ));

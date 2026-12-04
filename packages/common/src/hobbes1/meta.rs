@@ -35,3 +35,4 @@ pub const PAGE_SYSTEM_LABEL: &str = "1651 edition";
 pub const PAGE_SYSTEM_REF_TYPE: &str = "block";
 pub const PAGE_CITE_PRIORITY: i16 = 0;
 pub const PAGE_CITE_TEMPLATE: &str = "{self} · p. {ref}";
+pub const PAGE_INLINE_CITE_TEMPLATE: &str = "{ref}";

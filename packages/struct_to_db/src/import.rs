@@ -500,8 +500,8 @@ pub async fn run(
     } else {
         for sys in &output.reference_systems {
             let sys_id: Uuid = sqlx::query_scalar(
-                "INSERT INTO reference_systems (book_id, slug, label, ref_type, cite_priority, cite_template, margin_prefix)
-                 VALUES ($1, $2, $3, $4, $5, $6, $7)
+                "INSERT INTO reference_systems (book_id, slug, label, ref_type, cite_priority, cite_template, inline_cite_template, margin_prefix)
+                 VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
                  RETURNING id",
             )
             .bind(book_id)
@@ -510,6 +510,7 @@ pub async fn run(
             .bind(&sys.ref_type)
             .bind(sys.cite_priority)
             .bind(&sys.cite_template)
+            .bind(&sys.inline_cite_template)
             .bind(&sys.margin_prefix)
             .fetch_one(&mut *tx)
             .await?;

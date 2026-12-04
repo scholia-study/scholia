@@ -18,7 +18,7 @@ use ammonia::Builder;
 /// constructs the renderer injects: quotation and figure embeds
 /// (`div.quotation-embed` / `div.article-quotation-embed` /
 /// `div.figure-embed` plus their inert `data-*` attributes), inline citations
-/// (`span.citation`), and the generated bibliography (`section.bibliography`).
+/// (`span.citation`), inline quotation embeds (`span.quotation-inline`), and the generated bibliography (`section.bibliography`).
 ///
 /// `img`/`figure`/`figcaption` are removed from the default allowlist: the
 /// `::figure{}` directive (rendered as `div.figure-embed`, hydrated
@@ -32,7 +32,7 @@ fn article_cleaner() -> &'static Builder<'static> {
                 "div",
                 HashSet::from(["quotation-embed", "article-quotation-embed", "figure-embed"]),
             ),
-            ("span", HashSet::from(["citation"])),
+            ("span", HashSet::from(["citation", "quotation-inline"])),
             ("section", HashSet::from(["bibliography"])),
         ]);
 
@@ -142,6 +142,24 @@ mod tests {
         assert!(out.contains(r#"class="quotation-embed""#));
         assert!(out.contains(r#"data-quotation-book="kjv""#));
         assert!(out.contains(r#"data-quotation-start="1""#));
+    }
+
+    #[test]
+    fn preserves_inline_quotation_embed() {
+        let input = r#"<p>as <span class="quotation-inline" data-quotation-book="kjv" data-quotation-start="1"></span> says</p>"#;
+        let out = clean_article_html(input);
+        assert!(out.contains(r#"class="quotation-inline""#));
+        assert!(out.contains(r#"data-quotation-book="kjv""#));
+        assert!(out.contains(r#"data-quotation-start="1""#));
+    }
+
+    #[test]
+    fn strips_injected_handler_on_inline_quotation_embed() {
+        let input = r#"<span class="quotation-inline" data-quotation-book="kjv" onmouseover="alert(1)"></span>"#;
+        let out = clean_article_html(input);
+        assert!(out.contains(r#"data-quotation-book="kjv""#));
+        assert!(!out.contains("onmouseover"));
+        assert!(!out.contains("alert"));
     }
 
     #[test]

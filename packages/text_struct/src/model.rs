@@ -80,6 +80,11 @@ pub struct ReferenceSystemData {
     /// Citation render template (tokens `{parent}`/`{self}`/`{ref}`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cite_template: Option<String>,
+    /// Template for the locator inside a run-in quotation's parenthetical
+    /// citation ("Hobbes 1651, {ref}"), where Chicago wants the bare
+    /// locator; `None` = use `cite_template`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub inline_cite_template: Option<String>,
     /// Reader margin prefix, concatenated verbatim with the marker value —
     /// spacing is part of the prefix (`"B "` → "B 344", `"9."` → "9.53").
     /// `None` = bare number (the copy-text's own pagination, line numbers).

@@ -153,6 +153,7 @@ CREATE TABLE books (
   content_hash text,
   nodes_per_page smallint,
   licence text NOT NULL,
+  text_length bigint NOT NULL,
   PRIMARY KEY (id),
   FOREIGN KEY (source_id) REFERENCES sources(id)
 );
@@ -441,6 +442,7 @@ CREATE TABLE reference_systems (
   cite_priority smallint,
   cite_template text,
   margin_prefix text,
+  inline_cite_template text,
   PRIMARY KEY (id),
   FOREIGN KEY (book_id) REFERENCES books(id) ON DELETE CASCADE
 );
@@ -591,6 +593,7 @@ CREATE TABLE sources (
   publication_place text,
   original_year smallint,
   original_year_circa boolean NOT NULL,
+  title_short text,
   PRIMARY KEY (id),
   FOREIGN KEY (created_by) REFERENCES users(id),
   FOREIGN KEY (parent_source_id) REFERENCES sources(id) ON DELETE SET NULL,
@@ -643,6 +646,8 @@ CREATE TABLE toc_nodes (
   created_at timestamp with time zone NOT NULL,
   updated_at timestamp with time zone NOT NULL,
   content_hash text,
+  content_size integer NOT NULL,
+  original_size integer NOT NULL,
   PRIMARY KEY (id),
   FOREIGN KEY (book_id) REFERENCES books(id) ON DELETE CASCADE,
   FOREIGN KEY (parent_id) REFERENCES toc_nodes(id) ON DELETE CASCADE,

@@ -15,6 +15,12 @@
  */
 export interface CitationPart {
     first_ref: string;
+    /**
+     * The template inside an inline quotation's parenthetical citation,
+     * when the system declares one apart from `template`.
+     * @nullable
+     */
+    inline_template?: string | null;
     /** @nullable */
     last_ref?: string | null;
     template: string;

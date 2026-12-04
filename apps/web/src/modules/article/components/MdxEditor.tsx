@@ -31,6 +31,7 @@ import {
     ArticleQuotationCard,
     asSentenceKind,
     FigureEmbed,
+    InlineQuotation,
     QuotationCard,
     QuotationTrimDialog,
 } from "../../quotation";
@@ -39,6 +40,7 @@ import { imageFileFrom } from "./imageFile";
 import type { QuotationPickerResult } from "./QuotationPickerModal";
 
 type QuotationMode = "source" | "translation" | "source+translation";
+type InlineQuotationMode = "source" | "translation";
 type QuotationLayout =
     | "stacked"
     | "side-by-side-source-left"
@@ -60,15 +62,15 @@ function QuotationDirectiveEditor({
     // itself a hosted text — encoded in `source_book_slug`. Bibles
     // point at the canonical "The Bible" bibliographic root, which
     // has no books row → no source view possible. Suppress the mode
-    // and layout controls in that case (and force display to
-    // translation-only via the mode coercion below). We only fetch
-    // when the popover is open to avoid book-detail queries for
-    // every quotation embed in the editor.
+    // and layout controls in that case. The card itself gets the stored
+    // mode, as on the published page, and falls back to the translation
+    // when there is no source layer. We only fetch when the popover is
+    // open to avoid book-detail queries for every quotation embed in the
+    // editor.
     const { data: bookData } = useGetBook(attrs.book ?? "", {
         query: { enabled: !!attrs.book && !!anchorEl },
     });
     const hasSourceView = !!bookData?.data?.source_book_slug;
-    const effectiveMode: QuotationMode = hasSourceView ? mode : "translation";
 
     const updateAttr = (key: string, value: string | undefined) => {
         const { [key]: _previous, ...rest } = attrs;
@@ -89,7 +91,7 @@ function QuotationDirectiveEditor({
         start: Number(attrs.start) || 0,
         end: attrs.end ? Number(attrs.end) : undefined,
         kind: asSentenceKind(attrs.kind),
-        mode: effectiveMode,
+        mode,
         layout,
     };
 
@@ -307,6 +309,185 @@ const quotationDirectiveDescriptor: DirectiveDescriptor = {
     hasChildren: false,
     type: "leafDirective",
     Editor: QuotationDirectiveEditor,
+};
+
+function InlineQuotationDirectiveEditor({
+    mdastNode,
+    parentEditor,
+    lexicalNode,
+}: DirectiveEditorProps) {
+    const attrs = mdastNode.attributes ?? {};
+    const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+    const [trimOpen, setTrimOpen] = useState(false);
+
+    const mode: InlineQuotationMode =
+        attrs.mode === "source" ? "source" : "translation";
+
+    const { data: bookData } = useGetBook(attrs.book ?? "", {
+        query: { enabled: !!attrs.book && !!anchorEl },
+    });
+    const hasSourceView = !!bookData?.data?.source_book_slug;
+    const effectiveMode: InlineQuotationMode = hasSourceView
+        ? mode
+        : "translation";
+
+    const updateAttr = (key: string, value: string | undefined) => {
+        const { [key]: _previous, ...rest } = attrs;
+        parentEditor.update(() => {
+            lexicalNode.setMdastNode({
+                ...mdastNode,
+                attributes:
+                    value === undefined ? rest : { ...rest, [key]: value },
+            });
+        });
+    };
+
+    const quotation = {
+        book: attrs.book ?? "",
+        node: attrs.node ?? "",
+        sid: attrs.sid ?? undefined,
+        sidEnd: attrs.sid_end ?? undefined,
+        start: Number(attrs.start) || 0,
+        end: attrs.end ? Number(attrs.end) : undefined,
+        kind: asSentenceKind(attrs.kind),
+        mode,
+    };
+
+    const handleDelete = () => {
+        setAnchorEl(null);
+        parentEditor.update(() => {
+            lexicalNode.remove();
+        });
+    };
+
+    return (
+        <span contentEditable={false} className="inline">
+            <span
+                className="cursor-pointer rounded bg-stone-100 px-0.5 hover:bg-stone-200"
+                onClick={(e) => {
+                    if ((e.target as HTMLElement).closest("a")) {
+                        e.preventDefault();
+                    }
+                    setAnchorEl(e.currentTarget);
+                }}
+            >
+                <InlineQuotation
+                    {...quotation}
+                    edits={attrs.edits ?? undefined}
+                    showTrimWarning
+                />
+            </span>
+            <Popover
+                open={!!anchorEl}
+                anchorEl={anchorEl}
+                onClose={() => setAnchorEl(null)}
+                anchorOrigin={{ vertical: "top", horizontal: "center" }}
+                transformOrigin={{ vertical: "bottom", horizontal: "center" }}
+                slotProps={{
+                    paper: {
+                        sx: { p: 2, mb: 1, maxWidth: 420 },
+                    },
+                }}
+            >
+                <div className="space-y-3 text-xs">
+                    {attrs.kind !== "figure" && (
+                        <div className="border-b border-stone-200 pb-3">
+                            <Button
+                                size="small"
+                                variant="contained"
+                                disableElevation
+                                onClick={() => {
+                                    setAnchorEl(null);
+                                    setTrimOpen(true);
+                                }}
+                                sx={{
+                                    textTransform: "none",
+                                    fontSize: 13,
+                                    px: 2,
+                                    py: 0.75,
+                                }}
+                            >
+                                {attrs.edits ? "Edit trimming…" : "Trim…"}
+                            </Button>
+                        </div>
+                    )}
+                    {hasSourceView ? (
+                        <fieldset>
+                            <legend className="text-stone-400 font-medium mb-1">
+                                Display mode
+                            </legend>
+                            <div className="flex gap-3">
+                                {(
+                                    [
+                                        ["source", "Source"],
+                                        ["translation", "Translation"],
+                                    ] as const
+                                ).map(([value, label]) => (
+                                    <label
+                                        key={value}
+                                        className="flex items-center gap-1 cursor-pointer"
+                                    >
+                                        <input
+                                            type="radio"
+                                            name="inline-quotation-mode"
+                                            checked={effectiveMode === value}
+                                            onChange={() =>
+                                                updateAttr("mode", value)
+                                            }
+                                            className="accent-stone-600"
+                                        />
+                                        {label}
+                                    </label>
+                                ))}
+                            </div>
+                        </fieldset>
+                    ) : (
+                        <p className="text-stone-400 italic">
+                            No source-language view available for this work.
+                        </p>
+                    )}
+                    <Button
+                        size="small"
+                        color="error"
+                        onClick={handleDelete}
+                        sx={{ textTransform: "none", fontSize: 13 }}
+                    >
+                        Remove
+                    </Button>
+                </div>
+            </Popover>
+            {trimOpen && (
+                <QuotationTrimDialog
+                    card={{ ...quotation, layout: "stacked" }}
+                    edits={attrs.edits ?? undefined}
+                    onSave={(edits) => {
+                        updateAttr("edits", edits);
+                        setTrimOpen(false);
+                    }}
+                    onClose={() => setTrimOpen(false)}
+                />
+            )}
+        </span>
+    );
+}
+
+const inlineQuotationDirectiveDescriptor: DirectiveDescriptor = {
+    name: "quote",
+    testNode: (node) => node.name === "quote",
+    attributes: [
+        "book",
+        "node",
+        "sid",
+        "sid_end",
+        "start",
+        "end",
+        "kind",
+        "mode",
+        "edits",
+    ],
+    hasChildren: false,
+    type: "textDirective",
+    Editor: InlineQuotationDirectiveEditor,
 };
 
 function ArticleQuotationDirectiveEditor({
@@ -756,8 +937,14 @@ export const ArticleEditor = forwardRef<
                     parts.push(
                         `kind="${result.kind}"`,
                         `mode="${result.mode}"`,
-                        `layout="${result.layout}"`,
                     );
+                    if (result.placement === "inline") {
+                        editorRef.current.insertMarkdown(
+                            `:quote{${parts.join(" ")}}`,
+                        );
+                        return;
+                    }
+                    parts.push(`layout="${result.layout}"`);
                     const directive = `\n::quotation{${parts.join(" ")}}\n`;
                     editorRef.current.insertMarkdown(directive);
                 },
@@ -827,6 +1014,7 @@ export const ArticleEditor = forwardRef<
                         directivesPlugin({
                             directiveDescriptors: [
                                 quotationDirectiveDescriptor,
+                                inlineQuotationDirectiveDescriptor,
                                 articleQuotationDirectiveDescriptor,
                                 citationDirectiveDescriptor,
                                 figureDirectiveDescriptor,

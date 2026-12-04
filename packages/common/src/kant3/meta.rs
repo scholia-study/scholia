@@ -55,4 +55,4 @@ pub const AA_CITE_TEMPLATE: &str = "AA V {ref}";
 pub const EDITION_SYSTEM_SLUG: &str = "e1790";
 pub const EDITION_SYSTEM_LABEL: &str = "Erstausgabe 1790";
 pub const EDITION_SYSTEM_LABEL_EN: &str = "First Edition 1790";
-pub const EDITION_CITE_TEMPLATE: &str = "E {ref}";
+pub const EDITION_CITE_TEMPLATE: &str = "E{ref}";

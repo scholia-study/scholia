@@ -59,4 +59,4 @@ pub const AA_CITE_TEMPLATE: &str = "AA III {ref}";
 pub const EDITION_SYSTEM_SLUG: &str = "b_edition";
 pub const EDITION_SYSTEM_LABEL: &str = "B-Auflage Seitenzahl";
 pub const EDITION_SYSTEM_LABEL_EN: &str = "B-Edition Page Number";
-pub const EDITION_CITE_TEMPLATE: &str = "B {ref}";
+pub const EDITION_CITE_TEMPLATE: &str = "B{ref}";
