@@ -24,6 +24,8 @@ import { InterleavedNodeRenderer } from "./InterleavedNodeRenderer";
 
 const PLACEHOLDER_HEIGHT = 90;
 const FETCH_PREVIOUS_THRESHOLD = PLACEHOLDER_HEIGHT - 15;
+/** A fetch that lands sooner shows no indicator: the text just appears. */
+const LOADING_MORE_DELAY_MS = 300;
 
 export interface PanelScrollViewHandle {
     getSentencesInRange: (start: number, end: number) => SentenceResponse[];
@@ -434,11 +436,17 @@ export const PanelScrollView = forwardRef<
     }, []);
 
     const bottomSentinelRef = useRef<HTMLDivElement | null>(null);
+    // An infinite query runs one page fetch at a time and by default a new one
+    // cancels the one in flight. On a short page the top placeholder and the
+    // bottom sentinel are both in view, so the two directions take turns, and
+    // cancelRefetch: false covers an observer callback that read a stale flag;
+    // otherwise they cancel each other indefinitely.
+    const isFetchingPage = isFetchingNextPage || isFetchingPreviousPage;
 
     useEffect(() => {
         const scroller = scrollerRef.current;
         if (!scroller || nodes.length === 0) return;
-        if (!hasPreviousPage || isFetchingPreviousPage) return;
+        if (!hasPreviousPage || isFetchingPage) return;
         if (
             pendingScrollTarget != null ||
             initialScrollPending ||
@@ -448,7 +456,7 @@ export const PanelScrollView = forwardRef<
         }
         const fetchIfPlaceholderVisible = () => {
             if (scroller.scrollTop < FETCH_PREVIOUS_THRESHOLD) {
-                fetchPreviousPage();
+                fetchPreviousPage({ cancelRefetch: false });
             }
         };
         fetchIfPlaceholderVisible();
@@ -460,16 +468,13 @@ export const PanelScrollView = forwardRef<
         };
     }, [
         hasPreviousPage,
-        isFetchingPreviousPage,
+        isFetchingPage,
         fetchPreviousPage,
         pendingScrollTarget,
         initialScrollPending,
         nodes,
     ]);
 
-    const hasNext = hasNextPage;
-    const fetchingNext = isFetchingNextPage;
-    const fetchNext = fetchNextPage;
     useEffect(() => {
         const el = bottomSentinelRef.current;
         const scroller = scrollerRef.current;
@@ -477,8 +482,12 @@ export const PanelScrollView = forwardRef<
         const observer = new IntersectionObserver(
             (entries) => {
                 for (const entry of entries) {
-                    if (entry.isIntersecting && hasNext && !fetchingNext) {
-                        fetchNext();
+                    if (
+                        entry.isIntersecting &&
+                        hasNextPage &&
+                        !isFetchingPage
+                    ) {
+                        fetchNextPage({ cancelRefetch: false });
                     }
                 }
             },
@@ -486,7 +495,20 @@ export const PanelScrollView = forwardRef<
         );
         observer.observe(el);
         return () => observer.disconnect();
-    }, [hasNext, fetchingNext, fetchNext]);
+    }, [hasNextPage, isFetchingPage, fetchNextPage]);
+
+    const [showLoadingMore, setShowLoadingMore] = useState(false);
+    useEffect(() => {
+        if (!isFetchingNextPage) {
+            setShowLoadingMore(false);
+            return;
+        }
+        const timer = setTimeout(
+            () => setShowLoadingMore(true),
+            LOADING_MORE_DELAY_MS,
+        );
+        return () => clearTimeout(timer);
+    }, [isFetchingNextPage]);
 
     const hasActiveMargins =
         marginSettings && marginSettings.enabledSystems.size > 0;
@@ -618,8 +640,17 @@ export const PanelScrollView = forwardRef<
                         </div>
                     );
                 })}
-                <div ref={bottomSentinelRef} aria-hidden="true">
-                    {isFetchingNextPage && (
+                {/* Reserves a viewport while more follows, so a target too short
+                    to fill the panel (a single sonnet) can still scroll to the
+                    top. Otherwise scrollTop stays pinned near 0, the "Loading
+                    earlier…" placeholder stays in view, and it pages in
+                    everything above unasked. */}
+                <div
+                    ref={bottomSentinelRef}
+                    aria-hidden="true"
+                    style={{ minHeight: hasNextPage ? "100vh" : undefined }}
+                >
+                    {showLoadingMore && (
                         <div className="flex justify-center py-4 text-stone-400">
                             <p>Loading more…</p>
                         </div>

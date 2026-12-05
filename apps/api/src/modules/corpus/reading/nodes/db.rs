@@ -19,6 +19,39 @@ struct NodeRow {
     source_node_id: Option<Uuid>,
 }
 
+/// For a heading-only container (no block but its heading), the slug of the
+/// first node with text inside it: the page its URL duplicates. `None` for a
+/// node with text of its own, or an unknown one.
+pub async fn canonical_slug(
+    pool: &PgPool,
+    book_slug: &str,
+    node_slug: &str,
+) -> Result<Option<String>, AppError> {
+    let slug = sqlx::query_scalar!(
+        r#"SELECT first_text.slug
+           FROM toc_nodes tn
+           JOIN books b ON b.id = tn.book_id
+           CROSS JOIN LATERAL (
+               SELECT d.slug FROM toc_nodes d
+               WHERE d.book_id = tn.book_id
+                 AND d.path <@ tn.path
+                 AND d.sort_order > tn.sort_order
+                 AND EXISTS(SELECT 1 FROM content_blocks cb
+                            WHERE cb.node_id = d.id AND cb.block_type <> 'heading')
+               ORDER BY d.sort_order
+               LIMIT 1
+           ) first_text
+           WHERE b.slug = $1 AND tn.slug = $2
+             AND NOT EXISTS(SELECT 1 FROM content_blocks cb
+                            WHERE cb.node_id = tn.id AND cb.block_type <> 'heading')"#,
+        book_slug,
+        node_slug,
+    )
+    .fetch_optional(pool)
+    .await?;
+    Ok(slug)
+}
+
 /// Opening plain text of a node's content, for SEO excerpts: the first
 /// few non-empty content blocks in position order. Returns `None` for
 /// a node that exists but has no content blocks, `NotFound` when the

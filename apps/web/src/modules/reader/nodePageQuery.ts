@@ -9,8 +9,9 @@ import {
 } from "../../api/nodes/nodes";
 
 /** Pages are sized server-side by a byte budget, not a node count: an `at`
- *  window holds the target and what follows; nodes above it load only when
- *  the user scrolls up into the reader's "Loading earlier…" placeholder. */
+ *  window holds only the target (down to its first leaf); nodes above it load
+ *  only when the user scrolls up into the reader's "Loading earlier…"
+ *  placeholder. */
 export type PageCursor =
     | { after: number }
     | { before: number }

@@ -1,6 +1,6 @@
 {
     "db_name": "PostgreSQL",
-    "query": "SELECT tn.id, tn.source_ref, tn.slug, tn.label, tn.depth, tn.sort_order, tn.source_node_id,\n                  tn.content_size, tn.original_size\n           FROM toc_nodes tn\n           JOIN books b ON b.id = tn.book_id\n           WHERE b.slug = $1 AND tn.sort_order < $2\n           ORDER BY tn.sort_order DESC\n           LIMIT $3",
+    "query": "SELECT tn.id, tn.source_ref, tn.slug, tn.label, tn.depth, tn.sort_order, tn.source_node_id,\n                  tn.content_size, tn.original_size,\n                  EXISTS(SELECT 1 FROM content_blocks cb\n                         WHERE cb.node_id = tn.id AND cb.block_type <> 'heading') AS \"has_text!\"\n           FROM toc_nodes tn\n           JOIN books b ON b.id = tn.book_id\n           WHERE b.slug = $1 AND tn.sort_order < $2\n           ORDER BY tn.sort_order DESC\n           LIMIT $3",
     "describe": {
         "columns": [
             {
@@ -101,6 +101,12 @@
                         "name": "original_size"
                     }
                 }
+            },
+            {
+                "ordinal": 9,
+                "name": "has_text!",
+                "type_info": "Bool",
+                "origin": "Expression"
             }
         ],
         "parameters": {
@@ -115,8 +121,9 @@
             false,
             true,
             false,
-            false
+            false,
+            null
         ]
     },
-    "hash": "28f545eaeaabe911f780fa882ca2b98512733fc5f02a1cd4b32dbf648478ace6"
+    "hash": "1ed51d06212c9e9d418548a6b57ad6094941f3f61886f180e2470eea553267e2"
 }

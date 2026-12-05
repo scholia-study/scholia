@@ -1263,7 +1263,7 @@ export const getGetNodeMetaUrl = (slug: string, nodeSlug: string) => {
 };
 
 /**
- * @summary Get node metadata (SEO excerpt)
+ * @summary Get node metadata (SEO excerpt, canonical node)
  */
 export const getNodeMeta = async (
     slug: string,
@@ -1330,7 +1330,7 @@ export type GetNodeMetaQueryResult = NonNullable<
 >;
 export type GetNodeMetaQueryError = void;
 
-/** @summary Get node metadata (SEO excerpt) */
+/** @summary Get node metadata (SEO excerpt, canonical node) */
 export function useGetNodeMeta<
     TData = Awaited<ReturnType<typeof getNodeMeta>>,
     TError = void,
@@ -1359,7 +1359,7 @@ export function useGetNodeMeta<
 ): DefinedUseQueryResult<TData, TError> & {
     queryKey: DataTag<QueryKey, TData, TError>;
 };
-/** @summary Get node metadata (SEO excerpt) */
+/** @summary Get node metadata (SEO excerpt, canonical node) */
 export function useGetNodeMeta<
     TData = Awaited<ReturnType<typeof getNodeMeta>>,
     TError = void,
@@ -1388,7 +1388,7 @@ export function useGetNodeMeta<
 ): UseQueryResult<TData, TError> & {
     queryKey: DataTag<QueryKey, TData, TError>;
 };
-/** @summary Get node metadata (SEO excerpt) */
+/** @summary Get node metadata (SEO excerpt, canonical node) */
 export function useGetNodeMeta<
     TData = Awaited<ReturnType<typeof getNodeMeta>>,
     TError = void,
@@ -1409,7 +1409,7 @@ export function useGetNodeMeta<
 ): UseQueryResult<TData, TError> & {
     queryKey: DataTag<QueryKey, TData, TError>;
 };
-/** @summary Get node metadata (SEO excerpt) */
+/** @summary Get node metadata (SEO excerpt, canonical node) */
 export function useGetNodeMeta<
     TData = Awaited<ReturnType<typeof getNodeMeta>>,
     TError = void,
@@ -1486,7 +1486,7 @@ export type GetNodeMetaSuspenseQueryResult = NonNullable<
 >;
 export type GetNodeMetaSuspenseQueryError = void;
 
-/** @summary Get node metadata (SEO excerpt) */
+/** @summary Get node metadata (SEO excerpt, canonical node) */
 export function useGetNodeMetaSuspense<
     TData = Awaited<ReturnType<typeof getNodeMeta>>,
     TError = void,
@@ -1507,7 +1507,7 @@ export function useGetNodeMetaSuspense<
 ): UseSuspenseQueryResult<TData, TError> & {
     queryKey: DataTag<QueryKey, TData, TError>;
 };
-/** @summary Get node metadata (SEO excerpt) */
+/** @summary Get node metadata (SEO excerpt, canonical node) */
 export function useGetNodeMetaSuspense<
     TData = Awaited<ReturnType<typeof getNodeMeta>>,
     TError = void,
@@ -1528,7 +1528,7 @@ export function useGetNodeMetaSuspense<
 ): UseSuspenseQueryResult<TData, TError> & {
     queryKey: DataTag<QueryKey, TData, TError>;
 };
-/** @summary Get node metadata (SEO excerpt) */
+/** @summary Get node metadata (SEO excerpt, canonical node) */
 export function useGetNodeMetaSuspense<
     TData = Awaited<ReturnType<typeof getNodeMeta>>,
     TError = void,
@@ -1549,7 +1549,7 @@ export function useGetNodeMetaSuspense<
 ): UseSuspenseQueryResult<TData, TError> & {
     queryKey: DataTag<QueryKey, TData, TError>;
 };
-/** @summary Get node metadata (SEO excerpt) */
+/** @summary Get node metadata (SEO excerpt, canonical node) */
 export function useGetNodeMetaSuspense<
     TData = Awaited<ReturnType<typeof getNodeMeta>>,
     TError = void,

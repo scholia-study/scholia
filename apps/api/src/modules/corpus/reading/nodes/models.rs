@@ -1,12 +1,17 @@
 use serde::Serialize;
 use utoipa::ToSchema;
 
-/// Lightweight per-node metadata for SEO: the opening text of the
-/// node's content, for meta descriptions and social previews. `null`
-/// for structural nodes without content blocks.
+/// Lightweight per-node metadata for SEO.
 #[derive(Debug, Serialize, ToSchema)]
 pub struct NodeMetaResponse {
+    /// Opening text of the node's content, for meta descriptions and social
+    /// previews. `null` for structural nodes without text.
     pub excerpt: Option<String>,
+    /// Slug of the node whose URL is canonical for this one: set for a
+    /// heading-only container, which renders as its heading over its first
+    /// node with text, i.e. that node's page. `null` when the node is its own
+    /// canonical.
+    pub canonical_slug: Option<String>,
 }
 
 #[derive(Debug, Serialize, ToSchema)]

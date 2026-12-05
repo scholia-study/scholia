@@ -32,8 +32,9 @@ export type GetNodePageParams = {
      */
     node_ids?: string | null;
     /**
-     * Anchor node slug — return the anchor and what follows, with no nodes
-     * before it
+     * Anchor node slug — return only the anchor (descending through a
+     * heading-only container to its first node with text); page onward
+     * with `after`/`before`
      * @nullable
      */
     at?: string | null;

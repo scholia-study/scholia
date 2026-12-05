@@ -28,7 +28,13 @@ const STATIC_PAGES: &[&str] = &[
     "/terms",
 ];
 
-/// Sitemap index: the site sitemap plus one child sitemap per book.
+/// Books left out of the sitemap. Public-domain Bible translations are on
+/// countless other sites, so search engines index few of their chapters, and
+/// thousands of such URLs would crowd out the texts only Scholia carries. KJV
+/// stays as the one Bible listed; the pages themselves remain crawlable.
+const UNLISTED_BOOKS: &[&str] = &["asv-bible", "bbe-bible", "darby-bible", "web-bible"];
+
+/// Sitemap index: the site sitemap plus one child sitemap per listed book.
 pub async fn sitemap_index(State(state): State<AppState>) -> Result<Response, AppError> {
     let origin = origin(&state);
     let books = db::book_entries(&state.pool).await?;
@@ -43,7 +49,10 @@ pub async fn sitemap_index(State(state): State<AppState>) -> Result<Response, Ap
         xml,
         "  <sitemap><loc>{origin}/sitemaps/site.xml</loc></sitemap>"
     );
-    for book in books {
+    for book in books
+        .iter()
+        .filter(|b| !UNLISTED_BOOKS.contains(&b.slug.as_str()))
+    {
         let _ = writeln!(
             xml,
             "  <sitemap><loc>{origin}/sitemaps/books/{}.xml</loc><lastmod>{}</lastmod></sitemap>",
@@ -62,7 +71,10 @@ pub async fn book_sitemap(
     State(state): State<AppState>,
     Path(slug): Path<String>,
 ) -> Result<Response, AppError> {
-    let Some(book_slug) = slug.strip_suffix(".xml") else {
+    let Some(book_slug) = slug
+        .strip_suffix(".xml")
+        .filter(|s| !UNLISTED_BOOKS.contains(s))
+    else {
         return Err(AppError::NotFound(format!("No such sitemap: {slug}")));
     };
     let Some(book_lastmod) = db::book_lastmod(&state.pool, book_slug).await? else {

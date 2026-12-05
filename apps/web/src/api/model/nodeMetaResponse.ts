@@ -6,11 +6,21 @@
  */
 
 /**
- * Lightweight per-node metadata for SEO: the opening text of the
- * node's content, for meta descriptions and social previews. `null`
- * for structural nodes without content blocks.
+ * Lightweight per-node metadata for SEO.
  */
 export interface NodeMetaResponse {
-    /** @nullable */
+    /**
+     * Slug of the node whose URL is canonical for this one: set for a
+     * heading-only container, which renders as its heading over its first
+     * node with text, i.e. that node's page. `null` when the node is its own
+     * canonical.
+     * @nullable
+     */
+    canonical_slug?: string | null;
+    /**
+     * Opening text of the node's content, for meta descriptions and social
+     * previews. `null` for structural nodes without text.
+     * @nullable
+     */
     excerpt?: string | null;
 }

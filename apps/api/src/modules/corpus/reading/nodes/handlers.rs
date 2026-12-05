@@ -49,7 +49,7 @@ pub async fn get_node(
 /// descriptions to ~160 chars; the headroom covers OG previews.
 const EXCERPT_MAX_CHARS: usize = 300;
 
-/// Get node metadata (SEO excerpt)
+/// Get node metadata (SEO excerpt, canonical node)
 #[utoipa::path(
     get,
     path = "/api/books/{slug}/nodes/{node_slug}/meta",
@@ -73,8 +73,12 @@ pub async fn get_node_meta(
         &node_slug,
     )
     .await?;
+    let canonical_slug =
+        crate::modules::corpus::reading::nodes::db::canonical_slug(&state.pool, &slug, &node_slug)
+            .await?;
     Ok(Json(NodeMetaResponse {
         excerpt: texts.map(|t| build_excerpt(&t, EXCERPT_MAX_CHARS)),
+        canonical_slug,
     }))
 }
 

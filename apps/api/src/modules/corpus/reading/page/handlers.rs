@@ -34,8 +34,9 @@ pub struct PageParams {
     /// Comma-separated node UUIDs — fetch nodes by their own ID
     #[serde(default)]
     node_ids: Option<String>,
-    /// Anchor node slug — return the anchor and what follows, with no nodes
-    /// before it
+    /// Anchor node slug — return only the anchor (descending through a
+    /// heading-only container to its first node with text); page onward
+    /// with `after`/`before`
     #[serde(default)]
     at: Option<String>,
 }

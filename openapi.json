@@ -2162,7 +2162,7 @@
                     {
                         "name": "at",
                         "in": "query",
-                        "description": "Anchor node slug — return the anchor and what follows, with no nodes\nbefore it",
+                        "description": "Anchor node slug — return only the anchor (descending through a\nheading-only container to its first node with text); page onward\nwith `after`/`before`",
                         "required": false,
                         "schema": {
                             "type": ["string", "null"]
@@ -2243,7 +2243,7 @@
         "/api/books/{slug}/nodes/{node_slug}/meta": {
             "get": {
                 "tags": ["nodes"],
-                "summary": "Get node metadata (SEO excerpt)",
+                "summary": "Get node metadata (SEO excerpt, canonical node)",
                 "operationId": "get_node_meta",
                 "parameters": [
                     {
@@ -7346,10 +7346,15 @@
             },
             "NodeMetaResponse": {
                 "type": "object",
-                "description": "Lightweight per-node metadata for SEO: the opening text of the\nnode's content, for meta descriptions and social previews. `null`\nfor structural nodes without content blocks.",
+                "description": "Lightweight per-node metadata for SEO.",
                 "properties": {
+                    "canonical_slug": {
+                        "type": ["string", "null"],
+                        "description": "Slug of the node whose URL is canonical for this one: set for a\nheading-only container, which renders as its heading over its first\nnode with text, i.e. that node's page. `null` when the node is its own\ncanonical."
+                    },
                     "excerpt": {
-                        "type": ["string", "null"]
+                        "type": ["string", "null"],
+                        "description": "Opening text of the node's content, for meta descriptions and social\npreviews. `null` for structural nodes without text."
                     }
                 }
             },

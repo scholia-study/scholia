@@ -44,9 +44,10 @@ pub async fn book_lastmod(
     Ok(row)
 }
 
-/// Content-bearing TOC nodes of a book, in reading order. Mirrors the
-/// `has_content` predicate of the TOC endpoint: a node is a page only
-/// if it has content blocks.
+/// TOC nodes of a book that are canonical pages, in reading order: those with
+/// a block other than their heading. A heading-only container renders as its
+/// first child's page and declares that page canonical, so it is left out
+/// (stricter than the TOC's `has_content`, which keeps it clickable).
 pub async fn content_node_entries(
     pool: &PgPool,
     book_slug: &str,
@@ -57,7 +58,8 @@ pub async fn content_node_entries(
            FROM toc_nodes tn
            JOIN books b ON b.id = tn.book_id
            WHERE b.slug = $1
-             AND EXISTS (SELECT 1 FROM content_blocks cb WHERE cb.node_id = tn.id)
+             AND EXISTS (SELECT 1 FROM content_blocks cb
+                         WHERE cb.node_id = tn.id AND cb.block_type <> 'heading')
            ORDER BY tn.sort_order"#,
         book_slug,
     )

@@ -1,0 +1,24 @@
+{
+    "db_name": "PostgreSQL",
+    "query": "SELECT first_text.slug\n           FROM toc_nodes tn\n           JOIN books b ON b.id = tn.book_id\n           CROSS JOIN LATERAL (\n               SELECT d.slug FROM toc_nodes d\n               WHERE d.book_id = tn.book_id\n                 AND d.path <@ tn.path\n                 AND d.sort_order > tn.sort_order\n                 AND EXISTS(SELECT 1 FROM content_blocks cb\n                            WHERE cb.node_id = d.id AND cb.block_type <> 'heading')\n               ORDER BY d.sort_order\n               LIMIT 1\n           ) first_text\n           WHERE b.slug = $1 AND tn.slug = $2\n             AND NOT EXISTS(SELECT 1 FROM content_blocks cb\n                            WHERE cb.node_id = tn.id AND cb.block_type <> 'heading')",
+    "describe": {
+        "columns": [
+            {
+                "ordinal": 0,
+                "name": "slug",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "toc_nodes",
+                        "name": "slug"
+                    }
+                }
+            }
+        ],
+        "parameters": {
+            "Left": ["Text", "Text"]
+        },
+        "nullable": [false]
+    },
+    "hash": "193e7bb63251e28b0a8de1030c2bc46d8b2f45c5a753044851eb12294b801088"
+}

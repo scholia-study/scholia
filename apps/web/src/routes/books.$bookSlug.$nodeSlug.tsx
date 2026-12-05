@@ -59,6 +59,7 @@ export const Route = createFileRoute("/books/$bookSlug/$nodeSlug")({
                 parentLabel:
                     trail && trail.length > 1 ? trail.at(-2)?.label : null,
                 excerpt: metaRes.data.excerpt ?? null,
+                canonicalSlug: metaRes.data.canonical_slug ?? null,
             };
         } catch (err) {
             if (err instanceof FetchError && err.status === 404) {
@@ -69,12 +70,18 @@ export const Route = createFileRoute("/books/$bookSlug/$nodeSlug")({
     },
     head: ({ loaderData, params }) => {
         if (!loaderData) return {};
-        const { bookMeta, nodeLabel, parentLabel, excerpt } = loaderData;
+        const { bookMeta, nodeLabel, parentLabel, excerpt, canonicalSlug } =
+            loaderData;
         const nodeRef = parentLabel
             ? `${parentLabel}, ${nodeLabel}`
             : nodeLabel;
         const bookPath = `/books/${params.bookSlug}`;
         const path = `${bookPath}/${params.nodeSlug}`;
+        // A heading-only container renders as its first child's page, so it
+        // points search engines there rather than competing as a duplicate.
+        const canonicalPath = canonicalSlug
+            ? `${bookPath}/${canonicalSlug}`
+            : path;
         return seoHead({
             title: SEO_COPY.reader.title(nodeRef, bookMeta.title),
             description: metaDescription(
@@ -86,7 +93,7 @@ export const Route = createFileRoute("/books/$bookSlug/$nodeSlug")({
                           bookMeta.author,
                       ),
             ),
-            path,
+            path: canonicalPath,
             ogType: "book",
             jsonLd: [
                 chapterJsonLd(nodeRef, bookMeta, bookPath, path),

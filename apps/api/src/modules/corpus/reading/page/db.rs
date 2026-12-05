@@ -21,6 +21,9 @@ struct NodeRow {
     source_node_id: Option<Uuid>,
     content_size: i32,
     original_size: i32,
+    /// Has a block other than its heading. A container without one is only a
+    /// heading over its children.
+    has_text: bool,
 }
 
 struct BlockRow {
@@ -90,8 +93,11 @@ pub enum PageWindow<'a> {
     After(i32),
     /// Nodes before this sort_order cursor.
     Before(i32),
-    /// The node with this slug and what follows; nothing above it, which the
-    /// reader pages in lazily once the user scrolls up.
+    /// The node with this slug alone, descending through heading-only
+    /// containers to the first node with text. Everything else pages in
+    /// lazily, so a deep link's SSR HTML carries only its own text:
+    /// neighbouring URLs must not render near-identical pages, or search
+    /// engines drop them as duplicates.
     At(&'a str),
 }
 
@@ -120,6 +126,22 @@ fn fit_within(sizes: &[i64], budget: i64, max_nodes: usize) -> usize {
         count += 1;
     }
     count
+}
+
+/// How many leading `(depth, has_text)` nodes, in pre-order, run from the
+/// first down through heading-only containers to the first node with text. A
+/// node has children exactly when the next node is deeper.
+fn descent_to_first_text(nodes: &[(i16, bool)]) -> usize {
+    if nodes.is_empty() {
+        return 0;
+    }
+    1 + nodes
+        .windows(2)
+        .take_while(|w| {
+            let ((depth, has_text), (next_depth, _)) = (w[0], w[1]);
+            !has_text && next_depth > depth
+        })
+        .count()
 }
 
 pub async fn get_node_page(
@@ -175,7 +197,8 @@ pub async fn get_node_page(
             };
 
             let mut rows = nodes_after(pool, slug, anchor - 1).await?;
-            let n = fit_within(&sizes(&rows), PAGE_BUDGET_BYTES, MAX_PAGE_NODES);
+            let nodes: Vec<(i16, bool)> = rows.iter().map(|r| (r.depth, r.has_text)).collect();
+            let n = descent_to_first_text(&nodes);
             let has_more = n < rows.len();
             rows.truncate(n);
             let has_previous = node_exists_before(pool, slug, anchor).await?;
@@ -192,7 +215,9 @@ async fn nodes_after(pool: &PgPool, slug: &str, after: i32) -> Result<Vec<NodeRo
     let rows = sqlx::query_as!(
         NodeRow,
         r#"SELECT tn.id, tn.source_ref, tn.slug, tn.label, tn.depth, tn.sort_order, tn.source_node_id,
-                  tn.content_size, tn.original_size
+                  tn.content_size, tn.original_size,
+                  EXISTS(SELECT 1 FROM content_blocks cb
+                         WHERE cb.node_id = tn.id AND cb.block_type <> 'heading') AS "has_text!"
            FROM toc_nodes tn
            JOIN books b ON b.id = tn.book_id
            WHERE b.slug = $1 AND tn.sort_order > $2
@@ -212,7 +237,9 @@ async fn nodes_before(pool: &PgPool, slug: &str, before: i32) -> Result<Vec<Node
     let rows = sqlx::query_as!(
         NodeRow,
         r#"SELECT tn.id, tn.source_ref, tn.slug, tn.label, tn.depth, tn.sort_order, tn.source_node_id,
-                  tn.content_size, tn.original_size
+                  tn.content_size, tn.original_size,
+                  EXISTS(SELECT 1 FROM content_blocks cb
+                         WHERE cb.node_id = tn.id AND cb.block_type <> 'heading') AS "has_text!"
            FROM toc_nodes tn
            JOIN books b ON b.id = tn.book_id
            WHERE b.slug = $1 AND tn.sort_order < $2
@@ -266,7 +293,9 @@ pub async fn get_nodes_by_source_ids(
     let nodes = sqlx::query_as!(
         NodeRow,
         r#"SELECT tn.id, tn.source_ref, tn.slug, tn.label, tn.depth, tn.sort_order, tn.source_node_id,
-                  tn.content_size, tn.original_size
+                  tn.content_size, tn.original_size,
+                  EXISTS(SELECT 1 FROM content_blocks cb
+                         WHERE cb.node_id = tn.id AND cb.block_type <> 'heading') AS "has_text!"
            FROM toc_nodes tn
            JOIN books b ON b.id = tn.book_id
            WHERE b.slug = $1 AND tn.source_node_id = ANY($2)
@@ -289,7 +318,9 @@ pub async fn get_nodes_by_ids(
     let nodes = sqlx::query_as!(
         NodeRow,
         r#"SELECT tn.id, tn.source_ref, tn.slug, tn.label, tn.depth, tn.sort_order, tn.source_node_id,
-                  tn.content_size, tn.original_size
+                  tn.content_size, tn.original_size,
+                  EXISTS(SELECT 1 FROM content_blocks cb
+                         WHERE cb.node_id = tn.id AND cb.block_type <> 'heading') AS "has_text!"
            FROM toc_nodes tn
            JOIN books b ON b.id = tn.book_id
            WHERE b.slug = $1 AND tn.id = ANY($2)
@@ -537,7 +568,7 @@ async fn assemble_node_page(
 
 #[cfg(test)]
 mod tests {
-    use super::fit_within;
+    use super::{descent_to_first_text, fit_within};
 
     #[test]
     fn fills_until_budget() {
@@ -557,5 +588,36 @@ mod tests {
     #[test]
     fn empty_input() {
         assert_eq!(fit_within(&[], 100, 50), 0);
+    }
+
+    #[test]
+    fn target_with_text_stands_alone() {
+        assert_eq!(descent_to_first_text(&[(1, true), (1, true)]), 1);
+    }
+
+    #[test]
+    fn container_with_own_text_stands_alone() {
+        assert_eq!(descent_to_first_text(&[(1, true), (2, true), (2, true)]), 1);
+    }
+
+    #[test]
+    fn heading_only_container_takes_its_first_child() {
+        assert_eq!(
+            descent_to_first_text(&[(0, false), (1, true), (1, true)]),
+            2
+        );
+    }
+
+    #[test]
+    fn nested_heading_only_containers_descend_to_first_text() {
+        let nodes = [(1, false), (2, false), (3, true), (3, true), (2, true)];
+        assert_eq!(descent_to_first_text(&nodes), 3);
+    }
+
+    #[test]
+    fn heading_only_node_without_children_stands_alone() {
+        assert_eq!(descent_to_first_text(&[(1, false), (1, true)]), 1);
+        assert_eq!(descent_to_first_text(&[(2, false)]), 1);
+        assert_eq!(descent_to_first_text(&[]), 0);
     }
 }
