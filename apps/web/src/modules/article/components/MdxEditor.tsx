@@ -38,6 +38,7 @@ import {
     QuotationTrimDialog,
 } from "../../quotation";
 import { type CitationEntry, CitationPopover } from "./CitationPopover";
+import { emDashPlugin } from "./emDashPlugin";
 import { imageFileFrom } from "./imageFile";
 import type { QuotationPickerResult } from "./QuotationPickerModal";
 import { SpecialCharacterPicker } from "./SpecialCharacterPicker";
@@ -875,7 +876,7 @@ function InsertQuotationButton({ onClick }: { onClick: () => void }) {
             type="button"
             onClick={onClick}
             className="px-2 py-1 text-xs rounded hover:bg-stone-200 text-stone-600"
-            title="Insert Quotation"
+            title="Insert quotation (Ctrl+' or ⌘')"
         >
             Quotation
         </button>
@@ -1110,8 +1111,23 @@ export const ArticleEditor = forwardRef<
             editorRef.current.insertMarkdown(directive);
         };
 
+        const [charsOpen, setCharsOpen] = useState(false);
+        const focusText = () => editorRef.current?.focus();
+
+        const handleShortcut = (e: React.KeyboardEvent) => {
+            if (readOnly || !(e.ctrlKey || e.metaKey) || e.altKey) return;
+            if (e.key === "'") {
+                e.preventDefault();
+                onInsertQuotationClick();
+            } else if (e.key === "/") {
+                e.preventDefault();
+                setCharsOpen(true);
+            }
+        };
+
         return (
             <div
+                onKeyDown={handleShortcut}
                 onDropCapture={handleDropCapture}
                 onDragOverCapture={handleDragOverCapture}
                 onPasteCapture={handlePasteCapture}
@@ -1131,6 +1147,7 @@ export const ArticleEditor = forwardRef<
                         linkPlugin(),
                         linkDialogPlugin(),
                         markdownShortcutPlugin(),
+                        emDashPlugin(),
                         directivesPlugin({
                             directiveDescriptors: [
                                 quotationDirectiveDescriptor,
@@ -1157,7 +1174,11 @@ export const ArticleEditor = forwardRef<
                                     <Separator />
                                     <ListsToggle />
                                     <InsertThematicBreak />
-                                    <SpecialCharacterPicker />
+                                    <SpecialCharacterPicker
+                                        open={charsOpen}
+                                        onOpenChange={setCharsOpen}
+                                        onDone={focusText}
+                                    />
                                     <Separator />
                                     <InsertQuotationButton
                                         onClick={onInsertQuotationClick}

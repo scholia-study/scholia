@@ -8,6 +8,12 @@ allowBuilds:
   esbuild: false
   lefthook: true
 
+# The web editor's plugins call Lexical directly and must share MDXEditor's
+# own copy (commands are matched by identity). Hoisting that copy beats a
+# direct dependency, which pnpm links to a second, never-installed copy.
+publicHoistPattern:
+  - lexical
+
 onlyBuiltDependencies:
   - "@parcel/watcher"
   - esbuild
