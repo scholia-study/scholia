@@ -2,7 +2,7 @@ import { Link, useMatches } from "@tanstack/react-router";
 
 const USER_ROUTES = [
     { to: "/user/quotations" as const, label: "Quotations & Notes" },
-    { to: "/user/articles" as const, label: "My Articles" },
+    { to: "/user/articles" as const, label: "Writer" },
     { to: "/user/sources" as const, label: "Sources" },
     { to: "/user/collegia" as const, label: "Collegia" },
     { to: "/user/profile" as const, label: "Profile" },

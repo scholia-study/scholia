@@ -20,8 +20,7 @@ interface UsePublishArticleDialogResult {
 }
 
 /**
- * Shared confirmation dialog for publishing an article. Used by both the
- * article list and the article editor.
+ * Confirmation dialog for publishing an article.
  */
 export function usePublishArticleDialog({
     onConfirm,

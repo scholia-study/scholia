@@ -171,7 +171,7 @@ export function Navbar() {
                                         }}
                                     >
                                         <Typography variant="body2">
-                                            My Articles
+                                            Writer
                                         </Typography>
                                     </MenuItem>
                                     <MenuItem

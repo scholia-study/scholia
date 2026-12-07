@@ -22,8 +22,7 @@ interface UseArchiveArticleDialogResult {
 }
 
 /**
- * Shared confirmation dialog for archiving an article. Used by both the
- * article list and the article editor — keeps copy and styling in one place.
+ * Confirmation dialog for archiving an article — keeps copy and styling in one place.
  */
 export function useArchiveArticleDialog({
     onConfirm,

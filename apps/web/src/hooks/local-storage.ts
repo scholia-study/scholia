@@ -9,6 +9,8 @@ export const LOC_STORAGE_KEYS = {
     readerShowNoteIcons: "scholia:reader-show-note-icons",
     readerTourSeen: "scholia:reader-tour:seen:v1",
     themeMode: "scholia:theme-mode",
+    articleListSort: "scholia:article-list-sort",
+    articleListShowArchived: "scholia:article-list-show-archived",
     /** MUI suffixes this with `-light` / `-dark`. */
     themeColorScheme: "scholia:theme-color-scheme",
     /** Per Bible-shape group; legacy un-namespaced key (kept verbatim). */

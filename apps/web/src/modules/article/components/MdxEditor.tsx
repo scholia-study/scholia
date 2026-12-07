@@ -23,9 +23,11 @@ import {
     thematicBreakPlugin,
     toolbarPlugin,
 } from "@mdxeditor/editor";
+import ContentCopyOutlined from "@mui/icons-material/ContentCopyOutlined";
 import { Button, Popover, TextField, Tooltip } from "@mui/material";
 import { useColorScheme } from "@mui/material/styles";
 import { forwardRef, useImperativeHandle, useRef, useState } from "react";
+import toast from "react-hot-toast";
 import { useGetBook } from "../../../api/books/books";
 import {
     ArticleQuotationCard,
@@ -132,6 +134,20 @@ function QuotationDirectiveEditor({
                         <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
                         <path d="m15 5 4 4" />
                     </svg>
+                </button>
+                <button
+                    type="button"
+                    onClick={() =>
+                        copyQuotation(
+                            directiveMarkdown("quotation", attrs, false),
+                        )
+                    }
+                    title="Copy quotation: paste it (Ctrl+V / ⌘V) wherever you want another piece of it"
+                    className="bg-white rounded-full p-1.5 text-stone-400 hover:text-stone-600 shadow-sm border border-stone-200"
+                >
+                    <ContentCopyOutlined
+                        sx={{ fontSize: 20, display: "block" }}
+                    />
                 </button>
                 <button
                     type="button"
@@ -391,8 +407,8 @@ function InlineQuotationDirectiveEditor({
                 }}
             >
                 <div className="space-y-3 text-xs">
-                    {attrs.kind !== "figure" && (
-                        <div className="border-b border-stone-200 pb-3">
+                    <div className="flex items-center gap-2 border-b border-stone-200 pb-3">
+                        {attrs.kind !== "figure" && (
                             <Button
                                 size="small"
                                 variant="contained"
@@ -410,8 +426,12 @@ function InlineQuotationDirectiveEditor({
                             >
                                 {attrs.edits ? "Edit trimming…" : "Trim…"}
                             </Button>
-                        </div>
-                    )}
+                        )}
+                        <CopyQuotationButton
+                            markdown={directiveMarkdown("quote", attrs, true)}
+                            onCopied={() => setAnchorEl(null)}
+                        />
+                    </div>
                     {hasSourceView ? (
                         <fieldset>
                             <legend className="text-stone-400 font-medium mb-1">
@@ -547,6 +567,62 @@ const articleQuotationDirectiveDescriptor: DirectiveDescriptor = {
     type: "leafDirective",
     Editor: ArticleQuotationDirectiveEditor,
 };
+
+const COPIED_QUOTATION = /^(:quote|::quotation)\{[^{}\n]*\}$/;
+
+/** Markup for a quotation directive with the given attributes, so a copy
+ *  pastes back identical: display mode, layout and trimming included. */
+function directiveMarkdown(
+    name: string,
+    attrs: Record<string, string | null | undefined>,
+    inline: boolean,
+) {
+    const parts = Object.entries(attrs)
+        .filter(([, value]) => value != null && value !== "")
+        .map(([key, value]) => `${key}="${value}"`);
+    return `${inline ? ":" : "::"}${name}{${parts.join(" ")}}`;
+}
+
+async function copyQuotation(markdown: string) {
+    try {
+        await navigator.clipboard.writeText(markdown);
+        toast.success("Quotation copied. Click where it should go and paste.", {
+            id: "quotation-copied",
+        });
+    } catch {
+        toast.error("Could not copy to the clipboard.", {
+            id: "quotation-copied",
+        });
+    }
+}
+
+function CopyQuotationButton({
+    markdown,
+    onCopied,
+}: {
+    markdown: string;
+    onCopied: () => void;
+}) {
+    return (
+        <Tooltip
+            title="Copy this quotation, then paste it (Ctrl+V / ⌘V) wherever you want another piece of it"
+            placement="top"
+        >
+            <Button
+                size="small"
+                variant="outlined"
+                startIcon={<ContentCopyOutlined />}
+                onClick={() => {
+                    onCopied();
+                    copyQuotation(markdown);
+                }}
+                sx={{ textTransform: "none", fontSize: 13, py: 0.75 }}
+            >
+                Copy
+            </Button>
+        </Tooltip>
+    );
+}
 
 /** Directive attribute values ride inside `key="…"`; strip the characters
  *  that would terminate the attribute or the directive itself. */
@@ -935,6 +1011,21 @@ export const ArticleEditor = forwardRef<
                 e.preventDefault();
                 e.stopPropagation();
                 onImageFile(file);
+                return;
+            }
+            // A copied quotation pastes back as a live quotation; in the
+            // source view it stays plain markup.
+            const inRichText = (e.target as HTMLElement).closest(
+                "[data-lexical-editor]",
+            );
+            const pasted = e.clipboardData.getData("text/plain").trim();
+            const copied = inRichText && COPIED_QUOTATION.exec(pasted);
+            if (copied) {
+                e.preventDefault();
+                e.stopPropagation();
+                editorRef.current?.insertMarkdown(
+                    copied[1] === ":quote" ? pasted : `\n${pasted}\n`,
+                );
             }
         };
 
@@ -1031,7 +1122,7 @@ export const ArticleEditor = forwardRef<
                     onChange={onChange}
                     readOnly={readOnly}
                     className={colorScheme === "dark" ? "dark-theme" : ""}
-                    contentEditableClassName="!prose !prose-stone dark:!prose-invert max-w-none min-h-[400px] font-serif"
+                    contentEditableClassName="!prose !prose-stone dark:!prose-invert !max-w-none min-h-[400px] font-serif"
                     plugins={[
                         headingsPlugin(),
                         listsPlugin(),

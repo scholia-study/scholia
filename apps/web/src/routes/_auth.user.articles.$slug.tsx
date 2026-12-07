@@ -7,14 +7,14 @@ import {
 } from "@mui/material";
 import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import {
     getGetUserArticleQueryKey,
     getListUserArticlesQueryKey,
+    updateArticle,
     useArchiveArticle,
     useGetUserArticle,
-    useListUserArticles,
     usePublishArticle,
     useUpdateArticle,
 } from "../api/articles/articles";
@@ -26,14 +26,17 @@ import {
     ArticleEditorLazy as ArticleEditor,
     ArticleEditorActions,
     type ArticleEditorHandle,
+    ArticleWorkspace,
     type FigureInsert,
     FigureUploadModal,
+    patchListedArticle,
     QuotationPickerModal,
     type QuotationPickerResult,
     type SaveStatus,
     SaveStatusIcon,
     useArchiveArticleDialog,
     usePublishArticleDialog,
+    useUserArticles,
 } from "../modules/article";
 import { useRequestReviewDialog } from "../modules/review";
 
@@ -80,8 +83,35 @@ MemoizedEditor.displayName = "MemoizedEditor";
 const ZEN_FADE_MS = 700;
 
 export const Route = createFileRoute("/_auth/user/articles/$slug")({
-    component: ArticleEditorPage,
+    component: ArticleEditorRoute,
 });
+
+/**
+ * Each article gets a fresh editor session, so switching articles resets
+ * the editor; a session that renamed its own article (its slug follows
+ * the title) keeps going under the new slug.
+ */
+function ArticleEditorRoute() {
+    const { slug } = Route.useParams();
+    const [session, setSession] = useState({ slug, key: slug });
+    const renamedTo = useRef<string | null>(null);
+    if (slug !== session.slug) {
+        setSession({
+            slug,
+            key: slug === renamedTo.current ? session.key : slug,
+        });
+    }
+    // biome-ignore lint/correctness/useExhaustiveDependencies: a rename is honoured once, for the navigation it caused
+    useEffect(() => {
+        renamedTo.current = null;
+    }, [session.slug]);
+    const onRenamed = useCallback((next: string) => {
+        renamedTo.current = next;
+    }, []);
+    return <ArticleEditorSession key={session.key} onRenamed={onRenamed} />;
+}
+
+type ArticleUpdates = Parameters<typeof updateArticle>[1];
 
 function BibliographyNote() {
     return (
@@ -215,7 +245,11 @@ function RailLabel({ children }: { children: React.ReactNode }) {
     );
 }
 
-function ArticleEditorPage() {
+function ArticleEditorSession({
+    onRenamed,
+}: {
+    onRenamed: (slug: string) => void;
+}) {
     const { slug } = Route.useParams();
     const navigate = useNavigate();
     const queryClient = useQueryClient();
@@ -227,34 +261,10 @@ function ArticleEditorPage() {
     const allTopics = topicsData?.data?.topics ?? [];
 
     const { hasPermission } = useAuth();
-    const hasUnlimitedArticles = hasPermission("articles_limit_1000");
     const canManageQuoting = hasPermission("articles_quoting_manage");
-    const { data: userArticlesData } = useListUserArticles(
-        {},
-        { query: { enabled: !hasUnlimitedArticles } },
-    );
-    const editableIds = useMemo(() => {
-        if (hasUnlimitedArticles) return null;
-        const list = userArticlesData?.data?.articles ?? [];
-        const cap = userArticlesData?.data?.limits?.max_active ?? 5;
-        return new Set(
-            list
-                .filter((a) => a.status !== "archived")
-                .slice()
-                .sort(
-                    (a, b) =>
-                        new Date(a.created_at).getTime() -
-                        new Date(b.created_at).getTime(),
-                )
-                .slice(0, cap)
-                .map((a) => a.id),
-        );
-    }, [hasUnlimitedArticles, userArticlesData]);
+    const { isEditable } = useUserArticles();
     const isOverQuota =
-        !!article &&
-        article.status !== "archived" &&
-        editableIds !== null &&
-        !editableIds.has(article.id);
+        !!article && article.status !== "archived" && !isEditable(article.id);
 
     const updateMutation = useUpdateArticle();
     const publishMutation = usePublishArticle();
@@ -272,19 +282,6 @@ function ArticleEditorPage() {
 
     const editorRef = useRef<ArticleEditorHandle>(null);
     const initialized = useRef(false);
-    // The editor toolbar sticks just below the actions bar, whose height
-    // varies as its buttons wrap.
-    const actionsBarRef = useCallback((node: HTMLDivElement | null) => {
-        if (!node) return;
-        const observer = new ResizeObserver(() => {
-            node.parentElement?.style.setProperty(
-                "--article-actions-h",
-                `${node.offsetHeight}px`,
-            );
-        });
-        observer.observe(node);
-        return () => observer.disconnect();
-    }, []);
     const openPicker = useCallback(() => setPickerOpen(true), []);
     const openFigureModal = useCallback(() => {
         setFigureFile(null);
@@ -308,22 +305,22 @@ function ArticleEditorPage() {
 
     // Auto-save debounce
     const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const pendingUpdates = useRef<ArticleUpdates | null>(null);
     const currentSlug = useRef(slug);
     currentSlug.current = slug;
+    const mounted = useRef(true);
 
     const save = useCallback(
-        async (updates: {
-            title?: string;
-            markdown?: string;
-            description?: string;
-            topic_ids?: string[];
-        }) => {
+        async (updates: ArticleUpdates) => {
             setSaveStatus("saving");
             try {
                 const result = await updateMutation.mutateAsync({
                     slug: currentSlug.current,
                     data: updates,
                 });
+                if (result.data) patchListedArticle(queryClient, result.data);
+                // The author may have switched to another article meanwhile.
+                if (!mounted.current) return;
                 setSaveStatus("saved");
                 // If a markdown edit caused any `revokes_on_edit` labels
                 // to fall off, toast the author so they aren't surprised
@@ -339,7 +336,14 @@ function ArticleEditorPage() {
                 // If slug changed (title change), navigate to new slug
                 const newSlug = result.data?.slug;
                 if (newSlug && newSlug !== currentSlug.current) {
+                    queryClient.setQueryData(
+                        getGetUserArticleQueryKey(newSlug),
+                        queryClient.getQueryData(
+                            getGetUserArticleQueryKey(currentSlug.current),
+                        ),
+                    );
                     currentSlug.current = newSlug;
+                    onRenamed(newSlug);
                     navigate({
                         to: "/user/articles/$slug",
                         params: { slug: newSlug },
@@ -350,7 +354,7 @@ function ArticleEditorPage() {
                     queryKey: getGetUserArticleQueryKey(currentSlug.current),
                 });
             } catch (err) {
-                setSaveStatus("failed");
+                if (mounted.current) setSaveStatus("failed");
                 const message =
                     err instanceof FetchError && err.message
                         ? err.message
@@ -358,17 +362,47 @@ function ArticleEditorPage() {
                 toast.error(message, { id: "article-save-error" });
             }
         },
-        [updateMutation, navigate, queryClient],
+        [updateMutation, navigate, queryClient, onRenamed],
     );
 
     const debouncedSave = useCallback(
         (updates: Parameters<typeof save>[0]) => {
             setSaveStatus("unsaved");
             if (saveTimer.current) clearTimeout(saveTimer.current);
-            saveTimer.current = setTimeout(() => save(updates), 1500);
+            pendingUpdates.current = updates;
+            saveTimer.current = setTimeout(() => {
+                saveTimer.current = null;
+                pendingUpdates.current = null;
+                save(updates);
+            }, 1500);
         },
         [save],
     );
+
+    // Leaving for another article must not drop the last keystrokes still
+    // waiting on the debounce.
+    useEffect(() => {
+        mounted.current = true;
+        return () => {
+            mounted.current = false;
+            const updates = pendingUpdates.current;
+            if (!saveTimer.current || !updates) return;
+            clearTimeout(saveTimer.current);
+            const target = currentSlug.current;
+            updateArticle(target, updates)
+                .then((result) => {
+                    patchListedArticle(queryClient, result.data);
+                    queryClient.invalidateQueries({
+                        queryKey: getGetUserArticleQueryKey(target),
+                    });
+                })
+                .catch(() =>
+                    toast.error("Your last edits could not be saved.", {
+                        id: "article-save-error",
+                    }),
+                );
+        };
+    }, [queryClient]);
 
     const handleTitleBlur = () => {
         if (title !== article?.title) {
@@ -408,6 +442,8 @@ function ArticleEditorPage() {
             // Save any pending changes first.
             if (saveTimer.current) {
                 clearTimeout(saveTimer.current);
+                saveTimer.current = null;
+                pendingUpdates.current = null;
                 await save({ title, markdown, description });
             }
             await publishMutation.mutateAsync({ slug });
@@ -439,6 +475,8 @@ function ArticleEditorPage() {
 
     const saveNow = useCallback(() => {
         if (saveTimer.current) clearTimeout(saveTimer.current);
+        saveTimer.current = null;
+        pendingUpdates.current = null;
         save({ title, markdown, description });
     }, [save, title, markdown, description]);
 
@@ -494,11 +532,9 @@ function ArticleEditorPage() {
 
     if (!article) {
         return (
-            <div className="flex-1 bg-white">
-                <div className="max-w-4xl mx-auto px-8 py-16">
-                    <p className="text-sm text-stone-400">Loading...</p>
-                </div>
-            </div>
+            <ArticleWorkspace activeSlug={slug}>
+                <p className="text-sm text-stone-400">Loading…</p>
+            </ArticleWorkspace>
         );
     }
 
@@ -517,125 +553,112 @@ function ArticleEditorPage() {
         disabled: isReadOnly,
     };
 
+    // Modals and the zen indicator render out of flow, so they sit inside
+    // the workspace: the loading view above has the same root, and the
+    // workspace (with the list's scroll) survives the article arriving.
     return (
-        <div className="flex-1 bg-white">
-            <div className="max-w-4xl mx-auto px-8 py-16 2xl:max-w-none 2xl:grid 2xl:grid-cols-[15rem_minmax(0,52rem)_15rem] 2xl:justify-center 2xl:gap-x-10">
-                <div
-                    ref={actionsBarRef}
-                    className="zen-chrome sticky top-0 z-10 bg-white py-3 mb-3 2xl:top-8 2xl:self-start 2xl:py-0 2xl:mb-0"
-                >
-                    <ArticleEditorActions
-                        article={article}
-                        slug={currentSlug.current}
-                        saveStatus={saveStatus}
-                        isReadOnly={isReadOnly}
-                        canManageQuoting={canManageQuoting}
-                        onSaveNow={saveNow}
-                        onPublish={() =>
-                            publishDialog.openFor(currentSlug.current)
-                        }
-                        publishPending={publishMutation.isPending}
-                        onArchive={() =>
-                            archiveDialog.openFor(currentSlug.current)
-                        }
-                        archivePending={archiveMutation.isPending}
-                        onRequestReview={
-                            reviewDialog.canRequest
-                                ? reviewDialog.open
-                                : undefined
-                        }
-                    />
+        <ArticleWorkspace
+            activeSlug={currentSlug.current}
+            actions={
+                <ArticleEditorActions
+                    article={article}
+                    slug={currentSlug.current}
+                    saveStatus={saveStatus}
+                    isReadOnly={isReadOnly}
+                    canManageQuoting={canManageQuoting}
+                    onSaveNow={saveNow}
+                    onPublish={() => publishDialog.openFor(currentSlug.current)}
+                    publishPending={publishMutation.isPending}
+                    onArchive={() => archiveDialog.openFor(currentSlug.current)}
+                    archivePending={archiveMutation.isPending}
+                    onRequestReview={
+                        reviewDialog.canRequest ? reviewDialog.open : undefined
+                    }
+                />
+            }
+            aside={
+                <>
+                    <ArticleDetailsFields {...detailsProps} rail />
+                    <BibliographyNote />
+                </>
+            }
+        >
+            {isArchived && (
+                <div className="mb-4 px-3 py-2 bg-amber-50 border border-amber-200 rounded text-sm text-amber-800">
+                    This article is archived and is now read-only. It stays
+                    accessible via its direct link for historical references,
+                    but can no longer be edited.
                 </div>
+            )}
 
-                <div className="min-w-0 2xl:col-start-2">
-                    {isArchived && (
-                        <div className="mb-4 px-3 py-2 bg-amber-50 border border-amber-200 rounded text-sm text-amber-800">
-                            This article is archived and is now read-only. It
-                            stays accessible via its direct link for historical
-                            references, but can no longer be edited.
-                        </div>
-                    )}
-
-                    {isOverQuota && (
-                        <div className="mb-4 px-3 py-2 bg-amber-50 border border-amber-200 rounded text-sm text-amber-800">
-                            Upgrade your account to edit this article. Your
-                            current plan only allows editing your oldest active
-                            articles.
-                        </div>
-                    )}
-
-                    {(() => {
-                        const revokable = article.labels.filter(
-                            (l) => l.revokes_on_edit,
-                        );
-                        if (revokable.length === 0 || isArchived) return null;
-                        const names = revokable
-                            .map((l) => `"${l.name}"`)
-                            .join(", ");
-                        return (
-                            <div className="mb-4 px-3 py-2 bg-emerald-50 border border-emerald-200 rounded text-sm text-emerald-900">
-                                This article carries an editorial label:{" "}
-                                <strong>{names}</strong>. Editing the body will
-                                revoke it; an editor will need to re-review the
-                                article to restore the label.
-                            </div>
-                        );
-                    })()}
-
-                    {/* Title */}
-                    <TextField
-                        fullWidth
-                        variant="standard"
-                        placeholder="Article title"
-                        value={title}
-                        onChange={(e) => {
-                            setTitle(e.target.value);
-                            setSaveStatus("unsaved");
-                        }}
-                        onBlur={handleTitleBlur}
-                        disabled={isReadOnly}
-                        slotProps={{
-                            input: {
-                                sx: {
-                                    fontSize: "1.75rem",
-                                    fontWeight: 700,
-                                    fontFamily: "'Libre Baskerville', serif",
-                                },
-                                disableUnderline: true,
-                            },
-                        }}
-                        sx={{ mb: 2 }}
-                    />
-
-                    <div className="zen-chrome 2xl:hidden">
-                        <ArticleDetailsFields {...detailsProps} />
-                    </div>
-
-                    <div className="zen-chrome 2xl:hidden mb-4">
-                        <BibliographyNote />
-                    </div>
-
-                    {/* MDXEditor */}
-                    <MemoizedEditor
-                        ref={editorRef}
-                        markdown={article.markdown}
-                        onChange={handleMarkdownChange}
-                        onInsertQuotationClick={openPicker}
-                        onInsertFigureClick={openFigureModal}
-                        onImageFile={openFigureModalWithFile}
-                        readOnly={isReadOnly}
-                        zen={zen}
-                        onToggleZen={toggleZen}
-                    />
+            {isOverQuota && (
+                <div className="mb-4 px-3 py-2 bg-amber-50 border border-amber-200 rounded text-sm text-amber-800">
+                    Upgrade your account to edit this article. Your current plan
+                    only allows editing your oldest active articles.
                 </div>
+            )}
 
-                <aside className="zen-chrome hidden 2xl:block 2xl:col-start-3">
-                    <div className="sticky top-8 space-y-6">
-                        <ArticleDetailsFields {...detailsProps} rail />
-                        <BibliographyNote />
+            {(() => {
+                const revokable = article.labels.filter(
+                    (l) => l.revokes_on_edit,
+                );
+                if (revokable.length === 0 || isArchived) return null;
+                const names = revokable.map((l) => `"${l.name}"`).join(", ");
+                return (
+                    <div className="mb-4 px-3 py-2 bg-emerald-50 border border-emerald-200 rounded text-sm text-emerald-900">
+                        This article carries an editorial label:{" "}
+                        <strong>{names}</strong>. Editing the body will revoke
+                        it; an editor will need to re-review the article to
+                        restore the label.
                     </div>
-                </aside>
+                );
+            })()}
+
+            {/* Title */}
+            <TextField
+                fullWidth
+                variant="standard"
+                placeholder="Article title"
+                value={title}
+                onChange={(e) => {
+                    setTitle(e.target.value);
+                    setSaveStatus("unsaved");
+                }}
+                onBlur={handleTitleBlur}
+                disabled={isReadOnly}
+                slotProps={{
+                    input: {
+                        sx: {
+                            fontSize: "1.75rem",
+                            fontWeight: 700,
+                            fontFamily: "'Libre Baskerville', serif",
+                        },
+                        disableUnderline: true,
+                    },
+                }}
+                sx={{ mb: 2 }}
+            />
+
+            <div className="zen-chrome 2xl:hidden">
+                <ArticleDetailsFields {...detailsProps} />
             </div>
+
+            <div className="zen-chrome 2xl:hidden mb-4">
+                <BibliographyNote />
+            </div>
+
+            {/* MDXEditor */}
+            <MemoizedEditor
+                ref={editorRef}
+                markdown={article.markdown}
+                onChange={handleMarkdownChange}
+                onInsertQuotationClick={openPicker}
+                onInsertFigureClick={openFigureModal}
+                onImageFile={openFigureModalWithFile}
+                readOnly={isReadOnly}
+                zen={zen}
+                onToggleZen={toggleZen}
+            />
 
             {zen && (
                 <div className="fixed bottom-4 left-4 transition-opacity duration-700 starting:opacity-0">
@@ -658,6 +681,6 @@ function ArticleEditorPage() {
 
             {publishDialog.dialog}
             {archiveDialog.dialog}
-        </div>
+        </ArticleWorkspace>
     );
 }

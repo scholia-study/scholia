@@ -8,6 +8,7 @@ import OpenInNew from "@mui/icons-material/OpenInNew";
 import PublishOutlined from "@mui/icons-material/PublishOutlined";
 import RateReviewOutlined from "@mui/icons-material/RateReviewOutlined";
 import {
+    Box,
     Button,
     IconButton,
     ListItemIcon,
@@ -18,7 +19,7 @@ import {
 } from "@mui/material";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
-import type { ArticleDetailResponse } from "#/api/model";
+import type { ArticleDetailResponse, ArticleStatus } from "#/api/model";
 import { ArticleQuotingToggle } from "./ArticleQuotingToggle";
 
 export type SaveStatus = "saved" | "saving" | "unsaved" | "failed";
@@ -55,7 +56,7 @@ interface ArticleEditorActionsProps {
     onRequestReview?: () => void;
 }
 
-const STATUS_DOT: Record<ArticleDetailResponse["status"], string> = {
+export const STATUS_DOT: Record<ArticleStatus, string> = {
     draft: "bg-stone-400",
     published: "bg-emerald-500",
     archived: "bg-amber-500",
@@ -68,6 +69,8 @@ const STATUS_LABEL: Record<ArticleDetailResponse["status"], string> = {
 };
 
 const RAIL_ONLY = { display: { xs: "none", xl: "inline-flex" } };
+/** On the narrowest screens the primary action shows its icon only. */
+const PRIMARY_LABELLED = { display: { xs: "none", sm: "inline-flex" } };
 
 export function ArticleEditorActions({
     article,
@@ -141,15 +144,16 @@ export function ArticleEditorActions({
         });
     }
 
+    const primary = actions.find((a) => a.emphasis === "primary");
     const prominent = actions.filter((a) => a.emphasis !== "quiet");
     const quiet = actions.filter((a) => a.emphasis === "quiet");
     const folded = actions.filter((a) => a.emphasis !== "primary");
 
     return (
-        <div className="flex items-center justify-between gap-3 2xl:flex-col 2xl:items-stretch 2xl:gap-5">
+        <div className="flex items-center justify-between gap-2 sm:gap-3 2xl:flex-col 2xl:items-stretch 2xl:gap-5">
             <section
                 aria-label="Article status"
-                className="flex flex-wrap items-center gap-x-3 gap-y-1 2xl:flex-col 2xl:items-start 2xl:gap-2"
+                className="min-w-0 flex flex-wrap items-center gap-x-3 gap-y-1 2xl:flex-col 2xl:items-start 2xl:gap-2"
             >
                 <RailLabel>Status</RailLabel>
                 <div className="flex items-center gap-2 text-xs">
@@ -194,9 +198,29 @@ export function ArticleEditorActions({
             {actions.length > 0 && (
                 <section
                     aria-label="Article actions"
-                    className="flex items-center gap-1 2xl:flex-col 2xl:items-stretch 2xl:gap-2 2xl:border-t 2xl:border-stone-200 2xl:pt-5"
+                    className="flex shrink-0 items-center gap-1 2xl:flex-col 2xl:items-stretch 2xl:gap-2 2xl:border-t 2xl:border-stone-200 2xl:pt-5"
                 >
                     <RailLabel>Actions</RailLabel>
+                    {primary && (
+                        <Tooltip title={primary.label} disableInteractive>
+                            <Box
+                                component="span"
+                                sx={{ display: { sm: "none" } }}
+                            >
+                                <Button
+                                    size="small"
+                                    variant="contained"
+                                    aria-label={primary.label}
+                                    onClick={primary.onClick}
+                                    disabled={primary.disabled}
+                                    {...linkProps(primary)}
+                                    sx={{ minWidth: 0, px: 1 }}
+                                >
+                                    {primary.icon}
+                                </Button>
+                            </Box>
+                        </Tooltip>
+                    )}
                     {prominent.map((action) => (
                         <Button
                             key={action.key}
@@ -212,9 +236,10 @@ export function ArticleEditorActions({
                             {...linkProps(action)}
                             sx={{
                                 textTransform: "none",
+                                whiteSpace: "nowrap",
                                 justifyContent: { xl: "flex-start" },
                                 ...(action.emphasis === "primary"
-                                    ? {}
+                                    ? PRIMARY_LABELLED
                                     : RAIL_ONLY),
                             }}
                         >

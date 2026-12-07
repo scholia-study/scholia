@@ -11,6 +11,7 @@ export {
 } from "./components/ArticleEditorLazy";
 export { ArticlePageUI } from "./components/ArticlePageUI";
 export { ArticleQuotingToggle } from "./components/ArticleQuotingToggle";
+export { ArticleWorkspace } from "./components/ArticleWorkspace";
 export { EditorialLabelChips } from "./components/EditorialLabelChips";
 export { EditorialLabelManager } from "./components/EditorialLabelManager";
 export { FigureUploadModal } from "./components/FigureUploadModal";
@@ -20,3 +21,7 @@ export {
 } from "./components/QuotationPickerModal";
 export { useArchiveArticleDialog } from "./hooks/useArchiveArticleDialog";
 export { usePublishArticleDialog } from "./hooks/usePublishArticleDialog";
+export {
+    patchListedArticle,
+    useUserArticles,
+} from "./hooks/useUserArticles";
