@@ -12,7 +12,7 @@ export function InfoSubnav() {
     if (!isInfoRoute) return null;
 
     return (
-        <nav className="flex flex-wrap shrink-0 min-h-10 items-center px-2 md:px-4 py-1 md:py-0 bg-white border-b border-stone-200 gap-0.5 md:gap-1">
+        <nav className="zen-chrome zen-collapse flex flex-wrap shrink-0 min-h-10 items-center px-2 md:px-4 py-1 md:py-0 bg-white border-b border-stone-200 gap-0.5 md:gap-1">
             {INFO_LINKS.map((route) =>
                 "href" in route ? (
                     <a

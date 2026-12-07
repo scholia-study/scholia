@@ -38,6 +38,7 @@ import {
 import { type CitationEntry, CitationPopover } from "./CitationPopover";
 import { imageFileFrom } from "./imageFile";
 import type { QuotationPickerResult } from "./QuotationPickerModal";
+import { SpecialCharacterPicker } from "./SpecialCharacterPicker";
 
 type QuotationMode = "source" | "translation" | "source+translation";
 type InlineQuotationMode = "source" | "translation";
@@ -797,7 +798,7 @@ function InsertQuotationButton({ onClick }: { onClick: () => void }) {
         <button
             type="button"
             onClick={onClick}
-            className="px-2 py-1 text-xs rounded hover:bg-stone-100 text-stone-600"
+            className="px-2 py-1 text-xs rounded hover:bg-stone-200 text-stone-600"
             title="Insert Quotation"
         >
             Quotation
@@ -810,7 +811,7 @@ function InsertFigureButton({ onClick }: { onClick: () => void }) {
         <button
             type="button"
             onClick={onClick}
-            className="px-2 py-1 text-xs rounded hover:bg-stone-100 text-stone-600"
+            className="px-2 py-1 text-xs rounded hover:bg-stone-200 text-stone-600"
             title="Insert Figure"
         >
             Figure
@@ -827,10 +828,34 @@ function InsertCitationButton({
         <button
             type="button"
             onClick={onClick}
-            className="px-2 py-1 text-xs rounded hover:bg-stone-100 text-stone-600"
+            className="px-2 py-1 text-xs rounded hover:bg-stone-200 text-stone-600"
             title="Insert Citation"
         >
             Cite
+        </button>
+    );
+}
+
+function ZenToggleButton({
+    zen,
+    onClick,
+}: {
+    zen: boolean;
+    onClick: () => void;
+}) {
+    return (
+        <button
+            type="button"
+            onClick={onClick}
+            aria-pressed={zen}
+            className="px-2 py-1 text-xs rounded hover:bg-stone-200 text-stone-600 aria-pressed:bg-stone-300 aria-pressed:text-stone-900"
+            title={
+                zen
+                    ? "Exit zen mode (Esc)"
+                    : "Zen mode: hide everything but the text. Pair it with your browser's full screen (F11) for the full effect."
+            }
+        >
+            Zen
         </button>
     );
 }
@@ -857,6 +882,8 @@ interface ArticleEditorProps {
     /** An image was dropped or pasted onto the editing surface. */
     onImageFile: (file: File) => void;
     readOnly?: boolean;
+    zen?: boolean;
+    onToggleZen?: () => void;
 }
 
 export const ArticleEditor = forwardRef<
@@ -871,6 +898,8 @@ export const ArticleEditor = forwardRef<
             onInsertFigureClick,
             onImageFile,
             readOnly,
+            zen,
+            onToggleZen,
         },
         ref,
     ) => {
@@ -1021,15 +1050,14 @@ export const ArticleEditor = forwardRef<
                             ],
                         }),
                         diffSourcePlugin({
-                            diffMarkdown:
-                                markdown ??
-                                "No differences to show. Ignore this.",
-                            readOnlyDiff: true,
                             viewMode: "rich-text",
                         }),
                         toolbarPlugin({
+                            toolbarClassName: "article-editor-toolbar",
                             toolbarContents: () => (
-                                <DiffSourceToggleWrapper>
+                                <DiffSourceToggleWrapper
+                                    options={["rich-text", "source"]}
+                                >
                                     <BoldItalicUnderlineToggles />
                                     <CodeToggle />
                                     <CreateLink />
@@ -1038,6 +1066,7 @@ export const ArticleEditor = forwardRef<
                                     <Separator />
                                     <ListsToggle />
                                     <InsertThematicBreak />
+                                    <SpecialCharacterPicker />
                                     <Separator />
                                     <InsertQuotationButton
                                         onClick={onInsertQuotationClick}
@@ -1052,6 +1081,12 @@ export const ArticleEditor = forwardRef<
                                             )
                                         }
                                     />
+                                    {onToggleZen && (
+                                        <ZenToggleButton
+                                            zen={!!zen}
+                                            onClick={onToggleZen}
+                                        />
+                                    )}
                                 </DiffSourceToggleWrapper>
                             ),
                         }),

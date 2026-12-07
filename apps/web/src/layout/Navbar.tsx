@@ -34,7 +34,7 @@ export function Navbar() {
     };
 
     return (
-        <nav className="shrink-0 h-12 flex items-center justify-between px-4 bg-white border-b border-stone-200">
+        <nav className="zen-chrome zen-collapse shrink-0 h-12 flex items-center justify-between px-4 bg-white border-b border-stone-200">
             <div className="flex items-center gap-6">
                 <Link
                     to="/"

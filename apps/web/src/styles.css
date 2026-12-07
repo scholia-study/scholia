@@ -230,6 +230,107 @@
   --color-amber-900: oklch(90% 0.08 85);
 }
 
+/* MDXEditor ships Radix slate (a cool blue-grey); re-point its base ramp at
+   stone so the toolbar and popups sit in the site's palette in both schemes.
+   `html` outranks the library's single-class rules. */
+html .mdxeditor,
+html .mdxeditor-popup-container {
+  --baseBase: var(--color-white);
+  --baseBgSubtle: var(--color-stone-50);
+  --baseBg: var(--color-stone-100);
+  --baseBgHover: var(--color-stone-200);
+  --baseBgActive: var(--color-stone-300);
+  --baseLine: var(--color-stone-200);
+  --baseBorder: var(--color-stone-300);
+  --baseBorderHover: var(--color-stone-400);
+  --baseSolid: var(--color-stone-500);
+  --baseSolidHover: var(--color-stone-600);
+  --baseText: var(--color-stone-600);
+  --baseTextContrast: var(--color-stone-900);
+}
+
+/* The article editor's zen mode sets data-zen on <html>. Chrome fades out
+   but keeps its box, so the text doesn't jump; the transition lives only
+   under [data-zen], so leaving zen is instant. */
+[data-zen] .zen-chrome {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 700ms ease,
+    visibility 0s linear 700ms;
+}
+/* Once faded, the navs above the scroller collapse and a spacer of their
+   height (measured into --zen-chrome-h) opens at the top of the scrolled
+   content, so nothing moves but the text can scroll the full viewport and
+   the editor toolbar sticks to the very top. A spacer, not padding: sticky
+   offsets count from inside the scroller's padding. */
+[data-zen="collapsed"] .zen-collapse {
+  display: none;
+}
+[data-zen="collapsed"] .zen-scroller::before {
+  content: "";
+  display: block;
+  height: var(--zen-chrome-h);
+}
+
+/* The faded chrome's slot shows the body; match the editor's surface. */
+[data-zen] body {
+  background-color: var(--color-white);
+  transition: background-color 700ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-zen] .zen-chrome,
+  [data-zen] body {
+    transition: none;
+  }
+}
+
+/* Source mode's CodeMirror ships a fixed light theme (cm6-theme-basic-light);
+   repaint its surfaces from the stone ramp. `html` outranks its scoped rules. */
+html .mdxeditor .cm-editor {
+  color: var(--color-stone-800);
+  background-color: var(--color-white);
+}
+html .mdxeditor .cm-content {
+  caret-color: var(--color-stone-900);
+}
+html .mdxeditor .cm-cursor,
+html .mdxeditor .cm-dropCursor {
+  border-left-color: var(--color-stone-900);
+}
+html .mdxeditor .cm-gutters {
+  color: var(--color-stone-400);
+  background-color: var(--color-white);
+}
+html .mdxeditor .cm-activeLine,
+html .mdxeditor .cm-activeLineGutter,
+html .mdxeditor .cm-selectionMatch,
+html .mdxeditor .cm-focused .cm-matchingBracket {
+  background-color: var(--color-stone-100);
+}
+html .mdxeditor .cm-selectionBackground,
+html .mdxeditor .cm-focused .cm-selectionBackground,
+html .mdxeditor .cm-content ::selection {
+  background-color: var(--color-stone-200);
+}
+
+/* Set by the article editor page from its sticky actions bar; on 2xl the
+   actions move to the left rail and the toolbar sticks to the top. */
+.mdxeditor .article-editor-toolbar {
+  top: var(--article-actions-h, 0px);
+  /* Wrap onto a second row instead of MDXEditor's horizontal scrollbar. */
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
+@media (width >= 96rem) {
+  .mdxeditor .article-editor-toolbar {
+    top: 0;
+  }
+}
+[data-zen] .mdxeditor .article-editor-toolbar {
+  top: 0;
+}
+
 /* MDXEditor hardcodes this one to white, with no dark-theme counterpart; it
    backs the block-type select and its menu. */
 .dark-theme.mdxeditor,

@@ -21,6 +21,8 @@ interface ArticleEditorLazyProps {
     onInsertFigureClick: () => void;
     onImageFile: (file: File) => void;
     readOnly?: boolean;
+    zen?: boolean;
+    onToggleZen?: () => void;
 }
 
 export const ArticleEditorLazy = forwardRef<

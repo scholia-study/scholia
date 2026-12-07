@@ -134,7 +134,7 @@ function RootComponent() {
                                 reader: main never scrolls there (its panels
                                 do), and the reserved strip would just show. */}
                             <main
-                                className={`flex-1 overflow-y-auto ${isReader ? "" : "[scrollbar-gutter:stable]"}`}
+                                className={`zen-scroller flex-1 overflow-y-auto ${isReader ? "" : "[scrollbar-gutter:stable]"}`}
                             >
                                 <div
                                     className={`${isReader ? "h-full" : "min-h-full"} flex flex-col`}

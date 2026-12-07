@@ -1,5 +1,10 @@
 export { ArticleCard } from "./components/ArticleCard";
 export {
+    ArticleEditorActions,
+    type SaveStatus,
+    SaveStatusIcon,
+} from "./components/ArticleEditorActions";
+export {
     type ArticleEditorHandle,
     ArticleEditorLazy,
     type FigureInsert,
