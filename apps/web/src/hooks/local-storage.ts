@@ -11,6 +11,9 @@ export const LOC_STORAGE_KEYS = {
     themeMode: "scholia:theme-mode",
     articleListSort: "scholia:article-list-sort",
     articleListShowArchived: "scholia:article-list-show-archived",
+    quotationPickerMode: "scholia:quotation-picker-mode",
+    quotationPickerLayout: "scholia:quotation-picker-layout",
+    quotationPickerPlacement: "scholia:quotation-picker-placement",
     /** MUI suffixes this with `-light` / `-dark`. */
     themeColorScheme: "scholia:theme-color-scheme",
     /** Per Bible-shape group; legacy un-namespaced key (kept verbatim). */

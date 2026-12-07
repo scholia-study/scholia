@@ -16,9 +16,13 @@ import {
     Select,
     TextField,
 } from "@mui/material";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { UnifiedQuotationResponse } from "../../../api/model";
 import { useListAllQuotations } from "../../../api/quotations/quotations";
+import {
+    LOC_STORAGE_KEYS,
+    useLocalStorageState,
+} from "../../../hooks/local-storage";
 
 export type QuotationPickerResult =
     | {
@@ -68,9 +72,27 @@ export function QuotationPickerModal({
     const [selected, setSelected] = useState<UnifiedQuotationResponse | null>(
         null,
     );
-    const [mode, setMode] = useState<BookDisplayMode>("translation");
-    const [layout, setLayout] = useState<BookLayout>("stacked");
-    const [placement, setPlacement] = useState<QuotationPlacement>("block");
+    // Remembered across opens: an author quoting the same way piece after
+    // piece sets placement and mode once.
+    const [storedMode, setMode] = useLocalStorageState(
+        LOC_STORAGE_KEYS.quotationPickerMode,
+        "translation",
+    );
+    const [storedLayout, setLayout] = useLocalStorageState(
+        LOC_STORAGE_KEYS.quotationPickerLayout,
+        "stacked",
+    );
+    const [storedPlacement, setPlacement] = useLocalStorageState(
+        LOC_STORAGE_KEYS.quotationPickerPlacement,
+        "block",
+    );
+    const mode = storedMode as BookDisplayMode;
+    const layout = storedLayout as BookLayout;
+    const placement = storedPlacement as QuotationPlacement;
+    const searchRef = useRef<HTMLInputElement>(null);
+    /** Handed to `onSelect` once the dialog has closed and returned focus
+     *  to the editor, so the quotation lands at the caret. */
+    const pendingResult = useRef<QuotationPickerResult | null>(null);
 
     const { data: quotationsData, isLoading } = useListAllQuotations(
         {},
@@ -138,6 +160,28 @@ export function QuotationPickerModal({
         });
     }, [allQuotations, bookFilter, tagFilter, search]);
 
+    const isSelected = (q: UnifiedQuotationResponse) =>
+        selected?.source_type === q.source_type && selected.id === q.id;
+    const selectedIndex = filtered.findIndex(isSelected);
+
+    // The highlight always rests on a visible result, so Enter inserts.
+    useEffect(() => {
+        if (open && selectedIndex < 0 && filtered.length > 0) {
+            setSelected(filtered[0]);
+        }
+    }, [open, selectedIndex, filtered]);
+
+    const selectedRowId = selected
+        ? `quotation-option-${selected.source_type}-${selected.id}`
+        : undefined;
+    useEffect(() => {
+        if (selectedRowId) {
+            document
+                .getElementById(selectedRowId)
+                ?.scrollIntoView({ block: "nearest" });
+        }
+    }, [selectedRowId]);
+
     const canInline =
         selected?.source_type === "book" &&
         selected.anchor_block_type !== "figure";
@@ -158,7 +202,7 @@ export function QuotationPickerModal({
             const unnumbered =
                 selected.anchor_block_type === "figure" ||
                 selected.anchor_block_type === "heading";
-            onSelect({
+            pendingResult.current = {
                 source_type: "book",
                 book: selected.book_slug,
                 node: selected.node_slug,
@@ -172,9 +216,9 @@ export function QuotationPickerModal({
                 mode: effectiveMode,
                 layout,
                 placement: isInline ? "inline" : "block",
-            });
+            };
         } else {
-            onSelect({ source_type: "article", id: selected.id });
+            pendingResult.current = { source_type: "article", id: selected.id };
         }
         handleClose();
     };
@@ -182,22 +226,84 @@ export function QuotationPickerModal({
     const handleClose = () => {
         setSelected(null);
         setSearch("");
-        setMode("translation");
-        setLayout("stacked");
-        setPlacement("block");
         onClose();
     };
 
+    const handleExited = () => {
+        const result = pendingResult.current;
+        pendingResult.current = null;
+        if (result) onSelect(result);
+    };
+
+    const moveSelection = (step: number) => {
+        if (filtered.length === 0) return;
+        const next = Math.min(
+            filtered.length - 1,
+            Math.max(0, selectedIndex + step),
+        );
+        setSelected(filtered[next]);
+    };
+
+    // Open menus and radio groups own their arrow keys; MUI marks those
+    // events handled before they bubble here.
+    const handleKeyDown = (e: React.KeyboardEvent) => {
+        if (e.defaultPrevented || e.nativeEvent.isComposing) return;
+        const target = e.target as HTMLElement;
+        const step =
+            e.key === "ArrowDown" || (e.altKey && e.code === "KeyJ")
+                ? 1
+                : e.key === "ArrowUp" || (e.altKey && e.code === "KeyK")
+                  ? -1
+                  : 0;
+        if (step && (target === searchRef.current || e.altKey)) {
+            e.preventDefault();
+            moveSelection(step);
+        } else if (e.altKey && e.code === "KeyI") {
+            e.preventDefault();
+            if (canInline) setPlacement(isInline ? "block" : "inline");
+        } else if (
+            e.key === "Enter" &&
+            (target === searchRef.current || e.ctrlKey || e.metaKey)
+        ) {
+            e.preventDefault();
+            handleConfirm();
+        }
+    };
+
     return (
-        <Dialog open={open} onClose={handleClose} maxWidth="md" fullWidth>
+        <Dialog
+            open={open}
+            onClose={handleClose}
+            onKeyDown={handleKeyDown}
+            // Restoring DOM focus into the editor resets its caret to the
+            // top; the editor restores its own caret on insert instead.
+            disableRestoreFocus
+            maxWidth="md"
+            fullWidth
+            slotProps={{
+                transition: {
+                    onEntered: () => searchRef.current?.focus(),
+                    onExited: handleExited,
+                },
+            }}
+        >
             <DialogTitle>Insert Quotation</DialogTitle>
             <DialogContent>
                 <div className="flex items-center gap-3 mb-4 mt-3">
                     <TextField
                         size="small"
                         placeholder="Search quotations..."
+                        inputRef={searchRef}
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
+                        slotProps={{
+                            htmlInput: {
+                                role: "combobox",
+                                "aria-expanded": true,
+                                "aria-controls": "quotation-options",
+                                "aria-activedescendant": selectedRowId,
+                            },
+                        }}
                         sx={{ flex: 1 }}
                     />
                     <FormControl size="small" sx={{ minWidth: 200 }}>
@@ -254,16 +360,20 @@ export function QuotationPickerModal({
                     </p>
                 )}
 
-                <div className="space-y-1.5 max-h-64 overflow-y-auto mb-4">
+                <div
+                    id="quotation-options"
+                    role="listbox"
+                    aria-label="Saved quotations"
+                    className="space-y-1.5 max-h-64 overflow-y-auto mb-4"
+                >
                     {filtered.map((q) =>
                         q.source_type === "book" ? (
                             <QuotationRow
                                 key={`book-${q.id}`}
-                                isSelected={
-                                    selected?.source_type === "book" &&
-                                    selected.id === q.id
-                                }
+                                id={`quotation-option-book-${q.id}`}
+                                isSelected={isSelected(q)}
                                 onClick={() => setSelected(q)}
+                                onDoubleClick={handleConfirm}
                                 badge="Book"
                                 badgeColor="var(--color-stone-400)"
                                 header={`${q.book_title} · ${q.node_label} · ${
@@ -283,11 +393,10 @@ export function QuotationPickerModal({
                         ) : (
                             <QuotationRow
                                 key={`article-${q.id}`}
-                                isSelected={
-                                    selected?.source_type === "article" &&
-                                    selected.id === q.id
-                                }
+                                id={`quotation-option-article-${q.id}`}
+                                isSelected={isSelected(q)}
                                 onClick={() => setSelected(q)}
+                                onDoubleClick={handleConfirm}
                                 badge="Article"
                                 badgeColor="rgb(180 83 9)"
                                 header={`${q.article_title} · ${q.author_display_name}`}
@@ -326,7 +435,7 @@ export function QuotationPickerModal({
                                     value="inline"
                                     disabled={!canInline}
                                     control={<Radio size="small" />}
-                                    label="Inline, within a sentence"
+                                    label="Inline, within a sentence (Alt+I)"
                                     slotProps={{
                                         typography: {
                                             sx: { fontSize: "0.8rem" },
@@ -445,6 +554,10 @@ export function QuotationPickerModal({
                     )}
             </DialogContent>
             <DialogActions>
+                <p className="mr-auto hidden pl-4 text-xs text-stone-400 sm:block">
+                    ↑ ↓ to choose · Enter to insert · Alt+I inline/block · Esc
+                    to cancel
+                </p>
                 <Button onClick={handleClose}>Cancel</Button>
                 <Button
                     onClick={handleConfirm}
@@ -459,8 +572,10 @@ export function QuotationPickerModal({
 }
 
 interface QuotationRowProps {
+    id: string;
     isSelected: boolean;
     onClick: () => void;
+    onDoubleClick: () => void;
     badge: string;
     badgeColor: string;
     header: string;
@@ -470,8 +585,10 @@ interface QuotationRowProps {
 }
 
 function QuotationRow({
+    id,
     isSelected,
     onClick,
+    onDoubleClick,
     badge,
     badgeColor,
     header,
@@ -480,8 +597,12 @@ function QuotationRow({
 }: QuotationRowProps) {
     return (
         <Paper
+            id={id}
+            role="option"
+            aria-selected={isSelected}
             elevation={0}
             onClick={onClick}
+            onDoubleClick={onDoubleClick}
             sx={{
                 p: 1.5,
                 cursor: "pointer",

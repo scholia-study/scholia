@@ -1033,42 +1033,15 @@ export const ArticleEditor = forwardRef<
         useImperativeHandle(
             ref,
             () => ({
-                insertQuotation: (result) => {
-                    if (!editorRef.current) return;
-                    if (result.source_type === "article") {
-                        const directive = `\n::article-quotation{id="${result.id}"}\n`;
-                        editorRef.current.insertMarkdown(directive);
-                        return;
-                    }
-                    const parts = [
-                        `book="${result.book}"`,
-                        `node="${result.node}"`,
-                    ];
-                    if (result.sid) {
-                        parts.push(`sid="${result.sid}"`);
-                        if (result.sidEnd) {
-                            parts.push(`sid_end="${result.sidEnd}"`);
-                        }
-                    } else {
-                        parts.push(`start="${result.start}"`);
-                        if (result.end != null) {
-                            parts.push(`end="${result.end}"`);
-                        }
-                    }
-                    parts.push(
-                        `kind="${result.kind}"`,
-                        `mode="${result.mode}"`,
-                    );
-                    if (result.placement === "inline") {
-                        editorRef.current.insertMarkdown(
-                            `:quote{${parts.join(" ")}}`,
-                        );
-                        return;
-                    }
-                    parts.push(`layout="${result.layout}"`);
-                    const directive = `\n::quotation{${parts.join(" ")}}\n`;
-                    editorRef.current.insertMarkdown(directive);
-                },
+                // Focusing through the editor restores the caret it kept
+                // while the picker was open, and inserting while focused
+                // leaves the caret after the quotation.
+                insertQuotation: (result) =>
+                    editorRef.current?.focus(() =>
+                        editorRef.current?.insertMarkdown(
+                            quotationMarkdown(result),
+                        ),
+                    ),
                 insertCitation: (entries) => {
                     if (!editorRef.current) return;
                     const sourcesValue = entries
@@ -1215,3 +1188,27 @@ export const ArticleEditor = forwardRef<
 );
 
 ArticleEditor.displayName = "ArticleEditor";
+
+function quotationMarkdown(result: QuotationPickerResult): string {
+    if (result.source_type === "article") {
+        return `\n::article-quotation{id="${result.id}"}\n`;
+    }
+    const parts = [`book="${result.book}"`, `node="${result.node}"`];
+    if (result.sid) {
+        parts.push(`sid="${result.sid}"`);
+        if (result.sidEnd) {
+            parts.push(`sid_end="${result.sidEnd}"`);
+        }
+    } else {
+        parts.push(`start="${result.start}"`);
+        if (result.end != null) {
+            parts.push(`end="${result.end}"`);
+        }
+    }
+    parts.push(`kind="${result.kind}"`, `mode="${result.mode}"`);
+    if (result.placement === "inline") {
+        return `:quote{${parts.join(" ")}}`;
+    }
+    parts.push(`layout="${result.layout}"`);
+    return `\n::quotation{${parts.join(" ")}}\n`;
+}
