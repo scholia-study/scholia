@@ -74,6 +74,11 @@ pub struct SentenceResponse {
 #[derive(Debug, Serialize, ToSchema)]
 pub struct PageMarkerResponse {
     pub system_slug: String,
+    pub system_label: String,
+    /// The system's citation template (`{ref}` plus optional `{self}` /
+    /// `{parent}` node placeholders) — "AA IV {ref}" → "AA IV 421".
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cite_template: Option<String>,
     /// Margin display prefix, concatenated verbatim with `ref_value`
     /// ("B " → "B 344", "9." → "9.53"); absent = bare number.
     #[serde(skip_serializing_if = "Option::is_none")]

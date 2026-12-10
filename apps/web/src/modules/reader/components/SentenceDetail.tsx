@@ -2,6 +2,7 @@ import type {
     FootnoteSentenceResponse,
     SentenceResponse,
 } from "../../../api/model";
+import { markerCitation } from "../markerCitation";
 
 interface SentenceDetailProps {
     sentence:
@@ -82,12 +83,10 @@ function SingleDetail({
                                                 rel="noopener noreferrer"
                                                 className="text-stone-800 hover:underline"
                                             >
-                                                {pm.system_slug}: {pm.ref_value}
+                                                {markerCitation(pm)}
                                             </a>
                                         ) : (
-                                            <>
-                                                {pm.system_slug}: {pm.ref_value}
-                                            </>
+                                            markerCitation(pm)
                                         )}
                                     </div>
                                 ))}

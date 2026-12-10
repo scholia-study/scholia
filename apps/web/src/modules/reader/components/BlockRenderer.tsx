@@ -24,6 +24,7 @@ import {
     useSentenceSelection,
 } from "../context/selection";
 import { sentenceKey, sentenceMatchesKey } from "../keys";
+import { markerCitation } from "../markerCitation";
 import { FootnotePopover } from "./FootnotePopover";
 
 export interface MarginSettings {
@@ -118,7 +119,7 @@ function MarginNotes({
                 .map((pm, i) => (
                     <span
                         key={`${pm.system_slug}-${pm.ref_value}-${i}`}
-                        title={`${pm.system_slug}: ${pm.ref_value}`}
+                        title={markerCitation(pm)}
                     >
                         {(pm.margin_prefix ?? "") + pm.ref_value}
                     </span>
@@ -166,7 +167,7 @@ function MarginNoteGutter({
                 .map((pm, i) => (
                     <span
                         key={`${pm.system_slug}-${pm.ref_value}-${i}`}
-                        title={`${pm.system_slug}: ${pm.ref_value}`}
+                        title={markerCitation(pm)}
                         className="mr-1"
                     >
                         {(pm.margin_prefix ?? "") + pm.ref_value}
@@ -210,7 +211,7 @@ function MarginNoteGutter({
                     <span
                         key={`${pm.system_slug}-${pm.ref_value}-${i}`}
                         className="text-[10px] text-stone-400 mr-1"
-                        title={`${pm.system_slug}: ${pm.ref_value}`}
+                        title={markerCitation(pm)}
                     >
                         {(pm.margin_prefix ?? "") + pm.ref_value}
                     </span>

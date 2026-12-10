@@ -8,6 +8,12 @@
 export interface PageMarkerResponse {
     /** @nullable */
     char_offset?: number | null;
+    /**
+     * The system's citation template (`{ref}` plus optional `{self}` /
+     * `{parent}` node placeholders) — "AA IV {ref}" → "AA IV 421".
+     * @nullable
+     */
+    cite_template?: string | null;
     /** @nullable */
     image_url?: string | null;
     /**
@@ -18,5 +24,6 @@ export interface PageMarkerResponse {
     margin_prefix?: string | null;
     ref_value: string;
     sort_order: number;
+    system_label: string;
     system_slug: string;
 }
