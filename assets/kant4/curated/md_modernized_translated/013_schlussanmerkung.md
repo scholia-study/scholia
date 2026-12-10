@@ -1,0 +1,10 @@
+---
+position: 13
+label: "Concluding remark"
+depth: 2
+aa_page: 463
+---
+
+## Concluding remark
+
+When reason is employed speculatively ***with regard to nature***, it arrives at an absolute necessity of some supreme cause of the ***world***; employed practically ***with a view to freedom***, it likewise arrives at an absolute necessity, yet one that concerns only ***the laws governing the actions*** of any being that is rational as such. Among the essential ***principles*** behind every use we make of reason is that of pressing its cognition on until the ***necessity*** attaching to it enters consciousness, since without that the cognition would not belong to reason at all. Yet that same reason is bound by an equally essential ***limitation***: it cannot gain insight into the ***necessity*** of what exists or occurs, or of what ought to occur, unless a ***condition*** is laid down as a basis, under which that thing exists, occurs, or ought to occur. But because the condition is asked after again and again, the contentment of reason is merely put off further each time. That is why reason searches without rest for what is unconditionally necessary, and finds itself forced to assume it though it has no way of making it intelligible to itself; it may count itself lucky if it can only discover the concept that agrees with such a presupposition. So what we have here is no defect in our deduction of morality's supreme principle, but a reproach that would have to be lodged against human reason generally: that it is unable to render an unconditional practical law (which is what the categorical imperative has to be) comprehensible in its absolute necessity; for the fact that it declines to do so by way of a condition, that is, by laying some interest at the base, cannot be held against it, since the law would then not be moral, that is, not the supreme law of freedom. Thus we do not comprehend the unconditional practical necessity of the moral imperative, yet we do comprehend its ***incomprehensibility***; and this is everything that can fairly be required of a philosophy striving in principles toward the boundary of human reason.

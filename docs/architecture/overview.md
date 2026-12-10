@@ -41,9 +41,9 @@ See ADR 0006.
   PARSERS (curated MD → struct JSON; one crate per GENRE, corpus = config)
   ─────────────────────────────────────────────────────────────────────────
   md_prose_to_struct    --corpus kant1|kant3|      annotated prose: footnotes,
-                          hegel1|hegel2|hegel3|     margin notes, figures, dual
-                          hegel4|hobbes1|peirce1|   page systems. --translation
-                          plato1                    = 1:1 locked edition;
+                          kant4|hegel1|hegel2|      margin notes, figures, dual
+                          hegel3|hegel4|hobbes1|    page systems. --translation
+                          peirce1|plato1            = 1:1 locked edition;
                           [--translation|--single]  --single = one curated
                                                     layer, no orthography pair
   md_poetry_to_struct   --corpus shakespeare1|milton1  verse: line-per-sentence,
@@ -80,7 +80,7 @@ See ADR 0006.
   SHARED INFRA (both sides of the waist)
   ─────────────────────────────────────────────────────────────────────────
   common                sentence splitters (de/en/grc/structural) · per-corpus
-                        data modules (kant1, kant3, hegel1..3, hobbes1,
+                        data modules (kant1, kant3, kant4, hegel1..4, hobbes1,
                         peirce1, plato1, plato2, shakespeare1, milton1,
                         ibsen1) · drama (the shared drama node shape) ·
                         textmatch · epub tooling
@@ -105,7 +105,7 @@ flowchart TB
 
     subgraph parsers ["genre parsers (corpus = config)"]
         direction LR
-        prose["md_prose_to_struct<br/>--corpus kant1|kant3|hegel1|hegel2|hegel3|hegel4|hobbes1|peirce1|plato1"]
+        prose["md_prose_to_struct<br/>--corpus kant1|kant3|kant4|hegel1|hegel2|hegel3|hegel4|hobbes1|peirce1|plato1"]
         poetry["md_poetry_to_struct<br/>--corpus shakespeare1|milton1"]
         drama["md_drama_to_struct<br/>--corpus ibsen1|plato2"]
     end

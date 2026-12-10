@@ -54,6 +54,9 @@ assets/plato1/*
 assets/plato2/*
 !assets/plato2/curated/
 !assets/plato2/*.md
+!assets/kant4/
+assets/kant4/*
+!assets/kant4/curated/
 
 .env
 .env.master

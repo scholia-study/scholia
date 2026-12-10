@@ -21,6 +21,7 @@ pub mod hobbes1;
 pub mod ibsen1;
 pub mod kant1;
 pub mod kant3;
+pub mod kant4;
 pub mod milton1;
 pub mod peirce1;
 pub mod plato1;

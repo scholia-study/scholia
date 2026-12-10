@@ -401,6 +401,102 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 translation_slugs: None,
             })
         }
+        "kant4" => {
+            use common::kant4::{filenames, meta, toc, toc_mod};
+            let (book, figure_label, output_file) = if translation {
+                (
+                    book_data(BookSpec {
+                        slug: meta::BOOK_SLUG_EN,
+                        title: meta::BOOK_TITLE_EN,
+                        author: meta::AUTHOR,
+                        language: meta::LANGUAGE_EN,
+                        source: meta::SOURCE_EN,
+                        year: meta::YEAR_EN,
+                        about: meta::ABOUT_EN,
+                        licence: meta::LICENCE_EN,
+                        imprint: Imprint {
+                            publisher: Some(meta::PUBLISHER_EN),
+                            place: None,
+                            volume: None,
+                            edition: None,
+                            original_year: Some(meta::ORIGINAL_YEAR),
+                            original_year_circa: false,
+                        },
+                    }),
+                    "Figure",
+                    meta::TRANSLATION_OUTPUT_FILE,
+                )
+            } else {
+                (
+                    book_data(BookSpec {
+                        slug: meta::BOOK_SLUG,
+                        title: meta::BOOK_TITLE,
+                        author: meta::AUTHOR,
+                        language: meta::LANGUAGE,
+                        source: meta::SOURCE,
+                        year: meta::YEAR,
+                        about: meta::ABOUT,
+                        licence: meta::LICENCE,
+                        imprint: Imprint {
+                            publisher: Some(meta::PUBLISHER),
+                            place: Some(meta::PUBLICATION_PLACE),
+                            volume: Some(meta::VOLUME),
+                            edition: None,
+                            original_year: Some(meta::ORIGINAL_YEAR),
+                            original_year_circa: false,
+                        },
+                    }),
+                    "Abbildung",
+                    meta::OUTPUT_FILE,
+                )
+            };
+            Some(Corpus {
+                name: "kant4",
+                book,
+                reference_systems: vec![ReferenceSystemData {
+                    slug: meta::AA_SYSTEM_SLUG.to_string(),
+                    label: if translation {
+                        meta::AA_SYSTEM_LABEL_EN.to_string()
+                    } else {
+                        meta::AA_SYSTEM_LABEL.to_string()
+                    },
+                    ref_type: "block".to_string(),
+                    cite_priority: Some(meta::AA_CITE_PRIORITY),
+                    cite_template: Some(meta::AA_CITE_TEMPLATE.to_string()),
+                    inline_cite_template: None,
+                    margin_prefix: Some("AA ".to_string()),
+                }],
+                toc_reviewed: toc::flat_toc_entries(),
+                toc_modernized: toc_mod::flat_toc_entries(),
+                toc_en: None,
+                filenames: filenames::all_filenames(),
+                position_number: filenames::position_number,
+                slugify: filenames::slugify,
+                modernized_dir: meta::MODERNIZED_DIR.to_string(),
+                reviewed_dir: meta::REVIEWED_DIR.to_string(),
+                translated_dir: meta::TRANSLATED_DIR.to_string(),
+                output_file: output_file.to_string(),
+                figure_label,
+                aa_system_slug: meta::AA_SYSTEM_SLUG,
+                // No `{{ }}` system in this corpus; the empty slug fails
+                // loudly at import if such a marker ever appears.
+                edition_system_slug: "",
+                edition_sort_arabic_fallback: false,
+                marker_labels: ("AA Bd. IV", "(none)"),
+                source_splitter_en: false,
+                strong_colon_splits: false,
+                paren_protected_splits: false,
+                reference_protected_splits: false,
+                enum_label_splits: false,
+                greek_splitter: false,
+                single_layer_source: false,
+                subpage_letter_sort: false,
+                section_remark_sort: false,
+                remark_fences: false,
+                node_source: None,
+                translation_slugs: None,
+            })
+        }
         "hegel1" => {
             use common::hegel1::{filenames, filenames_en, meta, toc, toc_en, toc_mod};
             let (book, figure_label, output_file) = if translation {
@@ -1166,7 +1262,7 @@ mod plato1_tests {
     #[test]
     fn no_other_corpus_is_single_layer_or_greek() {
         for name in [
-            "kant1", "kant3", "hegel1", "hegel2", "hegel3", "hobbes1", "peirce1",
+            "kant1", "kant3", "kant4", "hegel1", "hegel2", "hegel3", "hobbes1", "peirce1",
         ] {
             let c = by_name(name, false).unwrap_or_else(|| panic!("{name} missing"));
             assert!(!c.single_layer_source, "{name} must not be single-layer");

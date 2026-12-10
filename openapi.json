@@ -7520,11 +7520,20 @@
             },
             "PageMarkerResponse": {
                 "type": "object",
-                "required": ["system_slug", "ref_value", "sort_order"],
+                "required": [
+                    "system_slug",
+                    "system_label",
+                    "ref_value",
+                    "sort_order"
+                ],
                 "properties": {
                     "char_offset": {
                         "type": ["integer", "null"],
                         "format": "int32"
+                    },
+                    "cite_template": {
+                        "type": ["string", "null"],
+                        "description": "The system's citation template (`{ref}` plus optional `{self}` /\n`{parent}` node placeholders) — \"AA IV {ref}\" → \"AA IV 421\"."
                     },
                     "image_url": {
                         "type": ["string", "null"]
@@ -7539,6 +7548,9 @@
                     "sort_order": {
                         "type": "integer",
                         "format": "int32"
+                    },
+                    "system_label": {
+                        "type": "string"
                     },
                     "system_slug": {
                         "type": "string"

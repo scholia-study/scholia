@@ -1,6 +1,6 @@
 {
     "db_name": "PostgreSQL",
-    "query": "SELECT pm.sentence_id, rs.slug AS system_slug, rs.margin_prefix, pm.ref_value, pm.sort_order, pm.char_offset,\n                  fp.storage_key AS \"storage_key?\"\n           FROM page_markers pm\n           JOIN reference_systems rs ON rs.id = pm.system_id\n           JOIN sentences s ON s.id = pm.sentence_id\n           LEFT JOIN facsimile_pages fp\n               ON fp.reference_system_id = pm.system_id\n               AND fp.ref_value = pm.ref_value\n           WHERE s.node_id = $1\n           ORDER BY pm.sort_order",
+    "query": "SELECT pm.sentence_id, rs.slug AS system_slug, rs.label AS system_label, rs.cite_template, rs.margin_prefix, pm.ref_value, pm.sort_order, pm.char_offset,\n                  fp.storage_key AS \"storage_key?\"\n           FROM page_markers pm\n           JOIN reference_systems rs ON rs.id = pm.system_id\n           JOIN sentences s ON s.id = pm.sentence_id\n           LEFT JOIN facsimile_pages fp\n               ON fp.reference_system_id = pm.system_id\n               AND fp.ref_value = pm.ref_value\n           WHERE s.node_id = ANY($1)\n           ORDER BY pm.sort_order",
     "describe": {
         "columns": [
             {
@@ -27,6 +27,28 @@
             },
             {
                 "ordinal": 2,
+                "name": "system_label",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "reference_systems",
+                        "name": "label"
+                    }
+                }
+            },
+            {
+                "ordinal": 3,
+                "name": "cite_template",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "reference_systems",
+                        "name": "cite_template"
+                    }
+                }
+            },
+            {
+                "ordinal": 4,
                 "name": "margin_prefix",
                 "type_info": "Text",
                 "origin": {
@@ -37,7 +59,7 @@
                 }
             },
             {
-                "ordinal": 3,
+                "ordinal": 5,
                 "name": "ref_value",
                 "type_info": "Text",
                 "origin": {
@@ -48,7 +70,7 @@
                 }
             },
             {
-                "ordinal": 4,
+                "ordinal": 6,
                 "name": "sort_order",
                 "type_info": "Int4",
                 "origin": {
@@ -59,7 +81,7 @@
                 }
             },
             {
-                "ordinal": 5,
+                "ordinal": 7,
                 "name": "char_offset",
                 "type_info": "Int4",
                 "origin": {
@@ -70,7 +92,7 @@
                 }
             },
             {
-                "ordinal": 6,
+                "ordinal": 8,
                 "name": "storage_key?",
                 "type_info": "Text",
                 "origin": {
@@ -82,9 +104,9 @@
             }
         ],
         "parameters": {
-            "Left": ["Uuid"]
+            "Left": ["UuidArray"]
         },
-        "nullable": [false, false, true, false, false, true, false]
+        "nullable": [false, false, false, true, true, false, false, true, false]
     },
-    "hash": "7690f71c9a3f5b0d59acddb0badcdee1950359038ccf729b3bf5d649bc217306"
+    "hash": "d835d4e31ac6115d980495576e789193ca22f08abe94461099679b559f9c2ff6"
 }
