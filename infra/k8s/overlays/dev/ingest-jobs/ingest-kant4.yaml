@@ -3,7 +3,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: ingest-kant4-bootstrap
+  name: ingest-kant4-fc2fb28360e6
   labels:
     ingest: kant4
   annotations:
@@ -31,7 +31,7 @@ spec:
             - name: CORPUS
               value: kant4
             - name: DERIVED_HASH
-              value: ""
+              value: "fc2fb28360e6"
             - name: NTFY_URL
               valueFrom:
                 secretKeyRef:

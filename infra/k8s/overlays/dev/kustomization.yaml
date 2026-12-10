@@ -37,9 +37,9 @@ generators:
 # values are overwritten on the first CI run after this lands.
 images:
   - name: ghcr.io/scholia-study/scholia-api
-    newTag: main-49b581f
+    newTag: main-a262b69
   - name: ghcr.io/scholia-study/scholia-web
-    newTag: main-f20c1d5
+    newTag: main-a262b69
   - name: ghcr.io/scholia-study/scholia-proxy
     newTag: main-077da6d
 
