@@ -14,9 +14,9 @@ generators:
 
 images:
   - name: ghcr.io/scholia-study/scholia-api
-    newTag: main-a262b69
+    newTag: main-70abfe9
   - name: ghcr.io/scholia-study/scholia-web
-    newTag: main-a262b69
+    newTag: main-70abfe9
   - name: ghcr.io/scholia-study/scholia-proxy
     newTag: main-077da6d
 
