@@ -257,6 +257,8 @@ type Spine = {
  */
 const SPINE_MIN_WIDTH = 30;
 const SPINE_MAX_WIDTH = 90;
+/** Narrowest a spine may shrink to when the shelf is wider than its column. */
+const SPINE_SHRINK_FLOOR = 24;
 
 function spineWidths(lengths: number[]): number[] {
     const measured = lengths.filter((n) => n > 0).map(Math.sqrt);
@@ -415,8 +417,8 @@ function BookShelf({
     );
     if (spines.length === 0) return null;
     return (
-        <div className="hidden md:block mb-10">
-            <div className="flex items-end justify-center gap-1 pt-20">
+        <div className="hidden md:block -mx-6 mb-10">
+            <div className="flex items-end justify-center gap-1 px-8 pt-20">
                 {spines.map((spine, i) => (
                     <SpineLink
                         key={spine.key}
@@ -468,7 +470,6 @@ function SpineLink({
     raised: boolean;
 }) {
     const style = {
-        width,
         height: spine.height,
         backgroundColor: spine.accent,
         backgroundImage: SPINE_SHEEN,
@@ -486,7 +487,10 @@ function SpineLink({
         raised ? "z-20 -translate-y-2.5" : ""
     }`;
     return (
-        <div className={wrapper}>
+        <div
+            className={wrapper}
+            style={{ flex: `0 1 ${width}px`, minWidth: SPINE_SHRINK_FLOOR }}
+        >
             <TargetLink
                 target={spine.target}
                 className="relative flex justify-center rounded-t-[4px] pt-11"
