@@ -1,0 +1,10 @@
+---
+position: 23
+label: "I. The Antinomy of Practical Reason"
+depth: 4
+aa_page: 113
+---
+
+## {{ 204 }} I. The Antinomy of Practical Reason
+
+In the good that is highest for us practically, the one our will is to bring about, virtue and happiness are conceived as bound together of necessity, such that pure practical reason can admit neither unless the other belongs with it. This binding is, as with every binding, of one of two kinds: ***analytic*** or ***synthetic***. Since the binding in question cannot be analytic, which was shown just above, it must be conceived synthetically, specifically as the tie of a cause to its effect; the reason is that what is at stake is a good of action, one achievable by deeds. Hence the position must be one of two: happiness-seeking desire furnishes the motive behind virtuous maxims, or else it is the virtuous maxim that operates as the cause producing happiness. The first alternative is ***absolutely*** out of the question: maxims that locate the will's determining ground in the longing for its own happiness have, as the analytic demonstrated, no moral character whatever and are unable to found any virtue. Nor, however, is the second ***possible either***: any practical linkage of causes with effects in the world, as the upshot of a determination of the will, takes its direction not from the moral {{ 205 }} dispositions of the will but from acquaintance with natural laws and from the physical power to turn them to one's purposes, and for that reason, however scrupulously the moral laws are {{{ 114 }}} obeyed, no necessary connection between happiness and virtue, such as the highest good requires, is to be looked for in the world. The furthering of the highest good, whose concept includes that connection, is an object that our will necessarily has _a priori_, and it is tied inseparably to the moral law; so if the former proves impossible, the latter must be shown false as well. Should the highest good, then, be impossible by practical rules, the moral law commanding that we further it would have to be chimerical, set on empty, imagined ends, and for that reason false in itself.

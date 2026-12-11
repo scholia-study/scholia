@@ -53,6 +53,11 @@ case "$corpus" in
         "$BIN" --input-file assets/kant1/derived/translation_output.json \
                --source-book-slug kritik-der-reinen-vernunft-b "$@"
         ;;
+    kant2)
+        "$BIN" --input-file assets/kant2/derived/output.json "$@"
+        "$BIN" --input-file assets/kant2/derived/translation_output.json \
+               --source-book-slug kritik-der-praktischen-vernunft "$@"
+        ;;
     kant3)
         "$BIN" --input-file assets/kant3/derived/output.json "$@"
         "$BIN" --input-file assets/kant3/derived/translation_output.json \

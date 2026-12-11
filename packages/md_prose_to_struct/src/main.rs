@@ -1,4 +1,4 @@
-//! Curated annotated-prose markdown → struct JSON. `--corpus kant1|kant3`
+//! Curated annotated-prose markdown → struct JSON. `--corpus kant1|kant2|kant3`
 //! selects the config; `--translation` builds the single-layer English edition
 //! instead of the two-layer source, and `--single` builds a corpus that has
 //! only ever had one curated layer (peirce1). Output is consumed by
@@ -25,7 +25,7 @@ use text_struct::parse::{FrontMatter, parse_front_matter, scan_md_files};
 #[derive(Parser)]
 #[command(about = "Parse curated annotated-prose markdown into DB-ready JSON")]
 struct Cli {
-    /// Which corpus to parse: kant1 | kant3
+    /// Which corpus to parse: kant1 | kant2 | kant3
     #[arg(long)]
     corpus: String,
     /// Build the single-layer translation edition (md_modernized_translated)
@@ -54,7 +54,7 @@ fn main() {
     let cli = Cli::parse();
     let mut corpus = corpus::by_name(&cli.corpus, cli.translation).unwrap_or_else(|| {
         panic!(
-            "unknown corpus {:?} (expected kant1 | kant3 | hegel1)",
+            "unknown corpus {:?} (expected kant1 | kant2 | kant3 | hegel1)",
             cli.corpus
         )
     });
