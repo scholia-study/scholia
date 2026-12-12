@@ -514,4 +514,6 @@ pub struct ReferencedArticle {
     pub slug: String,
     pub status: String, // "draft" | "published" | "archived"
     pub is_mine: bool,
+    /// Served at `/blogs/<slug>` rather than `/articles/<slug>`.
+    pub blog_post: bool,
 }

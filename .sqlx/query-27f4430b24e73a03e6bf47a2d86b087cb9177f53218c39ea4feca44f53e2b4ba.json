@@ -1,6 +1,6 @@
 {
     "db_name": "PostgreSQL",
-    "query": "SELECT id, name, slug, description FROM series WHERE slug = $1",
+    "query": "SELECT id, title, slug, status::TEXT AS \"status!\", user_id,\n                  article_is_blog_post(id) AS \"blog_post!\"\n           FROM articles\n           WHERE markdown ILIKE $1",
     "describe": {
         "columns": [
             {
@@ -9,19 +9,19 @@
                 "type_info": "Uuid",
                 "origin": {
                     "Table": {
-                        "table": "series",
+                        "table": "articles",
                         "name": "id"
                     }
                 }
             },
             {
                 "ordinal": 1,
-                "name": "name",
+                "name": "title",
                 "type_info": "Text",
                 "origin": {
                     "Table": {
-                        "table": "series",
-                        "name": "name"
+                        "table": "articles",
+                        "name": "title"
                     }
                 }
             },
@@ -31,27 +31,39 @@
                 "type_info": "Text",
                 "origin": {
                     "Table": {
-                        "table": "series",
+                        "table": "articles",
                         "name": "slug"
                     }
                 }
             },
             {
                 "ordinal": 3,
-                "name": "description",
+                "name": "status!",
                 "type_info": "Text",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 4,
+                "name": "user_id",
+                "type_info": "Uuid",
                 "origin": {
                     "Table": {
-                        "table": "series",
-                        "name": "description"
+                        "table": "articles",
+                        "name": "user_id"
                     }
                 }
+            },
+            {
+                "ordinal": 5,
+                "name": "blog_post!",
+                "type_info": "Bool",
+                "origin": "Expression"
             }
         ],
         "parameters": {
             "Left": ["Text"]
         },
-        "nullable": [false, false, false, true]
+        "nullable": [false, false, false, null, false, null]
     },
-    "hash": "43853e57aeb3c4c9b452444c237ff283f7dc6b33301a65314c2675daf1d500fa"
+    "hash": "27f4430b24e73a03e6bf47a2d86b087cb9177f53218c39ea4feca44f53e2b4ba"
 }

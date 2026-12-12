@@ -1,6 +1,6 @@
 {
     "db_name": "PostgreSQL",
-    "query": "SELECT COUNT(*) AS \"count!\"\n           FROM articles\n           WHERE user_id = $1 AND status = 'published'",
+    "query": "SELECT COUNT(*) AS \"count!\"\n           FROM articles a\n           WHERE a.user_id = $1 AND a.status = 'published'\n             AND NOT article_is_blog_post(a.id)",
     "describe": {
         "columns": [
             {
@@ -15,5 +15,5 @@
         },
         "nullable": [null]
     },
-    "hash": "009da9f9a47d93d35778e6baa721220bd65cbf6702a174132eb0da016fe93157"
+    "hash": "7578760391fc44d6e7465d9e32cd1490c9c4abe90a802d8578dab1f32fc3b3dc"
 }

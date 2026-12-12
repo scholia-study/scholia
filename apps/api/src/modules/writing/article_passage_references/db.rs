@@ -272,6 +272,7 @@ struct PassageArticleRow {
     author_display_name: String,
     author_handle: Option<String>,
     published_at: Option<time::OffsetDateTime>,
+    blog_post: bool,
     origins: serde_json::Value,
     total: i64,
 }
@@ -437,6 +438,7 @@ pub async fn list_article_references(
                   u.display_name AS "author_display_name!",
                   u.handle AS "author_handle?",
                   a.published_at,
+                  article_is_blog_post(a.id) AS "blog_post!",
                   jsonb_agg(DISTINCT jsonb_build_object(
                       'book_slug', mb.slug, 'language', mb.language
                   )) AS "origins!",
@@ -471,6 +473,7 @@ pub async fn list_article_references(
             author_display_name: r.author_display_name,
             author_handle: r.author_handle,
             published_at: r.published_at.map(fmt_time),
+            blog_post: r.blog_post,
             // Shape is fixed by the jsonb_build_object above; a parse
             // failure would be a programming error, not data.
             origins: serde_json::from_value(r.origins).unwrap_or_default(),

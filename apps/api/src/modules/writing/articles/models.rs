@@ -160,6 +160,8 @@ pub struct ArticleDetailResponse {
     /// Admin-set: suppress the reader's sentence-selection layer, for
     /// articles that read as blog posts rather than quotable scholarship.
     pub quoting_disabled: bool,
+    /// Member of the blog: served at `/blogs/<slug>`, not `/articles/<slug>`.
+    pub blog_post: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub published_at: Option<String>,
     pub created_at: String,

@@ -413,12 +413,14 @@ pub async fn check_source_references(
         slug: String,
         status: String,
         user_id: Uuid,
+        blog_post: bool,
     }
     let id_str = source_id.to_string();
     let id_pattern = format!("%{id_str}%");
     let article_rows = sqlx::query_as!(
         ArticleRow,
-        r#"SELECT id, title, slug, status::TEXT AS "status!", user_id
+        r#"SELECT id, title, slug, status::TEXT AS "status!", user_id,
+                  article_is_blog_post(id) AS "blog_post!"
            FROM articles
            WHERE markdown ILIKE $1"#,
         id_pattern,
@@ -435,6 +437,7 @@ pub async fn check_source_references(
                 slug: r.slug,
                 status: r.status,
                 is_mine: r.user_id == viewing_user,
+                blog_post: r.blog_post,
             })
             .collect(),
     };

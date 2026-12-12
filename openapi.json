@@ -1922,6 +1922,48 @@
                 }
             }
         },
+        "/api/blog": {
+            "get": {
+                "tags": ["series"],
+                "summary": "Get the blog with one page of its published posts",
+                "operationId": "get_blog",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": ["integer", "null"],
+                            "format": "int32"
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": ["integer", "null"],
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Blog detail",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SeriesDetailResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No blog exists"
+                    }
+                }
+            }
+        },
         "/api/books": {
             "get": {
                 "tags": ["books"],
@@ -5191,6 +5233,7 @@
                     "topics",
                     "labels",
                     "quoting_disabled",
+                    "blog_post",
                     "created_at",
                     "updated_at"
                 ],
@@ -5209,6 +5252,10 @@
                     },
                     "author_user_id": {
                         "type": "string"
+                    },
+                    "blog_post": {
+                        "type": "boolean",
+                        "description": "Member of the blog: served at `/blogs/<slug>`, not `/articles/<slug>`."
                     },
                     "created_at": {
                         "type": "string"
@@ -5807,9 +5854,12 @@
             },
             "ArticleSeriesContext": {
                 "type": "object",
-                "description": "A series the article belongs to, as shown on the article page strip.\nNeighbors are published members only; `prev` is toward position 1\n(the newest end for prepend-ordered series like the blog).",
-                "required": ["name", "slug"],
+                "description": "A series the article belongs to, as shown on the article page strip.\nNeighbors are published members only; `prev` is toward position 1\n(the newest end for prepend-ordered series like the blog). A blog\npost belongs to no other series, so a `blog` context's neighbors are\nblog posts too.",
+                "required": ["name", "slug", "kind"],
                 "properties": {
+                    "kind": {
+                        "$ref": "#/components/schemas/SeriesKind"
+                    },
                     "name": {
                         "type": "string"
                     },
@@ -6638,7 +6688,7 @@
             },
             "CreateSeriesRequest": {
                 "type": "object",
-                "description": "`slug` is generated from the name at creation and immutable after —\nit appears in shareable URLs (`/articles/series/<slug>`).",
+                "description": "`slug` is generated from the name at creation and immutable after —\nit appears in shareable URLs (`/articles/series/<slug>`).\nCreated series are always `series`-kind; the one blog is seeded.",
                 "required": ["name"],
                 "properties": {
                     "description": {
@@ -7622,6 +7672,7 @@
                     "title",
                     "author_user_id",
                     "author_display_name",
+                    "blog_post",
                     "origins"
                 ],
                 "properties": {
@@ -7634,6 +7685,10 @@
                     },
                     "author_user_id": {
                         "type": "string"
+                    },
+                    "blog_post": {
+                        "type": "boolean",
+                        "description": "Served at `/blogs/<slug>` rather than `/articles/<slug>`."
                     },
                     "id": {
                         "type": "string"
@@ -8047,8 +8102,19 @@
             },
             "ReferencedArticle": {
                 "type": "object",
-                "required": ["id", "title", "slug", "status", "is_mine"],
+                "required": [
+                    "id",
+                    "title",
+                    "slug",
+                    "status",
+                    "is_mine",
+                    "blog_post"
+                ],
                 "properties": {
+                    "blog_post": {
+                        "type": "boolean",
+                        "description": "Served at `/blogs/<slug>` rather than `/articles/<slug>`."
+                    },
                     "id": {
                         "type": "string"
                     },
@@ -8398,7 +8464,8 @@
                     "status",
                     "author_user_id",
                     "author_display_name",
-                    "labels"
+                    "labels",
+                    "blog_post"
                 ],
                 "properties": {
                     "author_display_name": {
@@ -8409,6 +8476,10 @@
                     },
                     "author_user_id": {
                         "type": "string"
+                    },
+                    "blog_post": {
+                        "type": "boolean",
+                        "description": "Served at `/blogs/<slug>` rather than `/articles/<slug>`."
                     },
                     "id": {
                         "type": "string"
@@ -8661,6 +8732,7 @@
                     "id",
                     "name",
                     "slug",
+                    "kind",
                     "pinned",
                     "sort_order",
                     "article_count",
@@ -8682,6 +8754,9 @@
                     },
                     "id": {
                         "type": "string"
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/SeriesKind"
                     },
                     "name": {
                         "type": "string"
@@ -8735,6 +8810,11 @@
                         "description": "Total published members across all pages."
                     }
                 }
+            },
+            "SeriesKind": {
+                "type": "string",
+                "description": "Stored as the Postgres enum `series_kind`. The single `blog` series is\nserved at `/blogs` and its members are kept off every `/articles`\nsurface; `series` is an ordinary article series.",
+                "enum": ["series", "blog"]
             },
             "SeriesListResponse": {
                 "type": "object",

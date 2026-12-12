@@ -1,6 +1,6 @@
 {
     "db_name": "PostgreSQL",
-    "query": "SELECT slug, updated_at AS \"lastmod\"\n           FROM series\n           ORDER BY slug",
+    "query": "SELECT slug, updated_at AS \"lastmod\"\n           FROM series\n           WHERE kind = 'series'\n           ORDER BY slug",
     "describe": {
         "columns": [
             {
@@ -31,5 +31,5 @@
         },
         "nullable": [false, false]
     },
-    "hash": "35c5a54ca12d72ee4fce49b818b585e0efdc91ea8a7118c88f500fd23d4a51f6"
+    "hash": "1f7e0d512e2fa8d32c1d3223a953acca3c00217c603fc47bea183bac397cffee"
 }

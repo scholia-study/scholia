@@ -1,7 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { INFO_LINKS, infoLinkPath } from "../components/InfoLinks";
-
-const INFO_PATHS = INFO_LINKS.map(infoLinkPath);
+import { INFO_LINKS, INFO_PATHS } from "../components/InfoLinks";
 
 export function InfoSubnav() {
     const pathname = useLocation({
@@ -24,19 +22,6 @@ export function InfoSubnav() {
                     >
                         {route.label}
                     </a>
-                ) : "params" in route ? (
-                    <Link
-                        key={route.label}
-                        to={route.to}
-                        params={route.params}
-                        className="text-xs md:text-sm px-2 md:px-3 py-1 rounded transition-colors text-stone-500 hover:text-stone-900 hover:bg-stone-100 whitespace-nowrap"
-                        activeProps={{
-                            className:
-                                "text-xs md:text-sm px-2 md:px-3 py-1 rounded transition-colors text-stone-900 bg-stone-100 font-medium whitespace-nowrap",
-                        }}
-                    >
-                        {route.label}
-                    </Link>
                 ) : (
                     <Link
                         key={route.label}

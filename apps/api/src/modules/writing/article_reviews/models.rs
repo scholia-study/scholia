@@ -103,6 +103,8 @@ pub struct ReviewArticleMeta {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub author_handle: Option<String>,
     pub labels: Vec<EditorialLabelResponse>,
+    /// Served at `/blogs/<slug>` rather than `/articles/<slug>`.
+    pub blog_post: bool,
 }
 
 #[derive(Debug, Serialize, ToSchema)]

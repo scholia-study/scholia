@@ -306,6 +306,7 @@ pub(crate) fn article_cache_paths(slug: &str) -> Vec<String> {
     vec![
         format!("/articles/{slug}"),
         "/articles".to_string(),
+        format!("/blogs/{slug}"),
         format!("/api/articles/{slug}"),
         "/api/articles".to_string(),
     ]

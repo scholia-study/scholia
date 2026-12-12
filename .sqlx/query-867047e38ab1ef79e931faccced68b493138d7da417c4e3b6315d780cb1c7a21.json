@@ -1,6 +1,6 @@
 {
     "db_name": "PostgreSQL",
-    "query": "SELECT s.id, s.name, s.slug, s.description, s.pinned, s.sort_order,\n                  s.created_at, s.updated_at,\n                  COUNT(a.id) AS \"article_count!\",\n                  COUNT(a.id) FILTER (WHERE a.status = 'published') AS \"published_count!\"\n           FROM series s\n           LEFT JOIN series_articles sa ON sa.series_id = s.id\n           LEFT JOIN articles a ON a.id = sa.article_id\n           WHERE s.id = $1\n           GROUP BY s.id",
+    "query": "SELECT s.id, s.name, s.slug, s.description,\n                  s.kind AS \"kind: SeriesKind\", s.pinned, s.sort_order,\n                  s.created_at, s.updated_at,\n                  COUNT(a.id) AS \"article_count!\",\n                  COUNT(a.id) FILTER (WHERE a.status = 'published') AS \"published_count!\"\n           FROM series s\n           LEFT JOIN series_articles sa ON sa.series_id = s.id\n           LEFT JOIN articles a ON a.id = sa.article_id\n           GROUP BY s.id\n           ORDER BY s.sort_order, s.name",
     "describe": {
         "columns": [
             {
@@ -49,6 +49,24 @@
             },
             {
                 "ordinal": 4,
+                "name": "kind: SeriesKind",
+                "type_info": {
+                    "Custom": {
+                        "name": "series_kind",
+                        "kind": {
+                            "Enum": ["series", "blog"]
+                        }
+                    }
+                },
+                "origin": {
+                    "Table": {
+                        "table": "series",
+                        "name": "kind"
+                    }
+                }
+            },
+            {
+                "ordinal": 5,
                 "name": "pinned",
                 "type_info": "Bool",
                 "origin": {
@@ -59,7 +77,7 @@
                 }
             },
             {
-                "ordinal": 5,
+                "ordinal": 6,
                 "name": "sort_order",
                 "type_info": "Int4",
                 "origin": {
@@ -70,7 +88,7 @@
                 }
             },
             {
-                "ordinal": 6,
+                "ordinal": 7,
                 "name": "created_at",
                 "type_info": "Timestamptz",
                 "origin": {
@@ -81,7 +99,7 @@
                 }
             },
             {
-                "ordinal": 7,
+                "ordinal": 8,
                 "name": "updated_at",
                 "type_info": "Timestamptz",
                 "origin": {
@@ -92,20 +110,20 @@
                 }
             },
             {
-                "ordinal": 8,
+                "ordinal": 9,
                 "name": "article_count!",
                 "type_info": "Int8",
                 "origin": "Expression"
             },
             {
-                "ordinal": 9,
+                "ordinal": 10,
                 "name": "published_count!",
                 "type_info": "Int8",
                 "origin": "Expression"
             }
         ],
         "parameters": {
-            "Left": ["Uuid"]
+            "Left": []
         },
         "nullable": [
             false,
@@ -116,9 +134,10 @@
             false,
             false,
             false,
+            false,
             null,
             null
         ]
     },
-    "hash": "31456495bb5a6448710a4579a342c0a50be26948332e0cc7009a312984132ee5"
+    "hash": "867047e38ab1ef79e931faccced68b493138d7da417c4e3b6315d780cb1c7a21"
 }

@@ -4,6 +4,7 @@
  * Scholia API
  * OpenAPI spec version: 0.1.0
  */
+import type { SeriesKind } from "./seriesKind.ts";
 
 /**
  * Series row for the manage page: public fields plus member counts of
@@ -16,6 +17,7 @@ export interface SeriesAdminResponse {
     /** @nullable */
     description?: string | null;
     id: string;
+    kind: SeriesKind;
     name: string;
     pinned: boolean;
     /** Members currently visible on public series surfaces. */

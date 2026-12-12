@@ -392,6 +392,8 @@ pub async fn get_review_request(
         req.article_id,
     )
     .await?;
+    let blog_post =
+        crate::modules::writing::articles::db::is_blog_post(&state.pool, req.article_id).await?;
 
     Ok(Json(ArticleReviewDetailResponse {
         request: req.to_request_response(),
@@ -406,6 +408,7 @@ pub async fn get_review_request(
             author_display_name: req.author_display_name.clone(),
             author_handle: req.author_handle.clone(),
             labels,
+            blog_post,
         },
         requests,
         draft_changed: req.article_updated_at > req.submitted_at,

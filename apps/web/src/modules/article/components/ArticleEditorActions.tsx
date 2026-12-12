@@ -20,6 +20,7 @@ import {
 import { Link, useNavigate } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
 import type { ArticleDetailResponse, ArticleStatus } from "#/api/model";
+import { publishedArticlePath } from "../publishedArticleLink";
 import { ArticleQuotingToggle } from "./ArticleQuotingToggle";
 
 export type SaveStatus = "saved" | "saving" | "unsaved" | "failed";
@@ -117,7 +118,7 @@ export function ArticleEditorActions({
             label: "View published",
             icon: <OpenInNew />,
             emphasis: "secondary",
-            href: `/articles/${slug}`,
+            href: publishedArticlePath({ slug, blog_post: article.blog_post }),
         });
     }
     if (pastReviewId) {

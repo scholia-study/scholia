@@ -6,6 +6,7 @@ import type {
     PassageArticleOrigin,
     SentenceResponse,
 } from "../../../api/model";
+import { publishedArticleLink } from "../../article";
 import { getSentenceRange } from "./CommentaryView";
 
 const PAGE_SIZE = 20;
@@ -128,8 +129,7 @@ export function ArticleReferencesView({
             {articles.map((article) => (
                 <Link
                     key={article.id}
-                    to="/articles/$slug"
-                    params={{ slug: article.slug }}
+                    {...publishedArticleLink(article)}
                     target="_blank"
                     rel="noopener"
                     className="block p-2 border border-stone-100 rounded bg-white group hover:border-stone-300"

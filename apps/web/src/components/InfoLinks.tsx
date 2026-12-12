@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { BLOG_SERIES_SLUG } from "../modules/series";
 
 /**
  * Single source of truth for the site's "info" pages — surfaced in the
@@ -8,11 +7,7 @@ import { BLOG_SERIES_SLUG } from "../modules/series";
  */
 export const INFO_LINKS = [
     { to: "/about" as const, label: "About" },
-    {
-        to: "/articles/series/$slug" as const,
-        params: { slug: BLOG_SERIES_SLUG },
-        label: "Blog",
-    },
+    { to: "/blogs" as const, label: "Blog" },
     { to: "/contribute" as const, label: "Contribute" },
     {
         href: "https://github.com/orgs/scholia-study/projects/1",
@@ -24,19 +19,10 @@ export const INFO_LINKS = [
     { to: "/privacy" as const, label: "Privacy" },
 ] as const;
 
-type InfoLink = (typeof INFO_LINKS)[number];
-
-/** Concrete pathname of a link — `$param` segments substituted. Used by
- * the subnav to match the current location (route-pattern matching would
- * light up every series page, not just the blog's). */
-export function infoLinkPath(link: InfoLink): string {
-    if ("href" in link) return link.href;
-    if (!("params" in link) || !link.params) return link.to;
-    return Object.entries(link.params).reduce(
-        (path, [key, value]) => path.replace(`$${key}`, value),
-        link.to as string,
-    );
-}
+/** Internal paths of the info pages — the subnav shows on these. */
+export const INFO_PATHS: string[] = INFO_LINKS.flatMap((link) =>
+    "to" in link ? [link.to] : [],
+);
 
 interface InfoLinksProps {
     className?: string;
@@ -63,15 +49,6 @@ export function InfoLinks({
                     >
                         {link.label}
                     </a>
-                ) : "params" in link ? (
-                    <Link
-                        key={link.label}
-                        to={link.to}
-                        params={link.params}
-                        className={linkClassName}
-                    >
-                        {link.label}
-                    </Link>
                 ) : (
                     <Link
                         key={link.label}

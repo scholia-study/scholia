@@ -15,6 +15,8 @@ export interface ArticleDetailResponse {
     author_handle?: string | null;
     author_public_roles: string[];
     author_user_id: string;
+    /** Member of the blog: served at `/blogs/<slug>`, not `/articles/<slug>`. */
+    blog_post: boolean;
     created_at: string;
     /** @nullable */
     description?: string | null;

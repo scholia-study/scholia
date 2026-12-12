@@ -25,6 +25,7 @@ import {
 } from "@tanstack/react-query";
 import { customFetch } from ".././fetcher.ts";
 import type {
+    GetBlogParams,
     GetSeriesParams,
     ListSeriesParams,
     SeriesDetailResponse,
@@ -50,6 +51,317 @@ const withQueryKey = <T extends object, K>(
     }
     return result;
 };
+
+export type getBlogResponse200 = {
+    data: SeriesDetailResponse;
+    status: 200;
+};
+
+export type getBlogResponse404 = {
+    data: void;
+    status: 404;
+};
+
+export type getBlogResponseSuccess = getBlogResponse200 & {
+    headers: Headers;
+};
+export type getBlogResponseError = getBlogResponse404 & {
+    headers: Headers;
+};
+
+export const getGetBlogUrl = (params?: GetBlogParams) => {
+    const normalizedParams = new URLSearchParams();
+
+    Object.entries(params || {}).forEach(([key, value]) => {
+        if (value !== undefined) {
+            normalizedParams.append(
+                key,
+                value === null ? "null" : String(value),
+            );
+        }
+    });
+
+    const stringifiedParams = normalizedParams.toString();
+
+    return stringifiedParams.length > 0
+        ? `/api/blog?${stringifiedParams}`
+        : `/api/blog`;
+};
+
+/**
+ * @summary Get the blog with one page of its published posts
+ */
+export const getBlog = async (
+    params?: GetBlogParams,
+    options?: Parameters<typeof customFetch>[1],
+): Promise<getBlogResponseSuccess> => {
+    return customFetch<getBlogResponseSuccess>(getGetBlogUrl(params), {
+        ...options,
+        method: "GET",
+    });
+};
+
+export const getGetBlogQueryKey = (params?: GetBlogParams) => {
+    return [`/api/blog`, ...(params ? [params] : [])] as const;
+};
+
+export const getGetBlogQueryOptions = <
+    TData = Awaited<ReturnType<typeof getBlog>>,
+    TError = void,
+>(
+    params?: GetBlogParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<Awaited<ReturnType<typeof getBlog>>, TError, TData>
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+) => {
+    const { query: queryOptions, request: requestOptions } = options ?? {};
+
+    const queryKey = queryOptions?.queryKey ?? getGetBlogQueryKey(params);
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getBlog>>> = ({
+        signal,
+    }) => getBlog(params, { signal, ...requestOptions });
+
+    return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+        Awaited<ReturnType<typeof getBlog>>,
+        TError,
+        TData
+    > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type GetBlogQueryResult = NonNullable<
+    Awaited<ReturnType<typeof getBlog>>
+>;
+export type GetBlogQueryError = void;
+
+/** @summary Get the blog with one page of its published posts */
+export function useGetBlog<
+    TData = Awaited<ReturnType<typeof getBlog>>,
+    TError = void,
+>(
+    params: undefined | GetBlogParams,
+    options: {
+        query: Partial<
+            UseQueryOptions<Awaited<ReturnType<typeof getBlog>>, TError, TData>
+        > &
+            Pick<
+                DefinedInitialDataOptions<
+                    Awaited<ReturnType<typeof getBlog>>,
+                    TError,
+                    Awaited<ReturnType<typeof getBlog>>
+                >,
+                "initialData"
+            >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/** @summary Get the blog with one page of its published posts */
+export function useGetBlog<
+    TData = Awaited<ReturnType<typeof getBlog>>,
+    TError = void,
+>(
+    params?: GetBlogParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<Awaited<ReturnType<typeof getBlog>>, TError, TData>
+        > &
+            Pick<
+                UndefinedInitialDataOptions<
+                    Awaited<ReturnType<typeof getBlog>>,
+                    TError,
+                    Awaited<ReturnType<typeof getBlog>>
+                >,
+                "initialData"
+            >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/** @summary Get the blog with one page of its published posts */
+export function useGetBlog<
+    TData = Awaited<ReturnType<typeof getBlog>>,
+    TError = void,
+>(
+    params?: GetBlogParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<Awaited<ReturnType<typeof getBlog>>, TError, TData>
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/** @summary Get the blog with one page of its published posts */
+export function useGetBlog<
+    TData = Awaited<ReturnType<typeof getBlog>>,
+    TError = void,
+>(
+    params?: GetBlogParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<Awaited<ReturnType<typeof getBlog>>, TError, TData>
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+} {
+    const queryOptions = getGetBlogQueryOptions(params, options);
+
+    const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+        TData,
+        TError
+    > & { queryKey: DataTag<QueryKey, TData, TError> };
+
+    return withQueryKey(query, queryOptions.queryKey);
+}
+
+export const getGetBlogSuspenseQueryOptions = <
+    TData = Awaited<ReturnType<typeof getBlog>>,
+    TError = void,
+>(
+    params?: GetBlogParams,
+    options?: {
+        query?: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof getBlog>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+) => {
+    const { query: queryOptions, request: requestOptions } = options ?? {};
+
+    const queryKey = queryOptions?.queryKey ?? getGetBlogQueryKey(params);
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getBlog>>> = ({
+        signal,
+    }) => getBlog(params, { signal, ...requestOptions });
+
+    return queryOptionsBuilder({
+        queryKey,
+        ...queryOptions,
+        queryFn: queryOptions?.queryFn ?? queryFn,
+    }) as UseSuspenseQueryOptions<
+        Awaited<ReturnType<typeof getBlog>>,
+        TError,
+        TData
+    > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+        throwOnError?: ((this: never, error: TError) => boolean) & {
+            readonly __inferenceOnly: never;
+        };
+    };
+};
+
+export type GetBlogSuspenseQueryResult = NonNullable<
+    Awaited<ReturnType<typeof getBlog>>
+>;
+export type GetBlogSuspenseQueryError = void;
+
+/** @summary Get the blog with one page of its published posts */
+export function useGetBlogSuspense<
+    TData = Awaited<ReturnType<typeof getBlog>>,
+    TError = void,
+>(
+    params: undefined | GetBlogParams,
+    options: {
+        query: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof getBlog>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseSuspenseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/** @summary Get the blog with one page of its published posts */
+export function useGetBlogSuspense<
+    TData = Awaited<ReturnType<typeof getBlog>>,
+    TError = void,
+>(
+    params?: GetBlogParams,
+    options?: {
+        query?: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof getBlog>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseSuspenseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/** @summary Get the blog with one page of its published posts */
+export function useGetBlogSuspense<
+    TData = Awaited<ReturnType<typeof getBlog>>,
+    TError = void,
+>(
+    params?: GetBlogParams,
+    options?: {
+        query?: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof getBlog>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseSuspenseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/** @summary Get the blog with one page of its published posts */
+export function useGetBlogSuspense<
+    TData = Awaited<ReturnType<typeof getBlog>>,
+    TError = void,
+>(
+    params?: GetBlogParams,
+    options?: {
+        query?: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof getBlog>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseSuspenseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+} {
+    const queryOptions = getGetBlogSuspenseQueryOptions(params, options);
+
+    const query = useSuspenseQuery(
+        queryOptions,
+        queryClient,
+    ) as UseSuspenseQueryResult<TData, TError> & {
+        queryKey: DataTag<QueryKey, TData, TError>;
+    };
+
+    return withQueryKey(query, queryOptions.queryKey);
+}
 
 export type listSeriesResponse200 = {
     data: SeriesListResponse;

@@ -1,6 +1,6 @@
 {
     "db_name": "PostgreSQL",
-    "query": "SELECT a.id, a.title, a.slug, a.description, a.markdown, a.html,\n                  a.status AS \"status: ArticleStatus\",\n                  u.id AS \"author_user_id!\",\n                  u.display_name AS \"author_display_name!\",\n                  u.handle AS \"author_handle?\",\n                  a.quoting_disabled,\n                  a.published_at, a.created_at, a.updated_at\n           FROM articles a\n           JOIN users u ON u.id = a.user_id\n           WHERE a.slug = $1 AND a.status IN ('published', 'archived')",
+    "query": "SELECT a.id, a.title, a.slug, a.description,\n                  a.status AS \"status: ArticleStatus\",\n                  u.id AS \"author_user_id!\",\n                  u.display_name AS \"author_display_name!\",\n                  u.handle AS \"author_handle?\",\n                  a.published_at, a.created_at, a.updated_at\n           FROM articles a\n           JOIN users u ON u.id = a.user_id\n           WHERE a.status = 'published'\n             AND NOT article_is_blog_post(a.id)\n             AND ($1::TEXT IS NULL OR EXISTS (\n                 SELECT 1 FROM article_topics at2\n                 JOIN topics t ON t.id = at2.topic_id\n                 WHERE at2.article_id = a.id AND t.slug = $1\n             ))\n             AND ($2::TEXT IS NULL OR EXISTS (\n                 SELECT 1 FROM article_editorial_labels ael\n                 JOIN editorial_labels el ON el.id = ael.label_id\n                 WHERE ael.article_id = a.id AND el.slug = $2\n             ))\n             AND ($3::TEXT IS NULL OR a.title ILIKE $3)\n             AND ($4::TEXT IS NULL\n                  OR u.display_name ILIKE $4\n                  OR u.handle ILIKE $4)\n           ORDER BY a.published_at DESC NULLS LAST\n           LIMIT $5 OFFSET $6",
     "describe": {
         "columns": [
             {
@@ -49,28 +49,6 @@
             },
             {
                 "ordinal": 4,
-                "name": "markdown",
-                "type_info": "Text",
-                "origin": {
-                    "Table": {
-                        "table": "articles",
-                        "name": "markdown"
-                    }
-                }
-            },
-            {
-                "ordinal": 5,
-                "name": "html",
-                "type_info": "Text",
-                "origin": {
-                    "Table": {
-                        "table": "articles",
-                        "name": "html"
-                    }
-                }
-            },
-            {
-                "ordinal": 6,
                 "name": "status: ArticleStatus",
                 "type_info": {
                     "Custom": {
@@ -88,7 +66,7 @@
                 }
             },
             {
-                "ordinal": 7,
+                "ordinal": 5,
                 "name": "author_user_id!",
                 "type_info": "Uuid",
                 "origin": {
@@ -99,7 +77,7 @@
                 }
             },
             {
-                "ordinal": 8,
+                "ordinal": 6,
                 "name": "author_display_name!",
                 "type_info": "Text",
                 "origin": {
@@ -110,7 +88,7 @@
                 }
             },
             {
-                "ordinal": 9,
+                "ordinal": 7,
                 "name": "author_handle?",
                 "type_info": "Text",
                 "origin": {
@@ -121,18 +99,7 @@
                 }
             },
             {
-                "ordinal": 10,
-                "name": "quoting_disabled",
-                "type_info": "Bool",
-                "origin": {
-                    "Table": {
-                        "table": "articles",
-                        "name": "quoting_disabled"
-                    }
-                }
-            },
-            {
-                "ordinal": 11,
+                "ordinal": 8,
                 "name": "published_at",
                 "type_info": "Timestamptz",
                 "origin": {
@@ -143,7 +110,7 @@
                 }
             },
             {
-                "ordinal": 12,
+                "ordinal": 9,
                 "name": "created_at",
                 "type_info": "Timestamptz",
                 "origin": {
@@ -154,7 +121,7 @@
                 }
             },
             {
-                "ordinal": 13,
+                "ordinal": 10,
                 "name": "updated_at",
                 "type_info": "Timestamptz",
                 "origin": {
@@ -166,7 +133,7 @@
             }
         ],
         "parameters": {
-            "Left": ["Text"]
+            "Left": ["Text", "Text", "Text", "Text", "Int8", "Int8"]
         },
         "nullable": [
             false,
@@ -176,14 +143,11 @@
             false,
             false,
             false,
-            false,
-            false,
             true,
-            false,
             true,
             false,
             false
         ]
     },
-    "hash": "5861781c24c9437e7c480df98e86a0ee24c55ecbee6e2312f91cd75684cf0908"
+    "hash": "a66a8fb8b6f437a24d4b8320ea004749e6dfbacfb9868a457d8053f9ef11f6f3"
 }

@@ -1,6 +1,6 @@
 {
     "db_name": "PostgreSQL",
-    "query": "SELECT id, title, slug, status::TEXT AS \"status!\", user_id\n           FROM articles\n           WHERE markdown ILIKE $1",
+    "query": "SELECT id, name, slug, description FROM series\n           WHERE slug = $1 AND kind = 'series'",
     "describe": {
         "columns": [
             {
@@ -9,19 +9,19 @@
                 "type_info": "Uuid",
                 "origin": {
                     "Table": {
-                        "table": "articles",
+                        "table": "series",
                         "name": "id"
                     }
                 }
             },
             {
                 "ordinal": 1,
-                "name": "title",
+                "name": "name",
                 "type_info": "Text",
                 "origin": {
                     "Table": {
-                        "table": "articles",
-                        "name": "title"
+                        "table": "series",
+                        "name": "name"
                     }
                 }
             },
@@ -31,25 +31,19 @@
                 "type_info": "Text",
                 "origin": {
                     "Table": {
-                        "table": "articles",
+                        "table": "series",
                         "name": "slug"
                     }
                 }
             },
             {
                 "ordinal": 3,
-                "name": "status!",
+                "name": "description",
                 "type_info": "Text",
-                "origin": "Expression"
-            },
-            {
-                "ordinal": 4,
-                "name": "user_id",
-                "type_info": "Uuid",
                 "origin": {
                     "Table": {
-                        "table": "articles",
-                        "name": "user_id"
+                        "table": "series",
+                        "name": "description"
                     }
                 }
             }
@@ -57,7 +51,7 @@
         "parameters": {
             "Left": ["Text"]
         },
-        "nullable": [false, false, false, null, false]
+        "nullable": [false, false, false, true]
     },
-    "hash": "7b6c80f96041feb4e1d534f8bd7880661200e7a33d058e35ae65e798575b09df"
+    "hash": "f2df76ed4f8d7d858eb11bb1e4137beb8a89fa845e823b2b8bbdcde4a733ee75"
 }

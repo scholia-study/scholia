@@ -1,0 +1,19 @@
+{
+    "db_name": "PostgreSQL",
+    "query": "SELECT article_is_blog_post($1) AS \"blog_post!\"",
+    "describe": {
+        "columns": [
+            {
+                "ordinal": 0,
+                "name": "blog_post!",
+                "type_info": "Bool",
+                "origin": "Expression"
+            }
+        ],
+        "parameters": {
+            "Left": ["Uuid"]
+        },
+        "nullable": [null]
+    },
+    "hash": "6afd709290635001ea45a751949622064f0caffb20db504c075a419fc6070fee"
+}

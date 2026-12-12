@@ -1,6 +1,6 @@
 {
     "db_name": "PostgreSQL",
-    "query": "INSERT INTO articles (user_id, title, slug)\n               VALUES ($1, $2, $3)\n               RETURNING\n                   id, title, slug, description, markdown, html,\n                   status AS \"status: ArticleStatus\",\n                   $1 AS \"author_user_id!\",\n                   (SELECT display_name FROM users WHERE id = $1) AS \"author_display_name!\",\n                   (SELECT handle FROM users WHERE id = $1) AS \"author_handle?\",\n                   quoting_disabled,\n                   published_at, created_at, updated_at",
+    "query": "SELECT a.id, a.title, a.slug, a.description, a.markdown, a.html,\n                  a.status AS \"status: ArticleStatus\",\n                  u.id AS \"author_user_id!\",\n                  u.display_name AS \"author_display_name!\",\n                  u.handle AS \"author_handle?\",\n                  a.quoting_disabled,\n                  article_is_blog_post(a.id) AS \"blog_post!\",\n                  a.published_at, a.created_at, a.updated_at\n           FROM articles a\n           JOIN users u ON u.id = a.user_id\n           WHERE a.slug = $1 AND a.user_id = $2",
     "describe": {
         "columns": [
             {
@@ -91,19 +91,34 @@
                 "ordinal": 7,
                 "name": "author_user_id!",
                 "type_info": "Uuid",
-                "origin": "Expression"
+                "origin": {
+                    "Table": {
+                        "table": "users",
+                        "name": "id"
+                    }
+                }
             },
             {
                 "ordinal": 8,
                 "name": "author_display_name!",
                 "type_info": "Text",
-                "origin": "Expression"
+                "origin": {
+                    "Table": {
+                        "table": "users",
+                        "name": "display_name"
+                    }
+                }
             },
             {
                 "ordinal": 9,
                 "name": "author_handle?",
                 "type_info": "Text",
-                "origin": "Expression"
+                "origin": {
+                    "Table": {
+                        "table": "users",
+                        "name": "handle"
+                    }
+                }
             },
             {
                 "ordinal": 10,
@@ -118,6 +133,12 @@
             },
             {
                 "ordinal": 11,
+                "name": "blog_post!",
+                "type_info": "Bool",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 12,
                 "name": "published_at",
                 "type_info": "Timestamptz",
                 "origin": {
@@ -128,7 +149,7 @@
                 }
             },
             {
-                "ordinal": 12,
+                "ordinal": 13,
                 "name": "created_at",
                 "type_info": "Timestamptz",
                 "origin": {
@@ -139,7 +160,7 @@
                 }
             },
             {
-                "ordinal": 13,
+                "ordinal": 14,
                 "name": "updated_at",
                 "type_info": "Timestamptz",
                 "origin": {
@@ -151,7 +172,7 @@
             }
         ],
         "parameters": {
-            "Left": ["Uuid", "Text", "Text"]
+            "Left": ["Text", "Uuid"]
         },
         "nullable": [
             false,
@@ -161,14 +182,15 @@
             false,
             false,
             false,
-            null,
-            null,
-            null,
             false,
+            false,
+            true,
+            false,
+            null,
             true,
             false,
             false
         ]
     },
-    "hash": "a9eeee8f01343cd9f4f592dca7775d5dab9113cb02b33883db5619edaab35ea4"
+    "hash": "17ce4c50195913dbfbf9c9fb3d2ca9fdafb4084933f0a0bd9329e7fedd4ac9ae"
 }

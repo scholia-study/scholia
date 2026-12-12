@@ -85,7 +85,22 @@ function SeriesPage() {
 
     const columns = useMemo<GridColDef<SeriesAdminResponse>[]>(
         () => [
-            { field: "name", headerName: "Name", flex: 1, minWidth: 180 },
+            {
+                field: "name",
+                headerName: "Name",
+                flex: 1,
+                minWidth: 180,
+                renderCell: (params) => (
+                    <span>
+                        {params.value}
+                        {params.row.kind === "blog" && (
+                            <span className="ml-2 text-xs text-stone-400">
+                                blog
+                            </span>
+                        )}
+                    </span>
+                ),
+            },
             {
                 field: "slug",
                 headerName: "Slug",
@@ -131,7 +146,7 @@ function SeriesPage() {
                     <IconButton
                         size="small"
                         component="a"
-                        href={`/articles/series/${params.row.slug}`}
+                        href={seriesPublicPath(params.row)}
                         target="_blank"
                         rel="noopener"
                         onClick={(e) => e.stopPropagation()}
@@ -153,7 +168,9 @@ function SeriesPage() {
             <p className="text-sm text-stone-500 mb-6">
                 Curated, ordered collections of published articles. Adding an
                 article puts it first; pinned series appear as shelves on the
-                articles page. The slug is generated once and never changes.
+                articles page. The slug is generated once and never changes. The
+                blog is listed here too: its posts live under /blogs and appear
+                in no other series.
             </p>
 
             <div className="flex gap-2 mb-8">
@@ -372,7 +389,7 @@ function SeriesDrawer({
                     </Tooltip>
                 </div>
                 <p className="text-[0.7rem] font-mono text-stone-400">
-                    /articles/series/{series.slug}
+                    {seriesPublicPath(series)}
                 </p>
             </div>
 
@@ -660,4 +677,10 @@ function ArticleFinder({
             </ul>
         </div>
     );
+}
+
+function seriesPublicPath(series: SeriesAdminResponse): string {
+    return series.kind === "blog"
+        ? "/blogs"
+        : `/articles/series/${series.slug}`;
 }

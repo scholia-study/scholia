@@ -20,6 +20,7 @@ const URLSET_OPEN: &str = concat!(
 const STATIC_PAGES: &[&str] = &[
     "/",
     "/articles",
+    "/blogs",
     "/about",
     "/contribute",
     "/membership",
@@ -102,11 +103,12 @@ pub async fn book_sitemap(
     Ok(xml_response(xml))
 }
 
-/// Everything that isn't a book: static pages, published articles,
-/// author profiles.
+/// Everything that isn't a book: static pages, published articles and
+/// blog posts, series, author profiles.
 pub async fn site_sitemap(State(state): State<AppState>) -> Result<Response, AppError> {
     let origin = origin(&state);
-    let articles = db::published_article_entries(&state.pool).await?;
+    let articles = db::published_article_entries(&state.pool, false).await?;
+    let blog_posts = db::published_article_entries(&state.pool, true).await?;
     let series = db::series_entries(&state.pool).await?;
     let authors = db::author_entries(&state.pool).await?;
 
@@ -120,6 +122,14 @@ pub async fn site_sitemap(State(state): State<AppState>) -> Result<Response, App
             "  <url><loc>{origin}/articles/{}</loc><lastmod>{}</lastmod></url>",
             xml_escape(&article.slug),
             article.lastmod.date(),
+        );
+    }
+    for post in blog_posts {
+        let _ = writeln!(
+            xml,
+            "  <url><loc>{origin}/blogs/{}</loc><lastmod>{}</lastmod></url>",
+            xml_escape(&post.slug),
+            post.lastmod.date(),
         );
     }
     for entry in series {

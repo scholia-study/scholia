@@ -1,0 +1,77 @@
+{
+    "db_name": "PostgreSQL",
+    "query": "SELECT s.name, s.slug, s.kind AS \"kind: SeriesKind\",\n                  pm.prev_title AS \"prev_title?\", pm.prev_slug AS \"prev_slug?\",\n                  pm.next_title AS \"next_title?\", pm.next_slug AS \"next_slug?\"\n           FROM (\n               SELECT sa.series_id, sa.article_id,\n                      LAG(a.title)  OVER w AS prev_title,\n                      LAG(a.slug)   OVER w AS prev_slug,\n                      LEAD(a.title) OVER w AS next_title,\n                      LEAD(a.slug)  OVER w AS next_slug\n               FROM series_articles sa\n               JOIN articles a ON a.id = sa.article_id\n               WHERE a.status = 'published'\n                 AND sa.series_id IN (\n                     SELECT series_id FROM series_articles WHERE article_id = $1\n                 )\n               WINDOW w AS (PARTITION BY sa.series_id ORDER BY sa.position)\n           ) pm\n           JOIN series s ON s.id = pm.series_id\n           WHERE pm.article_id = $1\n           ORDER BY s.name",
+    "describe": {
+        "columns": [
+            {
+                "ordinal": 0,
+                "name": "name",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "series",
+                        "name": "name"
+                    }
+                }
+            },
+            {
+                "ordinal": 1,
+                "name": "slug",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "series",
+                        "name": "slug"
+                    }
+                }
+            },
+            {
+                "ordinal": 2,
+                "name": "kind: SeriesKind",
+                "type_info": {
+                    "Custom": {
+                        "name": "series_kind",
+                        "kind": {
+                            "Enum": ["series", "blog"]
+                        }
+                    }
+                },
+                "origin": {
+                    "Table": {
+                        "table": "series",
+                        "name": "kind"
+                    }
+                }
+            },
+            {
+                "ordinal": 3,
+                "name": "prev_title?",
+                "type_info": "Text",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 4,
+                "name": "prev_slug?",
+                "type_info": "Text",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 5,
+                "name": "next_title?",
+                "type_info": "Text",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 6,
+                "name": "next_slug?",
+                "type_info": "Text",
+                "origin": "Expression"
+            }
+        ],
+        "parameters": {
+            "Left": ["Uuid"]
+        },
+        "nullable": [false, false, false, null, null, null, null]
+    },
+    "hash": "40bf2cf66950b38bdba93cdd040eb6a8cca09700cef7ddaebd8614bf5ab1efe2"
+}

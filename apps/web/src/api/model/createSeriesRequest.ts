@@ -8,6 +8,7 @@
 /**
  * `slug` is generated from the name at creation and immutable after —
  * it appears in shareable URLs (`/articles/series/<slug>`).
+ * Created series are always `series`-kind; the one blog is seeded.
  */
 export interface CreateSeriesRequest {
     /** @nullable */

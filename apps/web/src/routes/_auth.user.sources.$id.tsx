@@ -44,6 +44,7 @@ import {
 } from "../api/sources/sources";
 import { useAuth } from "../hooks/useAuth";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
+import { publishedArticleLink } from "../modules/article";
 
 export const Route = createFileRoute("/_auth/user/sources/$id")({
     component: SourceDetailPage,
@@ -866,8 +867,7 @@ function ReferencesPanel({
                                                 </Link>
                                             ) : linkable ? (
                                                 <Link
-                                                    to="/articles/$slug"
-                                                    params={{ slug: a.slug }}
+                                                    {...publishedArticleLink(a)}
                                                     className="text-amber-700 hover:underline"
                                                 >
                                                     {a.title}

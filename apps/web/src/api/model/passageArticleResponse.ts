@@ -16,6 +16,8 @@ export interface PassageArticleResponse {
      */
     author_handle?: string | null;
     author_user_id: string;
+    /** Served at `/blogs/<slug>` rather than `/articles/<slug>`. */
+    blog_post: boolean;
     id: string;
     /**
      * The editions whose passages this article's matched references

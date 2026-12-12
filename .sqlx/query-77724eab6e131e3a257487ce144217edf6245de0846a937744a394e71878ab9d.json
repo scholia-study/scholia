@@ -1,6 +1,6 @@
 {
     "db_name": "PostgreSQL",
-    "query": "SELECT u.handle AS \"slug!\", u.updated_at AS \"lastmod\"\n           FROM users u\n           WHERE u.handle IS NOT NULL\n             AND EXISTS (\n                 SELECT 1 FROM articles a\n                 WHERE a.user_id = u.id AND a.status = 'published'\n             )\n           ORDER BY u.handle",
+    "query": "SELECT u.handle AS \"slug!\", u.updated_at AS \"lastmod\"\n           FROM users u\n           WHERE u.handle IS NOT NULL\n             AND EXISTS (\n                 SELECT 1 FROM articles a\n                 WHERE a.user_id = u.id AND a.status = 'published'\n                   AND NOT article_is_blog_post(a.id)\n             )\n           ORDER BY u.handle",
     "describe": {
         "columns": [
             {
@@ -31,5 +31,5 @@
         },
         "nullable": [true, false]
     },
-    "hash": "f860f3b6b4a9f5b18417320a6dd7f7b47eaa0da3aa54ee29e92711d2aedbfb79"
+    "hash": "77724eab6e131e3a257487ce144217edf6245de0846a937744a394e71878ab9d"
 }

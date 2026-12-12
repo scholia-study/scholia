@@ -136,6 +136,7 @@ pub fn public_router() -> OpenApiRouter<AppState> {
         ))
         .routes(utoipa_axum::routes!(series::handlers::list_series))
         .routes(utoipa_axum::routes!(series::handlers::get_series))
+        .routes(utoipa_axum::routes!(series::handlers::get_blog))
         .routes(utoipa_axum::routes!(articles::handlers::batch_sentences))
         .routes(utoipa_axum::routes!(
             article_quotations::handlers::get_article_quotation

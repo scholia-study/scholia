@@ -58,6 +58,11 @@ export const SEO_COPY = {
         description: (seriesName: string) =>
             `Articles in the ${seriesName} series on Scholia.`,
     },
+    blog: {
+        title: (blogName: string) => siteTitle(blogName),
+        /** Fallback when the blog has no description. */
+        description: (blogName: string) => `Posts from the ${blogName}.`,
+    },
     profile: {
         title: (displayName: string, handle: string) =>
             siteTitle(`${displayName} (@${handle})`),

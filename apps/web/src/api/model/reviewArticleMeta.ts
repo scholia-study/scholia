@@ -16,6 +16,8 @@ export interface ReviewArticleMeta {
     /** @nullable */
     author_handle?: string | null;
     author_user_id: string;
+    /** Served at `/blogs/<slug>` rather than `/articles/<slug>`. */
+    blog_post: boolean;
     id: string;
     labels: EditorialLabelResponse[];
     slug: string;

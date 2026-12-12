@@ -1,6 +1,6 @@
 {
     "db_name": "PostgreSQL",
-    "query": "SELECT a.id, a.title, a.slug, a.description,\n                  a.status AS \"status: ArticleStatus\",\n                  u.id AS \"author_user_id!\",\n                  u.display_name AS \"author_display_name!\",\n                  u.handle AS \"author_handle?\",\n                  a.published_at, a.created_at, a.updated_at\n           FROM articles a\n           JOIN users u ON u.id = a.user_id\n           WHERE a.user_id = $1 AND a.status = 'published'\n           ORDER BY a.published_at DESC NULLS LAST\n           LIMIT $2 OFFSET $3",
+    "query": "SELECT s.id, s.name, s.slug, s.description,\n                  s.kind AS \"kind: SeriesKind\", s.pinned, s.sort_order,\n                  s.created_at, s.updated_at,\n                  COUNT(a.id) AS \"article_count!\",\n                  COUNT(a.id) FILTER (WHERE a.status = 'published') AS \"published_count!\"\n           FROM series s\n           LEFT JOIN series_articles sa ON sa.series_id = s.id\n           LEFT JOIN articles a ON a.id = sa.article_id\n           WHERE s.id = $1\n           GROUP BY s.id",
     "describe": {
         "columns": [
             {
@@ -9,19 +9,19 @@
                 "type_info": "Uuid",
                 "origin": {
                     "Table": {
-                        "table": "articles",
+                        "table": "series",
                         "name": "id"
                     }
                 }
             },
             {
                 "ordinal": 1,
-                "name": "title",
+                "name": "name",
                 "type_info": "Text",
                 "origin": {
                     "Table": {
-                        "table": "articles",
-                        "name": "title"
+                        "table": "series",
+                        "name": "name"
                     }
                 }
             },
@@ -31,7 +31,7 @@
                 "type_info": "Text",
                 "origin": {
                     "Table": {
-                        "table": "articles",
+                        "table": "series",
                         "name": "slug"
                     }
                 }
@@ -42,98 +42,88 @@
                 "type_info": "Text",
                 "origin": {
                     "Table": {
-                        "table": "articles",
+                        "table": "series",
                         "name": "description"
                     }
                 }
             },
             {
                 "ordinal": 4,
-                "name": "status: ArticleStatus",
+                "name": "kind: SeriesKind",
                 "type_info": {
                     "Custom": {
-                        "name": "article_status",
+                        "name": "series_kind",
                         "kind": {
-                            "Enum": ["draft", "published", "archived"]
+                            "Enum": ["series", "blog"]
                         }
                     }
                 },
                 "origin": {
                     "Table": {
-                        "table": "articles",
-                        "name": "status"
+                        "table": "series",
+                        "name": "kind"
                     }
                 }
             },
             {
                 "ordinal": 5,
-                "name": "author_user_id!",
-                "type_info": "Uuid",
+                "name": "pinned",
+                "type_info": "Bool",
                 "origin": {
                     "Table": {
-                        "table": "users",
-                        "name": "id"
+                        "table": "series",
+                        "name": "pinned"
                     }
                 }
             },
             {
                 "ordinal": 6,
-                "name": "author_display_name!",
-                "type_info": "Text",
+                "name": "sort_order",
+                "type_info": "Int4",
                 "origin": {
                     "Table": {
-                        "table": "users",
-                        "name": "display_name"
+                        "table": "series",
+                        "name": "sort_order"
                     }
                 }
             },
             {
                 "ordinal": 7,
-                "name": "author_handle?",
-                "type_info": "Text",
-                "origin": {
-                    "Table": {
-                        "table": "users",
-                        "name": "handle"
-                    }
-                }
-            },
-            {
-                "ordinal": 8,
-                "name": "published_at",
-                "type_info": "Timestamptz",
-                "origin": {
-                    "Table": {
-                        "table": "articles",
-                        "name": "published_at"
-                    }
-                }
-            },
-            {
-                "ordinal": 9,
                 "name": "created_at",
                 "type_info": "Timestamptz",
                 "origin": {
                     "Table": {
-                        "table": "articles",
+                        "table": "series",
                         "name": "created_at"
                     }
                 }
             },
             {
-                "ordinal": 10,
+                "ordinal": 8,
                 "name": "updated_at",
                 "type_info": "Timestamptz",
                 "origin": {
                     "Table": {
-                        "table": "articles",
+                        "table": "series",
                         "name": "updated_at"
                     }
                 }
+            },
+            {
+                "ordinal": 9,
+                "name": "article_count!",
+                "type_info": "Int8",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 10,
+                "name": "published_count!",
+                "type_info": "Int8",
+                "origin": "Expression"
             }
         ],
         "parameters": {
-            "Left": ["Uuid", "Int8", "Int8"]
+            "Left": ["Uuid"]
         },
         "nullable": [
             false,
@@ -143,11 +133,11 @@
             false,
             false,
             false,
-            true,
-            true,
             false,
-            false
+            false,
+            null,
+            null
         ]
     },
-    "hash": "952d6cbe8999bc9e6a6328651d9b4fc674389c69cf5d0c36566154e9a456ac04"
+    "hash": "4ccce17a3b87b8e7e0fdd2f22ba92142d316c6758f2cb46afc1ad3847f278b00"
 }

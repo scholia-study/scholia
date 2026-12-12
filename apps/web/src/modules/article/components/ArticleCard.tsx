@@ -11,6 +11,8 @@ interface ArticleCardProps {
      * user's own public profile page).
      */
     showAuthor?: boolean;
+    /** The article is a blog post: link into `/blogs` instead. */
+    blogPost?: boolean;
 }
 
 /**
@@ -18,7 +20,11 @@ interface ArticleCardProps {
  * and on the public user profile. Square-edged Paper with elevation
  * on hover; meta row holds author (optional) · date · topics.
  */
-export function ArticleCard({ article, showAuthor = true }: ArticleCardProps) {
+export function ArticleCard({
+    article,
+    showAuthor = true,
+    blogPost = false,
+}: ArticleCardProps) {
     const metaParts: Array<{ key: string; node: React.ReactNode }> = [];
     if (showAuthor) {
         metaParts.push({
@@ -48,7 +54,7 @@ export function ArticleCard({ article, showAuthor = true }: ArticleCardProps) {
 
     return (
         <Link
-            to="/articles/$slug"
+            to={blogPost ? "/blogs/$slug" : "/articles/$slug"}
             params={{ slug: article.slug }}
             className="block group"
         >

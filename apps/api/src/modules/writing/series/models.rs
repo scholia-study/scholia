@@ -3,6 +3,17 @@ use utoipa::{IntoParams, ToSchema};
 
 use crate::modules::writing::articles::models::{ArticleResponse, ArticleStatus};
 
+/// Stored as the Postgres enum `series_kind`. The single `blog` series is
+/// served at `/blogs` and its members are kept off every `/articles`
+/// surface; `series` is an ordinary article series.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema, sqlx::Type)]
+#[serde(rename_all = "lowercase")]
+#[sqlx(type_name = "series_kind", rename_all = "lowercase")]
+pub enum SeriesKind {
+    Series,
+    Blog,
+}
+
 #[derive(Debug, Serialize, ToSchema)]
 pub struct SeriesResponse {
     pub id: String,
@@ -42,6 +53,7 @@ pub struct SeriesAdminResponse {
     pub slug: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
+    pub kind: SeriesKind,
     pub pinned: bool,
     pub sort_order: i32,
     /// Members of any status.
@@ -59,6 +71,7 @@ pub struct SeriesAdminListResponse {
 
 /// `slug` is generated from the name at creation and immutable after —
 /// it appears in shareable URLs (`/articles/series/<slug>`).
+/// Created series are always `series`-kind; the one blog is seeded.
 #[derive(Debug, Deserialize, ToSchema)]
 pub struct CreateSeriesRequest {
     pub name: String,
@@ -112,11 +125,14 @@ pub struct ReorderSeriesArticlesRequest {
 
 /// A series the article belongs to, as shown on the article page strip.
 /// Neighbors are published members only; `prev` is toward position 1
-/// (the newest end for prepend-ordered series like the blog).
+/// (the newest end for prepend-ordered series like the blog). A blog
+/// post belongs to no other series, so a `blog` context's neighbors are
+/// blog posts too.
 #[derive(Debug, Serialize, ToSchema)]
 pub struct ArticleSeriesContext {
     pub name: String,
     pub slug: String,
+    pub kind: SeriesKind,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub prev: Option<SeriesNeighbor>,
     #[serde(skip_serializing_if = "Option::is_none")]

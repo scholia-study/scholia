@@ -42,16 +42,21 @@ fn parse_series_id(id: &str) -> Result<uuid::Uuid, AppError> {
 }
 
 /// Cache paths to invalidate when a series appears, changes, or is
-/// removed. `/articles` is included because pinned-series shelves render
-/// there. Membership changes additionally purge the affected article's
-/// own paths (its strip changed); neighbors' strips ride out the TTL,
-/// like article content edits do for listings.
+/// removed. `/articles` is included because the series directory renders
+/// there, and blog membership decides what the article list shows; the
+/// blog's own paths are purged alongside rather than branching on kind.
+/// Membership changes additionally purge the affected article's own
+/// paths (its strip changed); neighbors' strips ride out the TTL, like
+/// article content edits do for listings.
 pub(crate) fn series_cache_paths(slug: &str) -> Vec<String> {
     vec![
         format!("/articles/series/{slug}"),
         "/articles".to_string(),
         format!("/api/series/{slug}"),
         "/api/series".to_string(),
+        "/api/articles".to_string(),
+        "/blogs".to_string(),
+        "/api/blog".to_string(),
     ]
 }
 
@@ -103,6 +108,28 @@ pub async fn get_series(
     )
     .await?;
     Ok(Json(series))
+}
+
+/// Get the blog with one page of its published posts
+#[utoipa::path(
+    get,
+    path = "/api/blog",
+    params(SeriesDetailQuery),
+    responses(
+        (status = 200, description = "Blog detail", body = SeriesDetailResponse),
+        (status = 404, description = "No blog exists")
+    ),
+    tag = "series"
+)]
+pub async fn get_blog(
+    State(state): State<AppState>,
+    Query(params): Query<SeriesDetailQuery>,
+) -> Result<Json<SeriesDetailResponse>, AppError> {
+    let page = params.page.unwrap_or(1).max(1);
+    let per_page = params.per_page.unwrap_or(20).clamp(1, 100);
+    let blog =
+        crate::modules::writing::series::db::get_blog_detail(&state.pool, page, per_page).await?;
+    Ok(Json(blog))
 }
 
 /// List series with member counts for the manage page

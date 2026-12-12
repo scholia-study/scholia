@@ -1,6 +1,6 @@
 {
     "db_name": "PostgreSQL",
-    "query": "SELECT slug, GREATEST(updated_at, published_at) AS \"lastmod!\"\n           FROM articles\n           WHERE status = 'published'\n           ORDER BY published_at DESC",
+    "query": "SELECT a.slug, GREATEST(a.updated_at, a.published_at) AS \"lastmod!\"\n           FROM articles a\n           WHERE a.status = 'published'\n             AND article_is_blog_post(a.id) = $1\n           ORDER BY a.published_at DESC",
     "describe": {
         "columns": [
             {
@@ -22,9 +22,9 @@
             }
         ],
         "parameters": {
-            "Left": []
+            "Left": ["Bool"]
         },
         "nullable": [false, null]
     },
-    "hash": "d9b97a8a77b19c9b1be35f1d1c05943e64da0d158b89a1f5b602e80250c1f840"
+    "hash": "b352b568cc81691fcc9bde97a850fa054dd49a1618eaf68b26d4d68bb7427983"
 }

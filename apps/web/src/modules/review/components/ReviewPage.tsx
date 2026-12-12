@@ -31,6 +31,7 @@ import {
 import { FetchError } from "#/api/fetcher";
 import type { ArticleReviewCommentResponse } from "#/api/model";
 import { useAuth } from "#/hooks/useAuth";
+import { publishedArticleLink } from "../../article";
 import { ChannelPanel } from "./ChannelPanel";
 import { CommentConnector } from "./CommentConnector";
 import { CommentRail } from "./CommentRail";
@@ -424,8 +425,7 @@ export function ReviewPage({ requestId }: { requestId: string }) {
                         )}
                         {detail.article.status !== "draft" && (
                             <Link
-                                to="/articles/$slug"
-                                params={{ slug: detail.article.slug }}
+                                {...publishedArticleLink(detail.article)}
                                 target="_blank"
                                 className="text-xs text-blue-500 hover:text-blue-700 underline"
                             >

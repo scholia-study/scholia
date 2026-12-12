@@ -6,6 +6,8 @@
  */
 
 export interface ReferencedArticle {
+    /** Served at `/blogs/<slug>` rather than `/articles/<slug>`. */
+    blog_post: boolean;
     id: string;
     is_mine: boolean;
     slug: string;

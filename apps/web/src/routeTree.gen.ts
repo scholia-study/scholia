@@ -24,6 +24,8 @@ import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as AuthManageRouteImport } from './routes/_auth._manage'
 import { Route as ArticlesIndexRouteImport } from './routes/articles.index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles.$slug'
+import { Route as BlogsIndexRouteImport } from './routes/blogs.index'
+import { Route as BlogsSlugRouteImport } from './routes/blogs.$slug'
 import { Route as MembershipIndexRouteImport } from './routes/membership.index'
 import { Route as MembershipCheckoutRouteImport } from './routes/membership.checkout'
 import { Route as MembershipWelcomeRouteImport } from './routes/membership.welcome'
@@ -123,6 +125,16 @@ const ArticlesIndexRoute = ArticlesIndexRouteImport.update({
 const ArticlesSlugRoute = ArticlesSlugRouteImport.update({
   id: '/articles/$slug',
   path: '/articles/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogsIndexRoute = BlogsIndexRouteImport.update({
+  id: '/blogs/',
+  path: '/blogs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogsSlugRoute = BlogsSlugRouteImport.update({
+  id: '/blogs/$slug',
+  path: '/blogs/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MembershipIndexRoute = MembershipIndexRouteImport.update({
@@ -283,10 +295,12 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/verify-email': typeof VerifyEmailRoute
   '/articles/$slug': typeof ArticlesSlugRoute
+  '/blogs/$slug': typeof BlogsSlugRoute
   '/membership/checkout': typeof MembershipCheckoutRoute
   '/membership/welcome': typeof MembershipWelcomeRoute
   '/users/$handle': typeof UsersHandleRoute
   '/articles/': typeof ArticlesIndexRoute
+  '/blogs/': typeof BlogsIndexRoute
   '/membership/': typeof MembershipIndexRoute
   '/user/profile': typeof AuthUserProfileRoute
   '/user/quotations': typeof AuthUserQuotationsRoute
@@ -325,10 +339,12 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/verify-email': typeof VerifyEmailRoute
   '/articles/$slug': typeof ArticlesSlugRoute
+  '/blogs/$slug': typeof BlogsSlugRoute
   '/membership/checkout': typeof MembershipCheckoutRoute
   '/membership/welcome': typeof MembershipWelcomeRoute
   '/users/$handle': typeof UsersHandleRoute
   '/articles': typeof ArticlesIndexRoute
+  '/blogs': typeof BlogsIndexRoute
   '/membership': typeof MembershipIndexRoute
   '/user/profile': typeof AuthUserProfileRoute
   '/user/quotations': typeof AuthUserQuotationsRoute
@@ -370,10 +386,12 @@ export interface FileRoutesById {
   '/verify-email': typeof VerifyEmailRoute
   '/_auth/_manage': typeof AuthManageRouteWithChildren
   '/articles/$slug': typeof ArticlesSlugRoute
+  '/blogs/$slug': typeof BlogsSlugRoute
   '/membership/checkout': typeof MembershipCheckoutRoute
   '/membership/welcome': typeof MembershipWelcomeRoute
   '/users/$handle': typeof UsersHandleRoute
   '/articles/': typeof ArticlesIndexRoute
+  '/blogs/': typeof BlogsIndexRoute
   '/membership/': typeof MembershipIndexRoute
   '/_auth/user/profile': typeof AuthUserProfileRoute
   '/_auth/user/quotations': typeof AuthUserQuotationsRoute
@@ -414,10 +432,12 @@ export interface FileRouteTypes {
     | '/terms'
     | '/verify-email'
     | '/articles/$slug'
+    | '/blogs/$slug'
     | '/membership/checkout'
     | '/membership/welcome'
     | '/users/$handle'
     | '/articles/'
+    | '/blogs/'
     | '/membership/'
     | '/user/profile'
     | '/user/quotations'
@@ -456,10 +476,12 @@ export interface FileRouteTypes {
     | '/terms'
     | '/verify-email'
     | '/articles/$slug'
+    | '/blogs/$slug'
     | '/membership/checkout'
     | '/membership/welcome'
     | '/users/$handle'
     | '/articles'
+    | '/blogs'
     | '/membership'
     | '/user/profile'
     | '/user/quotations'
@@ -500,10 +522,12 @@ export interface FileRouteTypes {
     | '/verify-email'
     | '/_auth/_manage'
     | '/articles/$slug'
+    | '/blogs/$slug'
     | '/membership/checkout'
     | '/membership/welcome'
     | '/users/$handle'
     | '/articles/'
+    | '/blogs/'
     | '/membership/'
     | '/_auth/user/profile'
     | '/_auth/user/quotations'
@@ -544,10 +568,12 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
+  BlogsSlugRoute: typeof BlogsSlugRoute
   MembershipCheckoutRoute: typeof MembershipCheckoutRoute
   MembershipWelcomeRoute: typeof MembershipWelcomeRoute
   UsersHandleRoute: typeof UsersHandleRoute
   ArticlesIndexRoute: typeof ArticlesIndexRoute
+  BlogsIndexRoute: typeof BlogsIndexRoute
   MembershipIndexRoute: typeof MembershipIndexRoute
   ArticlesByIdIdRoute: typeof ArticlesByIdIdRoute
   ArticlesSeriesSlugRoute: typeof ArticlesSeriesSlugRoute
@@ -661,6 +687,20 @@ declare module '@tanstack/react-router' {
       path: '/articles/$slug'
       fullPath: '/articles/$slug'
       preLoaderRoute: typeof ArticlesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blogs/': {
+      id: '/blogs/'
+      path: '/blogs'
+      fullPath: '/blogs/'
+      preLoaderRoute: typeof BlogsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blogs/$slug': {
+      id: '/blogs/$slug'
+      path: '/blogs/$slug'
+      fullPath: '/blogs/$slug'
+      preLoaderRoute: typeof BlogsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/membership/': {
@@ -927,10 +967,12 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   VerifyEmailRoute: VerifyEmailRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,
+  BlogsSlugRoute: BlogsSlugRoute,
   MembershipCheckoutRoute: MembershipCheckoutRoute,
   MembershipWelcomeRoute: MembershipWelcomeRoute,
   UsersHandleRoute: UsersHandleRoute,
   ArticlesIndexRoute: ArticlesIndexRoute,
+  BlogsIndexRoute: BlogsIndexRoute,
   MembershipIndexRoute: MembershipIndexRoute,
   ArticlesByIdIdRoute: ArticlesByIdIdRoute,
   ArticlesSeriesSlugRoute: ArticlesSeriesSlugRoute,

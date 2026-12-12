@@ -1,6 +1,6 @@
 {
     "db_name": "PostgreSQL",
-    "query": "SELECT a.id, a.title, a.slug, a.description, a.markdown, a.html,\n                  a.status AS \"status: ArticleStatus\",\n                  u.id AS \"author_user_id!\",\n                  u.display_name AS \"author_display_name!\",\n                  u.handle AS \"author_handle?\",\n                  a.quoting_disabled,\n                  a.published_at, a.created_at, a.updated_at\n           FROM articles a\n           JOIN users u ON u.id = a.user_id\n           WHERE a.slug = $1 AND a.user_id = $2",
+    "query": "SELECT a.id, a.title, a.slug, a.description, a.markdown, a.html,\n                  a.status AS \"status: ArticleStatus\",\n                  u.id AS \"author_user_id!\",\n                  u.display_name AS \"author_display_name!\",\n                  u.handle AS \"author_handle?\",\n                  a.quoting_disabled,\n                  article_is_blog_post(a.id) AS \"blog_post!\",\n                  a.published_at, a.created_at, a.updated_at\n           FROM articles a\n           JOIN users u ON u.id = a.user_id\n           WHERE a.id = $1 AND a.status IN ('published', 'archived')",
     "describe": {
         "columns": [
             {
@@ -133,6 +133,12 @@
             },
             {
                 "ordinal": 11,
+                "name": "blog_post!",
+                "type_info": "Bool",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 12,
                 "name": "published_at",
                 "type_info": "Timestamptz",
                 "origin": {
@@ -143,7 +149,7 @@
                 }
             },
             {
-                "ordinal": 12,
+                "ordinal": 13,
                 "name": "created_at",
                 "type_info": "Timestamptz",
                 "origin": {
@@ -154,7 +160,7 @@
                 }
             },
             {
-                "ordinal": 13,
+                "ordinal": 14,
                 "name": "updated_at",
                 "type_info": "Timestamptz",
                 "origin": {
@@ -166,7 +172,7 @@
             }
         ],
         "parameters": {
-            "Left": ["Text", "Uuid"]
+            "Left": ["Uuid"]
         },
         "nullable": [
             false,
@@ -180,10 +186,11 @@
             false,
             true,
             false,
+            null,
             true,
             false,
             false
         ]
     },
-    "hash": "61da5e1c839d39d45a3ba79151df7ba03d4636d02015bae2a0133b59e323fd62"
+    "hash": "6389cb3b1020e52f86323f65d900f2c82e3d0d0ab1b707fef2d2b0c5b20bada1"
 }

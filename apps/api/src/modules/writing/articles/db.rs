@@ -47,6 +47,7 @@ struct ArticleRow {
     author_display_name: String,
     author_handle: Option<String>,
     quoting_disabled: bool,
+    blog_post: bool,
     published_at: Option<time::OffsetDateTime>,
     created_at: time::OffsetDateTime,
     updated_at: time::OffsetDateTime,
@@ -196,6 +197,7 @@ fn article_detail_response(
         latest_review_request_id: None,
         series: Vec::new(),
         quoting_disabled: r.quoting_disabled,
+        blog_post: r.blog_post,
         published_at: r.published_at.map(fmt_time),
         created_at: fmt_time(r.created_at),
         updated_at: fmt_time(r.updated_at),
@@ -1214,6 +1216,7 @@ pub async fn create_article(
                    (SELECT display_name FROM users WHERE id = $1) AS "author_display_name!",
                    (SELECT handle FROM users WHERE id = $1) AS "author_handle?",
                    quoting_disabled,
+                   false AS "blog_post!",
                    published_at, created_at, updated_at"#,
             user_id,
             title,
@@ -1250,6 +1253,7 @@ pub async fn get_user_article_by_slug(
                   u.display_name AS "author_display_name!",
                   u.handle AS "author_handle?",
                   a.quoting_disabled,
+                  article_is_blog_post(a.id) AS "blog_post!",
                   a.published_at, a.created_at, a.updated_at
            FROM articles a
            JOIN users u ON u.id = a.user_id
@@ -1280,6 +1284,7 @@ pub async fn get_published_article_by_slug(
                   u.display_name AS "author_display_name!",
                   u.handle AS "author_handle?",
                   a.quoting_disabled,
+                  article_is_blog_post(a.id) AS "blog_post!",
                   a.published_at, a.created_at, a.updated_at
            FROM articles a
            JOIN users u ON u.id = a.user_id
@@ -1310,6 +1315,7 @@ pub async fn get_article_by_id(pool: &PgPool, id: Uuid) -> Result<ArticleDetailR
                   u.display_name AS "author_display_name!",
                   u.handle AS "author_handle?",
                   a.quoting_disabled,
+                  article_is_blog_post(a.id) AS "blog_post!",
                   a.published_at, a.created_at, a.updated_at
            FROM articles a
            JOIN users u ON u.id = a.user_id
@@ -1386,6 +1392,7 @@ pub async fn list_published_articles(
            FROM articles a
            JOIN users u ON u.id = a.user_id
            WHERE a.status = 'published'
+             AND NOT article_is_blog_post(a.id)
              AND ($1::TEXT IS NULL OR EXISTS (
                  SELECT 1 FROM article_topics at2
                  JOIN topics t ON t.id = at2.topic_id
@@ -1419,6 +1426,7 @@ pub async fn list_published_articles(
            FROM articles a
            JOIN users u ON u.id = a.user_id
            WHERE a.status = 'published'
+             AND NOT article_is_blog_post(a.id)
              AND ($1::TEXT IS NULL OR EXISTS (
                  SELECT 1 FROM article_topics at2
                  JOIN topics t ON t.id = at2.topic_id
@@ -1509,8 +1517,9 @@ pub async fn list_published_articles_by_author(
 
     let total = sqlx::query_scalar!(
         r#"SELECT COUNT(*) AS "count!"
-           FROM articles
-           WHERE user_id = $1 AND status = 'published'"#,
+           FROM articles a
+           WHERE a.user_id = $1 AND a.status = 'published'
+             AND NOT article_is_blog_post(a.id)"#,
         author_id,
     )
     .fetch_one(pool)
@@ -1527,6 +1536,7 @@ pub async fn list_published_articles_by_author(
            FROM articles a
            JOIN users u ON u.id = a.user_id
            WHERE a.user_id = $1 AND a.status = 'published'
+             AND NOT article_is_blog_post(a.id)
            ORDER BY a.published_at DESC NULLS LAST
            LIMIT $2 OFFSET $3"#,
         author_id,
@@ -1847,6 +1857,20 @@ pub async fn list_oldest_active_article_ids(
 /// Returns true if the user may edit the given article given their roles.
 /// Users with ArticlesLimit1000 may edit any non-archived article they own;
 /// otherwise only their oldest FREE_ARTICLES_ACTIVE active articles are editable.
+/// Whether the article is a blog post (served at `/blogs/<slug>`).
+pub(in crate::modules::writing) async fn is_blog_post(
+    pool: &PgPool,
+    article_id: Uuid,
+) -> Result<bool, AppError> {
+    let blog_post = sqlx::query_scalar!(
+        r#"SELECT article_is_blog_post($1) AS "blog_post!""#,
+        article_id,
+    )
+    .fetch_one(pool)
+    .await?;
+    Ok(blog_post)
+}
+
 pub async fn user_can_edit_article(
     pool: &PgPool,
     user_id: Uuid,

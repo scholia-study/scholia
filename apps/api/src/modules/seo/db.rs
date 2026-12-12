@@ -68,26 +68,35 @@ pub async fn content_node_entries(
     Ok(rows)
 }
 
-pub async fn published_article_entries(pool: &PgPool) -> Result<Vec<SitemapEntry>, AppError> {
+/// Published articles split by where they live: `/blogs/<slug>` for blog
+/// posts, `/articles/<slug>` for everything else.
+pub async fn published_article_entries(
+    pool: &PgPool,
+    blog_posts: bool,
+) -> Result<Vec<SitemapEntry>, AppError> {
     let rows = sqlx::query_as!(
         SitemapEntry,
-        r#"SELECT slug, GREATEST(updated_at, published_at) AS "lastmod!"
-           FROM articles
-           WHERE status = 'published'
-           ORDER BY published_at DESC"#,
+        r#"SELECT a.slug, GREATEST(a.updated_at, a.published_at) AS "lastmod!"
+           FROM articles a
+           WHERE a.status = 'published'
+             AND article_is_blog_post(a.id) = $1
+           ORDER BY a.published_at DESC"#,
+        blog_posts,
     )
     .fetch_all(pool)
     .await?;
     Ok(rows)
 }
 
-/// All series pages. `updated_at` is bumped on every membership change,
-/// so it doubles as a faithful lastmod.
+/// All article-series pages (the blog is `/blogs`, a static page).
+/// `updated_at` is bumped on every membership change, so it doubles as a
+/// faithful lastmod.
 pub async fn series_entries(pool: &PgPool) -> Result<Vec<SitemapEntry>, AppError> {
     let rows = sqlx::query_as!(
         SitemapEntry,
         r#"SELECT slug, updated_at AS "lastmod"
            FROM series
+           WHERE kind = 'series'
            ORDER BY slug"#,
     )
     .fetch_all(pool)
@@ -96,7 +105,8 @@ pub async fn series_entries(pool: &PgPool) -> Result<Vec<SitemapEntry>, AppError
 }
 
 /// Profiles worth indexing: users with a handle and at least one
-/// published article (the profile route noindexes everyone else).
+/// published non-blog article (the profile route noindexes everyone
+/// else; blog posts are not listed on profiles).
 pub async fn author_entries(pool: &PgPool) -> Result<Vec<SitemapEntry>, AppError> {
     let rows = sqlx::query_as!(
         SitemapEntry,
@@ -106,6 +116,7 @@ pub async fn author_entries(pool: &PgPool) -> Result<Vec<SitemapEntry>, AppError
              AND EXISTS (
                  SELECT 1 FROM articles a
                  WHERE a.user_id = u.id AND a.status = 'published'
+                   AND NOT article_is_blog_post(a.id)
              )
            ORDER BY u.handle"#,
     )

@@ -4,14 +4,18 @@
  * Scholia API
  * OpenAPI spec version: 0.1.0
  */
+import type { SeriesKind } from "./seriesKind.ts";
 import type { SeriesNeighbor } from "./seriesNeighbor.ts";
 
 /**
  * A series the article belongs to, as shown on the article page strip.
  * Neighbors are published members only; `prev` is toward position 1
- * (the newest end for prepend-ordered series like the blog).
+ * (the newest end for prepend-ordered series like the blog). A blog
+ * post belongs to no other series, so a `blog` context's neighbors are
+ * blog posts too.
  */
 export interface ArticleSeriesContext {
+    kind: SeriesKind;
     name: string;
     next?: SeriesNeighbor | null;
     prev?: SeriesNeighbor | null;

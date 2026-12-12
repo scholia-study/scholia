@@ -4,8 +4,8 @@ use uuid::Uuid;
 use crate::modules::writing::articles::db::fmt_time;
 use crate::modules::writing::articles::models::ArticleStatus;
 use crate::modules::writing::series::models::{
-    ArticleSeriesContext, SeriesAdminResponse, SeriesDetailResponse, SeriesMemberResponse,
-    SeriesNeighbor, SeriesResponse,
+    ArticleSeriesContext, SeriesAdminResponse, SeriesDetailResponse, SeriesKind,
+    SeriesMemberResponse, SeriesNeighbor, SeriesResponse,
 };
 use crate::system::error::{AppError, SqlxResultExt};
 
@@ -42,8 +42,8 @@ fn validate_reorder(current: &[Uuid], requested: &[Uuid]) -> Result<(), AppError
     Ok(())
 }
 
-/// All series, pinned first (each block in editor-set order) — the
-/// order the landing-page series directory shows.
+/// All article series (the blog excluded), pinned first (each block in
+/// editor-set order) — the order the landing-page series directory shows.
 pub async fn list_series(
     pool: &PgPool,
     pinned: Option<bool>,
@@ -63,7 +63,7 @@ pub async fn list_series(
            FROM series s
            LEFT JOIN series_articles sa ON sa.series_id = s.id
            LEFT JOIN articles a ON a.id = sa.article_id
-           WHERE $1::BOOLEAN IS NULL OR s.pinned = $1
+           WHERE s.kind = 'series' AND ($1::BOOLEAN IS NULL OR s.pinned = $1)
            GROUP BY s.id
            ORDER BY s.pinned DESC, s.sort_order, s.name"#,
         pinned,
@@ -84,20 +84,56 @@ pub async fn list_series(
         .collect())
 }
 
+/// An article series by slug. The blog is not found here — it is served
+/// by `get_blog_detail` only.
 pub async fn get_series_detail_by_slug(
     pool: &PgPool,
     slug: &str,
     page: i32,
     per_page: i32,
 ) -> Result<SeriesDetailResponse, AppError> {
-    let row = sqlx::query!(
-        r#"SELECT id, name, slug, description FROM series WHERE slug = $1"#,
+    let row = sqlx::query_as!(
+        SeriesHeadRow,
+        r#"SELECT id, name, slug, description FROM series
+           WHERE slug = $1 AND kind = 'series'"#,
         slug,
     )
     .fetch_one(pool)
     .await
     .on_missing(|| AppError::NotFound("Series not found".into()))?;
 
+    series_detail(pool, row, page, per_page).await
+}
+
+pub async fn get_blog_detail(
+    pool: &PgPool,
+    page: i32,
+    per_page: i32,
+) -> Result<SeriesDetailResponse, AppError> {
+    let row = sqlx::query_as!(
+        SeriesHeadRow,
+        r#"SELECT id, name, slug, description FROM series WHERE kind = 'blog'"#,
+    )
+    .fetch_one(pool)
+    .await
+    .on_missing(|| AppError::NotFound("Blog not found".into()))?;
+
+    series_detail(pool, row, page, per_page).await
+}
+
+struct SeriesHeadRow {
+    id: Uuid,
+    name: String,
+    slug: String,
+    description: Option<String>,
+}
+
+async fn series_detail(
+    pool: &PgPool,
+    row: SeriesHeadRow,
+    page: i32,
+    per_page: i32,
+) -> Result<SeriesDetailResponse, AppError> {
     let (articles, total) =
         crate::modules::writing::articles::db::list_published_articles_in_series(
             pool, row.id, page, per_page,
@@ -116,7 +152,8 @@ pub async fn get_series_detail_by_slug(
 
 async fn admin_get_series(pool: &PgPool, series_id: Uuid) -> Result<SeriesAdminResponse, AppError> {
     let r = sqlx::query!(
-        r#"SELECT s.id, s.name, s.slug, s.description, s.pinned, s.sort_order,
+        r#"SELECT s.id, s.name, s.slug, s.description,
+                  s.kind AS "kind: SeriesKind", s.pinned, s.sort_order,
                   s.created_at, s.updated_at,
                   COUNT(a.id) AS "article_count!",
                   COUNT(a.id) FILTER (WHERE a.status = 'published') AS "published_count!"
@@ -136,6 +173,7 @@ async fn admin_get_series(pool: &PgPool, series_id: Uuid) -> Result<SeriesAdminR
         name: r.name,
         slug: r.slug,
         description: r.description,
+        kind: r.kind,
         pinned: r.pinned,
         sort_order: r.sort_order,
         article_count: r.article_count,
@@ -151,6 +189,7 @@ pub async fn admin_list_series(pool: &PgPool) -> Result<Vec<SeriesAdminResponse>
         name: String,
         slug: String,
         description: Option<String>,
+        kind: SeriesKind,
         pinned: bool,
         sort_order: i32,
         created_at: time::OffsetDateTime,
@@ -160,7 +199,8 @@ pub async fn admin_list_series(pool: &PgPool) -> Result<Vec<SeriesAdminResponse>
     }
     let rows = sqlx::query_as!(
         Row,
-        r#"SELECT s.id, s.name, s.slug, s.description, s.pinned, s.sort_order,
+        r#"SELECT s.id, s.name, s.slug, s.description,
+                  s.kind AS "kind: SeriesKind", s.pinned, s.sort_order,
                   s.created_at, s.updated_at,
                   COUNT(a.id) AS "article_count!",
                   COUNT(a.id) FILTER (WHERE a.status = 'published') AS "published_count!"
@@ -180,6 +220,7 @@ pub async fn admin_list_series(pool: &PgPool) -> Result<Vec<SeriesAdminResponse>
             name: r.name,
             slug: r.slug,
             description: r.description,
+            kind: r.kind,
             pinned: r.pinned,
             sort_order: r.sort_order,
             article_count: r.article_count,
@@ -227,7 +268,7 @@ pub async fn create_series(
 }
 
 /// Renames/edits series metadata; the slug is immutable (it lives in
-/// shareable URLs and the hardcoded blog link).
+/// shareable URLs).
 pub async fn update_series(
     pool: &PgPool,
     series_id: Uuid,
@@ -353,6 +394,25 @@ pub async fn list_series_members(
         .collect())
 }
 
+/// A blog post belongs to the blog alone: it lives under `/blogs`, so an
+/// article series listing it would link out of `/articles` into the blog.
+fn check_blog_exclusivity(
+    target: SeriesKind,
+    other_memberships: &[SeriesKind],
+) -> Result<(), AppError> {
+    if other_memberships.contains(&SeriesKind::Blog) {
+        return Err(AppError::BadRequest(
+            "Article is a blog post; remove it from the blog first".into(),
+        ));
+    }
+    if target == SeriesKind::Blog && !other_memberships.is_empty() {
+        return Err(AppError::BadRequest(
+            "Article is in a series; remove it from its series before adding it to the blog".into(),
+        ));
+    }
+    Ok(())
+}
+
 /// Attaches a published article at position 1 (prepend), shifting the
 /// rest down. Returns `(series_slug, article_slug)` for cache purging.
 pub async fn add_series_article(
@@ -360,10 +420,14 @@ pub async fn add_series_article(
     series_id: Uuid,
     article_id: Uuid,
 ) -> Result<(String, String), AppError> {
-    let series_slug = sqlx::query_scalar!(r#"SELECT slug FROM series WHERE id = $1"#, series_id)
-        .fetch_one(pool)
-        .await
-        .on_missing(|| AppError::NotFound("Series not found".into()))?;
+    let series = sqlx::query!(
+        r#"SELECT slug, kind AS "kind: SeriesKind" FROM series WHERE id = $1"#,
+        series_id,
+    )
+    .fetch_one(pool)
+    .await
+    .on_missing(|| AppError::NotFound("Series not found".into()))?;
+    let series_slug = series.slug;
 
     let article = sqlx::query!(
         r#"SELECT slug, status AS "status: ArticleStatus" FROM articles WHERE id = $1"#,
@@ -392,6 +456,17 @@ pub async fn add_series_article(
             "Article is already in this series".into(),
         ));
     }
+
+    let other_memberships: Vec<SeriesKind> = sqlx::query_scalar!(
+        r#"SELECT s.kind AS "kind: SeriesKind"
+           FROM series_articles sa
+           JOIN series s ON s.id = sa.series_id
+           WHERE sa.article_id = $1"#,
+        article_id,
+    )
+    .fetch_all(pool)
+    .await?;
+    check_blog_exclusivity(series.kind, &other_memberships)?;
 
     let mut tx = pool.begin().await?;
     sqlx::query!(
@@ -524,7 +599,7 @@ pub(in crate::modules::writing) async fn list_article_series_contexts(
     article_id: Uuid,
 ) -> Result<Vec<ArticleSeriesContext>, AppError> {
     let rows = sqlx::query!(
-        r#"SELECT s.name, s.slug,
+        r#"SELECT s.name, s.slug, s.kind AS "kind: SeriesKind",
                   pm.prev_title AS "prev_title?", pm.prev_slug AS "prev_slug?",
                   pm.next_title AS "next_title?", pm.next_slug AS "next_slug?"
            FROM (
@@ -554,6 +629,7 @@ pub(in crate::modules::writing) async fn list_article_series_contexts(
         .map(|r| ArticleSeriesContext {
             name: r.name,
             slug: r.slug,
+            kind: r.kind,
             prev: match (r.prev_title, r.prev_slug) {
                 (Some(title), Some(slug)) => Some(SeriesNeighbor { title, slug }),
                 _ => None,
@@ -587,7 +663,8 @@ pub(in crate::modules::writing) async fn series_slugs_for_article_slug(
 
 #[cfg(test)]
 mod tests {
-    use super::validate_reorder;
+    use super::{check_blog_exclusivity, validate_reorder};
+    use crate::modules::writing::series::models::SeriesKind;
     use uuid::Uuid;
 
     fn ids(n: usize) -> Vec<Uuid> {
@@ -620,5 +697,15 @@ mod tests {
         assert!(validate_reorder(&current, &extra).is_err());
         let swapped = vec![current[0], current[1], Uuid::new_v4()];
         assert!(validate_reorder(&current, &swapped).is_err());
+    }
+
+    #[test]
+    fn blog_membership_is_exclusive() {
+        use SeriesKind::{Blog, Series};
+        assert!(check_blog_exclusivity(Series, &[]).is_ok());
+        assert!(check_blog_exclusivity(Series, &[Series]).is_ok());
+        assert!(check_blog_exclusivity(Blog, &[]).is_ok());
+        assert!(check_blog_exclusivity(Blog, &[Series]).is_err());
+        assert!(check_blog_exclusivity(Series, &[Blog]).is_err());
     }
 }
