@@ -28,6 +28,7 @@ import { SeriesPrevNext, SeriesStrip } from "../../series";
 import { ArticleQuotingToggle } from "./ArticleQuotingToggle";
 import { EditorialLabelChips } from "./EditorialLabelChips";
 import { EditorialLabelManager } from "./EditorialLabelManager";
+import { TopicTags } from "./TopicTags";
 
 /** Primes the article query and returns the scalars `head()` needs.
  * Blog posts live only under `/blogs` and other articles only under
@@ -234,17 +235,8 @@ export function PublishedArticle({ slug }: { slug: string }) {
                         )}
                     </div>
                     {!blogPost && article.topics.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5 mt-3">
-                            {article.topics.map((t) => (
-                                <Link
-                                    key={t.id}
-                                    to="/articles"
-                                    search={{ topic_slug: t.slug }}
-                                    className="border border-stone-300 px-2 py-px text-sm leading-snug tracking-wider text-stone-500 [font-variant-caps:all-small-caps] transition-colors hover:border-stone-500 hover:text-stone-800"
-                                >
-                                    {t.name}
-                                </Link>
-                            ))}
+                        <div className="mt-3">
+                            <TopicTags topics={article.topics} />
                         </div>
                     )}
                     {article.status === "archived" && (

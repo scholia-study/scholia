@@ -54,6 +54,12 @@ export const BRIDGE_SECTIONS = [
         description: "Publication review queue",
         permission: "articles_review",
     },
+    {
+        to: "/manage/ui-kit",
+        label: "UI kit",
+        description: "Every tag, chip and card variant on one page",
+        permission: "admin_panel",
+    },
 ] as const;
 
 const BRIDGE_PERMISSIONS = [

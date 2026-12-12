@@ -24,6 +24,7 @@ export {
     QuotationPickerModal,
     type QuotationPickerResult,
 } from "./components/QuotationPickerModal";
+export { TopicTags } from "./components/TopicTags";
 export { useArchiveArticleDialog } from "./hooks/useArchiveArticleDialog";
 export { usePublishArticleDialog } from "./hooks/usePublishArticleDialog";
 export {

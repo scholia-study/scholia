@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { EditorialLabelResponse } from "#/api/model";
+import { OrnateTag } from "#/components/OrnateTag";
 
 /**
  * Tone per label slug; any label not listed falls back to stone, so newly
@@ -7,8 +8,10 @@ import type { EditorialLabelResponse } from "#/api/model";
  */
 const LABEL_TONE: Record<string, string> = {
     featured: "border-amber-700/40 bg-amber-50/70 text-amber-800",
-    "high-quality": "border-emerald-800/30 bg-emerald-50/60 text-emerald-900",
-    imprimatur: "border-red-900/30 bg-red-50/60 text-red-900",
+    "high-quality":
+        "border-emerald-800/30 bg-emerald-50/60 text-emerald-900 dark:border-emerald-400/30 dark:bg-emerald-950/40 dark:text-emerald-300",
+    imprimatur:
+        "border-red-900/30 bg-red-50/60 text-red-900 dark:border-red-400/30 dark:bg-red-950/40 dark:text-red-300",
 };
 const DEFAULT_TONE = "border-stone-400/50 bg-stone-50 text-stone-600";
 
@@ -31,15 +34,9 @@ export function EditorialLabelChips({
         <div className="flex flex-wrap items-center gap-1.5">
             {labels.map((l) => {
                 const tag = (
-                    <span
-                        className={`relative inline-flex items-center border px-2.5 py-px text-sm leading-snug tracking-wider [font-variant-caps:all-small-caps] ${LABEL_TONE[l.slug] ?? DEFAULT_TONE}`}
-                    >
-                        <TagCorner className="-top-px -left-px border-t border-l" />
-                        <TagCorner className="-top-px -right-px border-t border-r" />
-                        <TagCorner className="-bottom-px -left-px border-b border-l" />
-                        <TagCorner className="-bottom-px -right-px border-b border-r" />
+                    <OrnateTag tone={LABEL_TONE[l.slug] ?? DEFAULT_TONE}>
                         {l.name}
-                    </span>
+                    </OrnateTag>
                 );
                 if (!clickable) {
                     return <span key={l.id}>{tag}</span>;
@@ -56,15 +53,5 @@ export function EditorialLabelChips({
                 );
             })}
         </div>
-    );
-}
-
-/** One corner bracket on a tag's frame, echoing the card's corner pieces. */
-function TagCorner({ className }: { className: string }) {
-    return (
-        <span
-            aria-hidden="true"
-            className={`pointer-events-none absolute size-2 border-current ${className}`}
-        />
     );
 }

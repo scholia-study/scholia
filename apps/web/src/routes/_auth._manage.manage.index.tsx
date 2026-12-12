@@ -14,14 +14,14 @@ export const Route = createFileRoute("/_auth/_manage/manage/")({
 
 function BridgeDashboard() {
     const { hasPermission } = useAuth();
-    const counts = {
+    const counts: Partial<Record<string, ReactNode>> = {
         "/manage/feedback": <FeedbackCount />,
         "/manage/users": <UsersCount />,
         "/manage/topics": <TopicsCount />,
         "/manage/series": <SeriesCount />,
         "/manage/resource-submissions": <SubmissionsCount />,
         "/manage/article-reviews": <ReviewsCount />,
-    } as const;
+    };
 
     return (
         <div className="max-w-3xl mx-auto px-8 py-16">

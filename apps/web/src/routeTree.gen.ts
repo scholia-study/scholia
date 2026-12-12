@@ -51,6 +51,7 @@ import { Route as AuthManageManageFeedbackIdRouteImport } from './routes/_auth._
 import { Route as AuthManageManageResourceSubmissionsIndexRouteImport } from './routes/_auth._manage.manage.resource-submissions.index'
 import { Route as AuthManageManageSeriesIndexRouteImport } from './routes/_auth._manage.manage.series.index'
 import { Route as AuthManageManageTopicsIndexRouteImport } from './routes/_auth._manage.manage.topics.index'
+import { Route as AuthManageManageUiKitIndexRouteImport } from './routes/_auth._manage.manage.ui-kit.index'
 import { Route as AuthManageManageUsersIndexRouteImport } from './routes/_auth._manage.manage.users.index'
 import { Route as AuthUserCollegiaJoinTokenRouteImport } from './routes/_auth.user.collegia.join.$token'
 
@@ -269,6 +270,12 @@ const AuthManageManageTopicsIndexRoute =
     path: '/manage/topics/',
     getParentRoute: () => AuthManageRoute,
   } as any)
+const AuthManageManageUiKitIndexRoute =
+  AuthManageManageUiKitIndexRouteImport.update({
+    id: '/manage/ui-kit/',
+    path: '/manage/ui-kit/',
+    getParentRoute: () => AuthManageRoute,
+  } as any)
 const AuthManageManageUsersIndexRoute =
   AuthManageManageUsersIndexRouteImport.update({
     id: '/manage/users/',
@@ -324,6 +331,7 @@ export interface FileRoutesByFullPath {
   '/manage/resource-submissions/': typeof AuthManageManageResourceSubmissionsIndexRoute
   '/manage/series/': typeof AuthManageManageSeriesIndexRoute
   '/manage/topics/': typeof AuthManageManageTopicsIndexRoute
+  '/manage/ui-kit/': typeof AuthManageManageUiKitIndexRoute
   '/manage/users/': typeof AuthManageManageUsersIndexRoute
 }
 export interface FileRoutesByTo {
@@ -368,6 +376,7 @@ export interface FileRoutesByTo {
   '/manage/resource-submissions': typeof AuthManageManageResourceSubmissionsIndexRoute
   '/manage/series': typeof AuthManageManageSeriesIndexRoute
   '/manage/topics': typeof AuthManageManageTopicsIndexRoute
+  '/manage/ui-kit': typeof AuthManageManageUiKitIndexRoute
   '/manage/users': typeof AuthManageManageUsersIndexRoute
 }
 export interface FileRoutesById {
@@ -415,6 +424,7 @@ export interface FileRoutesById {
   '/_auth/_manage/manage/resource-submissions/': typeof AuthManageManageResourceSubmissionsIndexRoute
   '/_auth/_manage/manage/series/': typeof AuthManageManageSeriesIndexRoute
   '/_auth/_manage/manage/topics/': typeof AuthManageManageTopicsIndexRoute
+  '/_auth/_manage/manage/ui-kit/': typeof AuthManageManageUiKitIndexRoute
   '/_auth/_manage/manage/users/': typeof AuthManageManageUsersIndexRoute
 }
 export interface FileRouteTypes {
@@ -461,6 +471,7 @@ export interface FileRouteTypes {
     | '/manage/resource-submissions/'
     | '/manage/series/'
     | '/manage/topics/'
+    | '/manage/ui-kit/'
     | '/manage/users/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -505,6 +516,7 @@ export interface FileRouteTypes {
     | '/manage/resource-submissions'
     | '/manage/series'
     | '/manage/topics'
+    | '/manage/ui-kit'
     | '/manage/users'
   id:
     | '__root__'
@@ -551,6 +563,7 @@ export interface FileRouteTypes {
     | '/_auth/_manage/manage/resource-submissions/'
     | '/_auth/_manage/manage/series/'
     | '/_auth/_manage/manage/topics/'
+    | '/_auth/_manage/manage/ui-kit/'
     | '/_auth/_manage/manage/users/'
   fileRoutesById: FileRoutesById
 }
@@ -878,6 +891,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthManageManageTopicsIndexRouteImport
       parentRoute: typeof AuthManageRoute
     }
+    '/_auth/_manage/manage/ui-kit/': {
+      id: '/_auth/_manage/manage/ui-kit/'
+      path: '/manage/ui-kit'
+      fullPath: '/manage/ui-kit/'
+      preLoaderRoute: typeof AuthManageManageUiKitIndexRouteImport
+      parentRoute: typeof AuthManageRoute
+    }
     '/_auth/_manage/manage/users/': {
       id: '/_auth/_manage/manage/users/'
       path: '/manage/users'
@@ -903,6 +923,7 @@ interface AuthManageRouteChildren {
   AuthManageManageResourceSubmissionsIndexRoute: typeof AuthManageManageResourceSubmissionsIndexRoute
   AuthManageManageSeriesIndexRoute: typeof AuthManageManageSeriesIndexRoute
   AuthManageManageTopicsIndexRoute: typeof AuthManageManageTopicsIndexRoute
+  AuthManageManageUiKitIndexRoute: typeof AuthManageManageUiKitIndexRoute
   AuthManageManageUsersIndexRoute: typeof AuthManageManageUsersIndexRoute
 }
 
@@ -916,6 +937,7 @@ const AuthManageRouteChildren: AuthManageRouteChildren = {
     AuthManageManageResourceSubmissionsIndexRoute,
   AuthManageManageSeriesIndexRoute: AuthManageManageSeriesIndexRoute,
   AuthManageManageTopicsIndexRoute: AuthManageManageTopicsIndexRoute,
+  AuthManageManageUiKitIndexRoute: AuthManageManageUiKitIndexRoute,
   AuthManageManageUsersIndexRoute: AuthManageManageUsersIndexRoute,
 }
 

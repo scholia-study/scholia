@@ -153,6 +153,19 @@
      (book cloth, accent buttons) needs a white that doesn't. */
   --color-fixed-white: #fff;
   --color-fixed-gilt: oklch(96.2% 0.059 95.617); /* light amber-100 */
+  --animate-gilt-shine: gilt-shine 6s ease-in-out infinite;
+  --animate-soft-shine: gilt-shine 9s ease-in-out 2s infinite both;
+
+  /* A light band sweeps across early in each cycle, then rests. */
+  @keyframes gilt-shine {
+    0% {
+      transform: translateX(-150%) skewX(-20deg);
+    }
+    30%,
+    100% {
+      transform: translateX(400%) skewX(-20deg);
+    }
+  }
 }
 
 /* The typography plugin bakes prose-stone's colours in as literals; re-point
