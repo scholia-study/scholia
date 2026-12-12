@@ -1,0 +1,24 @@
+{
+    "db_name": "PostgreSQL",
+    "query": "UPDATE users u\n           SET avatar_url = $2, avatar_custom = true, updated_at = now()\n           FROM (SELECT avatar_url FROM users WHERE id = $1 FOR UPDATE) prev\n           WHERE u.id = $1\n           RETURNING prev.avatar_url AS \"previous?\"",
+    "describe": {
+        "columns": [
+            {
+                "ordinal": 0,
+                "name": "previous?",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "users",
+                        "name": "avatar_url"
+                    }
+                }
+            }
+        ],
+        "parameters": {
+            "Left": ["Uuid", "Text"]
+        },
+        "nullable": [true]
+    },
+    "hash": "33396e7d262f4a4864d213cf47ed43e69627f799457b623ca07a07d9d52add61"
+}

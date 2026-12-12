@@ -1466,6 +1466,56 @@
                 }
             }
         },
+        "/api/auth/avatar": {
+            "put": {
+                "tags": ["auth"],
+                "summary": "Upload a new avatar",
+                "description": "Accepts JPEG, PNG, or WebP up to 5 MB. The image is centre-cropped to a\nsquare, downscaled to 256px, and re-encoded as WebP. Replaces any\nprevious avatar, including one from an OAuth provider.",
+                "operationId": "upload_avatar",
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AvatarUploadForm"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Avatar stored",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AvatarResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Missing, oversized, or invalid image"
+                    },
+                    "401": {
+                        "description": "Not authenticated"
+                    }
+                }
+            },
+            "delete": {
+                "tags": ["auth"],
+                "summary": "Remove the avatar",
+                "description": "Falls back to initials. The provider's photo does not return on the\nnext OAuth login.",
+                "operationId": "remove_avatar",
+                "responses": {
+                    "204": {
+                        "description": "Avatar removed"
+                    },
+                    "401": {
+                        "description": "Not authenticated"
+                    }
+                }
+            }
+        },
         "/api/auth/forgot-password": {
             "post": {
                 "tags": ["auth"],
@@ -5935,6 +5985,26 @@
                         "items": {
                             "type": "string"
                         }
+                    }
+                }
+            },
+            "AvatarResponse": {
+                "type": "object",
+                "required": ["avatar_url"],
+                "properties": {
+                    "avatar_url": {
+                        "type": "string"
+                    }
+                }
+            },
+            "AvatarUploadForm": {
+                "type": "object",
+                "description": "Documentation-only shape of the multipart upload body; the handler\nreads the `file` part via `axum::extract::Multipart`.",
+                "required": ["file"],
+                "properties": {
+                    "file": {
+                        "type": "string",
+                        "format": "binary"
                     }
                 }
             },

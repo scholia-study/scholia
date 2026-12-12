@@ -7,6 +7,7 @@
 
 mod accounts;
 mod admin_users;
+mod avatars;
 mod oauth;
 mod profiles;
 
@@ -51,6 +52,18 @@ pub fn user_router() -> OpenApiRouter<AppState> {
         .routes(utoipa_axum::routes!(
             accounts::handlers::request_password_change
         ))
+        // Own sub-router so the raised body limit (5 MB + multipart
+        // overhead) applies to the upload only.
+        .merge(
+            OpenApiRouter::new()
+                .routes(utoipa_axum::routes!(
+                    avatars::handlers::upload_avatar,
+                    avatars::handlers::remove_avatar
+                ))
+                .layer(axum::extract::DefaultBodyLimit::max(
+                    crate::system::image::MAX_UPLOAD_BYTES + 64 * 1024,
+                )),
+        )
 }
 
 /// Admin user management: list users and grant/revoke roles (gated by

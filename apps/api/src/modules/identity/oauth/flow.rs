@@ -164,7 +164,7 @@ async fn link_or_create_user(
 
     if let Some(uid) = existing_oauth {
         let _ = sqlx::query(
-            "UPDATE users SET avatar_url = COALESCE($1, avatar_url), updated_at = now() WHERE id = $2",
+            "UPDATE users SET avatar_url = CASE WHEN avatar_custom THEN avatar_url ELSE COALESCE($1, avatar_url) END, updated_at = now() WHERE id = $2",
         )
         .bind(avatar_url)
         .bind(uid)
@@ -201,7 +201,7 @@ async fn link_or_create_user(
                      ELSE sessions_invalidated_at
                  END,
                  email_verified_at = COALESCE(email_verified_at, now()),
-                 avatar_url = COALESCE($1, avatar_url),
+                 avatar_url = CASE WHEN avatar_custom THEN avatar_url ELSE COALESCE($1, avatar_url) END,
                  updated_at = now()
              WHERE id = $2",
         )

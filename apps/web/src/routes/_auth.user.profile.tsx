@@ -1,4 +1,3 @@
-import Avatar from "@mui/material/Avatar";
 import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
 import TextField from "@mui/material/TextField";
@@ -13,6 +12,7 @@ import {
     useUpdateProfile,
 } from "../api/auth/auth";
 import { FetchError } from "../api/fetcher";
+import { AvatarEditor } from "../modules/user";
 
 export const Route = createFileRoute("/_auth/user/profile")({
     component: ProfilePage,
@@ -114,13 +114,10 @@ function ProfilePage() {
 
             <div className="mb-8">
                 <div className="flex items-center gap-4">
-                    <Avatar
-                        src={profile.avatar_url ?? undefined}
-                        alt={profile.display_name}
-                        sx={{ width: 56, height: 56, fontSize: 24 }}
-                    >
-                        {profile.display_name.charAt(0).toUpperCase()}
-                    </Avatar>
+                    <AvatarEditor
+                        avatarUrl={profile.avatar_url}
+                        displayName={profile.display_name}
+                    />
                     <div>
                         <p className="font-medium text-stone-900">
                             {profile.display_name}

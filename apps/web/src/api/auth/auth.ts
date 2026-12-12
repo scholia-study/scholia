@@ -30,6 +30,8 @@ import {
 import { customFetch } from ".././fetcher.ts";
 import type {
     AuthResponse,
+    AvatarResponse,
+    AvatarUploadForm,
     ForgotPasswordRequest,
     GithubCallbackParams,
     GoogleCallbackParams,
@@ -108,6 +110,230 @@ const withQueryKey = <T extends object, K>(
     return result;
 };
 
+export type uploadAvatarResponse200 = {
+    data: AvatarResponse;
+    status: 200;
+};
+
+export type uploadAvatarResponse400 = {
+    data: void;
+    status: 400;
+};
+
+export type uploadAvatarResponse401 = {
+    data: void;
+    status: 401;
+};
+
+export type uploadAvatarResponseSuccess = uploadAvatarResponse200 & {
+    headers: Headers;
+};
+export type uploadAvatarResponseError = (
+    | uploadAvatarResponse400
+    | uploadAvatarResponse401
+) & {
+    headers: Headers;
+};
+
+export const getUploadAvatarUrl = () => {
+    return `/api/auth/avatar`;
+};
+
+/**
+ * Accepts JPEG, PNG, or WebP up to 5 MB. The image is centre-cropped to a
+ * square, downscaled to 256px, and re-encoded as WebP. Replaces any
+ * previous avatar, including one from an OAuth provider.
+ * @summary Upload a new avatar
+ */
+export const uploadAvatar = async (
+    avatarUploadForm: AvatarUploadForm,
+    options?: Parameters<typeof customFetch>[1],
+): Promise<uploadAvatarResponseSuccess> => {
+    const formData = new FormData();
+    formData.append(`file`, avatarUploadForm.file);
+
+    return customFetch<uploadAvatarResponseSuccess>(getUploadAvatarUrl(), {
+        ...options,
+        method: "PUT",
+        body: formData,
+    });
+};
+
+export const getUploadAvatarMutationKey = () => ["uploadAvatar"] as const;
+
+export const getUploadAvatarMutationOptions = <
+    TError = void,
+    TContext = unknown,
+>(options?: {
+    mutation?: UseMutationOptions<
+        Awaited<ReturnType<typeof uploadAvatar>>,
+        TError,
+        UploadAvatarMutationVariables,
+        TContext
+    >;
+    request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+    Awaited<ReturnType<typeof uploadAvatar>>,
+    TError,
+    UploadAvatarMutationVariables,
+    TContext
+> => {
+    const mutationKey = getUploadAvatarMutationKey();
+    const { mutation: mutationOptions, request: requestOptions } = options
+        ? options.mutation &&
+          "mutationKey" in options.mutation &&
+          options.mutation.mutationKey
+            ? options
+            : { ...options, mutation: { ...options.mutation, mutationKey } }
+        : { mutation: { mutationKey }, request: undefined };
+
+    const mutationFn: MutationFunction<
+        Awaited<ReturnType<typeof uploadAvatar>>,
+        UploadAvatarMutationVariables
+    > = (props) => {
+        const { data } = props ?? {};
+
+        return uploadAvatar(data, requestOptions);
+    };
+
+    return { mutationFn, ...mutationOptions };
+};
+
+export type UploadAvatarMutationResult = NonNullable<
+    Awaited<ReturnType<typeof uploadAvatar>>
+>;
+export type UploadAvatarMutationBody = AvatarUploadForm;
+export type UploadAvatarMutationError = void;
+export type UploadAvatarMutationVariables = { data: AvatarUploadForm };
+
+/**
+ * Accepts JPEG, PNG, or WebP up to 5 MB. The image is centre-cropped to a
+ * square, downscaled to 256px, and re-encoded as WebP. Replaces any
+ * previous avatar, including one from an OAuth provider.
+ * @summary Upload a new avatar
+ */
+export const useUploadAvatar = <TError = void, TContext = unknown>(
+    options?: {
+        mutation?: UseMutationOptions<
+            Awaited<ReturnType<typeof uploadAvatar>>,
+            TError,
+            UploadAvatarMutationVariables,
+            TContext
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseMutationResult<
+    Awaited<ReturnType<typeof uploadAvatar>>,
+    TError,
+    UploadAvatarMutationVariables,
+    TContext
+> => {
+    return useMutation(getUploadAvatarMutationOptions(options), queryClient);
+};
+export type removeAvatarResponse204 = {
+    data: void;
+    status: 204;
+};
+
+export type removeAvatarResponse401 = {
+    data: void;
+    status: 401;
+};
+
+export type removeAvatarResponseSuccess = removeAvatarResponse204 & {
+    headers: Headers;
+};
+export type removeAvatarResponseError = removeAvatarResponse401 & {
+    headers: Headers;
+};
+
+export const getRemoveAvatarUrl = () => {
+    return `/api/auth/avatar`;
+};
+
+/**
+ * Falls back to initials. The provider's photo does not return on the
+ * next OAuth login.
+ * @summary Remove the avatar
+ */
+export const removeAvatar = async (
+    options?: Parameters<typeof customFetch>[1],
+): Promise<removeAvatarResponseSuccess> => {
+    return customFetch<removeAvatarResponseSuccess>(getRemoveAvatarUrl(), {
+        ...options,
+        method: "DELETE",
+    });
+};
+
+export const getRemoveAvatarMutationKey = () => ["removeAvatar"] as const;
+
+export const getRemoveAvatarMutationOptions = <
+    TError = void,
+    TContext = unknown,
+>(options?: {
+    mutation?: UseMutationOptions<
+        Awaited<ReturnType<typeof removeAvatar>>,
+        TError,
+        void,
+        TContext
+    >;
+    request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+    Awaited<ReturnType<typeof removeAvatar>>,
+    TError,
+    void,
+    TContext
+> => {
+    const mutationKey = getRemoveAvatarMutationKey();
+    const { mutation: mutationOptions, request: requestOptions } = options
+        ? options.mutation &&
+          "mutationKey" in options.mutation &&
+          options.mutation.mutationKey
+            ? options
+            : { ...options, mutation: { ...options.mutation, mutationKey } }
+        : { mutation: { mutationKey }, request: undefined };
+
+    const mutationFn: MutationFunction<
+        Awaited<ReturnType<typeof removeAvatar>>,
+        void
+    > = () => {
+        return removeAvatar(requestOptions);
+    };
+
+    return { mutationFn, ...mutationOptions };
+};
+
+export type RemoveAvatarMutationResult = NonNullable<
+    Awaited<ReturnType<typeof removeAvatar>>
+>;
+
+export type RemoveAvatarMutationError = void;
+
+/**
+ * Falls back to initials. The provider's photo does not return on the
+ * next OAuth login.
+ * @summary Remove the avatar
+ */
+export const useRemoveAvatar = <TError = void, TContext = unknown>(
+    options?: {
+        mutation?: UseMutationOptions<
+            Awaited<ReturnType<typeof removeAvatar>>,
+            TError,
+            void,
+            TContext
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseMutationResult<
+    Awaited<ReturnType<typeof removeAvatar>>,
+    TError,
+    void,
+    TContext
+> => {
+    return useMutation(getRemoveAvatarMutationOptions(options), queryClient);
+};
 export type forgotPasswordResponse200 = {
     data: MessageResponse;
     status: 200;

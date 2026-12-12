@@ -32,6 +32,8 @@ export * from "./articleSeriesContext.ts";
 export * from "./articleStatus.ts";
 export * from "./assignReviewRequest.ts";
 export * from "./authResponse.ts";
+export * from "./avatarResponse.ts";
+export * from "./avatarUploadForm.ts";
 export * from "./batchSentenceRequest.ts";
 export * from "./batchSentenceResponseItem.ts";
 export * from "./batchSentencesRequest.ts";

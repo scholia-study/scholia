@@ -9,6 +9,7 @@ pub mod cache;
 pub mod config;
 pub mod email;
 pub mod error;
+pub mod image;
 pub mod media;
 pub mod migrate;
 pub mod ntfy;

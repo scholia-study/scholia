@@ -71,7 +71,7 @@ pub fn user_router() -> OpenApiRouter<AppState> {
                     article_images::handlers::upload_article_image
                 ))
                 .layer(axum::extract::DefaultBodyLimit::max(
-                    article_images::handlers::MAX_UPLOAD_BYTES + 64 * 1024,
+                    crate::system::image::MAX_UPLOAD_BYTES + 64 * 1024,
                 )),
         )
         // Article-quotation embeds.

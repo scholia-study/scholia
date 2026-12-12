@@ -1,4 +1,4 @@
-//! Object storage for user-uploaded media (article figure images).
+//! Object storage for user-uploaded media (article figure images, avatars).
 //!
 //! Backend is selected at boot: `MEDIA_BUCKET` set means the Hetzner
 //! S3-compatible bucket (cluster mode — nginx serves `/media/*` straight
@@ -16,7 +16,9 @@ use axum::response::{IntoResponse, Response};
 use object_store::aws::AmazonS3Builder;
 use object_store::local::LocalFileSystem;
 use object_store::path::Path as ObjectPath;
-use object_store::{Attribute, Attributes, GetOptions, ObjectStore, PutOptions, PutPayload};
+use object_store::{
+    Attribute, Attributes, GetOptions, ObjectStore, ObjectStoreExt, PutOptions, PutPayload,
+};
 
 use crate::system::state::AppState;
 
@@ -94,6 +96,10 @@ impl MediaStore {
                 .await?;
         }
         Ok(())
+    }
+
+    pub async fn delete(&self, key: &str) -> Result<(), object_store::Error> {
+        self.store.delete(&ObjectPath::parse(key)?).await
     }
 
     pub async fn get(&self, key: &str) -> Result<Bytes, object_store::Error> {
