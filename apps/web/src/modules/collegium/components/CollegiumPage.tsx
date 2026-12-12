@@ -39,7 +39,11 @@ import type {
     CollegiumDetailResponse,
     CollegiumMemberResponse,
 } from "#/api/model";
+import { LaurelRule } from "#/components/LaurelRule";
+import { OrnateTag } from "#/components/OrnateTag";
 import { useAuth } from "#/hooks/useAuth";
+import { MEMBER_TONE, STEWARD_TONE } from "../tones";
+import { CollegiumSeal } from "./CollegiumSeal";
 import {
     type ReviewVisibility,
     ReviewVisibilityField,
@@ -150,85 +154,88 @@ function CollegiumDetail({
 
     return (
         <div className="w-full max-w-3xl mx-auto px-8 py-16">
-            <div className="flex items-start justify-between mb-1">
-                <div className="flex items-center gap-2 min-w-0">
-                    <h1 className="text-2xl font-bold text-stone-900 truncate">
-                        {collegium.name}
-                    </h1>
-                    {collegium.is_private && (
-                        <Tooltip title="Private collegium — joinable via invite link only">
-                            <LockOutlined
-                                sx={{
-                                    fontSize: 18,
-                                    color: "var(--color-stone-400)",
-                                }}
-                            />
-                        </Tooltip>
+            <header className="flex items-start gap-5 mb-6">
+                <CollegiumSeal name={collegium.name} large />
+                <div className="flex-1 min-w-0">
+                    <div className="flex items-start justify-between mb-1">
+                        <div className="flex items-center gap-2 min-w-0">
+                            <h1 className="text-2xl font-bold text-stone-900 truncate">
+                                {collegium.name}
+                            </h1>
+                            {collegium.is_private && (
+                                <Tooltip title="Private collegium — joinable via invite link only">
+                                    <LockOutlined
+                                        sx={{
+                                            fontSize: 18,
+                                            color: "var(--color-stone-400)",
+                                        }}
+                                    />
+                                </Tooltip>
+                            )}
+                            {collegium.my_role && (
+                                <OrnateTag
+                                    tone={isAdmin ? STEWARD_TONE : MEMBER_TONE}
+                                >
+                                    {collegium.my_role}
+                                </OrnateTag>
+                            )}
+                        </div>
+                        <div className="flex items-center gap-1 shrink-0">
+                            {isAdmin && (
+                                <CollegiumSettings
+                                    collegium={collegium}
+                                    slug={slug}
+                                    onChanged={invalidateGroup}
+                                />
+                            )}
+                            {isMember && (
+                                <Button
+                                    size="small"
+                                    color="inherit"
+                                    onClick={() => setLeaveOpen(true)}
+                                    sx={{
+                                        textTransform: "none",
+                                        color: "var(--color-stone-500)",
+                                    }}
+                                >
+                                    Leave
+                                </Button>
+                            )}
+                            {!isMember &&
+                                !collegium.is_private &&
+                                (collegium.my_pending_request ? (
+                                    <OrnateTag tone={MEMBER_TONE}>
+                                        Requested
+                                    </OrnateTag>
+                                ) : (
+                                    <Button
+                                        size="small"
+                                        variant="outlined"
+                                        disabled={joinMutation.isPending}
+                                        onClick={askToJoin}
+                                        sx={{ textTransform: "none" }}
+                                    >
+                                        Ask to join
+                                    </Button>
+                                ))}
+                        </div>
+                    </div>
+                    {collegium.description && (
+                        <p className="text-sm text-stone-600 mb-1">
+                            {collegium.description}
+                        </p>
                     )}
-                    {collegium.my_role && (
-                        <Chip
-                            label={collegium.my_role}
-                            size="small"
-                            color={isAdmin ? "info" : "default"}
-                            sx={{ fontSize: "0.65rem", height: 20 }}
-                        />
-                    )}
+                    <p className="text-xs text-stone-400">
+                        {collegium.member_count}{" "}
+                        {collegium.member_count === 1 ? "member" : "members"}
+                        {" · "}
+                        {collegium.review_visibility === "stewards"
+                            ? "feedback by stewards only"
+                            : "feedback by all members"}
+                    </p>
                 </div>
-                <div className="flex items-center gap-1 shrink-0">
-                    {isAdmin && (
-                        <CollegiumSettings
-                            collegium={collegium}
-                            slug={slug}
-                            onChanged={invalidateGroup}
-                        />
-                    )}
-                    {isMember && (
-                        <Button
-                            size="small"
-                            color="inherit"
-                            onClick={() => setLeaveOpen(true)}
-                            sx={{
-                                textTransform: "none",
-                                color: "var(--color-stone-500)",
-                            }}
-                        >
-                            Leave
-                        </Button>
-                    )}
-                    {!isMember &&
-                        !collegium.is_private &&
-                        (collegium.my_pending_request ? (
-                            <Chip
-                                label="Requested"
-                                size="small"
-                                sx={{ fontSize: "0.65rem", height: 22 }}
-                            />
-                        ) : (
-                            <Button
-                                size="small"
-                                variant="outlined"
-                                disabled={joinMutation.isPending}
-                                onClick={askToJoin}
-                                sx={{ textTransform: "none" }}
-                            >
-                                Ask to join
-                            </Button>
-                        ))}
-                </div>
-            </div>
-            {collegium.description && (
-                <p className="text-sm text-stone-600 mb-1">
-                    {collegium.description}
-                </p>
-            )}
-            <p className="text-xs text-stone-400 mb-8">
-                {collegium.member_count}{" "}
-                {collegium.member_count === 1 ? "member" : "members"}
-                {" · "}
-                {collegium.review_visibility === "stewards"
-                    ? "feedback by stewards only"
-                    : "feedback by all members"}
-            </p>
+            </header>
+            <LaurelRule className="mb-8" />
 
             {isAdmin && <InviteLinkPanel collegium={collegium} slug={slug} />}
             {isAdmin && (collegium.pending_join_request_count ?? 0) > 0 && (
@@ -423,12 +430,9 @@ function MembersPanel({
                                     </span>
                                 )}
                                 {member.role === "steward" && (
-                                    <Chip
-                                        label="steward"
-                                        size="small"
-                                        color="info"
-                                        sx={{ fontSize: "0.65rem", height: 20 }}
-                                    />
+                                    <OrnateTag tone={STEWARD_TONE}>
+                                        steward
+                                    </OrnateTag>
                                 )}
                                 {isSelf && (
                                     <span className="text-[10px] text-stone-400">

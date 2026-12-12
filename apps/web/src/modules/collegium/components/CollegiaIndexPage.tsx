@@ -1,15 +1,12 @@
 import AddOutlined from "@mui/icons-material/AddOutlined";
-import LockOutlined from "@mui/icons-material/LockOutlined";
 import {
     Button,
     Checkbox,
-    Chip,
     Dialog,
     DialogActions,
     DialogContent,
     DialogTitle,
     FormControlLabel,
-    Paper,
     TextField,
     Tooltip,
 } from "@mui/material";
@@ -21,14 +18,13 @@ import {
     getDiscoverCollegiaQueryKey,
     getListMyCollegiaQueryKey,
     useCreateCollegium,
-    useCreateJoinRequest,
     useDiscoverCollegia,
     useListMyCollegia,
 } from "#/api/collegia/collegia";
 import { FetchError } from "#/api/fetcher";
-import type { CollegiumResponse } from "#/api/model";
 import { useDebouncedValue } from "#/hooks/useDebouncedValue";
 import { useFeedback } from "#/modules/feedback";
+import { CollegiumCard } from "./CollegiumCard";
 import { ReviewVisibilityField } from "./ReviewVisibilityField";
 
 const DISCOVER_PER_PAGE = 20;
@@ -94,9 +90,9 @@ export function CollegiaIndexPage() {
                     to join one below.
                 </p>
             )}
-            <div className="space-y-2 mb-10">
+            <div className="space-y-4 mb-10">
                 {myCollegia.map((collegium) => (
-                    <CollegiumRow key={collegium.id} collegium={collegium} />
+                    <CollegiumCard key={collegium.id} collegium={collegium} />
                 ))}
             </div>
 
@@ -124,9 +120,9 @@ export function CollegiaIndexPage() {
                         : "No public collegia yet."}
                 </p>
             )}
-            <div className="space-y-2">
+            <div className="space-y-4">
                 {discovered.map((collegium) => (
-                    <CollegiumRow
+                    <CollegiumCard
                         key={collegium.id}
                         collegium={collegium}
                         onJoinRequested={invalidate}
@@ -155,111 +151,6 @@ export function CollegiaIndexPage() {
                 </div>
             )}
         </div>
-    );
-}
-
-function CollegiumRow({
-    collegium,
-    onJoinRequested,
-}: {
-    collegium: CollegiumResponse;
-    /** Present on Discover rows — enables the ask-to-join action. */
-    onJoinRequested?: () => void;
-}) {
-    const joinMutation = useCreateJoinRequest();
-
-    const askToJoin = async (e: React.MouseEvent) => {
-        // The whole card is a link — asking to join must not navigate.
-        e.preventDefault();
-        e.stopPropagation();
-        try {
-            await joinMutation.mutateAsync({ slug: collegium.slug });
-            toast.success("Request sent — a collegium steward will review it.");
-            onJoinRequested?.();
-        } catch (err) {
-            toast.error(
-                err instanceof FetchError && err.message
-                    ? err.message
-                    : "Failed to send join request",
-            );
-        }
-    };
-
-    return (
-        <Link
-            to="/user/collegia/$slug"
-            params={{ slug: collegium.slug }}
-            className="block no-underline"
-        >
-            <Paper
-                elevation={0}
-                sx={{
-                    border: "1px solid var(--color-stone-300)",
-                    p: 1.5,
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 1.5,
-                    cursor: "pointer",
-                    position: "relative",
-                    overflow: "hidden",
-                    transition: "box-shadow 0.15s",
-                    "&:hover": { boxShadow: 3 },
-                }}
-            >
-                {collegium.my_role === "steward" && (
-                    <Tooltip title="You are a steward of this collegium">
-                        <span className="absolute top-0 right-0 w-0 h-0 border-t-[26px] border-l-[26px] border-t-sky-600 border-l-transparent" />
-                    </Tooltip>
-                )}
-                <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-0.5">
-                        <span className="text-sm font-medium text-stone-900 truncate">
-                            {collegium.name}
-                        </span>
-                        {collegium.is_private && (
-                            <Tooltip title="Private collegium">
-                                <LockOutlined
-                                    sx={{
-                                        fontSize: 14,
-                                        color: "var(--color-stone-400)",
-                                    }}
-                                />
-                            </Tooltip>
-                        )}
-                    </div>
-                    {collegium.description && (
-                        <p className="text-xs text-stone-500 truncate">
-                            {collegium.description}
-                        </p>
-                    )}
-                    <span className="text-[10px] text-stone-400">
-                        {collegium.member_count}{" "}
-                        {collegium.member_count === 1 ? "member" : "members"}
-                    </span>
-                </div>
-                {onJoinRequested && !collegium.my_role && (
-                    <div className="shrink-0">
-                        {collegium.my_pending_request ? (
-                            <Chip
-                                label="Requested"
-                                size="small"
-                                sx={{ fontSize: "0.65rem", height: 22 }}
-                            />
-                        ) : (
-                            <Button
-                                size="small"
-                                variant="outlined"
-                                disabled={joinMutation.isPending}
-                                onClick={askToJoin}
-                                sx={{ textTransform: "none" }}
-                            >
-                                Ask to join
-                            </Button>
-                        )}
-                    </div>
-                )}
-            </Paper>
-        </Link>
     );
 }
 

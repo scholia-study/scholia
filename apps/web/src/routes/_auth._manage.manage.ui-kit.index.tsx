@@ -3,14 +3,17 @@ import type { ReactNode } from "react";
 import { getMeQueryOptions } from "../api/auth/auth";
 import type {
     ArticleResponse,
+    CollegiumResponse,
     EditorialLabelResponse,
     TopicResponse,
 } from "../api/model";
+import { LaurelRule } from "../components/LaurelRule";
 import {
     ArticleCard,
     EditorialLabelChips,
     TopicTags,
 } from "../modules/article";
+import { CollegiumCard, CollegiumSeal } from "../modules/collegium";
 import { MemberChips } from "../modules/user";
 
 export const Route = createFileRoute("/_auth/_manage/manage/ui-kit/")({
@@ -75,6 +78,30 @@ const BARE_ARTICLE: ArticleResponse = {
     topics: [],
 };
 
+const SAMPLE_COLLEGIUM: CollegiumResponse = {
+    id: "ui-kit-collegium",
+    slug: "ui-kit-collegium",
+    name: "The Königsberg Circle",
+    description: "A sample collegium you steward.",
+    is_private: true,
+    member_count: 7,
+    my_pending_request: false,
+    my_role: "steward",
+    review_visibility: "members",
+    created_at: "2026-01-01T00:00:00Z",
+};
+
+const PENDING_COLLEGIUM: CollegiumResponse = {
+    ...SAMPLE_COLLEGIUM,
+    id: "ui-kit-pending",
+    name: "Lyceum",
+    description: "A collegium you have asked to join.",
+    is_private: false,
+    member_count: 1,
+    my_pending_request: true,
+    my_role: null,
+};
+
 function UiKit() {
     return (
         <div className="w-full max-w-4xl mx-auto px-8 py-12">
@@ -110,6 +137,28 @@ function UiKit() {
                     <ArticleCard article={SAMPLE_ARTICLE} />
                     <ArticleCard article={BARE_ARTICLE} />
                 </div>
+            </Section>
+
+            <Section
+                title="Collegium cards"
+                note="My collegia, Discover"
+                stacked
+            >
+                <div className="space-y-4">
+                    <CollegiumCard collegium={SAMPLE_COLLEGIUM} />
+                    <CollegiumCard
+                        collegium={PENDING_COLLEGIUM}
+                        onJoinRequested={() => {}}
+                    />
+                </div>
+            </Section>
+
+            <Section title="Collegium page" note="Seal and laurel rule">
+                <div className="flex items-center gap-4 mb-5">
+                    <CollegiumSeal name="The Königsberg Circle" large />
+                    <CollegiumSeal name="Lyceum" />
+                </div>
+                <LaurelRule />
             </Section>
         </div>
     );
