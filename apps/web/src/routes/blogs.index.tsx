@@ -71,7 +71,7 @@ function BlogPage() {
     const totalPages = Math.ceil(blog.total / PER_PAGE);
 
     return (
-        <div className="max-w-3xl mx-auto px-8 py-16">
+        <div className="w-full max-w-3xl mx-auto px-8 py-16">
             <h1 className="text-2xl font-bold text-stone-900 mb-2">
                 {blog.name}
             </h1>

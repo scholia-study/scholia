@@ -1,4 +1,3 @@
-import { Chip } from "@mui/material";
 import type { QueryClient } from "@tanstack/react-query";
 import { Link, notFound } from "@tanstack/react-router";
 import type { Element } from "html-react-parser";
@@ -235,19 +234,15 @@ export function PublishedArticle({ slug }: { slug: string }) {
                         )}
                     </div>
                     {!blogPost && article.topics.length > 0 && (
-                        <div className="flex gap-1.5 mt-3">
+                        <div className="flex flex-wrap gap-1.5 mt-3">
                             {article.topics.map((t) => (
                                 <Link
                                     key={t.id}
                                     to="/articles"
                                     search={{ topic_slug: t.slug }}
+                                    className="border border-stone-300 px-2 py-px text-sm leading-snug tracking-wider text-stone-500 [font-variant-caps:all-small-caps] transition-colors hover:border-stone-500 hover:text-stone-800"
                                 >
-                                    <Chip
-                                        label={t.name}
-                                        size="small"
-                                        variant="outlined"
-                                        sx={{ fontSize: "0.75rem" }}
-                                    />
+                                    {t.name}
                                 </Link>
                             ))}
                         </div>
