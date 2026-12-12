@@ -18,7 +18,7 @@ import {
     useGridApiRef,
 } from "@mui/x-data-grid";
 import { keepPreviousData, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import toast from "react-hot-toast";
 import {
@@ -168,7 +168,18 @@ function UsersDashboard() {
                 headerName: "Handle",
                 flex: 0.8,
                 minWidth: 120,
-                valueGetter: (value) => value ?? "—",
+                renderCell: ({ row }: GridRenderCellParams<AdminUserRow>) =>
+                    row.handle ? (
+                        <Link
+                            to="/users/$handle"
+                            params={{ handle: row.handle }}
+                            className="text-stone-700 underline decoration-stone-300 underline-offset-2 hover:decoration-stone-700"
+                        >
+                            @{row.handle}
+                        </Link>
+                    ) : (
+                        "—"
+                    ),
             },
             {
                 field: "roles",
