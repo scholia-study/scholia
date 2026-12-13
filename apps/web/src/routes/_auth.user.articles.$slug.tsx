@@ -681,6 +681,7 @@ function ArticleEditorSession({
 
             {publishDialog.dialog}
             {archiveDialog.dialog}
+            {reviewDialog.dialog}
         </ArticleWorkspace>
     );
 }
