@@ -68,6 +68,11 @@ case "$corpus" in
         "$BIN" --input-file assets/kant4/derived/translation_output.json \
                --source-book-slug grundlegung-zur-metaphysik-der-sitten "$@"
         ;;
+    kant5)
+        "$BIN" --input-file assets/kant5/derived/output.json "$@"
+        "$BIN" --input-file assets/kant5/derived/translation_output.json \
+               --source-book-slug die-religion-innerhalb-der-grenzen-der-blossen-vernunft "$@"
+        ;;
     hegel1)
         "$BIN" --input-file assets/hegel1/derived/output.json "$@"
         "$BIN" --input-file assets/hegel1/derived/translation_output.json \

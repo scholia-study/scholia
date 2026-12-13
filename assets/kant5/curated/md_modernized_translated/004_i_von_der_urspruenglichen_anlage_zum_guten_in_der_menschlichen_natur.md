@@ -1,0 +1,32 @@
+---
+position: 4
+label: "I. On the Original Predisposition to the Good in Human Nature"
+depth: 2
+aa_page: 26
+---
+
+## {{{ 26 }}} I. On the Original Predisposition to the Good in Human Nature
+
+We may fittingly sort them, with a view to their purpose, into three classes, as elements of the human being's vocation:
+
+1. The predisposition to the human being's ***animality***, as of a ***liv-***—
+
+***ing*** being;
+
+2. The one to his ***humanity***, as of a being that is alive and at the same time
+
+***rational***;
+
+3. The one to his ***personality***, as of a being that is rational and, at the same time, one
+
+***capable of imputation***.[^*]
+
+1. The predisposition to animality that human beings have comes under the general title of a merely physical and ***mechanical*** self-love, that is, one that does not call for reason. It has three forms: ***first***, aimed at self-preservation; ***second***, at the propagation of the species through the sexual drive, along with the care of what is begotten by union; ***third***, at community with other human beings, that is, the social drive. — All sorts of vices can be grafted onto it (though they do not of themselves sprout from this predisposition as their root). They may be called vices of nature's {{{ 27 }}} ***crudeness*** and, at their furthest remove from nature's purpose, are named ***bestial vices***: ***gluttony***, ***lust*** and ***wild lawlessness*** (where other human beings are concerned).
+
+2. The predispositions to humanity come under the general title of a self-love that is physical, to be sure, yet ***comparative*** (and for that reason requires reason): namely, assessing one's happiness or unhappiness solely in comparison with others. From it comes the inclination to ***win a worth for oneself in others' opinion***; originally this is merely worth of ***equality***, that is, allowing no one to stand above oneself, coupled with constant worry that others may seek to do so; and from this there arises by degrees an unjust desire to gain such superiority over others oneself. — On this, that is, on ***jealousy*** and ***rivalry***, the gravest vices of secret and open enmity toward everyone we regard as alien to us may be grafted; these do not properly sprout of themselves from nature as their root, but, in the face of others' anxious striving for a superiority over us that we hate, are inclinations to secure that superiority over others ourselves, as a precaution, for safety's sake: nature in fact intended to use the idea of such rivalry (which in itself does not rule out mutual love) only as a spur to culture. The vices grafted onto this inclination can accordingly be called vices of ***culture***, and at the peak of their malignity (where they are merely the idea of a maximum of evil exceeding humanity), in ***envy***, ***ingratitude***, ***malicious joy*** and so on, they are named ***diabolical vices***.
+
+3. Personality's predisposition is susceptibility to respect for the moral law, taken ***as an incentive of free choice that suffices by itself***. Receptivity merely to respect for the moral law within us would be moral feeling, which does not by itself yet make up an end of the natural predisposition, but does so only in so far as it is an incentive of free choice. This becomes possible solely because free choice takes it up into its maxim; the quality of a free choice of this kind is good character, which, like any character of free choice, is something one can only acquire; but for its possibility there must be a predisposition in our nature on which absolutely nothing evil can be grafted. The {{{ 28 }}} bare idea of the moral law, together with the respect that cannot be separated from it, does not properly deserve the name ***predisposition*** to ***personality***; it is personality itself (the idea of humanity, viewed in purely intellectual terms). That we take this respect up into our maxims as an incentive, however, the subjective ground of this seems to be a supplement to personality, and so to merit the name of a predisposition serving it.
+
+If we examine the three named predispositions by what makes each possible, it turns out that the ***first*** has no reason at its root, the ***second*** a reason that is indeed practical but serves only other incentives, and the ***third*** alone a reason that is practical of itself, that is, lawgiving unconditionally: every one of these predispositions in the human being is not merely good (negatively, in that none opposes the moral law) but also predispositions ***to the good*** (in that they promote compliance with it). They are ***original***: human nature would not be possible without them. The human being can put the first two to uses contrary to their purpose, yet cannot root out either. By a being's predispositions we understand both the components required for it and the forms in which they combine to make it such a being. They are ***original*** when they belong necessarily to the possibility of such a being, and ***contingent*** when the being would be possible in itself even without them. It should also be noted that only those predispositions are discussed here that bear directly on the faculty of desire and the use of free choice.
+
+[^*]: One cannot take this as already included in the previous concept; it must be treated as a distinct predisposition. That a being has reason does not at all imply that this reason holds the capacity to determine free choice unconditionally, by the mere representation of whether its maxims qualify for universal lawgiving, and so to be practical by itself: at least as far as we can see. Even the most rational being in the world might always need certain incentives, coming from objects of inclination, to determine its free choice, and might apply to that the most rational deliberation, both about the largest sum of incentives and about the means for reaching the end thus determined, without so much as suspecting the possibility of anything like the moral law, which commands absolutely and announces itself as an incentive, the supreme one at that. — If this law were not given in us, no reasoning could ever devise it as such or argue our free choice into accepting it; and still it is this law alone that makes us aware of our free choice's independence from determination by all other incentives (our freedom), and with this at the same time of the imputability of all actions.

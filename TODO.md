@@ -7,6 +7,9 @@
 - insignias/badges
 - caching layer on backend API
 - rate-limiting on backend API
+- line breaks inside footnotes: a note can't start a new line today, so kant5's in-note 1794 "(†)" additions run
+  inline. Needs a markup token in the curated MD + `text_struct` + `md_prose_to_struct` + `struct_to_db` + a
+  migration if stored per-sentence + API + the reader's footnote popover
 
 ## 🪡 PATCH
 - need filter on tags for quotation in editor

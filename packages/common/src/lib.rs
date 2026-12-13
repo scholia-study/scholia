@@ -23,6 +23,7 @@ pub mod kant1;
 pub mod kant2;
 pub mod kant3;
 pub mod kant4;
+pub mod kant5;
 pub mod milton1;
 pub mod peirce1;
 pub mod plato1;

@@ -39,6 +39,7 @@ resources:
   - ingest-kant2.yaml
   - ingest-kant3.yaml
   - ingest-kant4.yaml
+  - ingest-kant5.yaml
   - ingest-hegel1.yaml
   - ingest-hegel2.yaml
   - ingest-hegel3.yaml
