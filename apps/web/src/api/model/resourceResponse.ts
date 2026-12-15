@@ -4,6 +4,8 @@
  * Scholia API
  * OpenAPI spec version: 0.1.0
  */
+import type { LinkedPassage } from "./linkedPassage.ts";
+import type { ReferenceDirection } from "./referenceDirection.ts";
 import type { ResourceReviewStatus } from "./resourceReviewStatus.ts";
 import type { ResourceScope } from "./resourceScope.ts";
 import type { ResourceType } from "./resourceType.ts";
@@ -18,6 +20,11 @@ export interface ResourceResponse {
     anchor_sentence_end_number?: number | null;
     anchor_sentence_start_number: number;
     created_at: string;
+    /**
+     * Relative to the requested passage, so a link reads `refers_to` on the
+     * citing passage and `referenced_by` on the cited one.
+     */
+    direction: ReferenceDirection;
     /** @nullable */
     editor_note?: string | null;
     id: string;
@@ -28,6 +35,7 @@ export interface ResourceResponse {
      * Projected entries are read-only in the requesting edition.
      */
     is_projected: boolean;
+    linked_passage?: LinkedPassage | null;
     /** @nullable */
     origin_book_slug?: string | null;
     /** @nullable */

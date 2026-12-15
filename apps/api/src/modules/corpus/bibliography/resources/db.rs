@@ -3,15 +3,17 @@ use std::collections::HashMap;
 use uuid::Uuid;
 
 use crate::modules::corpus::bibliography::models::{
-    ParentSourceResponse, ResourceResponse, ResourceReviewStatus, ResourceScope,
-    ResourceSubmissionListResponse, ResourceSubmissionResponse, ResourceSubmitter, ResourceType,
-    SentenceKind, SourcePersonResponse, SourceResponse, SourceType, VerbatimKind,
+    LinkedPassage, ParentSourceResponse, ReferenceDirection, ResourceResponse,
+    ResourceReviewStatus, ResourceScope, ResourceSubmissionListResponse,
+    ResourceSubmissionResponse, ResourceSubmitter, ResourceType, SentenceKind,
+    SourcePersonResponse, SourceResponse, SourceType, VerbatimKind,
 };
-use crate::modules::corpus::bibliography::sources::db::fetch_source_persons;
-use crate::system::error::{AppError, SqlxResultExt};
+use crate::modules::corpus::bibliography::sources::db::{fetch_source_persons, get_source};
+use crate::system::error::AppError;
 
 struct ResourceRow {
     id: Uuid,
+    direction: ReferenceDirection,
     resource_type: ResourceType,
     verbatim_kind: Option<VerbatimKind>,
     start_number: Option<i32>,
@@ -49,6 +51,10 @@ struct ResourceRow {
     src_translation_of_id: Option<Uuid>,
     src_created_by: Option<Uuid>,
     src_protected: Option<bool>,
+    // The other end's sentences when it is a Scholia passage: the target for
+    // a row read from its anchor, the anchor for one read from its target.
+    counterpart_start_id: Option<Uuid>,
+    counterpart_end_id: Option<Uuid>,
 }
 
 pub async fn list_resources(
@@ -70,6 +76,7 @@ pub async fn list_resources(
     let rows = sqlx::query_as!(
         ResourceRow,
         r#"SELECT r.id,
+                  r.direction AS "direction: ReferenceDirection",
                   r.resource_type AS "resource_type: ResourceType",
                   r.verbatim_kind AS "verbatim_kind?: VerbatimKind",
                   ss.sentence_number AS "start_number?",
@@ -101,11 +108,15 @@ pub async fn list_resources(
                   s.parent_source_id AS "src_parent_id?",
                   s.translation_of_id AS "src_translation_of_id?",
                   s.created_by AS "src_created_by?",
-                  s.protected AS "src_protected?"
+                  s.protected AS "src_protected?",
+                  r.target_sentence_start_id AS counterpart_start_id,
+                  r.target_sentence_end_id AS counterpart_end_id
            FROM resources r
            JOIN sentences ss ON ss.id = r.anchor_sentence_start_id
            LEFT JOIN sentences se ON se.id = r.anchor_sentence_end_id
-           LEFT JOIN sources s ON s.id = r.source_id
+           LEFT JOIN sentences lts ON lts.id = r.target_sentence_start_id
+           LEFT JOIN books lbk ON lbk.id = lts.book_id
+           LEFT JOIN sources s ON s.id = COALESCE(r.source_id, lbk.source_id)
            WHERE r.book_id = $1
              AND r.archived_at IS NULL
              AND r.sentence_kind = $2::sentence_kind
@@ -125,18 +136,119 @@ pub async fn list_resources(
     .fetch_all(pool)
     .await?;
 
-    let mut resources = build_resource_responses(pool, rows, include_admin_notes).await?;
+    let reader_language = sqlx::query_scalar!("SELECT language FROM books WHERE id = $1", book_id)
+        .fetch_one(pool)
+        .await?;
+    let lang = Some(reader_language.as_str());
 
+    let mut resources = build_resource_responses(pool, rows, include_admin_notes, lang).await?;
+
+    // Links whose cited end lies in this range, read from that end.
+    let cited_here = list_linked_here(
+        pool,
+        book_id,
+        start,
+        end,
+        kind,
+        viewer_id,
+        include_admin_notes,
+        lang,
+    )
+    .await?;
     // Sibling-edition resources projected through canonical passages
-    // (ADR 0008). Approved only — pending stays visible solely to its
-    // submitter on its origin edition.
-    let projected = list_projected_resources(pool, book_id, start, end, kind).await?;
-    if !projected.is_empty() {
+    // (ADR 0008), from either end of a link. Approved only — pending stays
+    // visible solely to its submitter on its origin edition.
+    let projected = list_projected_resources(pool, book_id, start, end, kind, lang).await?;
+    let projected_cited = list_projected_linked_here(pool, book_id, start, end, kind, lang).await?;
+
+    if !(cited_here.is_empty() && projected.is_empty() && projected_cited.is_empty()) {
+        resources.extend(cited_here);
         resources.extend(projected);
+        resources.extend(projected_cited);
         sort_resources(&mut resources);
     }
 
     Ok(resources)
+}
+
+/// Links whose target overlaps the requested range on this book, reported
+/// from the target's side: `referenced_by`, placed at the target sentences,
+/// with the citing passage as counterpart and its book as source. Scope is
+/// the cataloguer's claim about the citing end, so it reads as `work` here.
+async fn list_linked_here(
+    pool: &PgPool,
+    book_id: Uuid,
+    start: i32,
+    end: i32,
+    kind: SentenceKind,
+    viewer_id: Option<Uuid>,
+    include_admin_notes: bool,
+    reader_language: Option<&str>,
+) -> Result<Vec<ResourceResponse>, AppError> {
+    let rows = sqlx::query_as!(
+        ResourceRow,
+        r#"SELECT r.id,
+                  'referenced_by'::reference_direction AS "direction!: ReferenceDirection",
+                  r.resource_type AS "resource_type: ResourceType",
+                  r.verbatim_kind AS "verbatim_kind?: VerbatimKind",
+                  ts.sentence_number AS "start_number?",
+                  te.sentence_number AS "end_number?",
+                  $2::sentence_kind AS "sentence_kind!: SentenceKind",
+                  r.quoted_text, r.editor_note,
+                  r.source_page_start, r.source_page_end, r.source_location_freeform,
+                  r.is_featured, r.admin_notes,
+                  r.review_status AS "review_status: ResourceReviewStatus",
+                  'work'::resource_scope AS "scope!: ResourceScope",
+                  r.created_at,
+                  s.id AS "src_id?",
+                  s.source_type AS "src_type?: SourceType",
+                  s.title AS "src_title?",
+                  s.title_display AS "src_title_display?",
+                  s.publication_year AS "src_year?",
+                  s.original_year AS "src_original_year?",
+                  s.original_year_circa AS "src_original_year_circa?",
+                  s.publisher AS "src_publisher?",
+                  s.publication_place AS "src_publication_place?",
+                  s.isbn AS "src_isbn?",
+                  s.doi AS "src_doi?",
+                  s.edition AS "src_edition?",
+                  s.volume AS "src_volume?",
+                  s.journal_name AS "src_journal_name?",
+                  s.url AS "src_url?",
+                  s.page_start AS "src_page_start?",
+                  s.page_end AS "src_page_end?",
+                  s.parent_source_id AS "src_parent_id?",
+                  s.translation_of_id AS "src_translation_of_id?",
+                  s.created_by AS "src_created_by?",
+                  s.protected AS "src_protected?",
+                  r.anchor_sentence_start_id AS "counterpart_start_id?",
+                  r.anchor_sentence_end_id AS counterpart_end_id
+           FROM resources r
+           JOIN sentences ts ON ts.id = r.target_sentence_start_id
+           LEFT JOIN sentences te ON te.id = r.target_sentence_end_id
+           JOIN books abk ON abk.id = r.book_id
+           LEFT JOIN sources s ON s.id = abk.source_id
+           WHERE ts.book_id = $1
+             AND r.archived_at IS NULL
+             AND CASE $2::sentence_kind
+                     WHEN 'body' THEN ts.block_id IS NOT NULL
+                     WHEN 'footnote' THEN ts.footnote_id IS NOT NULL
+                     ELSE false
+                 END
+             AND ts.sentence_number <= $4
+             AND COALESCE(te.sentence_number, ts.sentence_number) >= $3
+             AND (r.review_status = 'approved'
+                  OR (r.submitted_by = $5 AND r.review_status = 'pending'))"#,
+        book_id,
+        kind as _,
+        start,
+        end,
+        viewer_id,
+    )
+    .fetch_all(pool)
+    .await?;
+
+    build_resource_responses(pool, rows, include_admin_notes, reader_language).await
 }
 
 /// The SQL ordering of the same-book query, applied over the merged
@@ -168,10 +280,14 @@ fn sort_resources(resources: &mut [ResourceResponse]) {
 /// Map raw resource rows into their nested response shape, batch-fetching the
 /// joined source persons and parent sources. Shared by the reader listing and
 /// the editor submission queue so both render sources identically.
+/// `reader_language` shows each linked passage in that language's edition of
+/// its work when one exists (see `fetch_linked_passages`); `None` keeps the
+/// stored edition, as the review queue needs.
 async fn build_resource_responses(
     pool: &PgPool,
     rows: Vec<ResourceRow>,
     include_admin_notes: bool,
+    reader_language: Option<&str>,
 ) -> Result<Vec<ResourceResponse>, AppError> {
     // Collect unique source IDs and parent IDs for batch fetching
     let source_ids: Vec<Uuid> = rows.iter().filter_map(|r| r.src_id).collect();
@@ -183,6 +299,15 @@ async fn build_resource_responses(
         .collect();
 
     let persons_map = fetch_source_persons(pool, &source_ids).await?;
+    let linked_map = fetch_linked_passages(pool, &rows, reader_language).await?;
+    let mut localized_sources: HashMap<Uuid, SourceResponse> = HashMap::new();
+    for shown in linked_map.values() {
+        if let Some(source_id) = shown.localized_source_id
+            && !localized_sources.contains_key(&source_id)
+        {
+            localized_sources.insert(source_id, get_source(pool, source_id).await?);
+        }
+    }
 
     // Batch fetch parent sources
     let mut parent_persons_map: HashMap<Uuid, Vec<SourcePersonResponse>> = HashMap::new();
@@ -226,43 +351,57 @@ async fn build_resource_responses(
     Ok(rows
         .into_iter()
         .map(|r| {
-            let source = r.src_id.map(|sid| {
-                let persons = persons_map.get(&sid).cloned().unwrap_or_default();
-                let parent = r
-                    .src_parent_id
-                    .and_then(|pid| parent_map.get(&pid).cloned())
-                    .map(Box::new);
-                SourceResponse {
-                    id: sid.to_string(),
-                    source_type: r.src_type.unwrap_or(SourceType::Book),
-                    title: r.src_title.unwrap_or_default(),
-                    title_display: r.src_title_display,
-                    publication_year: r.src_year,
-                    original_year: r.src_original_year,
-                    original_year_circa: r.src_original_year_circa.unwrap_or(false),
-                    publisher: r.src_publisher,
-                    publication_place: r.src_publication_place,
-                    isbn: r.src_isbn,
-                    doi: r.src_doi,
-                    edition: r.src_edition,
-                    volume: r.src_volume,
-                    journal_name: r.src_journal_name,
-                    url: r.src_url,
-                    page_start: r.src_page_start,
-                    page_end: r.src_page_end,
-                    translation_of_id: r.src_translation_of_id.map(|id| id.to_string()),
-                    created_by: r
-                        .src_created_by
-                        .map(|id| id.to_string())
-                        .unwrap_or_default(),
-                    protected: r.src_protected.unwrap_or(false),
-                    persons,
-                    parent,
-                }
+            let shown = r.counterpart_start_id.and_then(|start| {
+                linked_map
+                    .get(&(start, r.counterpart_end_id.unwrap_or(start)))
+                    .cloned()
             });
+            let localized_source = shown
+                .as_ref()
+                .and_then(|p| p.localized_source_id)
+                .and_then(|id| localized_sources.get(&id).cloned());
+            let source = localized_source.or_else(|| {
+                r.src_id.map(|sid| {
+                    let persons = persons_map.get(&sid).cloned().unwrap_or_default();
+                    let parent = r
+                        .src_parent_id
+                        .and_then(|pid| parent_map.get(&pid).cloned())
+                        .map(Box::new);
+                    SourceResponse {
+                        id: sid.to_string(),
+                        source_type: r.src_type.unwrap_or(SourceType::Book),
+                        title: r.src_title.unwrap_or_default(),
+                        title_display: r.src_title_display,
+                        publication_year: r.src_year,
+                        original_year: r.src_original_year,
+                        original_year_circa: r.src_original_year_circa.unwrap_or(false),
+                        publisher: r.src_publisher,
+                        publication_place: r.src_publication_place,
+                        isbn: r.src_isbn,
+                        doi: r.src_doi,
+                        edition: r.src_edition,
+                        volume: r.src_volume,
+                        journal_name: r.src_journal_name,
+                        url: r.src_url,
+                        page_start: r.src_page_start,
+                        page_end: r.src_page_end,
+                        translation_of_id: r.src_translation_of_id.map(|id| id.to_string()),
+                        created_by: r
+                            .src_created_by
+                            .map(|id| id.to_string())
+                            .unwrap_or_default(),
+                        protected: r.src_protected.unwrap_or(false),
+                        persons,
+                        parent,
+                    }
+                })
+            });
+            let linked_passage = shown.map(|p| p.passage);
 
             ResourceResponse {
                 id: r.id.to_string(),
+                direction: r.direction,
+                linked_passage,
                 resource_type: r.resource_type,
                 verbatim_kind: r.verbatim_kind,
                 anchor_sentence_start_number: r.start_number.unwrap_or(0),
@@ -296,10 +435,155 @@ async fn build_resource_responses(
         .collect())
 }
 
+struct LinkedPassageRow {
+    start_id: Uuid,
+    end_id: Uuid,
+    book_slug: String,
+    book_title: String,
+    language: String,
+    node_slug: String,
+    node_label: String,
+    is_footnote: bool,
+    start_number: i32,
+    end_number: i32,
+    excerpt: Option<String>,
+    localized_source_id: Option<Uuid>,
+}
+
+#[derive(Clone)]
+struct ShownPassage {
+    passage: LinkedPassage,
+    /// Set when the passage is shown in another edition than the one the
+    /// link is stored on; the row's `source` becomes that edition's source.
+    localized_source_id: Option<Uuid>,
+}
+
+/// Resolve every row's Scholia counterpart in one query, keyed by the stored
+/// (start, end-or-start) sentence ids. With a `reader_language`, a counterpart
+/// stored in another language is shown in a sibling edition in that language,
+/// mapped through canonical passages (ADR 0008) — the oldest such edition
+/// when there are several. Counterparts without canonical passages, or works
+/// with no edition in that language, stay in the stored edition.
+async fn fetch_linked_passages(
+    pool: &PgPool,
+    rows: &[ResourceRow],
+    reader_language: Option<&str>,
+) -> Result<HashMap<(Uuid, Uuid), ShownPassage>, AppError> {
+    let (starts, ends): (Vec<Uuid>, Vec<Uuid>) = rows
+        .iter()
+        .filter_map(|r| {
+            r.counterpart_start_id
+                .map(|start| (start, r.counterpart_end_id.unwrap_or(start)))
+        })
+        .unzip();
+    if starts.is_empty() {
+        return Ok(HashMap::new());
+    }
+
+    let passages = sqlx::query_as!(
+        LinkedPassageRow,
+        r#"WITH shown AS (
+               SELECT p.start_id, p.end_id,
+                      (ss.footnote_id IS NOT NULL) AS is_footnote,
+                      COALESCE(alt.book_id, ss.book_id) AS book_id,
+                      COALESCE(alt.start_number, ss.sentence_number) AS start_number,
+                      COALESCE(alt.end_number, se.sentence_number) AS end_number,
+                      (alt.book_id IS NOT NULL) AS localized
+               FROM unnest($1::uuid[], $2::uuid[]) AS p(start_id, end_id)
+               JOIN sentences ss ON ss.id = p.start_id
+               JOIN sentences se ON se.id = p.end_id
+               JOIN books sb ON sb.id = ss.book_id
+               LEFT JOIN canonical_passages cps ON cps.id = ss.canonical_passage_id
+               LEFT JOIN canonical_passages cpe ON cpe.id = se.canonical_passage_id
+               LEFT JOIN LATERAL (
+                   SELECT t.book_id,
+                          MIN(t.sentence_number) AS start_number,
+                          MAX(t.sentence_number) AS end_number
+                   FROM sentences t
+                   JOIN books tb ON tb.id = t.book_id
+                   JOIN canonical_passages c ON c.id = t.canonical_passage_id
+                   WHERE tb.language = $3
+                     AND sb.language <> $3
+                     AND c.work_root = cps.work_root
+                     AND c.sentence_kind = cps.sentence_kind
+                     AND c.ordinal BETWEEN cps.ordinal
+                                       AND COALESCE(cpe.ordinal, cps.ordinal)
+                   GROUP BY t.book_id, tb.created_at
+                   ORDER BY tb.created_at
+                   LIMIT 1
+               ) alt ON true
+           )
+           SELECT sh.start_id AS "start_id!",
+                  sh.end_id AS "end_id!",
+                  b.slug AS book_slug,
+                  src.title AS book_title,
+                  b.language,
+                  n.slug AS node_slug,
+                  n.label AS node_label,
+                  sh.is_footnote AS "is_footnote!",
+                  sh.start_number AS "start_number!",
+                  sh.end_number AS "end_number!",
+                  (SELECT string_agg(x.text, ' ' ORDER BY x.sentence_number)
+                   FROM sentences x
+                   WHERE x.book_id = sh.book_id
+                     AND CASE WHEN sh.is_footnote
+                              THEN x.footnote_id IS NOT NULL
+                              ELSE x.block_id IS NOT NULL
+                         END
+                     AND x.sentence_number BETWEEN sh.start_number AND sh.end_number
+                  ) AS excerpt,
+                  CASE WHEN sh.localized THEN src.id END AS localized_source_id
+           FROM shown sh
+           JOIN books b ON b.id = sh.book_id
+           JOIN sources src ON src.id = b.source_id
+           JOIN sentences fs ON fs.book_id = sh.book_id
+                            AND fs.sentence_number = sh.start_number
+                            AND CASE WHEN sh.is_footnote
+                                     THEN fs.footnote_id IS NOT NULL
+                                     ELSE fs.block_id IS NOT NULL
+                                END
+           JOIN toc_nodes n ON n.id = fs.node_id"#,
+        &starts,
+        &ends,
+        reader_language,
+    )
+    .fetch_all(pool)
+    .await?;
+
+    Ok(passages
+        .into_iter()
+        .map(|p| {
+            (
+                (p.start_id, p.end_id),
+                ShownPassage {
+                    passage: LinkedPassage {
+                        book_slug: p.book_slug,
+                        book_title: p.book_title,
+                        language: p.language,
+                        node_slug: p.node_slug,
+                        node_label: p.node_label,
+                        sentence_kind: if p.is_footnote {
+                            SentenceKind::Footnote
+                        } else {
+                            SentenceKind::Body
+                        },
+                        sentence_start_number: p.start_number,
+                        sentence_end_number: (p.end_number != p.start_number)
+                            .then_some(p.end_number),
+                        excerpt: p.excerpt.unwrap_or_default(),
+                    },
+                    localized_source_id: p.localized_source_id,
+                },
+            )
+        })
+        .collect())
+}
+
 /// A projected row: every `ResourceRow` column plus the origin edition and
 /// the target-local placement range.
 struct PeerResourceRow {
     id: Uuid,
+    direction: ReferenceDirection,
     resource_type: ResourceType,
     verbatim_kind: Option<VerbatimKind>,
     start_number: Option<i32>,
@@ -336,6 +620,8 @@ struct PeerResourceRow {
     src_translation_of_id: Option<Uuid>,
     src_created_by: Option<Uuid>,
     src_protected: Option<bool>,
+    counterpart_start_id: Option<Uuid>,
+    counterpart_end_id: Option<Uuid>,
     origin_book_slug: String,
     origin_language: String,
     projected_start: Option<i32>,
@@ -359,6 +645,7 @@ impl PeerResourceRow {
         };
         let row = ResourceRow {
             id: self.id,
+            direction: self.direction,
             resource_type: self.resource_type,
             verbatim_kind: self.verbatim_kind,
             start_number: self.start_number,
@@ -395,6 +682,8 @@ impl PeerResourceRow {
             src_translation_of_id: self.src_translation_of_id,
             src_created_by: self.src_created_by,
             src_protected: self.src_protected,
+            counterpart_start_id: self.counterpart_start_id,
+            counterpart_end_id: self.counterpart_end_id,
         };
         (row, extra)
     }
@@ -415,6 +704,7 @@ async fn list_projected_resources(
     start: i32,
     end: i32,
     kind: SentenceKind,
+    reader_language: Option<&str>,
 ) -> Result<Vec<ResourceResponse>, AppError> {
     let rows = sqlx::query_as!(
         PeerResourceRow,
@@ -428,6 +718,7 @@ async fn list_projected_resources(
                GROUP BY cp.work_root
            )
            SELECT r.id,
+                  r.direction AS "direction: ReferenceDirection",
                   r.resource_type AS "resource_type: ResourceType",
                   r.verbatim_kind AS "verbatim_kind?: VerbatimKind",
                   ss.sentence_number AS "start_number?",
@@ -461,6 +752,8 @@ async fn list_projected_resources(
                   s.translation_of_id AS "src_translation_of_id?",
                   s.created_by AS "src_created_by?",
                   s.protected AS "src_protected?",
+                  r.target_sentence_start_id AS counterpart_start_id,
+                  r.target_sentence_end_id AS counterpart_end_id,
                   rb.slug AS origin_book_slug,
                   rb.language AS origin_language,
                   (SELECT MIN(t2.sentence_number)
@@ -488,7 +781,9 @@ async fn list_projected_resources(
            LEFT JOIN sentences se ON se.id = r.anchor_sentence_end_id
            LEFT JOIN canonical_passages cpe ON cpe.id = se.canonical_passage_id
            JOIN target_span tsp ON tsp.work_root = cps.work_root
-           LEFT JOIN sources s ON s.id = r.source_id
+           LEFT JOIN sentences lts ON lts.id = r.target_sentence_start_id
+           LEFT JOIN books lbk ON lbk.id = lts.book_id
+           LEFT JOIN sources s ON s.id = COALESCE(r.source_id, lbk.source_id)
            WHERE r.book_id <> $1
              AND r.archived_at IS NULL
              AND r.review_status = 'approved'
@@ -506,7 +801,129 @@ async fn list_projected_resources(
     let (resource_rows, extras): (Vec<ResourceRow>, Vec<PeerExtra>) =
         rows.into_iter().map(PeerResourceRow::split).unzip();
 
-    let resources = build_resource_responses(pool, resource_rows, false).await?;
+    let resources = build_resource_responses(pool, resource_rows, false, reader_language).await?;
+
+    Ok(resources
+        .into_iter()
+        .zip(extras)
+        .map(|(mut resource, extra)| {
+            resource.is_projected = true;
+            resource.origin_book_slug = Some(extra.origin_book_slug);
+            resource.origin_language = Some(extra.origin_language);
+            resource.projected_sentence_start_number = extra.projected_start;
+            resource.projected_sentence_end_number = extra.projected_end;
+            resource
+        })
+        .collect())
+}
+
+/// Links whose target lies on a sibling edition of this work and overlaps
+/// the requested range through canonical passages (ADR 0008), read from the
+/// target's side. The cited end always projects at work level; `origin_*`
+/// names the edition holding the target.
+async fn list_projected_linked_here(
+    pool: &PgPool,
+    book_id: Uuid,
+    start: i32,
+    end: i32,
+    kind: SentenceKind,
+    reader_language: Option<&str>,
+) -> Result<Vec<ResourceResponse>, AppError> {
+    let rows = sqlx::query_as!(
+        PeerResourceRow,
+        r#"WITH target_span AS (
+               SELECT cp.work_root, MIN(cp.ordinal) AS lo, MAX(cp.ordinal) AS hi
+               FROM sentences ts
+               JOIN canonical_passages cp ON cp.id = ts.canonical_passage_id
+               WHERE ts.book_id = $1
+                 AND cp.sentence_kind = $2::sentence_kind
+                 AND ts.sentence_number BETWEEN $3 AND $4
+               GROUP BY cp.work_root
+           )
+           SELECT r.id,
+                  'referenced_by'::reference_direction AS "direction!: ReferenceDirection",
+                  r.resource_type AS "resource_type: ResourceType",
+                  r.verbatim_kind AS "verbatim_kind?: VerbatimKind",
+                  ls.sentence_number AS "start_number?",
+                  le.sentence_number AS "end_number?",
+                  cps.sentence_kind AS "sentence_kind!: SentenceKind",
+                  r.quoted_text, r.editor_note,
+                  r.source_page_start, r.source_page_end, r.source_location_freeform,
+                  r.is_featured,
+                  NULL::TEXT AS "admin_notes?",
+                  r.review_status AS "review_status: ResourceReviewStatus",
+                  'work'::resource_scope AS "scope!: ResourceScope",
+                  r.created_at,
+                  s.id AS "src_id?",
+                  s.source_type AS "src_type?: SourceType",
+                  s.title AS "src_title?",
+                  s.title_display AS "src_title_display?",
+                  s.publication_year AS "src_year?",
+                  s.original_year AS "src_original_year?",
+                  s.original_year_circa AS "src_original_year_circa?",
+                  s.publisher AS "src_publisher?",
+                  s.publication_place AS "src_publication_place?",
+                  s.isbn AS "src_isbn?",
+                  s.doi AS "src_doi?",
+                  s.edition AS "src_edition?",
+                  s.volume AS "src_volume?",
+                  s.journal_name AS "src_journal_name?",
+                  s.url AS "src_url?",
+                  s.page_start AS "src_page_start?",
+                  s.page_end AS "src_page_end?",
+                  s.parent_source_id AS "src_parent_id?",
+                  s.translation_of_id AS "src_translation_of_id?",
+                  s.created_by AS "src_created_by?",
+                  s.protected AS "src_protected?",
+                  r.anchor_sentence_start_id AS "counterpart_start_id?",
+                  r.anchor_sentence_end_id AS counterpart_end_id,
+                  lb.slug AS origin_book_slug,
+                  lb.language AS origin_language,
+                  (SELECT MIN(t2.sentence_number)
+                   FROM sentences t2
+                   JOIN canonical_passages c2 ON c2.id = t2.canonical_passage_id
+                   WHERE t2.book_id = $1
+                     AND c2.work_root = tsp.work_root
+                     AND c2.sentence_kind = $2::sentence_kind
+                     AND c2.ordinal BETWEEN cps.ordinal
+                                        AND COALESCE(cpe.ordinal, cps.ordinal)
+                  ) AS "projected_start?",
+                  (SELECT MAX(t2.sentence_number)
+                   FROM sentences t2
+                   JOIN canonical_passages c2 ON c2.id = t2.canonical_passage_id
+                   WHERE t2.book_id = $1
+                     AND c2.work_root = tsp.work_root
+                     AND c2.sentence_kind = $2::sentence_kind
+                     AND c2.ordinal BETWEEN cps.ordinal
+                                        AND COALESCE(cpe.ordinal, cps.ordinal)
+                  ) AS "projected_end?"
+           FROM resources r
+           JOIN sentences ls ON ls.id = r.target_sentence_start_id
+           JOIN books lb ON lb.id = ls.book_id
+           JOIN canonical_passages cps ON cps.id = ls.canonical_passage_id
+           LEFT JOIN sentences le ON le.id = r.target_sentence_end_id
+           LEFT JOIN canonical_passages cpe ON cpe.id = le.canonical_passage_id
+           JOIN target_span tsp ON tsp.work_root = cps.work_root
+           JOIN books abk ON abk.id = r.book_id
+           LEFT JOIN sources s ON s.id = abk.source_id
+           WHERE ls.book_id <> $1
+             AND r.archived_at IS NULL
+             AND r.review_status = 'approved'
+             AND cps.sentence_kind = $2::sentence_kind
+             AND cps.ordinal <= tsp.hi
+             AND COALESCE(cpe.ordinal, cps.ordinal) >= tsp.lo"#,
+        book_id,
+        kind as _,
+        start,
+        end,
+    )
+    .fetch_all(pool)
+    .await?;
+
+    let (resource_rows, extras): (Vec<ResourceRow>, Vec<PeerExtra>) =
+        rows.into_iter().map(PeerResourceRow::split).unzip();
+
+    let resources = build_resource_responses(pool, resource_rows, false, reader_language).await?;
 
     Ok(resources
         .into_iter()
@@ -527,7 +944,92 @@ struct SentenceLookup {
     node_id: Uuid,
 }
 
+const MAX_RANGE_SENTENCES: i32 = 15;
+
+/// A body anchor resolves among block sentences; any other kind among
+/// footnote sentences.
+async fn lookup_sentence(
+    pool: &PgPool,
+    book_id: Uuid,
+    number: i32,
+    kind: SentenceKind,
+) -> Result<SentenceLookup, AppError> {
+    let found = if kind == SentenceKind::Body {
+        sqlx::query_as!(
+            SentenceLookup,
+            r#"SELECT id, node_id FROM sentences
+               WHERE book_id = $1 AND sentence_number = $2 AND block_id IS NOT NULL"#,
+            book_id,
+            number,
+        )
+        .fetch_optional(pool)
+        .await?
+    } else {
+        sqlx::query_as!(
+            SentenceLookup,
+            r#"SELECT id, node_id FROM sentences
+               WHERE book_id = $1 AND sentence_number = $2 AND footnote_id IS NOT NULL"#,
+            book_id,
+            number,
+        )
+        .fetch_optional(pool)
+        .await?
+    };
+    found.ok_or_else(|| {
+        AppError::BadRequest(format!(
+            "Sentence {number} not found for kind '{}'",
+            kind.as_str()
+        ))
+    })
+}
+
+/// Resolve a sentence range to its start sentence and (when a range was
+/// given) end sentence id, enforcing the range cap.
+async fn resolve_range(
+    pool: &PgPool,
+    book_id: Uuid,
+    start: i32,
+    end: Option<i32>,
+    kind: SentenceKind,
+) -> Result<(SentenceLookup, Option<Uuid>), AppError> {
+    if end.unwrap_or(start) - start + 1 > MAX_RANGE_SENTENCES {
+        return Err(AppError::BadRequest(format!(
+            "Sentence range cannot exceed {MAX_RANGE_SENTENCES} sentences"
+        )));
+    }
+    let start_sent = lookup_sentence(pool, book_id, start, kind).await?;
+    let end_id = match end {
+        Some(n) => Some(lookup_sentence(pool, book_id, n, kind).await?.id),
+        None => None,
+    };
+    Ok((start_sent, end_id))
+}
+
+/// Do two books present the same work (one edition, or sibling editions)?
+pub async fn same_work(pool: &PgPool, a: Uuid, b: Uuid) -> Result<bool, AppError> {
+    let same = sqlx::query_scalar!(
+        r#"SELECT COUNT(DISTINCT COALESCE(s.translation_of_id, s.id)) = 1 AS "same!"
+           FROM books b
+           JOIN sources s ON s.id = b.source_id
+           WHERE b.id = ANY($1)"#,
+        &[a, b][..],
+    )
+    .fetch_one(pool)
+    .await?;
+    Ok(same)
+}
+
+/// The cited end of a link, on an already-resolved book.
+pub struct TargetRange {
+    pub book_id: Uuid,
+    pub sentence_start: i32,
+    pub sentence_end: Option<i32>,
+    pub sentence_kind: SentenceKind,
+}
+
 pub struct ResourceCreate<'a> {
+    pub direction: ReferenceDirection,
+    pub target: Option<TargetRange>,
     pub resource_type: ResourceType,
     pub verbatim_kind: Option<VerbatimKind>,
     pub sentence_start: i32,
@@ -555,77 +1057,28 @@ pub async fn create_resource(
     book_id: Uuid,
     entry: ResourceCreate<'_>,
 ) -> Result<Uuid, AppError> {
-    // Validate range
-    let actual_end = entry.sentence_end.unwrap_or(entry.sentence_start);
-    if actual_end - entry.sentence_start + 1 > 15 {
-        return Err(AppError::BadRequest(
-            "Sentence range cannot exceed 15 sentences".to_string(),
-        ));
-    }
+    let (start_sent, end_sent_id) = resolve_range(
+        pool,
+        book_id,
+        entry.sentence_start,
+        entry.sentence_end,
+        entry.sentence_kind,
+    )
+    .await?;
 
-    // Resolve start sentence
-    let is_body = entry.sentence_kind == SentenceKind::Body;
-    let start_sent = if is_body {
-        sqlx::query_as!(
-            SentenceLookup,
-            r#"SELECT id, node_id FROM sentences
-               WHERE book_id = $1 AND sentence_number = $2 AND block_id IS NOT NULL"#,
-            book_id,
-            entry.sentence_start,
-        )
-        .fetch_one(pool)
-        .await
-    } else {
-        sqlx::query_as!(
-            SentenceLookup,
-            r#"SELECT id, node_id FROM sentences
-               WHERE book_id = $1 AND sentence_number = $2 AND footnote_id IS NOT NULL"#,
-            book_id,
-            entry.sentence_start,
-        )
-        .fetch_one(pool)
-        .await
-    }
-    .map_err(|_| {
-        AppError::BadRequest(format!(
-            "Sentence {} not found for kind '{}'",
-            entry.sentence_start,
-            entry.sentence_kind.as_str()
-        ))
-    })?;
-
-    // Resolve end sentence (if range)
-    let end_sent_id = if let Some(end_num) = entry.sentence_end {
-        let end_sent = if is_body {
-            sqlx::query_as!(
-                SentenceLookup,
-                r#"SELECT id, node_id FROM sentences
-                   WHERE book_id = $1 AND sentence_number = $2 AND block_id IS NOT NULL"#,
-                book_id,
-                end_num,
+    let (target_start_id, target_end_id) = match &entry.target {
+        Some(t) => {
+            let (start, end) = resolve_range(
+                pool,
+                t.book_id,
+                t.sentence_start,
+                t.sentence_end,
+                t.sentence_kind,
             )
-            .fetch_one(pool)
-            .await
-        } else {
-            sqlx::query_as!(
-                SentenceLookup,
-                r#"SELECT id, node_id FROM sentences
-                   WHERE book_id = $1 AND sentence_number = $2 AND footnote_id IS NOT NULL"#,
-                book_id,
-                end_num,
-            )
-            .fetch_one(pool)
-            .await
+            .await?;
+            (Some(start.id), end)
         }
-        .map_err(|_| {
-            AppError::BadRequest(format!(
-                "Sentence {end_num} not found for kind '{}'",
-                entry.sentence_kind.as_str()
-            ))
-        })?;
-        Some(end_sent.id)
-    } else {
-        None
+        None => (None, None),
     };
 
     let id = sqlx::query_scalar!(
@@ -635,12 +1088,14 @@ pub async fn create_resource(
                sentence_kind, source_id,
                source_page_start, source_page_end, source_location_freeform,
                verbatim_kind, quoted_text, editor_note, is_featured, admin_notes,
-               review_status, submitted_by, scope
+               review_status, submitted_by, scope,
+               direction, target_sentence_start_id, target_sentence_end_id
            ) VALUES (
                $1, $2::resource_type, $3, $4, $5,
                $6::sentence_kind, $7, $8, $9, $10,
                $11::verbatim_kind, $12, $13, $14, $15,
-               $16::resource_review_status, $17, $18::resource_scope
+               $16::resource_review_status, $17, $18::resource_scope,
+               $19::reference_direction, $20, $21
            )
            RETURNING id"#,
         book_id,
@@ -661,6 +1116,9 @@ pub async fn create_resource(
         entry.review_status as _,
         entry.submitted_by,
         entry.scope as _,
+        entry.direction as _,
+        target_start_id,
+        target_end_id,
     )
     .fetch_one(pool)
     .await?;
@@ -669,6 +1127,8 @@ pub async fn create_resource(
 }
 
 pub struct ResourceUpdate<'a> {
+    pub direction: Option<ReferenceDirection>,
+    pub target: Option<TargetRange>,
     pub resource_type: Option<ResourceType>,
     pub verbatim_kind: Option<Option<VerbatimKind>>,
     pub sentence_start: Option<i32>,
@@ -683,6 +1143,15 @@ pub struct ResourceUpdate<'a> {
     pub is_featured: Option<bool>,
     pub admin_notes: Option<Option<&'a str>>,
     pub scope: Option<ResourceScope>,
+}
+
+impl ResourceUpdate<'_> {
+    fn sets_source_field(&self) -> bool {
+        matches!(self.source_id, Some(Some(_)))
+            || matches!(self.source_page_start, Some(Some(_)))
+            || matches!(self.source_page_end, Some(Some(_)))
+            || matches!(self.source_location_freeform, Some(Some(_)))
+    }
 }
 
 pub async fn update_resource(
@@ -706,81 +1175,38 @@ pub async fn update_resource(
     // sentences (leaving book_id stale and the resource invisible in its own
     // book), and an id from a different book — or a nonexistent one — would
     // silently succeed.
-    let belongs = sqlx::query_scalar!(
-        r#"SELECT EXISTS(
-               SELECT 1 FROM resources WHERE id = $1 AND book_id = $2
-           ) AS "e!""#,
+    let is_link = sqlx::query_scalar!(
+        r#"SELECT target_sentence_start_id IS NOT NULL AS "is_link!"
+           FROM resources WHERE id = $1 AND book_id = $2"#,
         resource_id,
         book_id,
     )
-    .fetch_one(pool)
-    .await?;
-    if !belongs {
-        return Err(AppError::NotFound("Resource not found".into()));
-    }
+    .fetch_optional(pool)
+    .await?
+    .ok_or_else(|| AppError::NotFound("Resource not found".into()))?;
 
-    // If sentence range is being updated, resolve IDs
-    if let Some(start) = patch.sentence_start {
-        let end = patch.sentence_end.unwrap_or(start);
-        if end - start + 1 > 15 {
+    if is_link {
+        if patch.direction == Some(ReferenceDirection::ReferencedBy) {
             return Err(AppError::BadRequest(
-                "Sentence range cannot exceed 15 sentences".to_string(),
+                "A link to a Scholia passage always refers to its target".into(),
             ));
         }
-
-        let kind = patch.sentence_kind.unwrap_or(SentenceKind::Body);
-        let is_body = kind == SentenceKind::Body;
-
-        let start_sent = if is_body {
-            sqlx::query_as!(
-                SentenceLookup,
-                r#"SELECT id, node_id FROM sentences
-                   WHERE book_id = $1 AND sentence_number = $2 AND block_id IS NOT NULL"#,
-                book_id,
-                start,
-            )
-            .fetch_one(pool)
-            .await
-        } else {
-            sqlx::query_as!(
-                SentenceLookup,
-                r#"SELECT id, node_id FROM sentences
-                   WHERE book_id = $1 AND sentence_number = $2 AND footnote_id IS NOT NULL"#,
-                book_id,
-                start,
-            )
-            .fetch_one(pool)
-            .await
+        if patch.sets_source_field() {
+            return Err(AppError::BadRequest(
+                "A link to a Scholia passage cannot carry an external source".into(),
+            ));
         }
-        .on_missing(|| AppError::BadRequest(format!("Sentence {start} not found")))?;
+    } else if patch.target.is_some() {
+        return Err(AppError::BadRequest(
+            "An external reference cannot become a link; archive it and create a link instead"
+                .into(),
+        ));
+    }
 
-        let end_sent_id = if patch.sentence_end.is_some() {
-            let end_sent = if is_body {
-                sqlx::query_as!(
-                    SentenceLookup,
-                    r#"SELECT id, node_id FROM sentences
-                       WHERE book_id = $1 AND sentence_number = $2 AND block_id IS NOT NULL"#,
-                    book_id,
-                    end,
-                )
-                .fetch_one(pool)
-                .await
-            } else {
-                sqlx::query_as!(
-                    SentenceLookup,
-                    r#"SELECT id, node_id FROM sentences
-                       WHERE book_id = $1 AND sentence_number = $2 AND footnote_id IS NOT NULL"#,
-                    book_id,
-                    end,
-                )
-                .fetch_one(pool)
-                .await
-            }
-            .on_missing(|| AppError::BadRequest(format!("Sentence {end} not found")))?;
-            Some(end_sent.id)
-        } else {
-            None
-        };
+    if let Some(start) = patch.sentence_start {
+        let kind = patch.sentence_kind.unwrap_or(SentenceKind::Body);
+        let (start_sent, end_sent_id) =
+            resolve_range(pool, book_id, start, patch.sentence_end, kind).await?;
 
         sqlx::query!(
             r#"UPDATE resources
@@ -800,10 +1226,39 @@ pub async fn update_resource(
         .await?;
     }
 
+    if let Some(t) = &patch.target {
+        let (start_sent, end_sent_id) = resolve_range(
+            pool,
+            t.book_id,
+            t.sentence_start,
+            t.sentence_end,
+            t.sentence_kind,
+        )
+        .await?;
+
+        sqlx::query!(
+            r#"UPDATE resources
+               SET target_sentence_start_id = $2,
+                   target_sentence_end_id = $3,
+                   updated_at = now()
+               WHERE id = $1"#,
+            resource_id,
+            start_sent.id,
+            end_sent_id,
+        )
+        .execute(pool)
+        .await?;
+    }
+
     // Update the remaining fields, touching only those present in the patch.
     // Nullable columns carry an inner Option, so an explicit null binds NULL
     // and clears the column while an absent field is left unchanged.
     let mut qb = sqlx::QueryBuilder::new("UPDATE resources SET updated_at = now()");
+    if let Some(v) = patch.direction {
+        qb.push(", direction = ")
+            .push_bind(v)
+            .push("::reference_direction");
+    }
     if let Some(v) = patch.resource_type {
         qb.push(", resource_type = ")
             .push_bind(v)
@@ -917,6 +1372,7 @@ pub async fn count_recent_submissions_by_user(
 struct SubmissionRow {
     // Resource core (mirrors ResourceRow).
     id: Uuid,
+    direction: ReferenceDirection,
     resource_type: ResourceType,
     verbatim_kind: Option<VerbatimKind>,
     start_number: Option<i32>,
@@ -953,9 +1409,13 @@ struct SubmissionRow {
     src_translation_of_id: Option<Uuid>,
     src_created_by: Option<Uuid>,
     src_protected: Option<bool>,
+    counterpart_start_id: Option<Uuid>,
+    counterpart_end_id: Option<Uuid>,
     // Submission context.
     book_slug: String,
     book_title: String,
+    anchor_node_slug: String,
+    anchor_excerpt: Option<String>,
     submitter_id: Option<Uuid>,
     submitter_display_name: Option<String>,
     review_note: Option<String>,
@@ -965,6 +1425,8 @@ struct SubmissionRow {
 struct SubmissionExtra {
     book_slug: String,
     book_title: String,
+    anchor_node_slug: String,
+    anchor_excerpt: String,
     submitter: Option<ResourceSubmitter>,
     review_note: Option<String>,
     reviewed_at: Option<String>,
@@ -986,12 +1448,15 @@ impl SubmissionRow {
         let extra = SubmissionExtra {
             book_slug: self.book_slug,
             book_title: self.book_title,
+            anchor_node_slug: self.anchor_node_slug,
+            anchor_excerpt: self.anchor_excerpt.unwrap_or_default(),
             submitter,
             review_note: self.review_note,
             reviewed_at,
         };
         let row = ResourceRow {
             id: self.id,
+            direction: self.direction,
             resource_type: self.resource_type,
             verbatim_kind: self.verbatim_kind,
             start_number: self.start_number,
@@ -1028,6 +1493,8 @@ impl SubmissionRow {
             src_translation_of_id: self.src_translation_of_id,
             src_created_by: self.src_created_by,
             src_protected: self.src_protected,
+            counterpart_start_id: self.counterpart_start_id,
+            counterpart_end_id: self.counterpart_end_id,
         };
         (row, extra)
     }
@@ -1041,7 +1508,7 @@ async fn wrap_submissions(
         rows.into_iter().map(SubmissionRow::split).unzip();
 
     // Editor context: include admin_notes so edit-before-approve round-trips.
-    let resources = build_resource_responses(pool, resource_rows, true).await?;
+    let resources = build_resource_responses(pool, resource_rows, true, None).await?;
 
     Ok(resources
         .into_iter()
@@ -1050,6 +1517,8 @@ async fn wrap_submissions(
             resource,
             book_slug: extra.book_slug,
             book_title: extra.book_title,
+            anchor_node_slug: extra.anchor_node_slug,
+            anchor_excerpt: extra.anchor_excerpt,
             submitter: extra.submitter,
             review_note: extra.review_note,
             reviewed_at: extra.reviewed_at,
@@ -1076,7 +1545,8 @@ pub async fn list_submissions(
         SubmissionRow,
         r#"SELECT
     r.id,
-    r.resource_type AS "resource_type: ResourceType",
+    r.direction AS "direction: ReferenceDirection",
+                  r.resource_type AS "resource_type: ResourceType",
     r.verbatim_kind AS "verbatim_kind?: VerbatimKind",
     ss.sentence_number AS "start_number?",
     se.sentence_number AS "end_number?",
@@ -1108,8 +1578,21 @@ pub async fn list_submissions(
     s.translation_of_id AS "src_translation_of_id?",
     s.created_by AS "src_created_by?",
     s.protected AS "src_protected?",
+    r.target_sentence_start_id AS counterpart_start_id,
+    r.target_sentence_end_id AS counterpart_end_id,
     b.slug AS book_slug,
     bs.title AS book_title,
+    an.slug AS anchor_node_slug,
+    (SELECT string_agg(x.text, ' ' ORDER BY x.sentence_number)
+     FROM sentences x
+     WHERE x.book_id = r.book_id
+       AND CASE WHEN r.sentence_kind = 'footnote'
+                THEN x.footnote_id IS NOT NULL
+                ELSE x.block_id IS NOT NULL
+           END
+       AND x.sentence_number BETWEEN ss.sentence_number
+                                 AND COALESCE(se.sentence_number, ss.sentence_number)
+    ) AS anchor_excerpt,
     su.id AS "submitter_id?",
     su.display_name AS "submitter_display_name?",
     r.review_note,
@@ -1118,8 +1601,11 @@ pub async fn list_submissions(
            JOIN books b ON b.id = r.book_id
            JOIN sources bs ON bs.id = b.source_id
            JOIN sentences ss ON ss.id = r.anchor_sentence_start_id
+           JOIN toc_nodes an ON an.id = ss.node_id
            LEFT JOIN sentences se ON se.id = r.anchor_sentence_end_id
-           LEFT JOIN sources s ON s.id = r.source_id
+           LEFT JOIN sentences lts ON lts.id = r.target_sentence_start_id
+           LEFT JOIN books lbk ON lbk.id = lts.book_id
+           LEFT JOIN sources s ON s.id = COALESCE(r.source_id, lbk.source_id)
            LEFT JOIN users su ON su.id = r.submitted_by
            WHERE r.submitted_by IS NOT NULL
              AND r.archived_at IS NULL
@@ -1160,7 +1646,8 @@ pub async fn get_submission(
         SubmissionRow,
         r#"SELECT
     r.id,
-    r.resource_type AS "resource_type: ResourceType",
+    r.direction AS "direction: ReferenceDirection",
+                  r.resource_type AS "resource_type: ResourceType",
     r.verbatim_kind AS "verbatim_kind?: VerbatimKind",
     ss.sentence_number AS "start_number?",
     se.sentence_number AS "end_number?",
@@ -1192,8 +1679,21 @@ pub async fn get_submission(
     s.translation_of_id AS "src_translation_of_id?",
     s.created_by AS "src_created_by?",
     s.protected AS "src_protected?",
+    r.target_sentence_start_id AS counterpart_start_id,
+    r.target_sentence_end_id AS counterpart_end_id,
     b.slug AS book_slug,
     bs.title AS book_title,
+    an.slug AS anchor_node_slug,
+    (SELECT string_agg(x.text, ' ' ORDER BY x.sentence_number)
+     FROM sentences x
+     WHERE x.book_id = r.book_id
+       AND CASE WHEN r.sentence_kind = 'footnote'
+                THEN x.footnote_id IS NOT NULL
+                ELSE x.block_id IS NOT NULL
+           END
+       AND x.sentence_number BETWEEN ss.sentence_number
+                                 AND COALESCE(se.sentence_number, ss.sentence_number)
+    ) AS anchor_excerpt,
     su.id AS "submitter_id?",
     su.display_name AS "submitter_display_name?",
     r.review_note,
@@ -1202,8 +1702,11 @@ pub async fn get_submission(
            JOIN books b ON b.id = r.book_id
            JOIN sources bs ON bs.id = b.source_id
            JOIN sentences ss ON ss.id = r.anchor_sentence_start_id
+           JOIN toc_nodes an ON an.id = ss.node_id
            LEFT JOIN sentences se ON se.id = r.anchor_sentence_end_id
-           LEFT JOIN sources s ON s.id = r.source_id
+           LEFT JOIN sentences lts ON lts.id = r.target_sentence_start_id
+           LEFT JOIN books lbk ON lbk.id = lts.book_id
+           LEFT JOIN sources s ON s.id = COALESCE(r.source_id, lbk.source_id)
            LEFT JOIN users su ON su.id = r.submitted_by
            WHERE r.id = $1 AND r.submitted_by IS NOT NULL"#,
         id,

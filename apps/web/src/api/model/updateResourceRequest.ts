@@ -4,6 +4,8 @@
  * Scholia API
  * OpenAPI spec version: 0.1.0
  */
+import type { PassageTarget } from "./passageTarget.ts";
+import type { ReferenceDirection } from "./referenceDirection.ts";
 import type { ResourceScope } from "./resourceScope.ts";
 import type { ResourceType } from "./resourceType.ts";
 import type { SentenceKind } from "./sentenceKind.ts";
@@ -12,6 +14,7 @@ import type { VerbatimKind } from "./verbatimKind.ts";
 export interface UpdateResourceRequest {
     /** @nullable */
     admin_notes?: string | null;
+    direction?: ReferenceDirection | null;
     /** @nullable */
     editor_note?: string | null;
     /** @nullable */
@@ -33,5 +36,6 @@ export interface UpdateResourceRequest {
     source_page_end?: number | null;
     /** @nullable */
     source_page_start?: number | null;
+    target?: PassageTarget | null;
     verbatim_kind?: VerbatimKind | null;
 }

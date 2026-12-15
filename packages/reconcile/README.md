@@ -3,8 +3,8 @@
 The book-agnostic engine for **reconciling re-imports**: updating an
 already-imported book *in place* from a freshly parsed struct, instead of
 deleting and re-inserting it. An in-place update preserves the UUIDs of
-unchanged sentences — and therefore the quotations, notes, resources, and
-cross-references anchored to them — across edits to the source text.
+unchanged sentences — and therefore the quotations, notes, and resources
+anchored to (or linking to) them — across edits to the source text.
 
 Write the hard parts (alignment, content hashing, dependent migration, the full
 update/insert/delete/renumber dance) **once**, here, and let every importer

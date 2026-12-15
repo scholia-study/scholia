@@ -136,7 +136,11 @@ interface TextPanelProps {
     onViewLayoutChange: (layout: string) => void;
     onClose: () => void;
     onScrollNavigate: (nodeSlug: string) => void;
-    onAddComparisonPanel: (bookSlug: string, nodeSlug: string) => void;
+    onAddComparisonPanel: (
+        bookSlug: string,
+        nodeSlug: string,
+        focus?: { sentenceKey?: string; resourceView?: string },
+    ) => void;
     canAddPanel: boolean;
 }
 

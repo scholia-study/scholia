@@ -1,17 +1,48 @@
 import ExpandLessOutlined from "@mui/icons-material/ExpandLessOutlined";
 import ExpandMoreOutlined from "@mui/icons-material/ExpandMoreOutlined";
+import OpenInNewOutlined from "@mui/icons-material/OpenInNewOutlined";
 import StarOutlined from "@mui/icons-material/StarOutlined";
+import VerticalSplitOutlined from "@mui/icons-material/VerticalSplitOutlined";
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import type { ResourceResponse } from "../../../api/model";
+import type {
+    LinkedPassage,
+    ReferenceDirection,
+    ResourceResponse,
+} from "../../../api/model";
+import { DIRECTION_COLORS } from "../references";
+import {
+    KindChip,
+    LanguageChip,
+    OtherEditionChip,
+    PendingChip,
+} from "./ReferenceChips";
 
-interface CommentaryEntryProps {
+/** Where a linked passage opens: its node, with the range selected when it
+ *  is in the body (footnote selections hang off a body sentence). */
+export interface PassageFocus {
+    bookSlug: string;
+    nodeSlug: string;
+    sentenceKey: string | undefined;
+    /** The view to open there: the reverse direction, so the reader lands
+     *  on the reference they came from. */
+    resourceView: ReferenceDirection;
+}
+
+interface ReferenceEntryProps {
     resource: ResourceResponse;
     isEditor: boolean;
     /** Language of the book being read, for the cross-language badge. */
     bookLanguage?: string;
     onEdit: (resource: ResourceResponse) => void;
     onDelete: (resource: ResourceResponse) => void;
+    /** Opens a linked passage in a new reader pane; absent when no pane can
+     *  be added. */
+    onOpenBeside?: (focus: PassageFocus) => void;
 }
+
+const ACTION_BUTTON =
+    "inline-flex cursor-pointer items-center gap-1 rounded-full border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs text-stone-600 transition-colors hover:bg-stone-100";
 
 function scopeLabel(scope: string, isProjected: boolean): string | null {
     if (scope === "language") {
@@ -27,15 +58,48 @@ function scopeLabel(scope: string, isProjected: boolean): string | null {
     return null;
 }
 
-export function CommentaryEntry({
+function rangeLabel(start: number, end: number | null | undefined): string {
+    return end != null && end !== start ? `${start}–${end}` : `${start}`;
+}
+
+function passageLabel(passage: LinkedPassage): string {
+    const prefix = passage.sentence_kind === "footnote" ? "fn. s." : "s.";
+    return `${passage.node_label} · ${prefix} ${rangeLabel(
+        passage.sentence_start_number,
+        passage.sentence_end_number,
+    )}`;
+}
+
+function passageFocus(
+    passage: LinkedPassage,
+    direction: ReferenceDirection,
+): PassageFocus {
+    const start = passage.sentence_start_number;
+    const end = passage.sentence_end_number;
+    return {
+        bookSlug: passage.book_slug,
+        nodeSlug: passage.node_slug,
+        sentenceKey:
+            passage.sentence_kind !== "body"
+                ? undefined
+                : end != null && end !== start
+                  ? `${start}-${end}`
+                  : String(start),
+        resourceView: direction === "refers_to" ? "referenced_by" : "refers_to",
+    };
+}
+
+export function ReferenceEntry({
     resource,
     isEditor,
     bookLanguage,
     onEdit,
     onDelete,
-}: CommentaryEntryProps) {
+    onOpenBeside,
+}: ReferenceEntryProps) {
     const [expanded, setExpanded] = useState(false);
     const source = resource.source;
+    const passage = resource.linked_passage;
 
     // Projected entries live on a sibling edition of this work. Language
     // difference is the prominent signal; same-language projection gets a
@@ -45,7 +109,6 @@ export function CommentaryEntry({
         !!resource.origin_language &&
         resource.origin_language !== bookLanguage;
 
-    // Build citation line: "Author (Year), Title, pp. X-Y"
     const firstAuthor = source?.persons?.find((p) => p.role === "author");
     const authorName = firstAuthor?.name ?? source?.persons?.[0]?.name;
     const year = source?.publication_year;
@@ -56,73 +119,86 @@ export function CommentaryEntry({
     const pageRef = resource.source_page_start
         ? resource.source_page_end &&
           resource.source_page_end !== resource.source_page_start
-            ? `pp. ${resource.source_page_start}\u2013${resource.source_page_end}`
+            ? `pp. ${resource.source_page_start}–${resource.source_page_end}`
             : `p. ${resource.source_page_start}`
         : (resource.source_location_freeform ?? null);
 
+    const title = passage ? passage.book_title : citation || "Unknown source";
+    const subtitle = passage
+        ? [authorName, passageLabel(passage)].filter(Boolean).join(" \u00b7 ")
+        : [source?.title, pageRef].filter(Boolean).join(", ");
+
+    // A link read from its cited end is stored on the citing passage, so it
+    // is edited from there; archiving works from either end.
+    const editableHere =
+        !resource.is_projected &&
+        !(passage && resource.direction === "referenced_by");
+
+    const focus = passage && passageFocus(passage, resource.direction);
+
     return (
-        <div className="border border-stone-200 rounded text-sm">
-            {/* Collapsed header */}
+        <div
+            className="rounded border border-l-2 border-stone-200 text-sm"
+            style={{ borderLeftColor: DIRECTION_COLORS[resource.direction] }}
+        >
             <button
                 type="button"
                 onClick={() => setExpanded(!expanded)}
-                className="w-full text-left px-3 py-2 flex items-center gap-2 hover:bg-stone-50 transition-colors"
+                className="flex w-full items-center gap-2 px-3 py-2 text-left transition-colors hover:bg-stone-50"
             >
-                <div className="flex-1 min-w-0">
+                <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
                         {resource.is_featured && (
                             <StarOutlined
                                 sx={{ fontSize: 14, color: "rgb(202 138 4)" }}
                             />
                         )}
-                        <span className="text-stone-800 truncate">
-                            {citation || "Unknown source"}
+                        <span
+                            className="truncate text-stone-800"
+                            lang={passage?.language}
+                        >
+                            {title}
                         </span>
+                        <KindChip kind={resource.resource_type} />
                         {resource.review_status === "pending" && (
-                            <span className="shrink-0 text-[10px] uppercase tracking-wide font-medium text-amber-700 bg-amber-50 rounded px-1 py-0.5">
-                                Pending review
-                            </span>
+                            <PendingChip />
                         )}
-                        {crossLanguage && (
-                            <span
-                                className="shrink-0 text-[10px] uppercase tracking-wide font-medium text-indigo-700 bg-indigo-50 rounded px-1 py-0.5"
+                        {crossLanguage && resource.origin_language && (
+                            <LanguageChip
+                                language={resource.origin_language}
                                 title={`From the ${resource.origin_book_slug} edition`}
-                            >
-                                {resource.origin_language}
-                            </span>
+                            />
                         )}
                         {resource.is_projected && !crossLanguage && (
-                            <span
-                                className="shrink-0 text-[10px] uppercase tracking-wide text-stone-500 border border-stone-300 rounded px-1 py-0.5"
+                            <OtherEditionChip
                                 title={`From the ${resource.origin_book_slug} edition`}
-                            >
-                                other ed.
-                            </span>
+                            />
                         )}
                     </div>
-                    <div className="text-xs text-stone-400 truncate mt-0.5">
-                        {source?.title}
-                        {pageRef ? `, ${pageRef}` : ""}
+                    <div
+                        className="mt-0.5 truncate text-xs text-stone-400"
+                        lang={passage?.language}
+                    >
+                        {subtitle}
                     </div>
                 </div>
                 {expanded ? (
                     <ExpandLessOutlined
                         fontSize="small"
-                        className="text-stone-400 shrink-0"
+                        className="shrink-0 text-stone-400"
                     />
                 ) : (
                     <ExpandMoreOutlined
                         fontSize="small"
-                        className="text-stone-400 shrink-0"
+                        className="shrink-0 text-stone-400"
                     />
                 )}
             </button>
 
-            {/* Expanded detail */}
             {expanded && (
-                <div className="px-3 pb-3 pt-1 border-t border-stone-100 space-y-2">
+                <div className="space-y-2 border-t border-stone-100 px-3 pt-1 pb-3">
                     {(resource.is_projected || resource.scope !== "work") && (
-                        <p className="text-xs text-stone-500 bg-stone-50 rounded px-2 py-1">
+                        <p className="rounded bg-stone-50 px-2 py-1 text-xs text-stone-500">
                             {resource.is_projected && (
                                 <>
                                     From the{" "}
@@ -145,6 +221,49 @@ export function CommentaryEntry({
                         </p>
                     )}
 
+                    {passage && focus && (
+                        <Field label="Passage">
+                            <blockquote
+                                className="border-l-2 border-stone-300 pl-2 text-xs text-stone-700"
+                                lang={passage.language}
+                            >
+                                {passage.excerpt}
+                            </blockquote>
+                            <div className="mt-2 flex flex-wrap gap-1.5">
+                                <Link
+                                    to="/books/$bookSlug/$nodeSlug"
+                                    params={{
+                                        bookSlug: focus.bookSlug,
+                                        nodeSlug: focus.nodeSlug,
+                                    }}
+                                    search={{
+                                        s: focus.sentenceKey,
+                                        r: "1",
+                                        rv: focus.resourceView,
+                                    }}
+                                    target="_blank"
+                                    rel="noopener"
+                                    className={`${ACTION_BUTTON} !text-stone-600 !no-underline`}
+                                >
+                                    <OpenInNewOutlined sx={{ fontSize: 14 }} />
+                                    Open in new tab
+                                </Link>
+                                {onOpenBeside && (
+                                    <button
+                                        type="button"
+                                        onClick={() => onOpenBeside(focus)}
+                                        className={ACTION_BUTTON}
+                                    >
+                                        <VerticalSplitOutlined
+                                            sx={{ fontSize: 14 }}
+                                        />
+                                        Open beside
+                                    </button>
+                                )}
+                            </div>
+                        </Field>
+                    )}
+
                     {resource.quoted_text && (
                         <Field
                             label={
@@ -153,7 +272,7 @@ export function CommentaryEntry({
                                     : "Quote"
                             }
                         >
-                            <blockquote className="text-stone-700 italic text-xs border-l-2 border-stone-300 pl-2">
+                            <blockquote className="border-l-2 border-stone-300 pl-2 text-xs italic text-stone-700">
                                 {resource.quoted_text}
                             </blockquote>
                         </Field>
@@ -161,20 +280,20 @@ export function CommentaryEntry({
 
                     {resource.editor_note && (
                         <Field label="Editor Note">
-                            <p className="text-stone-700 text-xs">
+                            <p className="text-xs text-stone-700">
                                 {resource.editor_note}
                             </p>
                         </Field>
                     )}
 
-                    {source && (
+                    {source && !passage && (
                         <>
                             <Field label="Source">
-                                <p className="text-stone-800 text-xs font-medium">
+                                <p className="text-xs font-medium text-stone-800">
                                     {source.title}
                                 </p>
                                 {source.parent && (
-                                    <p className="text-stone-500 text-xs mt-0.5">
+                                    <p className="mt-0.5 text-xs text-stone-500">
                                         in{" "}
                                         <span className="italic">
                                             {source.parent.title}
@@ -185,13 +304,13 @@ export function CommentaryEntry({
 
                             {source.persons.length > 0 && (
                                 <Field label="Contributors">
-                                    <ul className="text-xs text-stone-700 space-y-0.5">
+                                    <ul className="space-y-0.5 text-xs text-stone-700">
                                         {source.persons.map((p) => (
                                             <li
                                                 key={`${p.person_id}-${p.role}`}
                                             >
                                                 {p.name}
-                                                <span className="text-stone-400 ml-1">
+                                                <span className="ml-1 text-stone-400">
                                                     ({p.role})
                                                 </span>
                                             </li>
@@ -202,7 +321,7 @@ export function CommentaryEntry({
 
                             {source.publisher && (
                                 <Field label="Publisher">
-                                    <p className="text-stone-700 text-xs">
+                                    <p className="text-xs text-stone-700">
                                         {source.publisher}
                                         {source.publication_year
                                             ? `, ${source.publication_year}`
@@ -230,7 +349,7 @@ export function CommentaryEntry({
                                         href={source.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-xs text-blue-600 hover:underline truncate block"
+                                        className="block truncate text-xs text-blue-600 hover:underline"
                                     >
                                         {source.url}
                                     </a>
@@ -239,38 +358,37 @@ export function CommentaryEntry({
                         </>
                     )}
 
-                    {pageRef && (
+                    {pageRef && !passage && (
                         <Field label="Location in source">
-                            <p className="text-stone-700 text-xs">{pageRef}</p>
+                            <p className="text-xs text-stone-700">{pageRef}</p>
                         </Field>
                     )}
 
                     <Field label="Sentences">
-                        <p className="text-stone-700 text-xs">
+                        <p className="text-xs text-stone-700">
                             {resource.is_projected &&
                             resource.projected_sentence_start_number != null ? (
                                 <>
-                                    {resource.projected_sentence_end_number !=
-                                        null &&
-                                    resource.projected_sentence_end_number !==
-                                        resource.projected_sentence_start_number
-                                        ? `${resource.projected_sentence_start_number}\u2013${resource.projected_sentence_end_number}`
-                                        : resource.projected_sentence_start_number}{" "}
+                                    {rangeLabel(
+                                        resource.projected_sentence_start_number,
+                                        resource.projected_sentence_end_number,
+                                    )}{" "}
                                     ({resource.sentence_kind})
                                     <span className="text-stone-400">
-                                        {" \u00b7 anchored at "}
-                                        {resource.anchor_sentence_end_number !=
-                                        null
-                                            ? `${resource.anchor_sentence_start_number}\u2013${resource.anchor_sentence_end_number}`
-                                            : resource.anchor_sentence_start_number}{" "}
+                                        {" · anchored at "}
+                                        {rangeLabel(
+                                            resource.anchor_sentence_start_number,
+                                            resource.anchor_sentence_end_number,
+                                        )}{" "}
                                         in the origin edition
                                     </span>
                                 </>
                             ) : (
                                 <>
-                                    {resource.anchor_sentence_end_number != null
-                                        ? `${resource.anchor_sentence_start_number}\u2013${resource.anchor_sentence_end_number}`
-                                        : resource.anchor_sentence_start_number}{" "}
+                                    {rangeLabel(
+                                        resource.anchor_sentence_start_number,
+                                        resource.anchor_sentence_end_number,
+                                    )}{" "}
                                     ({resource.sentence_kind})
                                 </>
                             )}
@@ -279,17 +397,19 @@ export function CommentaryEntry({
 
                     {isEditor && !resource.is_projected && (
                         <div className="flex gap-2 pt-1">
-                            <button
-                                type="button"
-                                onClick={() => onEdit(resource)}
-                                className="text-xs text-stone-500 hover:text-stone-700 transition-colors"
-                            >
-                                Edit
-                            </button>
+                            {editableHere && (
+                                <button
+                                    type="button"
+                                    onClick={() => onEdit(resource)}
+                                    className="text-xs text-stone-500 transition-colors hover:text-stone-700"
+                                >
+                                    Edit
+                                </button>
+                            )}
                             <button
                                 type="button"
                                 onClick={() => onDelete(resource)}
-                                className="text-xs text-red-400 hover:text-red-600 transition-colors"
+                                className="text-xs text-red-400 transition-colors hover:text-red-600"
                             >
                                 Delete
                             </button>
@@ -310,7 +430,7 @@ function Field({
 }) {
     return (
         <div>
-            <dt className="text-stone-400 text-xs mb-0.5">{label}</dt>
+            <dt className="mb-0.5 text-xs text-stone-400">{label}</dt>
             <dd>{children}</dd>
         </div>
     );

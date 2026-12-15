@@ -14,8 +14,8 @@ pub async fn sentence_has_dependents(
     let count: i64 = sqlx::query_scalar(
         "SELECT
            (SELECT count(*) FROM quotations WHERE anchor_sentence_start_id = $1 OR anchor_sentence_end_id = $1)
-         + (SELECT count(*) FROM resources  WHERE anchor_sentence_start_id = $1 OR anchor_sentence_end_id = $1)
-         + (SELECT count(*) FROM cross_references WHERE source_sentence_start_id = $1 OR source_sentence_end_id = $1 OR target_sentence_start_id = $1 OR target_sentence_end_id = $1)
+         + (SELECT count(*) FROM resources  WHERE anchor_sentence_start_id = $1 OR anchor_sentence_end_id = $1
+                                              OR target_sentence_start_id = $1 OR target_sentence_end_id = $1)
          + (SELECT count(*) FROM footnotes WHERE anchor_sentence_id = $1)
          + (SELECT count(*) FROM margin_notes WHERE anchor_sentence_id = $1)",
     )
@@ -38,10 +38,8 @@ pub async fn migrate_dependents(
         "UPDATE quotations SET anchor_sentence_end_id = $2 WHERE anchor_sentence_end_id = $1",
         "UPDATE resources SET anchor_sentence_start_id = $2 WHERE anchor_sentence_start_id = $1",
         "UPDATE resources SET anchor_sentence_end_id = $2 WHERE anchor_sentence_end_id = $1",
-        "UPDATE cross_references SET source_sentence_start_id = $2 WHERE source_sentence_start_id = $1",
-        "UPDATE cross_references SET source_sentence_end_id = $2 WHERE source_sentence_end_id = $1",
-        "UPDATE cross_references SET target_sentence_start_id = $2 WHERE target_sentence_start_id = $1",
-        "UPDATE cross_references SET target_sentence_end_id = $2 WHERE target_sentence_end_id = $1",
+        "UPDATE resources SET target_sentence_start_id = $2 WHERE target_sentence_start_id = $1",
+        "UPDATE resources SET target_sentence_end_id = $2 WHERE target_sentence_end_id = $1",
         "UPDATE footnotes SET anchor_sentence_id = $2 WHERE anchor_sentence_id = $1",
         "UPDATE margin_notes SET anchor_sentence_id = $2 WHERE anchor_sentence_id = $1",
         // translation links from the peer book
@@ -70,8 +68,7 @@ pub async fn extend_anchors_to(
     let stmts = [
         "UPDATE quotations SET anchor_sentence_end_id = $2 WHERE anchor_sentence_start_id = $1 AND anchor_sentence_end_id IS NULL",
         "UPDATE resources SET anchor_sentence_end_id = $2 WHERE anchor_sentence_start_id = $1 AND anchor_sentence_end_id IS NULL",
-        "UPDATE cross_references SET source_sentence_end_id = $2 WHERE source_sentence_start_id = $1 AND source_sentence_end_id IS NULL",
-        "UPDATE cross_references SET target_sentence_end_id = $2 WHERE target_sentence_start_id = $1 AND target_sentence_end_id IS NULL",
+        "UPDATE resources SET target_sentence_end_id = $2 WHERE target_sentence_start_id = $1 AND target_sentence_end_id IS NULL",
     ];
     for sql in stmts {
         let res = sqlx::query(sql)

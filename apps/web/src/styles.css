@@ -153,6 +153,14 @@
      (book cloth, accent buttons) needs a white that doesn't. */
   --color-fixed-white: #fff;
   --color-fixed-gilt: oklch(96.2% 0.059 95.617); /* light amber-100 */
+  /* Reference direction in the resources panel. */
+  --color-referenced-by: #8a5a2b;
+  --color-refers-to: #5c6b8b;
+  /* Closeness of a reference, plus articles. */
+  --color-kind-verbatim: #722f37;
+  --color-kind-paraphrase: #5c6b8b;
+  --color-kind-allusion: #5c7a5c;
+  --color-kind-article: #8a6d3b;
   --animate-gilt-shine: gilt-shine 6s ease-in-out infinite;
   --animate-soft-shine: gilt-shine 9s ease-in-out 2s infinite both;
 
@@ -227,6 +235,12 @@
   --banner-cloth-edge: rgba(0, 0, 0, 0.25);
   --note-bg: oklch(25% 0.015 250);
   --note-border: oklch(33% 0.02 250);
+  --color-referenced-by: #c39152;
+  --color-refers-to: #93a3c4;
+  --color-kind-verbatim: #c98a92;
+  --color-kind-paraphrase: #93a3c4;
+  --color-kind-allusion: #9bb89b;
+  --color-kind-article: #c9a66b;
   --color-sky-50: oklch(25% 0.03 237);
   --color-sky-100: oklch(29% 0.045 237);
   --color-sky-200: oklch(34% 0.06 237);

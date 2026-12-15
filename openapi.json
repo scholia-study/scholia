@@ -6625,6 +6625,7 @@
             "CreateResourceRequest": {
                 "type": "object",
                 "required": [
+                    "direction",
                     "resource_type",
                     "sentence_start",
                     "sentence_kind"
@@ -6632,6 +6633,9 @@
                 "properties": {
                     "admin_notes": {
                         "type": ["string", "null"]
+                    },
+                    "direction": {
+                        "$ref": "#/components/schemas/ReferenceDirection"
                     },
                     "editor_note": {
                         "type": ["string", "null"]
@@ -6680,6 +6684,17 @@
                     "source_page_start": {
                         "type": ["integer", "null"],
                         "format": "int32"
+                    },
+                    "target": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/PassageTarget",
+                                "description": "A Scholia passage this one cites. Requires `refers_to` and excludes\nevery source field; must belong to a different work."
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     },
                     "verbatim_kind": {
                         "oneOf": [
@@ -7317,6 +7332,52 @@
                     }
                 }
             },
+            "LinkedPassage": {
+                "type": "object",
+                "description": "The Scholia passage at the other end of a passage-to-passage link.",
+                "required": [
+                    "book_slug",
+                    "book_title",
+                    "language",
+                    "node_slug",
+                    "node_label",
+                    "sentence_kind",
+                    "sentence_start_number",
+                    "excerpt"
+                ],
+                "properties": {
+                    "book_slug": {
+                        "type": "string"
+                    },
+                    "book_title": {
+                        "type": "string"
+                    },
+                    "excerpt": {
+                        "type": "string",
+                        "description": "The linked sentences' text, joined."
+                    },
+                    "language": {
+                        "type": "string"
+                    },
+                    "node_label": {
+                        "type": "string"
+                    },
+                    "node_slug": {
+                        "type": "string"
+                    },
+                    "sentence_end_number": {
+                        "type": ["integer", "null"],
+                        "format": "int32"
+                    },
+                    "sentence_kind": {
+                        "$ref": "#/components/schemas/SentenceKind"
+                    },
+                    "sentence_start_number": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
             "LinkedProvider": {
                 "type": "object",
                 "required": ["provider"],
@@ -7781,6 +7842,27 @@
                     }
                 }
             },
+            "PassageTarget": {
+                "type": "object",
+                "description": "The cited end of a new passage-to-passage link, addressed like an anchor.",
+                "required": ["book_slug", "sentence_start", "sentence_kind"],
+                "properties": {
+                    "book_slug": {
+                        "type": "string"
+                    },
+                    "sentence_end": {
+                        "type": ["integer", "null"],
+                        "format": "int32"
+                    },
+                    "sentence_kind": {
+                        "$ref": "#/components/schemas/SentenceKind"
+                    },
+                    "sentence_start": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
             "PersonResponse": {
                 "type": "object",
                 "required": ["id", "name", "created_by", "protected"],
@@ -8170,6 +8252,11 @@
                     }
                 }
             },
+            "ReferenceDirection": {
+                "type": "string",
+                "description": "Stored as the Postgres enum `reference_direction` (ADR 0016). Always read\nfrom the anchor's side: `refers_to` = the anchored passage cites its\ncounterpart, `referenced_by` = the counterpart cites the anchored passage.",
+                "enum": ["refers_to", "referenced_by"]
+            },
             "ReferencedArticle": {
                 "type": "object",
                 "required": [
@@ -8335,6 +8422,7 @@
                 "type": "object",
                 "required": [
                     "id",
+                    "direction",
                     "resource_type",
                     "anchor_sentence_start_number",
                     "sentence_kind",
@@ -8359,6 +8447,10 @@
                     "created_at": {
                         "type": "string"
                     },
+                    "direction": {
+                        "$ref": "#/components/schemas/ReferenceDirection",
+                        "description": "Relative to the requested passage, so a link reads `refers_to` on the\nciting passage and `referenced_by` on the cited one."
+                    },
                     "editor_note": {
                         "type": ["string", "null"]
                     },
@@ -8371,6 +8463,17 @@
                     "is_projected": {
                         "type": "boolean",
                         "description": "True when this entry is projected from a sibling edition of the same\nwork (its anchor lives in `origin_book_slug`, not the requested book).\nProjected entries are read-only in the requesting edition."
+                    },
+                    "linked_passage": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/LinkedPassage",
+                                "description": "Set when the counterpart is a Scholia passage; `source` is then that\npassage's book. On the cited end (`referenced_by`) this is where the\nrow is anchored, so it is edited through `linked_passage.book_slug`."
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     },
                     "origin_book_slug": {
                         "type": ["string", "null"]
@@ -8476,8 +8579,21 @@
             "ResourceSubmissionResponse": {
                 "type": "object",
                 "description": "One entry in the editor review queue: the proposed resource plus the\ncontext an editor needs to judge it (where it anchors, who suggested it).",
-                "required": ["resource", "book_slug", "book_title"],
+                "required": [
+                    "resource",
+                    "book_slug",
+                    "book_title",
+                    "anchor_node_slug",
+                    "anchor_excerpt"
+                ],
                 "properties": {
+                    "anchor_excerpt": {
+                        "type": "string",
+                        "description": "Text of the anchored sentence range, so a reviewer can judge the\nciting passage without opening the reader."
+                    },
+                    "anchor_node_slug": {
+                        "type": "string"
+                    },
                     "book_slug": {
                         "type": "string"
                     },
@@ -9674,6 +9790,17 @@
                     "admin_notes": {
                         "type": ["string", "null"]
                     },
+                    "direction": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/ReferenceDirection",
+                                "description": "Only for external references; a link's direction is fixed."
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
                     "editor_note": {
                         "type": ["string", "null"]
                     },
@@ -9735,6 +9862,17 @@
                     "source_page_start": {
                         "type": ["integer", "null"],
                         "format": "int32"
+                    },
+                    "target": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/PassageTarget",
+                                "description": "Re-points an existing link. A resource cannot be converted between an\nexternal reference and a link; archive it and create the other kind."
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     },
                     "verbatim_kind": {
                         "oneOf": [

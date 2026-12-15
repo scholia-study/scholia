@@ -1,5 +1,7 @@
+import AddLinkOutlined from "@mui/icons-material/AddLinkOutlined";
 import ArrowBackOutlined from "@mui/icons-material/ArrowBackOutlined";
-import ArticleOutlined from "@mui/icons-material/ArticleOutlined";
+import CallMadeOutlined from "@mui/icons-material/CallMadeOutlined";
+import CallReceivedOutlined from "@mui/icons-material/CallReceivedOutlined";
 import CloseOutlined from "@mui/icons-material/CloseOutlined";
 import CommitOutlined from "@mui/icons-material/CommitOutlined";
 import CompareOutlined from "@mui/icons-material/CompareOutlined";
@@ -11,7 +13,6 @@ import FavoriteOutlined from "@mui/icons-material/FavoriteOutlined";
 import FeedbackOutlined from "@mui/icons-material/FeedbackOutlined";
 import InfoOutlined from "@mui/icons-material/InfoOutlined";
 import ListOutlined from "@mui/icons-material/ListOutlined";
-import MenuBookOutlined from "@mui/icons-material/MenuBookOutlined";
 import UnfoldMoreOutlined from "@mui/icons-material/UnfoldMoreOutlined";
 import { IconButton } from "@mui/material";
 import { useQueryClient } from "@tanstack/react-query";
@@ -26,11 +27,12 @@ import {
 } from "#/modules/quotation";
 import { useReaderTour } from "#/modules/tour";
 import { useListArticleReferences } from "../../../api/articles/articles";
-import { useListBooks } from "../../../api/books/books";
+import { useGetBook, useListBooks } from "../../../api/books/books";
 import { FetchError } from "../../../api/fetcher";
 import type {
     FootnoteSentenceResponse,
     NoteResponse,
+    ReferenceDirection,
     ResourceResponse,
     SentenceKind,
     SentenceResponse,
@@ -46,11 +48,26 @@ import { useGetToc } from "../../../api/toc/toc";
 import { BAR_SHEEN, inkOn } from "../../../genre";
 import { useAuth } from "../../../hooks/useAuth";
 import { useFeedback } from "../../feedback";
+import {
+    citingAndCited,
+    type LinkEnd,
+    linkEndLabel,
+    sameLinkEnd,
+    setPendingLink,
+    usePendingLink,
+} from "../pendingLink";
+import {
+    DIRECTION_COLORS,
+    DIRECTION_LABELS,
+    isReferenceDirection,
+    resolveResourceView,
+} from "../references";
+import { getSentenceRange } from "../selection";
 import { AboutThisTextView } from "./AboutThisTextView";
-import { ArticleReferencesView } from "./ArticleReferencesView";
-import { CommentaryView, getSentenceRange } from "./CommentaryView";
 import { NotesView } from "./NotesView";
 import { PanelToc } from "./PanelToc";
+import type { PassageFocus } from "./ReferenceEntry";
+import { ReferencesView } from "./ReferencesView";
 import { ResourceFormModal } from "./ResourceFormModal";
 import { SentenceDetail } from "./SentenceDetail";
 
@@ -58,10 +75,7 @@ type ViewKind =
     | "about"
     | "toc"
     | "compare"
-    | "verbatim"
-    | "paraphrase"
-    | "allusion"
-    | "articles"
+    | ReferenceDirection
     | "sentence"
     | "notes";
 
@@ -69,10 +83,7 @@ const VIEW_TITLES: Record<ViewKind, string> = {
     about: "About this text",
     toc: "Table of Contents",
     compare: "Compare Text",
-    verbatim: "Verbatim Quotations",
-    paraphrase: "Paraphrases",
-    allusion: "Allusions",
-    articles: "Articles",
+    ...DIRECTION_LABELS,
     sentence: "Sentence Details",
     notes: "Notes",
 };
@@ -82,7 +93,11 @@ interface ResourcesPanelProps {
     bookSlug: string;
     activeNodeSlug: string | undefined;
     onNavigate?: (nodeSlug: string) => void;
-    onAddComparisonPanel: (bookSlug: string, nodeSlug: string) => void;
+    onAddComparisonPanel: (
+        bookSlug: string,
+        nodeSlug: string,
+        focus?: Pick<PassageFocus, "sentenceKey" | "resourceView">,
+    ) => void;
     canAddPanel: boolean;
     selectedSentence:
         | SentenceResponse
@@ -173,18 +188,16 @@ export function ResourcesPanel({
         },
         { query: { enabled: !!sentenceRange } },
     );
-    const commentaryCounts = useMemo(() => {
+    const directionCounts = useMemo(() => {
         const all = resourcesData?.data?.resources ?? [];
         return {
-            verbatim: all.filter((r) => r.resource_type === "verbatim").length,
-            paraphrase: all.filter((r) => r.resource_type === "paraphrase")
+            referenced_by: all.filter((r) => r.direction === "referenced_by")
                 .length,
-            allusion: all.filter((r) => r.resource_type === "allusion").length,
+            refers_to: all.filter((r) => r.direction === "refers_to").length,
         };
     }, [resourcesData]);
 
-    // Platform articles quoting the selection (badge count; the view
-    // itself refetches with its own limit and shares this cache entry).
+    // Platform articles quoting the selection, counted under Referenced by.
     const { data: articleRefsData } = useListArticleReferences(
         bookSlug,
         {
@@ -195,6 +208,34 @@ export function ResourcesPanel({
         { query: { enabled: !!sentenceRange } },
     );
     const articleRefCount = articleRefsData?.data?.total ?? 0;
+
+    const { data: bookData } = useGetBook(bookSlug);
+    const pendingLink = usePendingLink();
+    const currentEnd = useMemo<LinkEnd | null>(() => {
+        if (!sentenceRange || sentenceRange.kind === "figure") return null;
+        return {
+            bookSlug,
+            bookTitle: bookData?.data?.title ?? bookSlug,
+            start: sentenceRange.start,
+            end:
+                sentenceRange.end !== sentenceRange.start
+                    ? sentenceRange.end
+                    : undefined,
+            kind: sentenceRange.kind,
+            excerpt: selectedSentenceText(selectedSentence),
+        };
+    }, [sentenceRange, bookSlug, bookData, selectedSentence]);
+    const [linkEnds, setLinkEnds] = useState<{
+        citing: LinkEnd;
+        cited: LinkEnd;
+    } | null>(null);
+
+    const startLink = (direction: ReferenceDirection) => {
+        if (!currentEnd) return;
+        setPendingLink({ from: currentEnd, direction });
+        setResourceModalOpen(false);
+        toast("Now select the other passage and choose Complete link.");
+    };
 
     const selectionText = copyText || selectedSentenceText(selectedSentence);
     const copySelection = () => {
@@ -210,7 +251,7 @@ export function ResourcesPanel({
         ResourceResponse | undefined
     >();
     const [modalDefaults, setModalDefaults] = useState<{
-        type: "verbatim" | "paraphrase" | "allusion";
+        direction: ReferenceDirection;
         start: number;
         end: number | undefined;
         kind: SentenceKind;
@@ -218,14 +259,14 @@ export function ResourcesPanel({
     } | null>(null);
 
     const handleAddResource = (
-        type: "verbatim" | "paraphrase" | "allusion",
+        direction: ReferenceDirection,
         start: number,
         end: number | undefined,
         kind: SentenceKind,
     ) => {
         setEditingResource(undefined);
         setModalDefaults({
-            type,
+            direction,
             start,
             end,
             kind,
@@ -382,7 +423,8 @@ export function ResourcesPanel({
         return `${label}: "${snippet}" ... "${endSnippet}"`;
     }, [sentenceRange, selectedSentence]);
 
-    const viewKind = activeView as ViewKind | undefined;
+    const resolvedView = resolveResourceView(activeView);
+    const viewKind = resolvedView.view as ViewKind | undefined;
     const isMenu = !viewKind;
 
     // For compare sub-navigation (picker vs compare-toc), keep internal state
@@ -438,44 +480,38 @@ export function ResourcesPanel({
         },
     ];
 
-    const commentaryItems: ResourceMenuItem[] = [
-        {
-            key: "verbatim",
-            label: `Verbatim${commentaryCounts.verbatim ? ` (${commentaryCounts.verbatim})` : ""}`,
-            dataTour: "commentary",
-            disabled: !selectedSentence,
-            icon: (
-                <MenuBookOutlined fontSize="small" sx={{ color: "#722f37" }} />
-            ),
-            onClick: () => onViewChange("verbatim"),
-        },
-        {
-            key: "paraphrase",
-            label: `Paraphrase${commentaryCounts.paraphrase ? ` (${commentaryCounts.paraphrase})` : ""}`,
-            disabled: !selectedSentence,
-            icon: (
-                <MenuBookOutlined fontSize="small" sx={{ color: "#5c6b8b" }} />
-            ),
-            onClick: () => onViewChange("paraphrase"),
-        },
-        {
-            key: "allusion",
-            label: `Allusion${commentaryCounts.allusion ? ` (${commentaryCounts.allusion})` : ""}`,
-            disabled: !selectedSentence,
-            icon: (
-                <MenuBookOutlined fontSize="small" sx={{ color: "#5c7a5c" }} />
-            ),
-            onClick: () => onViewChange("allusion"),
-        },
-        {
-            key: "articles",
-            label: `Articles${articleRefCount ? ` (${articleRefCount})` : ""}`,
-            disabled: !selectedSentence,
-            icon: (
-                <ArticleOutlined fontSize="small" sx={{ color: "#8a6d3b" }} />
-            ),
-            onClick: () => onViewChange("articles"),
-        },
+    const referenceItem = (
+        direction: ReferenceDirection,
+        count: number,
+        icon: React.ReactNode,
+        dataTour?: string,
+    ): ResourceMenuItem => ({
+        key: direction,
+        label: `${DIRECTION_LABELS[direction]}${count ? ` (${count})` : ""}`,
+        dataTour,
+        disabled: !selectedSentence,
+        icon,
+        onClick: () => onViewChange(direction),
+    });
+
+    const referenceItems: ResourceMenuItem[] = [
+        referenceItem(
+            "referenced_by",
+            directionCounts.referenced_by + articleRefCount,
+            <CallReceivedOutlined
+                fontSize="small"
+                sx={{ color: DIRECTION_COLORS.referenced_by }}
+            />,
+            "references",
+        ),
+        referenceItem(
+            "refers_to",
+            directionCounts.refers_to,
+            <CallMadeOutlined
+                fontSize="small"
+                sx={{ color: DIRECTION_COLORS.refers_to }}
+            />,
+        ),
     ];
 
     const toolItems: ResourceMenuItem[] = user
@@ -627,6 +663,17 @@ export function ResourcesPanel({
                             {extendArmed ? "Tap a sentence" : "Extend"}
                         </button>
                     )}
+                    {isAuthenticated && currentEnd && !pendingLink && (
+                        <button
+                            type="button"
+                            onClick={() => startLink("refers_to")}
+                            title="Link this passage to a passage in another work on Scholia"
+                            aria-label="Link from here"
+                            className="inline-flex shrink-0 cursor-pointer items-center self-stretch rounded-full border border-stone-200 bg-stone-50 px-2 py-1 text-stone-600 transition-colors hover:bg-stone-100"
+                        >
+                            <AddLinkOutlined sx={{ fontSize: 14 }} />
+                        </button>
+                    )}
                     {selectionText && (
                         <button
                             type="button"
@@ -641,12 +688,24 @@ export function ResourcesPanel({
                 </div>
             )}
 
+            {isAuthenticated && pendingLink && (
+                <PendingLinkBanner
+                    from={pendingLink.from}
+                    current={currentEnd}
+                    onComplete={() =>
+                        currentEnd &&
+                        setLinkEnds(citingAndCited(pendingLink, currentEnd))
+                    }
+                    onCancel={() => setPendingLink(null)}
+                />
+            )}
+
             {/* Menu */}
             {isMenu && (
                 <div className="flex-1 overflow-y-auto min-h-0">
                     {/* Phone: wrapping pill cloud, no headings (tools first) */}
                     <div className="flex flex-wrap gap-1.5 p-2 md:hidden">
-                        {[...toolItems, ...commentaryItems, ...navItems]
+                        {[...toolItems, ...referenceItems, ...navItems]
                             .filter((item) => !item.desktopOnly)
                             .map((item) => renderMenuButton(item, true))}
                         {!user && <LoginPrompt className="basis-full" />}
@@ -658,8 +717,8 @@ export function ResourcesPanel({
                             {navItems.map((item) => renderMenuButton(item))}
                         </div>
                         <div className="flex flex-col gap-1">
-                            <MenuHeading>Commentary</MenuHeading>
-                            {commentaryItems.map((item) =>
+                            <MenuHeading>References</MenuHeading>
+                            {referenceItems.map((item) =>
                                 renderMenuButton(item),
                             )}
                         </div>
@@ -706,26 +765,27 @@ export function ResourcesPanel({
                     </div>
                 ))}
 
-            {/* Commentary views */}
-            {(viewKind === "verbatim" ||
-                viewKind === "paraphrase" ||
-                viewKind === "allusion") && (
-                <CommentaryView
+            {isReferenceDirection(viewKind) && (
+                <ReferencesView
+                    key={viewKind}
                     bookSlug={bookSlug}
-                    resourceType={viewKind}
+                    direction={viewKind}
                     selectedSentence={selectedSentence}
+                    initialKinds={resolvedView.kinds}
                     isEditor={isEditor}
                     canContribute={isAuthenticated}
                     onAdd={handleAddResource}
                     onEdit={handleEditResource}
-                />
-            )}
-
-            {/* Articles-quoting-this-passage view */}
-            {viewKind === "articles" && (
-                <ArticleReferencesView
-                    bookSlug={bookSlug}
-                    selectedSentence={selectedSentence}
+                    onOpenBeside={
+                        canAddPanel
+                            ? (focus) =>
+                                  onAddComparisonPanel(
+                                      focus.bookSlug,
+                                      focus.nodeSlug,
+                                      focus,
+                                  )
+                            : undefined
+                    }
                 />
             )}
 
@@ -758,21 +818,40 @@ export function ResourcesPanel({
             <ResourceFormModal
                 key={
                     editingResource?.id ??
-                    `${modalDefaults?.type}-${modalDefaults?.start}-${modalDefaults?.end}-${modalDefaults?.kind}`
+                    `${modalDefaults?.direction}-${modalDefaults?.start}-${modalDefaults?.end}-${modalDefaults?.kind}`
                 }
                 open={resourceModalOpen}
                 onClose={() => setResourceModalOpen(false)}
                 bookSlug={bookSlug}
                 mode={editingResource ? "edit" : "create"}
                 initialData={editingResource}
-                defaultType={modalDefaults?.type}
+                defaultDirection={modalDefaults?.direction}
                 defaultSentenceStart={modalDefaults?.start}
                 defaultSentenceEnd={modalDefaults?.end}
                 defaultSentenceKind={modalDefaults?.kind}
                 defaultQuotedText={modalDefaults?.quotedText}
                 isAdmin={user?.roles?.includes("admin") ?? false}
                 isEditor={isEditor}
+                onStartLink={
+                    isAuthenticated && currentEnd && !editingResource
+                        ? startLink
+                        : undefined
+                }
             />
+
+            {linkEnds && (
+                <ResourceFormModal
+                    open
+                    onClose={() => setLinkEnds(null)}
+                    onCreated={() => setPendingLink(null)}
+                    bookSlug={linkEnds.citing.bookSlug}
+                    mode="create"
+                    link={linkEnds}
+                    defaultType="allusion"
+                    isAdmin={user?.roles?.includes("admin") ?? false}
+                    isEditor={isEditor}
+                />
+            )}
 
             {/* Note create/edit modal */}
             {noteModalOpen && (
@@ -939,6 +1018,60 @@ function BookPickerView({
                     ))}
                 </ul>
             )}
+        </div>
+    );
+}
+
+function PendingLinkBanner({
+    from,
+    current,
+    onComplete,
+    onCancel,
+}: {
+    from: LinkEnd;
+    current: LinkEnd | null;
+    onComplete: () => void;
+    onCancel: () => void;
+}) {
+    const canComplete =
+        !!current &&
+        current.bookSlug !== from.bookSlug &&
+        !sameLinkEnd(from, current);
+    return (
+        <div className="shrink-0 border-b border-stone-200 bg-stone-50 px-3 py-2 text-xs text-stone-600">
+            <div className="flex items-start gap-1.5">
+                <AddLinkOutlined sx={{ fontSize: 14, mt: "1px" }} />
+                <div className="min-w-0 flex-1">
+                    <div className="truncate">
+                        Linking from <strong>{linkEndLabel(from)}</strong>
+                    </div>
+                    {!canComplete && (
+                        <div className="text-stone-400">
+                            {current && current.bookSlug === from.bookSlug
+                                ? "Select a passage in another work."
+                                : "Select the other passage."}
+                        </div>
+                    )}
+                </div>
+            </div>
+            <div className="mt-1.5 flex gap-1.5 pl-5">
+                {canComplete && (
+                    <button
+                        type="button"
+                        onClick={onComplete}
+                        className="cursor-pointer rounded-full border border-stone-700 bg-stone-700 px-2.5 py-0.5 text-white hover:bg-stone-800"
+                    >
+                        Complete link
+                    </button>
+                )}
+                <button
+                    type="button"
+                    onClick={onCancel}
+                    className="cursor-pointer rounded-full border border-stone-200 bg-white px-2.5 py-0.5 hover:bg-stone-100"
+                >
+                    Cancel
+                </button>
+            </div>
         </div>
     );
 }

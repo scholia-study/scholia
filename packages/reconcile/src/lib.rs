@@ -7,9 +7,9 @@
 //!   ambiguity). It has no notion of paragraphs, verses, or footnotes — callers
 //!   feed it one "unit" (a paragraph, a footnote, a verse) at a time.
 //! - [`deps`]: the dependent-migration helpers that keep user/editor data
-//!   (quotations, resources, cross-references) and footnote/translation links
-//!   attached to the right sentence when one is merged away or split. This logic
-//!   is data-integrity-critical, so it lives in exactly one place.
+//!   (quotations, resources and their link targets) and footnote/translation
+//!   links attached to the right sentence when one is merged away or split.
+//!   This logic is data-integrity-critical, so it lives in exactly one place.
 //! - [`hash`]: the per-node + root content hashing that drives the incremental
 //!   reconcile (callers build the hash-input from their model).
 //! - [`insertion`]: the opt-in mid-book insertion pre-alignment for books that

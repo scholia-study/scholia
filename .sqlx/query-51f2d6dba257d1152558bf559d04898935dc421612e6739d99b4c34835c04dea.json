@@ -1,0 +1,24 @@
+{
+    "db_name": "PostgreSQL",
+    "query": "SELECT language FROM books WHERE id = $1",
+    "describe": {
+        "columns": [
+            {
+                "ordinal": 0,
+                "name": "language",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "books",
+                        "name": "language"
+                    }
+                }
+            }
+        ],
+        "parameters": {
+            "Left": ["Uuid"]
+        },
+        "nullable": [false]
+    },
+    "hash": "51f2d6dba257d1152558bf559d04898935dc421612e6739d99b4c34835c04dea"
+}

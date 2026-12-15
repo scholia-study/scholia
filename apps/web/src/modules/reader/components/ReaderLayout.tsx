@@ -145,20 +145,36 @@ export function ReaderLayout({ panels }: ReaderLayoutProps) {
     );
 
     const handleAddComparisonPanel = useCallback(
-        (afterIndex: number, bookSlug: string, nodeSlug: string) => {
+        (
+            afterIndex: number,
+            bookSlug: string,
+            nodeSlug: string,
+            focus?: { sentenceKey?: string; resourceView?: string },
+        ) => {
             const insertAt = afterIndex + 1;
-            // The source panel that triggered the add: clear its selection/resources/view
-            const cleared: Panel = {
-                ...panels[afterIndex],
-                selectedSentenceId: undefined,
-                resourcesOpen: false,
-                resourceView: undefined,
-                footnoteSentenceId: undefined,
-            };
+            // Comparing from the TOC clears the triggering panel's
+            // selection/resources/view; following a reference keeps them, so
+            // the reader can go on through the same list.
+            const source: Panel = focus
+                ? panels[afterIndex]
+                : {
+                      ...panels[afterIndex],
+                      selectedSentenceId: undefined,
+                      resourcesOpen: false,
+                      resourceView: undefined,
+                      footnoteSentenceId: undefined,
+                  };
             const newPanels: Panel[] = [
                 ...panels.slice(0, afterIndex),
-                cleared,
-                createPanel(bookSlug, nodeSlug),
+                source,
+                {
+                    ...createPanel(bookSlug, nodeSlug),
+                    ...(focus?.sentenceKey && {
+                        selectedSentenceId: focus.sentenceKey,
+                        resourcesOpen: true,
+                        resourceView: focus.resourceView,
+                    }),
+                },
                 ...panels.slice(insertAt),
             ];
 
@@ -336,8 +352,8 @@ export function ReaderLayout({ panels }: ReaderLayoutProps) {
                     onScrollNavigate={(nodeSlug) =>
                         handleScrollNavigate(idx, nodeSlug)
                     }
-                    onAddComparisonPanel={(bookSlug, nodeSlug) =>
-                        handleAddComparisonPanel(idx, bookSlug, nodeSlug)
+                    onAddComparisonPanel={(bookSlug, nodeSlug, focus) =>
+                        handleAddComparisonPanel(idx, bookSlug, nodeSlug, focus)
                     }
                     canAddPanel={canAddPanel}
                 />

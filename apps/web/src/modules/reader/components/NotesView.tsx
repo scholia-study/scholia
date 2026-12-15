@@ -28,7 +28,7 @@ import {
     useListQuotations,
 } from "../../../api/quotations/quotations";
 import { parseFigureKey, parseRangeKey } from "../keys";
-import { getSentenceRange } from "./CommentaryView";
+import { getSentenceRange } from "../selection";
 
 interface NotesViewProps {
     bookSlug: string;

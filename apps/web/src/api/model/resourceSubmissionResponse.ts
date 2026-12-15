@@ -12,6 +12,12 @@ import type { ResourceSubmitter } from "./resourceSubmitter.ts";
  * context an editor needs to judge it (where it anchors, who suggested it).
  */
 export interface ResourceSubmissionResponse {
+    /**
+     * Text of the anchored sentence range, so a reviewer can judge the
+     * citing passage without opening the reader.
+     */
+    anchor_excerpt: string;
+    anchor_node_slug: string;
     book_slug: string;
     book_title: string;
     /**

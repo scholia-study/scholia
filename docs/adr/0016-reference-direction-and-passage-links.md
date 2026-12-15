@@ -1,0 +1,84 @@
+# 0016. Reference direction is the primary axis; passage links are resources
+
+**Status**: Accepted
+**Date**: 2026-12-15
+
+## Context
+
+The reader's resources panel grouped references by closeness (Verbatim,
+Paraphrase, Allusion) plus a separate Articles entry, and every row was
+implicitly inbound: "work S cites this passage". Two things were missing.
+A passage could not record what *it* cites, and a reference could not point
+at another passage on Scholia: Hegel quoting Kant was an external source
+record even when both texts were on the shelf. The unused
+`cross_references` table had been meant to cover that.
+
+A reference, seen from the passage being read, answers two independent
+questions: which way it points, and whether the other end is on Scholia.
+
+|                   | other end on Scholia   | other end external     |
+|-------------------|------------------------|------------------------|
+| **Refers to**     | Hegel ¶73 → Kant B 75  | Hegel ¶73 → Spinoza    |
+| **Referenced by** | Kant B 75 ← Hegel ¶73  | Hegel ¶73 ← Hyppolite  |
+
+The left column is one fact seen from both ends.
+
+## Decision
+
+1. **Direction is the panel's primary axis.** The menu offers *Referenced by*
+   and *Refers to*, each with its own colour (`--color-referenced-by`,
+   `--color-refers-to`). Closeness stays as a chip and filter on each entry,
+   and articles quoting the passage join the Referenced by list as an
+   *Article* kind rather than having a view of their own. An origin filter
+   (All / On Scholia / External) separates passage links from published
+   sources. Old `rv=verbatim|paraphrase|allusion|articles` URLs open
+   Referenced by, filtered to that kind.
+
+2. **A passage link is a `resources` row with a target, stored once.**
+   `target_sentence_start_id` / `target_sentence_end_id` point at the cited
+   sentences. The row is anchored at the citing passage and lists on both
+   ends: as `refers_to` on the anchor and as `referenced_by` on the target.
+   The target carries only sentence ids, because book, node and kind come from
+   the sentences themselves and so cannot go stale. Reconcile carries targets
+   across edits as it does anchors. `cross_references` is dropped.
+
+3. **`direction` is a NOT NULL enum on every row, pinned on links.** On an
+   external row it is the only record of which side cites the other. On a
+   link it is redundant with the shape, and a CHECK
+   (`chk_resource_link_direction`) pins it to `refers_to`, so one uniform
+   column never contradicts the structure. A link carries no source fields
+   (`chk_resource_counterpart`). Converting an external reference into a link,
+   or back, is not offered: delete and recreate.
+
+4. **Scope applies to the citing end; the cited end projects at work level.**
+   Both ends follow canonical passages to the other editions of their work
+   (ADR 0008).
+
+5. **No links within one work.** A link between a book and itself, or between
+   editions of one work (Kant's diplomatic and modernized German and the
+   English), is refused with HTTP 400. This is enforced in the API, not the
+   database, so the rule can be relaxed without a migration.
+
+6. **A linked passage is shown in the reader's language.** When the other
+   work has an edition in the reading book's language, the link's citation,
+   excerpt and "open" target use that edition (the oldest, if several).
+   Otherwise the stored edition is shown. The submissions queue shows links
+   exactly as stored.
+
+7. **The community submits links through review, like any reference.** A
+   reader starts a link on one passage ("Link from here"), selects the other
+   passage in any pane or book, and chooses "Complete link". The pending end
+   lives in sessionStorage. The form shows both ends and can swap which one
+   cites. Non-editors' links enter the existing review queue, which shows
+   both passages' text so a reviewer can approve or reject the link without
+   opening the reader.
+
+## Consequences
+
+- A link is one row, so it has one review status and one scope, and it
+  disappears from both ends when either end's sentences are deleted (the
+  target FK cascades).
+- A link can be edited only from its citing end. The cited end offers delete
+  only.
+- The panel shows two colours for direction and four for kind. Changing
+  either set touches only CSS variables in `styles.css`.
