@@ -523,26 +523,33 @@ async fn fetch_linked_passages(
                   sh.is_footnote AS "is_footnote!",
                   sh.start_number AS "start_number!",
                   sh.end_number AS "end_number!",
-                  (SELECT string_agg(x.text, ' ' ORDER BY x.sentence_number)
-                   FROM sentences x
-                   WHERE x.book_id = sh.book_id
-                     AND CASE WHEN sh.is_footnote
-                              THEN x.footnote_id IS NOT NULL
-                              ELSE x.block_id IS NOT NULL
-                         END
-                     AND x.sentence_number BETWEEN sh.start_number AND sh.end_number
-                  ) AS excerpt,
+                  passage.excerpt,
                   CASE WHEN sh.localized THEN src.id END AS localized_source_id
            FROM shown sh
            JOIN books b ON b.id = sh.book_id
            JOIN sources src ON src.id = b.source_id
-           JOIN sentences fs ON fs.book_id = sh.book_id
-                            AND fs.sentence_number = sh.start_number
-                            AND CASE WHEN sh.is_footnote
-                                     THEN fs.footnote_id IS NOT NULL
-                                     ELSE fs.block_id IS NOT NULL
-                                END
-           JOIN toc_nodes n ON n.id = fs.node_id"#,
+           -- One arm per sentence kind: each matches a partial index, which a
+           -- single CASE filter would not.
+           CROSS JOIN LATERAL (
+               SELECT string_agg(x.text, ' ' ORDER BY x.sentence_number) AS excerpt,
+                      (array_agg(x.node_id ORDER BY x.sentence_number))[1] AS node_id
+               FROM (
+                   SELECT body.text, body.node_id, body.sentence_number
+                   FROM sentences body
+                   WHERE NOT sh.is_footnote
+                     AND body.block_id IS NOT NULL
+                     AND body.book_id = sh.book_id
+                     AND body.sentence_number BETWEEN sh.start_number AND sh.end_number
+                   UNION ALL
+                   SELECT note.text, note.node_id, note.sentence_number
+                   FROM sentences note
+                   WHERE sh.is_footnote
+                     AND note.footnote_id IS NOT NULL
+                     AND note.book_id = sh.book_id
+                     AND note.sentence_number BETWEEN sh.start_number AND sh.end_number
+               ) x
+           ) passage
+           JOIN toc_nodes n ON n.id = passage.node_id"#,
         &starts,
         &ends,
         reader_language,
@@ -1642,22 +1649,24 @@ pub async fn get_submission(
     pool: &PgPool,
     id: Uuid,
 ) -> Result<ResourceSubmissionResponse, AppError> {
+    // The `!` overrides are needed: sqlx infers nullability from the query plan,
+    // which moves `resources` to a join's nullable side once the table grows.
     let rows = sqlx::query_as!(
         SubmissionRow,
         r#"SELECT
-    r.id,
-    r.direction AS "direction: ReferenceDirection",
-                  r.resource_type AS "resource_type: ResourceType",
+    r.id AS "id!",
+    r.direction AS "direction!: ReferenceDirection",
+                  r.resource_type AS "resource_type!: ResourceType",
     r.verbatim_kind AS "verbatim_kind?: VerbatimKind",
     ss.sentence_number AS "start_number?",
     se.sentence_number AS "end_number?",
-    r.sentence_kind AS "sentence_kind: SentenceKind",
+    r.sentence_kind AS "sentence_kind!: SentenceKind",
     r.quoted_text, r.editor_note,
     r.source_page_start, r.source_page_end, r.source_location_freeform,
-    r.is_featured, r.admin_notes,
-    r.review_status AS "review_status: ResourceReviewStatus",
-    r.scope AS "scope: ResourceScope",
-    r.created_at,
+    r.is_featured AS "is_featured!", r.admin_notes,
+    r.review_status AS "review_status!: ResourceReviewStatus",
+    r.scope AS "scope!: ResourceScope",
+    r.created_at AS "created_at!",
     s.id AS "src_id?",
     s.source_type AS "src_type?: SourceType",
     s.title AS "src_title?",
@@ -1681,9 +1690,9 @@ pub async fn get_submission(
     s.protected AS "src_protected?",
     r.target_sentence_start_id AS counterpart_start_id,
     r.target_sentence_end_id AS counterpart_end_id,
-    b.slug AS book_slug,
-    bs.title AS book_title,
-    an.slug AS anchor_node_slug,
+    b.slug AS "book_slug!",
+    bs.title AS "book_title!",
+    an.slug AS "anchor_node_slug!",
     (SELECT string_agg(x.text, ' ' ORDER BY x.sentence_number)
      FROM sentences x
      WHERE x.book_id = r.book_id

@@ -7,6 +7,7 @@ export const LOC_STORAGE_KEYS = {
     readerLineNumberInterval: "scholia:reader-line-number-interval",
     readerShowHighlights: "scholia:reader-show-highlights",
     readerShowNoteIcons: "scholia:reader-show-note-icons",
+    readerShowReferences: "scholia:reader-show-references",
     readerTourSeen: "scholia:reader-tour:seen:v1",
     themeMode: "scholia:theme-mode",
     articleListSort: "scholia:article-list-sort",

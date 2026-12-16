@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 #
-# Apply every curated passage-link file (assets/links/internal/*.yaml) with link_import.
-# Run after the corpora are imported: a file whose two books are not both in
-# the database is skipped, so this is safe on a partial shelf.
+# Apply every curated link file with link_import: passage links between two
+# books (assets/links/internal/*.yaml), then references to external sources
+# (assets/links/external/*.yaml, sources in assets/links/bibliography.yaml).
+# Run after the corpora are imported: a file whose books are not all in the
+# database is skipped, so this is safe on a partial shelf.
 #
 # Usage: links.sh [importer flags...]
 #   e.g. links.sh --dry-run
@@ -22,6 +24,6 @@ else
 fi
 
 shopt -s nullglob
-for file in assets/links/internal/*.yaml; do
+for file in assets/links/internal/*.yaml assets/links/external/*.yaml; do
     "$BIN" --input-file "$file" "$@"
 done

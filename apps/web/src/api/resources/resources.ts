@@ -30,8 +30,10 @@ import {
 import { customFetch } from ".././fetcher.ts";
 import type {
     CreateResourceRequest,
+    ListReferenceMarksParams,
     ListResourceSubmissionsParams,
     ListResourcesParams,
+    ReferenceMarksResponse,
     ResourceListResponse,
     ResourceSubmissionListResponse,
     ResourceSubmissionResponse,
@@ -603,6 +605,386 @@ export const useReviewResourceSubmission = <TError = void, TContext = unknown>(
         queryClient,
     );
 };
+export type listReferenceMarksResponse200 = {
+    data: ReferenceMarksResponse;
+    status: 200;
+};
+
+export type listReferenceMarksResponse401 = {
+    data: void;
+    status: 401;
+};
+
+export type listReferenceMarksResponse404 = {
+    data: void;
+    status: 404;
+};
+
+export type listReferenceMarksResponseSuccess =
+    listReferenceMarksResponse200 & {
+        headers: Headers;
+    };
+export type listReferenceMarksResponseError = (
+    | listReferenceMarksResponse401
+    | listReferenceMarksResponse404
+) & {
+    headers: Headers;
+};
+
+export const getListReferenceMarksUrl = (
+    slug: string,
+    params?: ListReferenceMarksParams,
+) => {
+    const normalizedParams = new URLSearchParams();
+
+    Object.entries(params || {}).forEach(([key, value]) => {
+        if (value !== undefined) {
+            normalizedParams.append(
+                key,
+                value === null ? "null" : String(value),
+            );
+        }
+    });
+
+    const stringifiedParams = normalizedParams.toString();
+
+    return stringifiedParams.length > 0
+        ? `/api/books/${slug}/reference-marks?${stringifiedParams}`
+        : `/api/books/${slug}/reference-marks`;
+};
+
+/**
+ * @summary Count the references on each sentence of a book (logged-in readers)
+ */
+export const listReferenceMarks = async (
+    slug: string,
+    params?: ListReferenceMarksParams,
+    options?: Parameters<typeof customFetch>[1],
+): Promise<listReferenceMarksResponseSuccess> => {
+    return customFetch<listReferenceMarksResponseSuccess>(
+        getListReferenceMarksUrl(slug, params),
+        {
+            ...options,
+            method: "GET",
+        },
+    );
+};
+
+export const getListReferenceMarksQueryKey = (
+    slug: string,
+    params?: ListReferenceMarksParams,
+) => {
+    return [
+        `/api/books/${slug}/reference-marks`,
+        ...(params ? [params] : []),
+    ] as const;
+};
+
+export const getListReferenceMarksQueryOptions = <
+    TData = Awaited<ReturnType<typeof listReferenceMarks>>,
+    TError = void,
+>(
+    slug: string,
+    params?: ListReferenceMarksParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof listReferenceMarks>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+) => {
+    const { query: queryOptions, request: requestOptions } = options ?? {};
+
+    const queryKey =
+        queryOptions?.queryKey ?? getListReferenceMarksQueryKey(slug, params);
+
+    const queryFn: QueryFunction<
+        Awaited<ReturnType<typeof listReferenceMarks>>
+    > = ({ signal }) =>
+        listReferenceMarks(slug, params, { signal, ...requestOptions });
+
+    return {
+        queryKey,
+        queryFn,
+        enabled: slug !== null && slug !== undefined,
+        ...queryOptions,
+    } as UseQueryOptions<
+        Awaited<ReturnType<typeof listReferenceMarks>>,
+        TError,
+        TData
+    > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type ListReferenceMarksQueryResult = NonNullable<
+    Awaited<ReturnType<typeof listReferenceMarks>>
+>;
+export type ListReferenceMarksQueryError = void;
+
+/** @summary Count the references on each sentence of a book (logged-in readers) */
+export function useListReferenceMarks<
+    TData = Awaited<ReturnType<typeof listReferenceMarks>>,
+    TError = void,
+>(
+    slug: string,
+    params: undefined | ListReferenceMarksParams,
+    options: {
+        query: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof listReferenceMarks>>,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                DefinedInitialDataOptions<
+                    Awaited<ReturnType<typeof listReferenceMarks>>,
+                    TError,
+                    Awaited<ReturnType<typeof listReferenceMarks>>
+                >,
+                "initialData"
+            >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/** @summary Count the references on each sentence of a book (logged-in readers) */
+export function useListReferenceMarks<
+    TData = Awaited<ReturnType<typeof listReferenceMarks>>,
+    TError = void,
+>(
+    slug: string,
+    params?: ListReferenceMarksParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof listReferenceMarks>>,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                UndefinedInitialDataOptions<
+                    Awaited<ReturnType<typeof listReferenceMarks>>,
+                    TError,
+                    Awaited<ReturnType<typeof listReferenceMarks>>
+                >,
+                "initialData"
+            >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/** @summary Count the references on each sentence of a book (logged-in readers) */
+export function useListReferenceMarks<
+    TData = Awaited<ReturnType<typeof listReferenceMarks>>,
+    TError = void,
+>(
+    slug: string,
+    params?: ListReferenceMarksParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof listReferenceMarks>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/** @summary Count the references on each sentence of a book (logged-in readers) */
+export function useListReferenceMarks<
+    TData = Awaited<ReturnType<typeof listReferenceMarks>>,
+    TError = void,
+>(
+    slug: string,
+    params?: ListReferenceMarksParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof listReferenceMarks>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+} {
+    const queryOptions = getListReferenceMarksQueryOptions(
+        slug,
+        params,
+        options,
+    );
+
+    const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+        TData,
+        TError
+    > & { queryKey: DataTag<QueryKey, TData, TError> };
+
+    return withQueryKey(query, queryOptions.queryKey);
+}
+
+export const getListReferenceMarksSuspenseQueryOptions = <
+    TData = Awaited<ReturnType<typeof listReferenceMarks>>,
+    TError = void,
+>(
+    slug: string,
+    params?: ListReferenceMarksParams,
+    options?: {
+        query?: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof listReferenceMarks>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+) => {
+    const { query: queryOptions, request: requestOptions } = options ?? {};
+
+    const queryKey =
+        queryOptions?.queryKey ?? getListReferenceMarksQueryKey(slug, params);
+
+    const queryFn: QueryFunction<
+        Awaited<ReturnType<typeof listReferenceMarks>>
+    > = ({ signal }) =>
+        listReferenceMarks(slug, params, { signal, ...requestOptions });
+
+    return queryOptionsBuilder({
+        queryKey,
+        ...queryOptions,
+        queryFn: queryOptions?.queryFn ?? queryFn,
+    }) as UseSuspenseQueryOptions<
+        Awaited<ReturnType<typeof listReferenceMarks>>,
+        TError,
+        TData
+    > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+        throwOnError?: ((this: never, error: TError) => boolean) & {
+            readonly __inferenceOnly: never;
+        };
+    };
+};
+
+export type ListReferenceMarksSuspenseQueryResult = NonNullable<
+    Awaited<ReturnType<typeof listReferenceMarks>>
+>;
+export type ListReferenceMarksSuspenseQueryError = void;
+
+/** @summary Count the references on each sentence of a book (logged-in readers) */
+export function useListReferenceMarksSuspense<
+    TData = Awaited<ReturnType<typeof listReferenceMarks>>,
+    TError = void,
+>(
+    slug: string,
+    params: undefined | ListReferenceMarksParams,
+    options: {
+        query: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof listReferenceMarks>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseSuspenseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/** @summary Count the references on each sentence of a book (logged-in readers) */
+export function useListReferenceMarksSuspense<
+    TData = Awaited<ReturnType<typeof listReferenceMarks>>,
+    TError = void,
+>(
+    slug: string,
+    params?: ListReferenceMarksParams,
+    options?: {
+        query?: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof listReferenceMarks>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseSuspenseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/** @summary Count the references on each sentence of a book (logged-in readers) */
+export function useListReferenceMarksSuspense<
+    TData = Awaited<ReturnType<typeof listReferenceMarks>>,
+    TError = void,
+>(
+    slug: string,
+    params?: ListReferenceMarksParams,
+    options?: {
+        query?: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof listReferenceMarks>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseSuspenseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/** @summary Count the references on each sentence of a book (logged-in readers) */
+export function useListReferenceMarksSuspense<
+    TData = Awaited<ReturnType<typeof listReferenceMarks>>,
+    TError = void,
+>(
+    slug: string,
+    params?: ListReferenceMarksParams,
+    options?: {
+        query?: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof listReferenceMarks>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseSuspenseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+} {
+    const queryOptions = getListReferenceMarksSuspenseQueryOptions(
+        slug,
+        params,
+        options,
+    );
+
+    const query = useSuspenseQuery(
+        queryOptions,
+        queryClient,
+    ) as UseSuspenseQueryResult<TData, TError> & {
+        queryKey: DataTag<QueryKey, TData, TError>;
+    };
+
+    return withQueryKey(query, queryOptions.queryKey);
+}
+
 export type listResourcesResponse200 = {
     data: ResourceListResponse;
     status: 200;

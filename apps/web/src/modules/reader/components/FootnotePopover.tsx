@@ -3,7 +3,9 @@ import { IconButton, Paper, Popper } from "@mui/material";
 import parse from "html-react-parser";
 import { useEffect } from "react";
 import type { FootnoteResponse } from "../../../api/model";
+import type { ReferenceCounts } from "../context/ReferenceMarks";
 import { useFootnoteActions, useFootnoteSelection } from "../context/selection";
+import { referenceMarkClass, underlineText } from "../markText";
 
 interface FootnotePopoverProps {
     footnote: FootnoteResponse;
@@ -11,6 +13,7 @@ interface FootnotePopoverProps {
     open: boolean;
     onClose: () => void;
     showOriginal?: boolean;
+    referenceCounts: ReferenceCounts;
 }
 
 export function FootnotePopover({
@@ -19,6 +22,7 @@ export function FootnotePopover({
     open,
     onClose,
     showOriginal,
+    referenceCounts,
 }: FootnotePopoverProps) {
     const { select } = useFootnoteActions();
 
@@ -59,6 +63,11 @@ export function FootnotePopover({
                             sentence={sentence}
                             showOriginal={showOriginal}
                             onSelect={select}
+                            markClass={referenceMarkClass(
+                                referenceCounts.get(
+                                    sentence.sentence_number ?? -1,
+                                ),
+                            )}
                         />
                     ))}
                 </div>
@@ -71,10 +80,12 @@ function FootnoteSentenceSpan({
     sentence,
     showOriginal,
     onSelect,
+    markClass,
 }: {
     sentence: FootnoteResponse["sentences"][number];
     showOriginal: boolean | undefined;
     onSelect: ReturnType<typeof useFootnoteActions>["select"];
+    markClass: string;
 }) {
     const { isSelected } = useFootnoteSelection(sentence);
     const html =
@@ -92,7 +103,12 @@ function FootnoteSentenceSpan({
                     isSelected ? "bg-sky-200" : "hover:bg-stone-200"
                 }`}
             >
-                {parse(html)}
+                {parse(
+                    html,
+                    markClass
+                        ? { replace: underlineText(markClass) }
+                        : undefined,
+                )}
             </span>{" "}
         </span>
     );

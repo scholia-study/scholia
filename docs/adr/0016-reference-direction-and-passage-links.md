@@ -90,6 +90,22 @@ The left column is one fact seen from both ends.
    the schema, while link files keep growing and are applied wherever the
    corpora are.
 
+   References between a book and a work not on Scholia use the same importer
+   and the same ownership rule. They live in
+   `assets/links/external/<book>-<source key>.yaml`. Each block gives one
+   passage, pages or a location in the source, and optionally the quoted
+   text; the file gives the direction. Page numbers cannot be checked by
+   machine, so a person checks them against the edition. Sources and persons
+   are declared in `assets/links/bibliography.yaml`, and a file's source,
+   with its parents and persons, is written in that file's own transaction.
+   `sources.import_key` holds the bibliography key, so a corrected title
+   updates the source instead of adding a second one. An existing source
+   with the same title, type and year and no key is adopted: it takes the
+   key and the entry's fields, and the importer warns that one time. Fields
+   an entry omits are left as they are, persons are matched by exact name,
+   and the importer never deletes a source or a person. A source that
+   belongs to a text on Scholia is refused, since that is a passage link.
+
 ## Consequences
 
 - A link is one row, so it has one review status and one scope, and it

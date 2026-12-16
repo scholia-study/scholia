@@ -2724,6 +2724,51 @@
                 }
             }
         },
+        "/api/books/{slug}/reference-marks": {
+            "get": {
+                "tags": ["resources"],
+                "summary": "Count the references on each sentence of a book (logged-in readers)",
+                "operationId": "list_reference_marks",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "description": "Book slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "node",
+                        "in": "query",
+                        "description": "Slug of a TOC node: only marks inside it and its descendants.\nOmit for the whole book.",
+                        "required": false,
+                        "schema": {
+                            "type": ["string", "null"]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Reference counts by sentence range",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ReferenceMarksResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Not authenticated"
+                    },
+                    "404": {
+                        "description": "Book or node not found"
+                    }
+                }
+            }
+        },
         "/api/books/{slug}/resources": {
             "get": {
                 "tags": ["resources"],
@@ -8256,6 +8301,33 @@
                 "type": "string",
                 "description": "Stored as the Postgres enum `reference_direction` (ADR 0016). Always read\nfrom the anchor's side: `refers_to` = the anchored passage cites its\ncounterpart, `referenced_by` = the counterpart cites the anchored passage.",
                 "enum": ["refers_to", "referenced_by"]
+            },
+            "ReferenceMarksResponse": {
+                "type": "object",
+                "description": "How many references each sentence has, as\n`[first, last, referenced_by, refers_to]`: an inclusive range of sentence\nnumbers and the counts every sentence in it has. Ascending; sentences\nwithout references are left out.",
+                "required": ["body", "footnote"],
+                "properties": {
+                    "body": {
+                        "type": "array",
+                        "items": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "format": "int32"
+                            }
+                        }
+                    },
+                    "footnote": {
+                        "type": "array",
+                        "items": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "format": "int32"
+                            }
+                        }
+                    }
+                }
             },
             "ReferencedArticle": {
                 "type": "object",

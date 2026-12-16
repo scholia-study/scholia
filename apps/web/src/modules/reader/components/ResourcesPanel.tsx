@@ -67,6 +67,7 @@ import { AboutThisTextView } from "./AboutThisTextView";
 import { NotesView } from "./NotesView";
 import { PanelToc } from "./PanelToc";
 import type { PassageFocus } from "./ReferenceEntry";
+import { ReferenceOverlayToggle } from "./ReferenceOverlayToggle";
 import { ReferencesView } from "./ReferencesView";
 import { ResourceFormModal } from "./ResourceFormModal";
 import { SentenceDetail } from "./SentenceDetail";
@@ -708,6 +709,9 @@ export function ResourcesPanel({
                         {[...toolItems, ...referenceItems, ...navItems]
                             .filter((item) => !item.desktopOnly)
                             .map((item) => renderMenuButton(item, true))}
+                        <div className="basis-full">
+                            <ReferenceOverlayToggle variant="panel" />
+                        </div>
                         {!user && <LoginPrompt className="basis-full" />}
                     </div>
 
@@ -721,6 +725,7 @@ export function ResourcesPanel({
                             {referenceItems.map((item) =>
                                 renderMenuButton(item),
                             )}
+                            <ReferenceOverlayToggle variant="panel" />
                         </div>
                         <div className="flex flex-col gap-1">
                             <MenuHeading dataTour="tools">Tools</MenuHeading>

@@ -153,6 +153,10 @@
      (book cloth, accent buttons) needs a white that doesn't. */
   --color-fixed-white: #fff;
   --color-fixed-gilt: oklch(96.2% 0.059 95.617); /* light amber-100 */
+  /* Underline beneath passages with references; `soft` is the strength of
+     the faintest one. */
+  --color-reference-mark: #6b4c9a;
+  --reference-mark-soft: 45%;
   /* Reference direction in the resources panel. */
   --color-referenced-by: #8a5a2b;
   --color-refers-to: #5c6b8b;
@@ -235,6 +239,8 @@
   --banner-cloth-edge: rgba(0, 0, 0, 0.25);
   --note-bg: oklch(25% 0.015 250);
   --note-border: oklch(33% 0.02 250);
+  --color-reference-mark: #b39ddb;
+  --reference-mark-soft: 60%;
   --color-referenced-by: #c39152;
   --color-refers-to: #93a3c4;
   --color-kind-verbatim: #c98a92;
@@ -274,6 +280,36 @@ html .mdxeditor-popup-container {
   --baseSolidHover: var(--color-stone-600);
   --baseText: var(--color-stone-600);
   --baseTextContrast: var(--color-stone-900);
+}
+
+/* Passages with references (the reader overlay). An animation rather than a
+   transition: the spans appear together with the data they depend on. */
+.reference-mark {
+  text-decoration: underline solid 1px
+    color-mix(
+      in srgb,
+      var(--color-reference-mark) var(--reference-mark-soft),
+      transparent
+    );
+  text-underline-offset: 0.28em;
+  animation: reference-mark-in 500ms ease-out;
+}
+.reference-mark-full,
+.reference-mark-heavy {
+  text-decoration-color: var(--color-reference-mark);
+}
+.reference-mark-heavy {
+  text-decoration-thickness: 2px;
+}
+@keyframes reference-mark-in {
+  from {
+    text-decoration-color: transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reference-mark {
+    animation: none;
+  }
 }
 
 /* The article editor's zen mode sets data-zen on <html>. Chrome fades out

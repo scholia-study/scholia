@@ -1,9 +1,9 @@
 //! The writing domain: user-authored articles, quotations (with notes and
 //! tags), the article↔quotation embeds linking them, the derived
-//! passage-reference index (which articles quote which passages), and
-//! editor-curated article series. Features are flat siblings;
-//! `quotations` and `article_quotations` are mutually coupled. Other
-//! domains reach writing only through the re-exports below.
+//! passage-reference index (which articles quote which passages), the
+//! reader's reference marks, and editor-curated article series. Features are
+//! flat siblings; `quotations` and `article_quotations` are mutually coupled.
+//! Other domains reach writing only through the re-exports below.
 
 mod article_images;
 mod article_passage_references;
@@ -11,6 +11,7 @@ mod article_quotations;
 mod article_reviews;
 mod articles;
 mod quotations;
+mod reference_marks;
 mod series;
 
 use utoipa_axum::router::OpenApiRouter;
@@ -31,7 +32,7 @@ pub use articles::models::{ArticleResponse, PublicArticleListQuery};
 pub use quotations::models::{QuotationWithContextListResponse, QuotationWithContextResponse};
 
 /// Authenticated user endpoints: managing one's quotations, notes, tags,
-/// articles, and article-quotation embeds.
+/// articles, and article-quotation embeds, plus the reader's reference marks.
 pub fn user_router() -> OpenApiRouter<AppState> {
     OpenApiRouter::new()
         // Quotations, notes, tags.
@@ -115,6 +116,10 @@ pub fn user_router() -> OpenApiRouter<AppState> {
         ))
         .routes(utoipa_axum::routes!(
             article_reviews::handlers::get_review_activity
+        ))
+        // Reader overlay: which sentences of a book have references.
+        .routes(utoipa_axum::routes!(
+            reference_marks::handlers::list_reference_marks
         ))
 }
 

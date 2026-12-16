@@ -1,0 +1,123 @@
+{
+    "db_name": "PostgreSQL",
+    "query": "WITH shown AS (\n               SELECT p.start_id, p.end_id,\n                      (ss.footnote_id IS NOT NULL) AS is_footnote,\n                      COALESCE(alt.book_id, ss.book_id) AS book_id,\n                      COALESCE(alt.start_number, ss.sentence_number) AS start_number,\n                      COALESCE(alt.end_number, se.sentence_number) AS end_number,\n                      (alt.book_id IS NOT NULL) AS localized\n               FROM unnest($1::uuid[], $2::uuid[]) AS p(start_id, end_id)\n               JOIN sentences ss ON ss.id = p.start_id\n               JOIN sentences se ON se.id = p.end_id\n               JOIN books sb ON sb.id = ss.book_id\n               LEFT JOIN canonical_passages cps ON cps.id = ss.canonical_passage_id\n               LEFT JOIN canonical_passages cpe ON cpe.id = se.canonical_passage_id\n               LEFT JOIN LATERAL (\n                   SELECT t.book_id,\n                          MIN(t.sentence_number) AS start_number,\n                          MAX(t.sentence_number) AS end_number\n                   FROM sentences t\n                   JOIN books tb ON tb.id = t.book_id\n                   JOIN canonical_passages c ON c.id = t.canonical_passage_id\n                   WHERE tb.language = $3\n                     AND sb.language <> $3\n                     AND c.work_root = cps.work_root\n                     AND c.sentence_kind = cps.sentence_kind\n                     AND c.ordinal BETWEEN cps.ordinal\n                                       AND COALESCE(cpe.ordinal, cps.ordinal)\n                   GROUP BY t.book_id, tb.created_at\n                   ORDER BY tb.created_at\n                   LIMIT 1\n               ) alt ON true\n           )\n           SELECT sh.start_id AS \"start_id!\",\n                  sh.end_id AS \"end_id!\",\n                  b.slug AS book_slug,\n                  src.title AS book_title,\n                  b.language,\n                  n.slug AS node_slug,\n                  n.label AS node_label,\n                  sh.is_footnote AS \"is_footnote!\",\n                  sh.start_number AS \"start_number!\",\n                  sh.end_number AS \"end_number!\",\n                  passage.excerpt,\n                  CASE WHEN sh.localized THEN src.id END AS localized_source_id\n           FROM shown sh\n           JOIN books b ON b.id = sh.book_id\n           JOIN sources src ON src.id = b.source_id\n           -- One arm per sentence kind: each matches a partial index, which a\n           -- single CASE filter would not.\n           CROSS JOIN LATERAL (\n               SELECT string_agg(x.text, ' ' ORDER BY x.sentence_number) AS excerpt,\n                      (array_agg(x.node_id ORDER BY x.sentence_number))[1] AS node_id\n               FROM (\n                   SELECT body.text, body.node_id, body.sentence_number\n                   FROM sentences body\n                   WHERE NOT sh.is_footnote\n                     AND body.block_id IS NOT NULL\n                     AND body.book_id = sh.book_id\n                     AND body.sentence_number BETWEEN sh.start_number AND sh.end_number\n                   UNION ALL\n                   SELECT note.text, note.node_id, note.sentence_number\n                   FROM sentences note\n                   WHERE sh.is_footnote\n                     AND note.footnote_id IS NOT NULL\n                     AND note.book_id = sh.book_id\n                     AND note.sentence_number BETWEEN sh.start_number AND sh.end_number\n               ) x\n           ) passage\n           JOIN toc_nodes n ON n.id = passage.node_id",
+    "describe": {
+        "columns": [
+            {
+                "ordinal": 0,
+                "name": "start_id!",
+                "type_info": "Uuid",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 1,
+                "name": "end_id!",
+                "type_info": "Uuid",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 2,
+                "name": "book_slug",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "books",
+                        "name": "slug"
+                    }
+                }
+            },
+            {
+                "ordinal": 3,
+                "name": "book_title",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "title"
+                    }
+                }
+            },
+            {
+                "ordinal": 4,
+                "name": "language",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "books",
+                        "name": "language"
+                    }
+                }
+            },
+            {
+                "ordinal": 5,
+                "name": "node_slug",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "toc_nodes",
+                        "name": "slug"
+                    }
+                }
+            },
+            {
+                "ordinal": 6,
+                "name": "node_label",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "toc_nodes",
+                        "name": "label"
+                    }
+                }
+            },
+            {
+                "ordinal": 7,
+                "name": "is_footnote!",
+                "type_info": "Bool",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 8,
+                "name": "start_number!",
+                "type_info": "Int4",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 9,
+                "name": "end_number!",
+                "type_info": "Int4",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 10,
+                "name": "excerpt",
+                "type_info": "Text",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 11,
+                "name": "localized_source_id",
+                "type_info": "Uuid",
+                "origin": "Expression"
+            }
+        ],
+        "parameters": {
+            "Left": ["UuidArray", "UuidArray", "Text"]
+        },
+        "nullable": [
+            null,
+            null,
+            false,
+            false,
+            false,
+            false,
+            false,
+            null,
+            null,
+            null,
+            null,
+            null
+        ]
+    },
+    "hash": "e5aad9e9d32b2af3c542571cd55392b60b105fb58275dbfb997dea43e59387e8"
+}

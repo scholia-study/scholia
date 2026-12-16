@@ -13,10 +13,10 @@ import type {
     SentenceKind,
 } from "../../../api/model";
 import {
-    getListResourcesQueryKey,
     useDeleteResource,
     useListResources,
 } from "../../../api/resources/resources";
+import { invalidateReferences } from "../invalidateReferences";
 import {
     DIRECTION_LABELS,
     KIND_COLORS,
@@ -28,6 +28,7 @@ import {
 import { getSentenceRange, type ReaderSelection } from "../selection";
 import { ArticleReferenceEntry } from "./ArticleReferenceEntry";
 import { type PassageFocus, ReferenceEntry } from "./ReferenceEntry";
+import { ReferenceOverlayToggle } from "./ReferenceOverlayToggle";
 
 const ARTICLE_PAGE_SIZE = 20;
 
@@ -131,14 +132,7 @@ export function ReferencesView({
         mutation: {
             onSuccess: () => {
                 toast.success("Resource archived");
-                if (range) {
-                    queryClient.invalidateQueries({
-                        queryKey: getListResourcesQueryKey(
-                            bookSlug,
-                            rangeParams,
-                        ),
-                    });
-                }
+                invalidateReferences(queryClient);
             },
             onError: () => {
                 toast.error("Failed to delete resource");
@@ -326,6 +320,7 @@ export function ReferencesView({
                         ),
                     )}
                 </fieldset>
+                <ReferenceOverlayToggle variant="panel" />
             </div>
 
             <div className="flex-1 space-y-1.5 overflow-y-auto p-2">

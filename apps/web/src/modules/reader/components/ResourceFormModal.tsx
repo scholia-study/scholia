@@ -35,6 +35,7 @@ import {
 import { useSearchSources } from "../../../api/sources/sources";
 import { useDebouncedValue } from "../../../hooks/useDebouncedValue";
 import { SourceFormModal } from "../../source";
+import { invalidateReferences } from "../invalidateReferences";
 import { type LinkEnd, linkEndLabel } from "../pendingLink";
 import { DIRECTION_COLORS, DIRECTION_LABELS } from "../references";
 
@@ -281,14 +282,8 @@ export function ResourceFormModal({
         },
     });
 
-    // A resource shows on every edition of its work, and a link on both
-    // works, so refresh every resource list rather than guess which.
     const invalidateAndClose = () => {
-        queryClient.invalidateQueries({
-            predicate: (q) =>
-                typeof q.queryKey[0] === "string" &&
-                /^\/api\/books\/[^/]+\/resources$/.test(q.queryKey[0]),
-        });
+        invalidateReferences(queryClient);
         onClose();
     };
 

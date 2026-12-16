@@ -55,6 +55,7 @@ import type { MarginSettings } from "./BlockRenderer";
 import { MARGIN_NOTES_SLUG } from "./BlockRenderer";
 import type { PanelScrollViewHandle } from "./PanelScrollView";
 import { PanelScrollView } from "./PanelScrollView";
+import { ReferenceOverlayToggle } from "./ReferenceOverlayToggle";
 import { ResourcesPanel } from "./ResourcesPanel";
 
 const getSentenceNumber = (s: { sentence_number?: number | null }) =>
@@ -118,6 +119,16 @@ function findBookPrefixedLabel(
         if (found) return found;
     }
     return null;
+}
+
+function topLevelSections(toc: TocNodeResponse[]): Map<string, string> {
+    const sections = new Map<string, string>();
+    const visit = (node: TocNodeResponse, section: string) => {
+        sections.set(node.slug, section);
+        for (const child of node.children) visit(child, section);
+    };
+    for (const node of toc) visit(node, node.slug);
+    return sections;
 }
 
 interface TextPanelProps {
@@ -306,6 +317,11 @@ export function TextPanel({
     // instead of the Kant-style Source/Translation/Both menu.
     const siblingTranslations = bookDetail?.sibling_translations ?? [];
     const isBibleShape = !hasRelationship && siblingTranslations.length > 0;
+
+    const markSections = useMemo(
+        () => (isBibleShape && toc ? topLevelSections(toc) : undefined),
+        [isBibleShape, toc],
+    );
 
     const queryClient = useQueryClient();
 
@@ -1352,6 +1368,8 @@ export function TextPanel({
                                             </MenuItem>
                                         )),
                                     ]}
+                                    <Divider />
+                                    <ReferenceOverlayToggle variant="menu" />
                                     {user && [
                                         <Divider key="bookmarks-divider" />,
                                         <Typography
@@ -1450,6 +1468,7 @@ export function TextPanel({
                             onSystemsDiscovered={handleSystemsDiscovered}
                             marginSettings={effectiveMarginSettings}
                             language={bookDetail!.language}
+                            markSections={markSections}
                         />
                     </QuotationProvider>
                 </div>

@@ -15,6 +15,7 @@ import {
 } from "react";
 import type { NodeDetail, SentenceResponse } from "../../../api/model";
 import { getNodePage } from "../../../api/nodes/nodes";
+import { ReferenceMarksProvider } from "../context/ReferenceMarks";
 import { rangeCopyText } from "../copyText";
 import { deepLinkScrollKey, parseRangeKey } from "../keys";
 import { getNodePageSuspenseQueryOptions } from "../nodePageQuery";
@@ -47,6 +48,9 @@ interface PanelScrollViewProps {
     onSystemsDiscovered?: (systems: string[]) => void;
     marginSettings?: MarginSettings;
     language: string;
+    /** Top-level section of each node, for a book whose reference marks are
+     *  loaded section by section (a Bible) instead of all at once. */
+    markSections?: ReadonlyMap<string, string>;
 }
 
 export const PanelScrollView = forwardRef<
@@ -68,6 +72,7 @@ export const PanelScrollView = forwardRef<
         onSystemsDiscovered,
         marginSettings,
         language,
+        markSections,
     },
     ref,
 ) {
@@ -106,6 +111,12 @@ export const PanelScrollView = forwardRef<
             ) ?? [],
         [data],
     );
+
+    const loadedMarkSections = useMemo(() => {
+        if (!markSections) return undefined;
+        const sections = nodes.map((n) => markSections.get(n.slug));
+        return [...new Set(sections)].filter((s) => s !== undefined);
+    }, [markSections, nodes]);
 
     const lastEmittedSlugRef = useRef<string | null>(null);
 
@@ -574,72 +585,82 @@ export const PanelScrollView = forwardRef<
                         <p>Loading earlier…</p>
                     </div>
                 )}
-                {nodes.map((node) => {
-                    const companion = companionNodeMap?.get(node.id);
-                    // A play node — detected by the presence of speaker labels —
-                    // indents its dialogue under the flush-left speaker column.
-                    const nodeIsDrama = node.blocks.some(
-                        (b) => b.block_type === "speaker",
-                    );
-                    return (
-                        <div
-                            key={node.id}
-                            data-node-slug={node.slug}
-                            className={`flow-root ${containerClass}`}
-                        >
+                <ReferenceMarksProvider
+                    bookSlug={bookSlug}
+                    sections={loadedMarkSections}
+                    companionSlug={isInterleaved ? companionSlug : undefined}
+                >
+                    {nodes.map((node) => {
+                        const companion = companionNodeMap?.get(node.id);
+                        // A play node — detected by the presence of speaker labels —
+                        // indents its dialogue under the flush-left speaker column.
+                        const nodeIsDrama = node.blocks.some(
+                            (b) => b.block_type === "speaker",
+                        );
+                        return (
                             <div
-                                className={`py-8 border-b border-stone-100 ${
-                                    hasActiveMargins && !isInterleaved
-                                        ? "max-w-[var(--reader-width)] mx-auto px-8"
-                                        : ""
-                                }`}
+                                key={node.id}
+                                data-node-slug={node.slug}
+                                className={`flow-root ${containerClass}`}
                             >
-                                {isInterleaved ? (
-                                    <InterleavedNodeRenderer
-                                        primaryNode={node}
-                                        companionNode={companion}
-                                        viewLayout={
-                                            (viewLayout ?? "sp") as
-                                                | "sp"
-                                                | "ss"
-                                                | "bpl"
-                                                | "bpr"
-                                                | "bsl"
-                                                | "bsr"
-                                        }
-                                        selectedSentenceId={
-                                            selectedSentenceId ?? null
-                                        }
-                                        showOriginal={showOriginal}
-                                        onSelectSentence={onSelectSentence}
-                                        marginSettings={marginSettings}
-                                        primaryLabel={primaryLabel ?? "Source"}
-                                        companionLabel={
-                                            companionLabel ?? "Translation"
-                                        }
-                                        language={language}
-                                    />
-                                ) : (
-                                    node.blocks.map((block) => (
-                                        <Block
-                                            key={block.id}
-                                            block={block}
+                                <div
+                                    className={`py-8 border-b border-stone-100 ${
+                                        hasActiveMargins && !isInterleaved
+                                            ? "max-w-[var(--reader-width)] mx-auto px-8"
+                                            : ""
+                                    }`}
+                                >
+                                    {isInterleaved ? (
+                                        <InterleavedNodeRenderer
+                                            primaryNode={node}
+                                            companionNode={companion}
+                                            viewLayout={
+                                                (viewLayout ?? "sp") as
+                                                    | "sp"
+                                                    | "ss"
+                                                    | "bpl"
+                                                    | "bpr"
+                                                    | "bsl"
+                                                    | "bsr"
+                                            }
                                             selectedSentenceId={
                                                 selectedSentenceId ?? null
                                             }
                                             showOriginal={showOriginal}
                                             onSelectSentence={onSelectSentence}
                                             marginSettings={marginSettings}
-                                            nodeSourceRef={node.source_ref}
-                                            inDrama={nodeIsDrama}
+                                            primaryLabel={
+                                                primaryLabel ?? "Source"
+                                            }
+                                            companionLabel={
+                                                companionLabel ?? "Translation"
+                                            }
                                             language={language}
                                         />
-                                    ))
-                                )}
+                                    ) : (
+                                        node.blocks.map((block) => (
+                                            <Block
+                                                key={block.id}
+                                                block={block}
+                                                selectedSentenceId={
+                                                    selectedSentenceId ?? null
+                                                }
+                                                showOriginal={showOriginal}
+                                                onSelectSentence={
+                                                    onSelectSentence
+                                                }
+                                                marginSettings={marginSettings}
+                                                nodeSourceRef={node.source_ref}
+                                                inDrama={nodeIsDrama}
+                                                language={language}
+                                            />
+                                        ))
+                                    )}
+                                </div>
                             </div>
-                        </div>
-                    );
-                })}
+                        );
+                    })}
+                </ReferenceMarksProvider>
                 {/* Reserves a viewport while more follows, so a target too short
                     to fill the panel (a single sonnet) can still scroll to the
                     top. Otherwise scrollTop stays pinned near 0, the "Loading
