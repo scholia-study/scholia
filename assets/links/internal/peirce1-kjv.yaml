@@ -3,14 +3,14 @@ citing_book: essays-in-pragmaticism
 cited_book: kjv-bible
 links:
   - citing: { kind: body, start: 1476, fp: "What shall it profit a man if he shall ga" }
-    cited: { kind: body, start: 26463, fp: "For what shall it profit a man, if he shal" }
+    cited: { kind: body, start: 26483, fp: "For what shall it profit a man, if he shal" }
     type: verbatim
     verbatim_kind: entirety
     note: >
       Peirce quotes the saying about gaining the whole world and losing one's soul, in the KJV's wording of Mark 8:36
       (parallels Matthew 16:26 and Luke 9:25, whose wording differs more).
   - citing: { kind: body, start: 2177, fp: "It interests me to notice that these thre" }
-    cited: { kind: body, start: 31050, fp: "And now abideth faith, hope, charity, thes" }
+    cited: { kind: body, start: 31070, fp: "And now abideth faith, hope, charity, thes" }
     type: allusion
     note: >
       Peirce identifies his three logical sentiments with St Paul's trio of Charity, Faith and Hope as the greatest spiritual gifts,
@@ -28,7 +28,7 @@ links:
       Peirce says John's "God is love" is aimed at the saying of Ecclesiastes that we cannot tell whether God
       bears us love or hatred. KJV Ecclesiastes 9:1 ("no man knoweth either love or hatred by all that is before them").
   - citing: { kind: body, start: 4056, end: 4057, fp: "We know and have trusted the love which " }
-    cited: { kind: body, start: 33093, end: 33094, fp: "And we have known and believed the love t" }
+    cited: { kind: body, start: 33138, end: 33139, fp: "And we have known and believed the love t" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
@@ -36,45 +36,45 @@ links:
       God is love."), which departs from the KJV's "known and believed the love that God hath to us". KJV 1 John 4:16;
       "God is love" also stands at 1 John 4:8.
   - citing: { kind: body, start: 4059, fp: "In the preceding paragraph, he had said," }
-    cited: { kind: body, start: 33004, fp: "This then is the message which we have h" }
+    cited: { kind: body, start: 33049, fp: "This then is the message which we have h" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Peirce quotes "God is light and in him is no darkness at all", identical to the KJV clause apart from a
       comma. KJV 1 John 1:5.
   - citing: { kind: body, start: 4061, end: 4063, fp: "This concords with that utterance reporte" }
-    cited: { kind: body, start: 28217, end: 28219, fp: "For God sent not his Son into the world " }
+    cited: { kind: body, start: 28237, end: 28239, fp: "For God sent not his Son into the world " }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Peirce quotes John 3:17-19 with ellipsis, in Revised-Version-like wording ("judge", "judged" where the KJV
       has "condemn", "condemned", and "the Son" for "his Son"). KJV John 3:17-19.
   - citing: { kind: body, start: 4073, fp: "This seems complicated when stated so ;" }
-    cited: { kind: body, start: 25145, fp: "Therefore all things whatsoever ye would" }
+    cited: { kind: body, start: 25165, fp: "Therefore all things whatsoever ye would" }
     type: allusion
     note: >
       Peirce names the Golden Rule as the simple formula of the movement of love. KJV Matthew 7:12; the parallel
       is Luke 6:31.
   - citing: { kind: body, start: 4212, fp: "It is as easy by taking thought to add a" }
-    cited: { kind: body, start: 25124, fp: "Which of you by taking thought can add o" }
+    cited: { kind: body, start: 25144, fp: "Which of you by taking thought can add o" }
     type: paraphrase
     note: >
       Peirce recasts "taking thought" to "add a cubit to one's stature" as a figure for the futility of
       direct endeavour. KJV Matthew 6:27; the parallel is Luke 12:25.
   - citing: { kind: body, start: 4252, fp: "Only, in the tychastic evolution progres" }
-    cited: { kind: body, start: 27795, end: 27802, fp: "And another came, saying, Lord, behold, " }
+    cited: { kind: body, start: 27815, end: 27822, fp: "And another came, saying, Lord, behold, " }
     type: allusion
     note: >
       The napkin-hidden talent of the rejected servant, given to those not rejected, evokes the parable of the
       pounds (the napkin and the transfer are in Luke). KJV Luke 19:20-26; the parallel is Matthew 25:24-30.
   - citing: { kind: body, start: 4253, fp: "It makes the felicity of the lambs just " }
-    cited: { kind: body, start: 25917, end: 25918, fp: "And before him shall be gathered all nat" }
+    cited: { kind: body, start: 25937, end: 25938, fp: "And before him shall be gathered all nat" }
     type: allusion
     note: >
       Peirce's "lambs" and "goats" evoke the separation of the sheep from the goats at the judgment. KJV
       Matthew 25:32-33.
   - citing: { kind: body, start: 4284, fp: "The conversion of St. Paul may be taken " }
-    cited: { kind: body, start: 29420, end: 29425, fp: "And as he journeyed, he came near Damasc" }
+    cited: { kind: body, start: 29440, end: 29445, fp: "And as he journeyed, he came near Damasc" }
     type: allusion
     note: >
       Peirce cites the conversion of St. Paul as an example of an idea apprehended through a striking
@@ -88,44 +88,44 @@ links:
       which he says Mark's speech quotes; the KJV spells "carcases". KJV Isaiah 66:24; Mark 9:44, 46, 48 is
       the quoting speech.
   - citing: { kind: body, start: 4306, fp: "At least, I do not detect it in the rema" }
-    cited: { kind: body, start: 26220, end: 26221, fp: "Verily I say unto you, All sins shall be " }
+    cited: { kind: body, start: 26240, end: 26241, fp: "Verily I say unto you, All sins shall be " }
     type: allusion
     note: >
       Peirce points to the remark about blasphemy against the Holy Ghost in Mark, where no vengeance is
       mentioned. KJV Mark 3:28-29.
   - citing: { kind: body, start: 4307, fp: "But little by little the bitterness incr" }
-    cited: { kind: body, start: 33383, end: 33385, fp: "And I looked, and, lo, a Lamb stood on t" }
+    cited: { kind: body, start: 33486, end: 33488, fp: "And I looked, and, lo, a Lamb stood on t" }
     type: allusion
     note: >
       The "paltry 144000" refers to the sealed multitude of the Revelation. KJV Revelation 14:1-3 (see also 7:4).
   - citing: { kind: body, start: 4307, fp: "But little by little the bitterness incr" }
-    cited: { kind: body, start: 33394, end: 33395, fp: "The same shall drink of the wine of the " }
+    cited: { kind: body, start: 33497, end: 33498, fp: "The same shall drink of the wine of the " }
     type: paraphrase
     note: >
       Peirce caricatures the souse in brimstone and the smoke of torment going up for ever and ever. KJV
       Revelation 14:10-11; the lake of fire and brimstone is also at Revelation 19:20, 20:10 and 21:8.
   - citing: { kind: body, start: 4307, fp: "But little by little the bitterness incr" }
-    cited: { kind: body, start: 33556, fp: "And there shall be no more curse: but th" }
+    cited: { kind: body, start: 33659, fp: "And there shall be no more curse: but th" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Peirce quotes "There is no curse any more", a paraphrase of the KJV's "there shall be no more curse".
       KJV Revelation 22:3.
   - citing: { kind: body, start: 4309, fp: "I wish I could believe St. John did not " }
-    cited: { kind: body, start: 28325, fp: "And shall come forth; they that have don" }
+    cited: { kind: body, start: 28345, fp: "And shall come forth; they that have don" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Peirce quotes "resurrection unto condemnation" from John's gospel; the KJV reads "resurrection of
       damnation". KJV John 5:29.
   - citing: { kind: body, start: 4434, fp: "It bloweth where it listeth." }
-    cited: { kind: body, start: 28208, fp: "The wind bloweth where it listeth, and t" }
+    cited: { kind: body, start: 28228, fp: "The wind bloweth where it listeth, and t" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Peirce applies "It bloweth where it listeth" to Pure Play, dropping the subject "The wind". KJV John 3:8.
   - citing: { kind: footnote, start: 6, fp: "The word intuitus first occurs as a technic" }
-    cited: { kind: body, start: 31049, fp: "For now we see through a glass, darkly; bu" }
+    cited: { kind: body, start: 31069, fp: "For now we see through a glass, darkly; bu" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >

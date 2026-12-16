@@ -3,40 +3,40 @@ citing_book: enzyklopaedie-der-philosophischen-wissenschaften
 cited_book: kjv-bible
 links:
   - citing: { kind: body, start: 128, fp: "Christus sagt: (Matth. 7, 20.) »An ihren" }
-    cited: { kind: body, start: 25154, fp: "Wherefore by their fruits ye shall know " }
+    cited: { kind: body, start: 25174, fp: "Wherefore by their fruits ye shall know " }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Hegel quotes Matthew 7:20 in Luther's wording, naming the chapter and verse; the link shows the KJV.
   - citing: { kind: body, start: 129, fp: "Er fährt fort: »Es werden nicht alle, di" }
-    cited: { kind: body, start: 25155, end: 25157, fp: "Not every one that saith unto me, Lord, " }
+    cited: { kind: body, start: 25175, end: 25177, fp: "Not every one that saith unto me, Lord, " }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Hegel quotes Matthew 7:21-23 at length in Luther's wording, continuing from the previous sentence; verse 22 and 23 are abridged slightly. The link shows the KJV.
   - citing: { kind: body, start: 134, fp: "»Wer überhaupt an mich glaubet, sagt Chr" }
-    cited: { kind: body, start: 28461, fp: "He that believeth on me, as the scriptur" }
+    cited: { kind: body, start: 28481, fp: "He that believeth on me, as the scriptur" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Hegel quotes John 7:38 in Luther's wording (citing Joh. 7, 38), loosely rendering the believer's belly as his body; the link shows the KJV.
   - citing: { kind: body, start: 135, fp: "Dies ist dahin sogleich in V. 39. erläut" }
-    cited: { kind: body, start: 28462, fp: "(But this spake he of the Spirit, which " }
+    cited: { kind: body, start: 28482, fp: "(But this spake he of the Spirit, which " }
     type: paraphrase
     note: >
       Hegel paraphrases John 7:39, citing the verse, that the Spirit was not yet given because Jesus was not yet glorified.
   - citing: { kind: body, start: 137, fp: "Dessenungeachtet wird dieser Glaube, dem" }
-    cited: { kind: body, start: 28883, fp: "Howbeit when he, the Spirit of truth, is" }
+    cited: { kind: body, start: 28903, fp: "Howbeit when he, the Spirit of truth, is" }
     type: allusion
     note: >
       The Spirit who leads into all truth echoes John 16:13; Hegel gives no reference, so the match rests on the phrase alone.
   - citing: { kind: body, start: 790, fp: "Wenn es wirklich nötig wäre, nur so viel" }
-    cited: { kind: body, start: 29782, end: 29783, fp: "For as I passed by, and beheld your devo" }
+    cited: { kind: body, start: 29802, end: 29803, fp: "For as I passed by, and beheld your devo" }
     type: allusion
     note: >
       The Athenian altar dedicated to the unknown god refers to Paul's account in Acts 17:23; Hegel gives no reference.
   - citing: { kind: body, start: 2843, fp: "Es kann keine trivialere Erfahrung geben a" }
-    cited: { kind: body, start: 25497, fp: "For out of the heart proceed evil though" }
+    cited: { kind: body, start: 25517, fp: "For out of the heart proceed evil though" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
@@ -52,19 +52,19 @@ links:
     note: >
       Hegel says spirit does not merely hover over history "wie über den Wassern", recalling the Spirit of God moving upon the face of the waters. The link shows the KJV of Genesis 1:2.
   - citing: { kind: body, start: 3806, fp: "Dieser große Unterschied, um das Bestimmt" }
-    cited: { kind: body, start: 28262, fp: "God is a Spirit: and they that worship h" }
+    cited: { kind: body, start: 28282, fp: "God is a Spirit: and they that worship h" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Hegel describes the Christian God as known "im Geist und in der Wahrheit", in Luther's wording. The link shows the KJV of John 4:24 ("in spirit and in truth"); John 4:23 has the same phrase.
   - citing: { kind: body, start: 3823, fp: "Es ist nicht genug, dass in der Religion " }
-    cited: { kind: body, start: 25768, fp: "Then saith he unto them, Render therefor" }
+    cited: { kind: body, start: 25788, fp: "Then saith he unto them, Render therefor" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Hegel quotes "Gebt dem Kayser, was des Kaysers ist, und Gott, was Gottes ist" in Luther's wording and argues it does not settle what belongs to the state. The link shows the KJV of Matthew 22:21; parallels are Mark 12:17 and Luke 20:25.
   - citing: { kind: body, start: 3913, fp: "Man kann dies gleichfalls den neuen Versi" }
-    cited: { kind: body, start: 32026, fp: "Not in the lust of concupiscence, even a" }
+    cited: { kind: body, start: 32046, fp: "Not in the lust of concupiscence, even a" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
