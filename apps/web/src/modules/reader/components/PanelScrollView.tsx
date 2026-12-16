@@ -31,6 +31,7 @@ const LOADING_MORE_DELAY_MS = 300;
 export interface PanelScrollViewHandle {
     getSentencesInRange: (start: number, end: number) => SentenceResponse[];
     getRangeCopyText: (start: number, end: number) => string;
+    getNodeSlug: (sentenceId: string) => string | undefined;
 }
 
 interface PanelScrollViewProps {
@@ -367,6 +368,13 @@ export const PanelScrollView = forwardRef<
             },
             getRangeCopyText(start: number, end: number) {
                 return rangeCopyText(nodes, start, end);
+            },
+            getNodeSlug(sentenceId: string) {
+                return nodes.find((node) =>
+                    node.blocks.some((block) =>
+                        block.sentences.some((s) => s.id === sentenceId),
+                    ),
+                )?.slug;
             },
         }),
         [nodes],

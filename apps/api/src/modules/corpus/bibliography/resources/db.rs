@@ -1591,14 +1591,23 @@ pub async fn list_submissions(
     bs.title AS book_title,
     an.slug AS anchor_node_slug,
     (SELECT string_agg(x.text, ' ' ORDER BY x.sentence_number)
-     FROM sentences x
-     WHERE x.book_id = r.book_id
-       AND CASE WHEN r.sentence_kind = 'footnote'
-                THEN x.footnote_id IS NOT NULL
-                ELSE x.block_id IS NOT NULL
-           END
-       AND x.sentence_number BETWEEN ss.sentence_number
-                                 AND COALESCE(se.sentence_number, ss.sentence_number)
+     FROM (
+         SELECT body.text, body.sentence_number
+         FROM sentences body
+         WHERE r.sentence_kind <> 'footnote'
+           AND body.block_id IS NOT NULL
+           AND body.book_id = r.book_id
+           AND body.sentence_number BETWEEN ss.sentence_number
+                                     AND COALESCE(se.sentence_number, ss.sentence_number)
+         UNION ALL
+         SELECT note.text, note.sentence_number
+         FROM sentences note
+         WHERE r.sentence_kind = 'footnote'
+           AND note.footnote_id IS NOT NULL
+           AND note.book_id = r.book_id
+           AND note.sentence_number BETWEEN ss.sentence_number
+                                     AND COALESCE(se.sentence_number, ss.sentence_number)
+     ) x
     ) AS anchor_excerpt,
     su.id AS "submitter_id?",
     su.display_name AS "submitter_display_name?",
@@ -1694,14 +1703,23 @@ pub async fn get_submission(
     bs.title AS "book_title!",
     an.slug AS "anchor_node_slug!",
     (SELECT string_agg(x.text, ' ' ORDER BY x.sentence_number)
-     FROM sentences x
-     WHERE x.book_id = r.book_id
-       AND CASE WHEN r.sentence_kind = 'footnote'
-                THEN x.footnote_id IS NOT NULL
-                ELSE x.block_id IS NOT NULL
-           END
-       AND x.sentence_number BETWEEN ss.sentence_number
-                                 AND COALESCE(se.sentence_number, ss.sentence_number)
+     FROM (
+         SELECT body.text, body.sentence_number
+         FROM sentences body
+         WHERE r.sentence_kind <> 'footnote'
+           AND body.block_id IS NOT NULL
+           AND body.book_id = r.book_id
+           AND body.sentence_number BETWEEN ss.sentence_number
+                                     AND COALESCE(se.sentence_number, ss.sentence_number)
+         UNION ALL
+         SELECT note.text, note.sentence_number
+         FROM sentences note
+         WHERE r.sentence_kind = 'footnote'
+           AND note.footnote_id IS NOT NULL
+           AND note.book_id = r.book_id
+           AND note.sentence_number BETWEEN ss.sentence_number
+                                     AND COALESCE(se.sentence_number, ss.sentence_number)
+     ) x
     ) AS anchor_excerpt,
     su.id AS "submitter_id?",
     su.display_name AS "submitter_display_name?",

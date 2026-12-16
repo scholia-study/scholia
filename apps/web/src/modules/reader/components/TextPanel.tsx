@@ -209,6 +209,10 @@ export function TextPanel({
             return result;
         }, [footnoteSentenceId, selectedSentence]);
 
+    const [selectedNode, setSelectedNode] = useState<{
+        bookSlug: string;
+        slug: string | undefined;
+    }>();
     const scrollViewRef = useRef<PanelScrollViewHandle>(null);
 
     // Width of this panel column, used to decide whether the open resources
@@ -435,6 +439,10 @@ export function TextPanel({
     const onMainSelect = useCallback(
         (key: string, sentence: SentenceResponse, mode: SelectionMode) => {
             setSelectedSentence(sentence);
+            setSelectedNode({
+                bookSlug: panel.bookSlug,
+                slug: scrollViewRef.current?.getNodeSlug(sentence.id),
+            });
             // Anchor branch (regular click) guards against re-emit on initial
             // scroll-to-sentence — re-selecting the same key would otherwise
             // round-trip to ReaderLayout and deselect. Range branch is
@@ -443,7 +451,7 @@ export function TextPanel({
                 onSelectSentence(key);
             }
         },
-        [onSelectSentence, selectedSentenceId],
+        [onSelectSentence, selectedSentenceId, panel.bookSlug],
     );
     const { select: selectSentence } = useRangeSelection<SentenceResponse>({
         keyOf: sentenceKey,
@@ -602,6 +610,16 @@ export function TextPanel({
         showSentenceDetail,
         selectedSentence,
     ]);
+
+    // A footnote can be opened without selecting its sentence, so its section
+    // isn't known. Nor is it after the panel has moved to another book.
+    const selectedNodeSlug =
+        !footnoteSentenceId && selectedNode?.bookSlug === panel.bookSlug
+            ? selectedNode.slug
+            : undefined;
+    const selectedMarkSection = markSections
+        ? (markSections.get(selectedNodeSlug ?? "") ?? null)
+        : undefined;
 
     // Float the resources aside into the margin (no text shift) only when the
     // column is wide enough to fit it beside the centered reading width;
@@ -1484,6 +1502,7 @@ export function TextPanel({
                         canAddPanel={canAddPanel}
                         selectedSentence={resourcePanelSentence}
                         selectedSentenceId={selectedSentenceId}
+                        markSection={selectedMarkSection}
                         onClose={onToggleResources}
                         activeView={resourceView}
                         onViewChange={onResourceViewChange}

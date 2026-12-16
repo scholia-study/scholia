@@ -1,21 +1,19 @@
-import AddOutlined from "@mui/icons-material/AddOutlined";
 import HideSourceOutlined from "@mui/icons-material/HideSourceOutlined";
 import StarOutlined from "@mui/icons-material/StarOutlined";
 import { IconButton } from "@mui/material";
 import { useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import toast from "react-hot-toast";
-import { useListArticleReferencesInfinite } from "../../../api/articles/articles";
 import { useGetBook } from "../../../api/books/books";
-import type {
-    ReferenceDirection,
-    ResourceResponse,
-    SentenceKind,
-} from "../../../api/model";
+import type { ReferenceDirection, ResourceResponse } from "../../../api/model";
 import {
     useDeleteResource,
     useListResources,
 } from "../../../api/resources/resources";
+import {
+    type DirectionCounts,
+    mayHaveReferences,
+} from "../context/ReferenceMarks";
 import { invalidateReferences } from "../invalidateReferences";
 import {
     DIRECTION_LABELS,
@@ -26,11 +24,10 @@ import {
     type ReferenceOrigin,
 } from "../references";
 import { getSentenceRange, type ReaderSelection } from "../selection";
+import { useArticleReferences } from "../useArticleReferences";
 import { ArticleReferenceEntry } from "./ArticleReferenceEntry";
 import { type PassageFocus, ReferenceEntry } from "./ReferenceEntry";
 import { ReferenceOverlayToggle } from "./ReferenceOverlayToggle";
-
-const ARTICLE_PAGE_SIZE = 20;
 
 const ORIGIN_LABELS: Record<ReferenceOrigin, string> = {
     all: "All",
@@ -42,17 +39,12 @@ interface ReferencesViewProps {
     bookSlug: string;
     direction: ReferenceDirection;
     selectedSentence: ReaderSelection;
+    /** The selection's counts when the reference marks already tell them;
+     *  nothing is requested for a passage known to have none. */
+    knownCounts: DirectionCounts | undefined;
     /** Kinds to show on open; every kind when absent. */
     initialKinds?: ReferenceKind[];
     isEditor: boolean;
-    /** Any authenticated user may contribute; non-editors submit for review. */
-    canContribute: boolean;
-    onAdd: (
-        direction: ReferenceDirection,
-        start: number,
-        end: number | undefined,
-        kind: SentenceKind,
-    ) => void;
     onEdit: (resource: ResourceResponse) => void;
     onOpenBeside?: (focus: PassageFocus) => void;
 }
@@ -66,10 +58,9 @@ export function ReferencesView({
     bookSlug,
     direction,
     selectedSentence,
+    knownCounts,
     initialKinds,
     isEditor,
-    canContribute,
-    onAdd,
     onEdit,
     onOpenBeside,
 }: ReferencesViewProps) {
@@ -94,7 +85,7 @@ export function ReferencesView({
     const bookLanguage = bookData?.data?.language;
 
     const { data, isLoading } = useListResources(bookSlug, rangeParams, {
-        query: { enabled: !!range },
+        query: { enabled: !!range && mayHaveReferences(knownCounts) },
     });
 
     const showArticles =
@@ -108,23 +99,10 @@ export function ReferencesView({
         fetchNextPage,
         hasNextPage,
         isFetchingNextPage,
-    } = useListArticleReferencesInfinite(
+    } = useArticleReferences(
         bookSlug,
-        { ...rangeParams, limit: ARTICLE_PAGE_SIZE },
-        {
-            query: {
-                enabled: !!range && showArticles,
-                initialPageParam: 0,
-                getNextPageParam: (lastPage, allPages) => {
-                    const fetched = allPages.reduce(
-                        (n, page) => n + (page.data?.articles.length ?? 0),
-                        0,
-                    );
-                    const total = lastPage.data?.total ?? 0;
-                    return fetched < total ? fetched : undefined;
-                },
-            },
-        },
+        range,
+        showArticles && knownCounts?.referenced_by !== 0,
     );
 
     const queryClient = useQueryClient();
@@ -268,24 +246,6 @@ export function ReferencesView({
                     >
                         <HideSourceOutlined fontSize="small" />
                     </IconButton>
-                    {canContribute && (
-                        <IconButton
-                            size="small"
-                            onClick={() =>
-                                onAdd(
-                                    direction,
-                                    range.start,
-                                    range.start !== range.end
-                                        ? range.end
-                                        : undefined,
-                                    range.kind,
-                                )
-                            }
-                            title={isEditor ? "Add entry" : "Suggest a source"}
-                        >
-                            <AddOutlined fontSize="small" />
-                        </IconButton>
-                    )}
                 </div>
                 <div className="flex flex-wrap items-center gap-1">
                     {kindsOffered.map((kind) => (
@@ -299,7 +259,7 @@ export function ReferencesView({
                     ))}
                 </div>
                 <fieldset
-                    className="m-0 flex w-fit overflow-hidden rounded border border-stone-200 p-0 text-[11px]"
+                    className="m-0 flex w-full overflow-hidden rounded border border-stone-200 p-0 text-[11px]"
                     aria-label="Origin"
                 >
                     {(Object.keys(ORIGIN_LABELS) as ReferenceOrigin[]).map(
@@ -309,7 +269,7 @@ export function ReferencesView({
                                 type="button"
                                 aria-pressed={origin === o}
                                 onClick={() => setOrigin(o)}
-                                className={`cursor-pointer px-2 py-0.5 transition-colors ${
+                                className={`flex-1 cursor-pointer px-2 py-1 text-center transition-colors ${
                                     origin === o
                                         ? "bg-stone-700 text-white"
                                         : "text-stone-500 hover:bg-stone-100"
@@ -320,7 +280,9 @@ export function ReferencesView({
                         ),
                     )}
                 </fieldset>
-                <ReferenceOverlayToggle variant="panel" />
+                <div className="-mx-2.5">
+                    <ReferenceOverlayToggle variant="panel" />
+                </div>
             </div>
 
             <div className="flex-1 space-y-1.5 overflow-y-auto p-2">

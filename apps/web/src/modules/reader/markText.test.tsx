@@ -1,7 +1,7 @@
 import parse from "html-react-parser";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { collectMarks } from "./context/ReferenceMarks";
+import { collectMarks, countsFor } from "./context/ReferenceMarks";
 import { referenceMarkClass, underlineText } from "./markText";
 
 const mark = (html: string) =>
@@ -53,5 +53,27 @@ describe("collectMarks", () => {
             [1, 4],
             [2, 4],
         ]);
+    });
+});
+
+describe("countsFor", () => {
+    const marks = { body: [[3, 5, 1, 2]], footnote: [[4, 4, 0, 1]] };
+
+    it("reads both directions from the sentence's own kind", () => {
+        expect(countsFor(marks, "body", 5)).toEqual({
+            referenced_by: 1,
+            refers_to: 2,
+        });
+        expect(countsFor(marks, "footnote", 4)).toEqual({
+            referenced_by: 0,
+            refers_to: 1,
+        });
+    });
+
+    it("gives zeros for an unmarked sentence", () => {
+        expect(countsFor(marks, "body", 6)).toEqual({
+            referenced_by: 0,
+            refers_to: 0,
+        });
     });
 });

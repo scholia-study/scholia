@@ -1,5 +1,5 @@
 /**
- * The first end of a passage link being made ("Link from here"). Lives outside
+ * The first end of a passage link being made. Lives outside
  * React so it survives the reader moving between books, panes and routes; kept
  * in sessionStorage so a reload mid-link doesn't lose it.
  */

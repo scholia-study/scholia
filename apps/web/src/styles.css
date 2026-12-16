@@ -156,7 +156,7 @@
   /* Underline beneath passages with references; `soft` is the strength of
      the faintest one. */
   --color-reference-mark: #6b4c9a;
-  --reference-mark-soft: 45%;
+  --reference-mark-soft: 60%;
   /* Reference direction in the resources panel. */
   --color-referenced-by: #8a5a2b;
   --color-refers-to: #5c6b8b;
@@ -240,7 +240,6 @@
   --note-bg: oklch(25% 0.015 250);
   --note-border: oklch(33% 0.02 250);
   --color-reference-mark: #b39ddb;
-  --reference-mark-soft: 60%;
   --color-referenced-by: #c39152;
   --color-refers-to: #93a3c4;
   --color-kind-verbatim: #c98a92;
@@ -297,9 +296,10 @@ html .mdxeditor-popup-container {
 .reference-mark-full,
 .reference-mark-heavy {
   text-decoration-color: var(--color-reference-mark);
+  text-decoration-thickness: 2px;
 }
 .reference-mark-heavy {
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 3px;
 }
 @keyframes reference-mark-in {
   from {

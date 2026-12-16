@@ -1,7 +1,14 @@
 import { useQueries } from "@tanstack/react-query";
 import { createContext, type ReactNode, useContext, useMemo } from "react";
-import type { ReferenceMarksResponse } from "../../../api/model";
-import { getListReferenceMarksQueryOptions } from "../../../api/resources/resources";
+import type {
+    ReferenceDirection,
+    ReferenceMarksResponse,
+    SentenceKind,
+} from "../../../api/model";
+import {
+    getListReferenceMarksQueryOptions,
+    useListReferenceMarks,
+} from "../../../api/resources/resources";
 import { useAuth } from "../../../hooks/useAuth";
 import { useIsCompanionSentence } from "./companion";
 import { useReaderPreferences } from "./ReaderPreferences";
@@ -92,4 +99,54 @@ export function ReferenceMarksProvider({
 export function useReferenceMarks(bodySentenceId: string): ReferenceMarks {
     const { primary, companion } = useContext(ReferenceMarksContext);
     return useIsCompanionSentence(bodySentenceId) ? companion : primary;
+}
+
+export type DirectionCounts = Record<ReferenceDirection, number>;
+
+export function countsFor(
+    marks: ReferenceMarksResponse,
+    kind: "body" | "footnote",
+    sentenceNumber: number,
+): DirectionCounts {
+    const range = marks[kind].find(
+        ([first, last]) => first <= sentenceNumber && sentenceNumber <= last,
+    );
+    return { referenced_by: range?.[2] ?? 0, refers_to: range?.[3] ?? 0 };
+}
+
+/** False only when the marks say that the passage has no references. */
+export function mayHaveReferences(counts: DirectionCounts | undefined) {
+    return !counts || counts.referenced_by + counts.refers_to > 0;
+}
+
+/**
+ * A single sentence's counts as the underlines know them, or undefined when
+ * they don't: marks off or not loaded yet, or a range, where one reference can
+ * cover several sentences. Shares its query with `ReferenceMarksProvider`, so it
+ * adds no request, and stays current when the text has moved elsewhere.
+ *
+ * `section` is the one the sentence is in, for a book loaded section by
+ * section; null when it isn't known.
+ */
+export function useKnownCounts(
+    bookSlug: string,
+    section: string | null | undefined,
+    range: { start: number; end: number; kind: SentenceKind } | null,
+): DirectionCounts | undefined {
+    const { showReferences } = useReaderPreferences();
+    const { isAuthenticated } = useAuth();
+    const enabled = showReferences && isAuthenticated && section !== null;
+    const { data, isFetching } = useListReferenceMarks(
+        bookSlug,
+        section ? { node: section } : undefined,
+        { query: { enabled } },
+    );
+    const marks = data?.data;
+    if (!enabled || !marks) return undefined;
+    if (!range || range.start !== range.end || range.kind === "figure")
+        return undefined;
+    const counts = countsFor(marks, range.kind, range.start);
+    // A reference was just added or removed: don't trust an old zero.
+    if (isFetching && !mayHaveReferences(counts)) return undefined;
+    return counts;
 }

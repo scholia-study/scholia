@@ -56,7 +56,7 @@ interface ResourceFormModalProps {
     /** Both ends of a new passage link; the form then posts to the citing
      *  passage's book rather than `bookSlug`. */
     link?: { citing: LinkEnd; cited: LinkEnd };
-    /** Starts "Link from here" on the current selection, in the chosen
+    /** Starts a passage link on the current selection, in the chosen
      *  direction, so the reader can go and pick the other passage. */
     onStartLink?: (direction: ReferenceDirection) => void;
     /** Called after a successful create, before the form closes. */
@@ -467,7 +467,7 @@ export function ResourceFormModal({
                                     ? "Another work quotes, paraphrases or alludes to this passage."
                                     : "This passage quotes, paraphrases or alludes to another work."}
                             </p>
-                            {!isEdit && (
+                            {!isEdit && isEditor && (
                                 <ToggleButtonGroup
                                     exclusive
                                     size="small"

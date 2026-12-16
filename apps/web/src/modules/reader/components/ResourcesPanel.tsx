@@ -1,4 +1,5 @@
 import AddLinkOutlined from "@mui/icons-material/AddLinkOutlined";
+import AddOutlined from "@mui/icons-material/AddOutlined";
 import ArrowBackOutlined from "@mui/icons-material/ArrowBackOutlined";
 import CallMadeOutlined from "@mui/icons-material/CallMadeOutlined";
 import CallReceivedOutlined from "@mui/icons-material/CallReceivedOutlined";
@@ -26,7 +27,6 @@ import {
     useUnsaveQuotation,
 } from "#/modules/quotation";
 import { useReaderTour } from "#/modules/tour";
-import { useListArticleReferences } from "../../../api/articles/articles";
 import { useGetBook, useListBooks } from "../../../api/books/books";
 import { FetchError } from "../../../api/fetcher";
 import type {
@@ -49,6 +49,11 @@ import { BAR_SHEEN, inkOn } from "../../../genre";
 import { useAuth } from "../../../hooks/useAuth";
 import { useFeedback } from "../../feedback";
 import {
+    type DirectionCounts,
+    mayHaveReferences,
+    useKnownCounts,
+} from "../context/ReferenceMarks";
+import {
     citingAndCited,
     type LinkEnd,
     linkEndLabel,
@@ -63,11 +68,11 @@ import {
     resolveResourceView,
 } from "../references";
 import { getSentenceRange } from "../selection";
+import { useArticleReferences } from "../useArticleReferences";
 import { AboutThisTextView } from "./AboutThisTextView";
 import { NotesView } from "./NotesView";
 import { PanelToc } from "./PanelToc";
 import type { PassageFocus } from "./ReferenceEntry";
-import { ReferenceOverlayToggle } from "./ReferenceOverlayToggle";
 import { ReferencesView } from "./ReferencesView";
 import { ResourceFormModal } from "./ResourceFormModal";
 import { SentenceDetail } from "./SentenceDetail";
@@ -106,6 +111,9 @@ interface ResourcesPanelProps {
         | (SentenceResponse | FootnoteSentenceResponse)[]
         | undefined;
     selectedSentenceId: string | undefined;
+    /** Section whose reference marks cover the selection, for a book loaded
+     *  section by section; null when unknown. */
+    markSection: string | null | undefined;
     onClose: () => void;
     activeView: string | undefined;
     onViewChange: (view: string | undefined) => void;
@@ -145,6 +153,7 @@ export function ResourcesPanel({
     canAddPanel,
     selectedSentence,
     selectedSentenceId,
+    markSection,
     onClose,
     activeView,
     onViewChange,
@@ -164,7 +173,6 @@ export function ResourcesPanel({
         false;
     const isAuthenticated = !!user;
 
-    // Fetch resource counts for menu badges
     const sentenceRange = useMemo(
         () => getSentenceRange(selectedSentence),
         [selectedSentence],
@@ -180,6 +188,9 @@ export function ResourcesPanel({
             : `${noun.charAt(0).toUpperCase()}${noun.slice(1)} ${span}`;
     }, [sentenceRange]);
 
+    // Fetched as soon as the selection may have references, not when a list is
+    // opened, so the cards are ready by then.
+    const knownCounts = useKnownCounts(bookSlug, markSection, sentenceRange);
     const { data: resourcesData } = useListResources(
         bookSlug,
         {
@@ -187,28 +198,28 @@ export function ResourcesPanel({
             end: sentenceRange?.end ?? 0,
             kind: sentenceRange?.kind ?? "body",
         },
-        { query: { enabled: !!sentenceRange } },
-    );
-    const directionCounts = useMemo(() => {
-        const all = resourcesData?.data?.resources ?? [];
-        return {
-            referenced_by: all.filter((r) => r.direction === "referenced_by")
-                .length,
-            refers_to: all.filter((r) => r.direction === "refers_to").length,
-        };
-    }, [resourcesData]);
-
-    // Platform articles quoting the selection, counted under Referenced by.
-    const { data: articleRefsData } = useListArticleReferences(
-        bookSlug,
         {
-            start: sentenceRange?.start ?? 0,
-            end: sentenceRange?.end ?? 0,
-            kind: sentenceRange?.kind ?? "body",
+            query: {
+                enabled: !!sentenceRange && mayHaveReferences(knownCounts),
+            },
         },
-        { query: { enabled: !!sentenceRange } },
     );
-    const articleRefCount = articleRefsData?.data?.total ?? 0;
+    const { data: articlePages } = useArticleReferences(
+        bookSlug,
+        sentenceRange,
+        knownCounts?.referenced_by !== 0,
+    );
+    const directionCounts = useMemo<DirectionCounts>(() => {
+        if (knownCounts) return knownCounts;
+        const all = resourcesData?.data?.resources ?? [];
+        const citing = all.filter((r) => r.direction === "referenced_by");
+        // Articles quoting the selection count under Referenced by.
+        const articles = articlePages?.pages.at(-1)?.data?.total ?? 0;
+        return {
+            referenced_by: citing.length + articles,
+            refers_to: all.length - citing.length,
+        };
+    }, [knownCounts, resourcesData, articlePages]);
 
     const { data: bookData } = useGetBook(bookSlug);
     const pendingLink = usePendingLink();
@@ -259,17 +270,16 @@ export function ResourcesPanel({
         quotedText: string;
     } | null>(null);
 
-    const handleAddResource = (
-        direction: ReferenceDirection,
-        start: number,
-        end: number | undefined,
-        kind: SentenceKind,
-    ) => {
+    const handleAddResource = () => {
+        if (!sentenceRange) return;
+        const { start, end, kind } = sentenceRange;
         setEditingResource(undefined);
         setModalDefaults({
-            direction,
+            direction: isReferenceDirection(viewKind)
+                ? viewKind
+                : "referenced_by",
             start,
-            end,
+            end: end !== start ? end : undefined,
             kind,
             quotedText: selectedSentenceText(selectedSentence),
         });
@@ -498,7 +508,7 @@ export function ResourcesPanel({
     const referenceItems: ResourceMenuItem[] = [
         referenceItem(
             "referenced_by",
-            directionCounts.referenced_by + articleRefCount,
+            directionCounts.referenced_by,
             <CallReceivedOutlined
                 fontSize="small"
                 sx={{ color: DIRECTION_COLORS.referenced_by }}
@@ -664,17 +674,6 @@ export function ResourcesPanel({
                             {extendArmed ? "Tap a sentence" : "Extend"}
                         </button>
                     )}
-                    {isAuthenticated && currentEnd && !pendingLink && (
-                        <button
-                            type="button"
-                            onClick={() => startLink("refers_to")}
-                            title="Link this passage to a passage in another work on Scholia"
-                            aria-label="Link from here"
-                            className="inline-flex shrink-0 cursor-pointer items-center self-stretch rounded-full border border-stone-200 bg-stone-50 px-2 py-1 text-stone-600 transition-colors hover:bg-stone-100"
-                        >
-                            <AddLinkOutlined sx={{ fontSize: 14 }} />
-                        </button>
-                    )}
                     {selectionText && (
                         <button
                             type="button"
@@ -689,7 +688,7 @@ export function ResourcesPanel({
                 </div>
             )}
 
-            {isAuthenticated && pendingLink && (
+            {isEditor && pendingLink && (
                 <PendingLinkBanner
                     from={pendingLink.from}
                     current={currentEnd}
@@ -709,9 +708,6 @@ export function ResourcesPanel({
                         {[...toolItems, ...referenceItems, ...navItems]
                             .filter((item) => !item.desktopOnly)
                             .map((item) => renderMenuButton(item, true))}
-                        <div className="basis-full">
-                            <ReferenceOverlayToggle variant="panel" />
-                        </div>
                         {!user && <LoginPrompt className="basis-full" />}
                     </div>
 
@@ -725,7 +721,6 @@ export function ResourcesPanel({
                             {referenceItems.map((item) =>
                                 renderMenuButton(item),
                             )}
-                            <ReferenceOverlayToggle variant="panel" />
                         </div>
                         <div className="flex flex-col gap-1">
                             <MenuHeading dataTour="tools">Tools</MenuHeading>
@@ -776,10 +771,9 @@ export function ResourcesPanel({
                     bookSlug={bookSlug}
                     direction={viewKind}
                     selectedSentence={selectedSentence}
+                    knownCounts={knownCounts}
                     initialKinds={resolvedView.kinds}
                     isEditor={isEditor}
-                    canContribute={isAuthenticated}
-                    onAdd={handleAddResource}
                     onEdit={handleEditResource}
                     onOpenBeside={
                         canAddPanel
@@ -819,6 +813,31 @@ export function ResourcesPanel({
                 />
             )}
 
+            {isAuthenticated && sentenceRange && (
+                <div className="flex shrink-0 gap-2 border-t border-stone-200 bg-stone-50 px-3 py-2">
+                    {isEditor && currentEnd && !pendingLink && (
+                        <ActionButton
+                            label="Link passage"
+                            title="Link this passage to a passage in another work on Scholia"
+                            icon={<AddLinkOutlined sx={{ fontSize: 16 }} />}
+                            onClick={() =>
+                                startLink(
+                                    isReferenceDirection(viewKind)
+                                        ? viewKind
+                                        : "refers_to",
+                                )
+                            }
+                        />
+                    )}
+                    <ActionButton
+                        label={isEditor ? "Add reference" : "Suggest reference"}
+                        title="Add a reference to a work outside Scholia"
+                        icon={<AddOutlined sx={{ fontSize: 16 }} />}
+                        onClick={handleAddResource}
+                    />
+                </div>
+            )}
+
             {/* Resource create/edit modal */}
             <ResourceFormModal
                 key={
@@ -838,7 +857,7 @@ export function ResourcesPanel({
                 isAdmin={user?.roles?.includes("admin") ?? false}
                 isEditor={isEditor}
                 onStartLink={
-                    isAuthenticated && currentEnd && !editingResource
+                    isEditor && currentEnd && !editingResource
                         ? startLink
                         : undefined
                 }
@@ -874,6 +893,30 @@ export function ResourcesPanel({
 
             {UnsaveDialog}
         </aside>
+    );
+}
+
+function ActionButton({
+    label,
+    title,
+    icon,
+    onClick,
+}: {
+    label: string;
+    title: string;
+    icon: React.ReactNode;
+    onClick: () => void;
+}) {
+    return (
+        <button
+            type="button"
+            onClick={onClick}
+            title={title}
+            className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded border border-stone-200 bg-white px-2 py-1.5 text-xs text-stone-700 transition-colors hover:bg-stone-100"
+        >
+            {icon}
+            {label}
+        </button>
     );
 }
 

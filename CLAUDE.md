@@ -29,7 +29,7 @@ Asset → DB ingestion (`just db-reload` does all of this against a fresh schema
 - `just db-bible` (`scripts/bible_import.sh`) — imports KJV, WEB, ASV, BBE, DARBY (KJV must run first; it seeds canonical verse counts).
 - `just db <corpus>` for every struct-importer corpus — all route through **`scripts/ingest.sh`**, the per-corpus import manifest shared verbatim with the ingest job image (`jobs/ingest`, CORPUS env). The corpus roster lives once, in `scripts/lib.sh` `SCHOLIA_CORPORA`; `just db-reload` iterates `ingest.sh --list`, so a new corpus can never fall out of it.
 - Struct regeneration first when curated MD changed: `just struct <corpus>` (`scripts/struct.sh`).
-- `just links` (`scripts/links.sh`) — applies the curated passage links in `assets/links/internal/*.yaml`, then the external references in `assets/links/external/*.yaml`, via `link_import` (the last step of `just db-reload`); skips a file whose books aren't all imported. See ADR 0016.
+- `just links` (`scripts/links.sh`) — applies the curated passage links in `assets/links/internal/*.yaml`, then the external references in `assets/links/external/*.yaml`, via `link_import` (the last step of `just db-reload`); skips a file whose books aren't all imported. On the clusters the `ingest-links` Job runs the same script in sync-wave 2, after every corpus Job; a manual Bible ingest does not trigger it. See ADR 0016.
 
 Pre-commit (lefthook): formats staged JS/TS via biome, runs `cargo fmt`, then runs `pnpm validate`. Do not bypass with `--no-verify`.
 
