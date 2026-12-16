@@ -27,6 +27,12 @@ db-reload:
     bash scripts/db_reset.sh
     for c in $(bash scripts/ingest.sh --list); do just db "$c"; done
     just db-bible
+    just links
+
+# apply the curated passage links (assets/links/internal/*.yaml); flags reach link_import (e.g. --dry-run)
+[group("corpus")]
+links *flags:
+    bash scripts/links.sh {{ flags }}
 
 # mirror ./assets/ to the scholia-assets bucket; flags reach rclone (e.g. --dry-run)
 [group("assets")]

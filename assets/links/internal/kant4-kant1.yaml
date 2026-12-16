@@ -1,0 +1,92 @@
+# Passage links: Kant, Grundlegung zur Metaphysik der Sitten → Kant, Kritik der reinen Vernunft (B).
+citing_book: grundlegung-zur-metaphysik-der-sitten
+cited_book: kritik-der-reinen-vernunft-b
+links:
+  - citing: { kind: body, start: 7, fp: "Die Logik kann keinen empirischen Teil h" }
+    cited: { kind: body, start: 534, end: 536, fp: "1) Als allgemeine Logik abstrahiert sie " }
+    type: paraphrase
+    note: >
+      Kant says logic can have no empirical part, else it would cease to be a canon of understanding and
+      reason; this restates the first Critique's account of pure general logic. Kant here could only mean
+      the A edition (A 54); linked to the corresponding B passage (B 78, Introduction to
+      Transcendental Logic, I), which is essentially unchanged from A.
+  - citing: { kind: body, start: 23, fp: "Eben darum, weil sie eine allgemeine pra" }
+    cited: { kind: body, start: 547, end: 548, fp: "In der Erwartung also, dass es vielleich" }
+    type: allusion
+    note: >
+      Kant contrasts Wolff's universal practical philosophy with a metaphysics of morals as
+      general logic is contrasted with transcendental philosophy, the latter treating only the
+      rules of pure thinking by which objects are cognized a priori. The Critique defines
+      transcendental logic against general logic here. Kant could only mean the A edition (A
+      57-58); linked to the corresponding B passage (B 81-82, Introduction to Transcendental
+      Logic, I), which is lightly reworded in B. The Groundwork speaks of
+      Transzendentalphilosophie and does not point at one sentence.
+  - citing: { kind: body, start: 439, end: 440, fp: "Solche synthetische Sätze sind aber nur " }
+    cited: { kind: body, start: 1074, end: 1076, fp: "Also zugegeben, dass man aus einem gegeb" }
+    type: paraphrase
+    note: >
+      Kant says synthetic propositions are possible only when two cognitions are joined through a third
+      item in which both are found, and then looks for that third item in the positive concept of freedom.
+      The Critique states this requirement for synthetic judgments and finds the third in inner sense and
+      the unity of apperception. Kant could only mean the A edition (A 155); linked to the corresponding B passage (B 194, Analytic of Principles, supreme principle of synthetic
+      judgments), essentially unchanged except for wording.
+  - citing: { kind: body, start: 493, end: 494, fp: "Es ist aber unmöglich, diesem Widerspruc" }
+    cited: { kind: body, start: 2842, end: 2844, fp: "Die dynamischen Vernunftbegriffe aber, m" }
+    type: paraphrase
+    note: >
+      Kant says the contradiction between freedom and natural necessity is inescapable only if the subject
+      thinks itself in the same sense and relation when calling itself free and when subject to nature.
+      The Critique poses just this question in the third antinomy: whether both can hold in different
+      relations of one and the same event. Kant could only mean the A edition (A 536); linked to the corresponding B passage (B 564, Antinomy, third conflict, Possibility of causality through
+      freedom), essentially the same.
+  - citing: { kind: body, start: 502, fp: "Denn dass ein Ding in der Erscheinung (d" }
+    cited: { kind: body, start: 2855, end: 2862, fp: "Wenn demnach dasjenige, was in der Sinne" }
+    type: paraphrase
+    note: >
+      Kant says there is no contradiction in a thing in appearance standing under laws from which the same
+      thing as thing in itself is exempt, and that human beings must think themselves in this double
+      manner. The Critique develops the double side of one causality, sensible and intelligible, with
+      empirical and intelligible character. Kant here could only mean the A edition (A 537-539); linked to the corresponding B passage (B 565-567, Antinomy, third conflict, Possibility of causality through
+      freedom).
+  - citing: { kind: body, start: 512, end: 514, fp: "Freiheit aber ist eine bloße Idee, deren" }
+    cited: { kind: body, start: 2948, end: 2950, fp: "Man muss wohl bemerken: dass wir hiedurc" }
+    type: paraphrase
+    note: >
+      Kant says freedom is a bare idea whose objective reality cannot be shown through natural laws and
+      cannot be grasped. The Critique says it has not meant to prove either the actuality or the
+      possibility of freedom. Kant could only mean the A edition (A 558); linked to the corresponding B passage (B 586, end of the third antinomy solution), essentially the same.
+  - citing: { kind: body, start: 523, fp: "Diese Freiheit des Willens vorauszusetze" }
+    cited: { kind: body, start: 2951, end: 2952, fp: "Die Freiheit wird hier nur als transzend" }
+    type: paraphrase
+    note: >
+      Kant says speculative philosophy can show that freedom of the will does not collide with natural
+      necessity. The Critique says that all it could achieve was to show that the antinomy rests on mere
+      semblance and that nature does not conflict with causality from freedom. Kant could only mean the A
+      edition (A 558); linked to the corresponding B passage (B 586, end of the third antinomy solution),
+      essentially the same.
+  - citing: { kind: body, start: 528, fp: "Sie bedeutet nur ein Etwas, das da übrig" }
+    cited: { kind: body, start: 1664, end: 1667, fp: "Ferner ist dieser Begriff notwendig, um " }
+    type: paraphrase
+    note: >
+      Kant says the intelligible world is only what remains once everything sensible is excluded, a
+      concept to fence in sensibility, of which nothing further is known. The Critique calls the noumenon
+      a limiting concept (Grenzbegriff) that serves to restrict the pretension of sensibility. Kant could
+      only mean the A edition (A 254-256); linked to the corresponding B passage (B 310-311, Phenomena and
+      Noumena), which was largely rewritten for B, so the correspondence is not exact.
+  - citing: { kind: body, start: 533, end: 536, fp: "Nun ist es ein wesentliches Prinzip alle" }
+    cited: { kind: body, start: 2003, end: 2007, fp: "Also ist der transzendentale Vernunftbeg" }
+    type: allusion
+    note: >
+      Kant says reason presses its cognition on to the unconditioned and, because the condition
+      is asked after again and again, never rests. The Critique defines the transcendental
+      concept of reason as the totality of conditions for a given conditioned, hence the
+      unconditioned. Kant could only mean the A edition (A 322-323); linked to the corresponding
+      B passage (B 379-380, Transcendental Dialectic, Introduction, III), essentially unchanged.
+      It is a commonplace of the Dialectic that Kant restates in several places.
+  - citing: { kind: footnote, start: 13, fp: "Man kann, wenn man will, (so wie die rei" }
+    cited: { kind: body, start: 525, end: 538, fp: "Die allgemeine Logik ist nun entweder di" }
+    type: allusion
+    note: >
+      The note distinguishes pure from applied moral philosophy as pure from applied mathematics and pure
+      from applied logic; the Critique draws exactly this pure/applied division for general logic and
+      compares applied logic to pure morals. Kant could only mean the A edition (A 53-55); linked to the corresponding B passage (B 77-79, Introduction to Transcendental Logic, I), essentially unchanged.

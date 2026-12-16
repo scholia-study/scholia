@@ -1,0 +1,134 @@
+# Passage links: Kant, Die Religion innerhalb der Grenzen der bloßen Vernunft → Kant, Kritik der praktischen Vernunft.
+citing_book: die-religion-innerhalb-der-grenzen-der-blossen-vernunft
+cited_book: kritik-der-praktischen-vernunft
+links:
+  - citing: { kind: body, start: 9, end: 10, fp: "Aber aus der Moral geht doch ein Zweck h" }
+    cited: { kind: body, start: 749, end: 752, fp: "Dass Tugend (als die Würdigkeit glücklic" }
+    type: paraphrase
+    note: >
+      Morality yields the idea of the highest good, virtue joined with happiness, as it is set out in the second Critique.
+  - citing: { kind: body, start: 14, fp: "Moral also führt unumgänglich zur Religi" }
+    cited: { kind: body, start: 866, fp: "Auf solche Weise führt das moralische Ge" }
+    type: paraphrase
+    note: >
+      Morality leading inevitably to religion and a moral lawgiver restates the second Critique's route from the highest good to religion.
+  - citing: { kind: body, start: 104, end: 106, fp: "3. Die Anlage für die Persönlichkeit ist" }
+    cited: { kind: body, start: 520, end: 523, fp: "Und so ist die Achtung fürs Gesetz nicht" }
+    type: paraphrase
+    note: >
+      Respect for the law as a moral feeling produced by reason, taken up into the maxim, restates the second Critique's account of the moral incentive.
+  - citing: { kind: body, start: 107, fp: "Die Idee des moralischen Gesetzes allein" }
+    cited: { kind: body, start: 609, end: 617, fp: "Es ist nichts anders als die Persönlichk" }
+    type: allusion
+    note: >
+      Personality as the idea of the moral law with its inseparable respect points to the second Critique's account of personality.
+  - citing: { kind: body, start: 212, fp: "Das ursprünglich Gute ist die Heiligkeit" }
+    cited: { kind: body, start: 225, fp: "Diese Heiligkeit des Willens ist gleichw" }
+    type: paraphrase
+    note: >
+      Holiness of maxims as an ideal approached in endless progress restates the second Critique's holiness of will as a practical idea.
+  - citing: { kind: body, start: 225, end: 229, fp: "Nun ist selbst der eingeschränkteste Men" }
+    cited: { kind: body, start: 1001, end: 1009, fp: "Die ganze Bewunderung und selbst Bestreb" }
+    type: paraphrase
+    note: >
+      Children and the common man detect spurious incentives and false admiration of 'noble' deeds, as in the second Critique's doctrine of method.
+  - citing: { kind: body, start: 230, end: 232, fp: "Aber eines ist in unserer Seele, welches" }
+    cited: { kind: body, start: 1043, end: 1046, fp: "Zwei Dinge erfüllen das Gemüt mit immer " }
+    type: allusion
+    note: >
+      The one thing in the soul that deserves lasting wonder recalls the second Critique's closing remark on the moral law and personality.
+  - citing: { kind: body, start: 282, fp: "Müsste man die Möglichkeit, ein diesem U" }
+    cited: { kind: body, start: 489, end: 490, fp: "Denn wie ein Gesetz für sich und unmitte" }
+    type: allusion
+    note: >
+      The inexplicability of how a law can itself be an incentive echoes the second Critique's admission that this cannot be explained.
+  - citing: { kind: body, start: 299, end: 300, fp: "Das Gesetz sagt: „Seid heilig (in eurem " }
+    cited: { kind: body, start: 591, end: 592, fp: "Jenes Gesetz aller Gesetze stellt also, " }
+    type: allusion
+    note: >
+      'Be holy as your Father' and the infinite distance of the good from us recall the second Critique's gospel law of laws.
+  - citing: { kind: body, start: 303, end: 304, fp: "— Nun besteht die Schwierigkeit darin, w" }
+    cited: { kind: body, start: 830, end: 836, fp: "Da sie indessen gleichwohl als praktisch" }
+    type: paraphrase
+    note: >
+      The disposition counting for the deed, seen whole by the searcher of hearts in endless progress, repeats the postulate of immortality.
+  - citing: { kind: body, start: 309, fp: "— Denn der Mensch, welcher von der Epoch" }
+    cited: { kind: footnote, start: 42, end: 43, fp: "Um deswillen lässt die christliche Relig" }
+    type: paraphrase
+    note: >
+      The hope of continued progress beyond this life for one who has long advanced in the good parallels the second Critique's note.
+  - citing: { kind: body, start: 653, fp: "So ist die Freiheit, eine Eigenschaft, d" }
+    cited: { kind: footnote, start: 1, fp: "Damit man hier nicht Inkonsequenzen anzu" }
+    type: allusion
+    note: >
+      Kant says freedom makes itself known through the unconditional moral law while its ground is unfathomable. This matches the preface note of the Critique of Practical Reason on freedom as the ratio essendi and the moral law as the ratio cognoscendi.
+  - citing: { kind: body, start: 655, fp: "Weil der Mensch die mit der reinen moral" }
+    cited: { kind: body, start: 945, end: 949, fp: "Dagegen ist ein Bedürfnis der reinen pra" }
+    type: paraphrase
+    note: >
+      Kant argues that the highest good lies beyond our power yet is a duty, which draws us to faith in a moral ruler of the world. The Critique of Practical Reason grounds the postulates on the need of pure practical reason arising from the duty to promote the highest good (Dialectic, on the postulates and rational faith).
+  - citing: { kind: body, start: 658, fp: "Diesem Bedürfnisse der praktischen Vernu" }
+    cited: { kind: footnote, start: 54, fp: "Nach der Ordnung derselben ist er denn a" }
+    type: paraphrase
+    note: >
+      Kant sets out God's three moral attributes (holy lawgiver, gracious ruler, just judge) as what the practical need requires of the divine nature. The same triad is given in the Critique of Practical Reason's note on the Christian concept of God (Dialectic, footnote on the moral concepts of the Greek schools and Christian morals).
+  - citing: { kind: body, start: 672, end: 673, fp: "Es ist aber für unsere Vernunft schlecht" }
+    cited: { kind: body, start: 696, end: 700, fp: "Daher schließt der Spinozismus unerachte" }
+    type: paraphrase
+    note: >
+      Kant calls it incomprehensible how beings can be created for free use of their powers and so treats humans as already existing free beings. The Critique of Practical Reason offers its solution that creation concerns noumena and does not determine actions as appearances (Analytic, Critical Elucidation, on creation and freedom).
+  - citing: { kind: body, start: 690, fp: "Das höchste, für Menschen nie völlig err" }
+    cited: { kind: body, start: 594, end: 595, fp: "Denn da es ein Geschöpf, mithin in Anseh" }
+    type: paraphrase
+    note: >
+      Kant names love of the law as the highest, humanly unattainable goal of moral perfection. The Critique of Practical Reason makes mere love of the law the constant but unreachable goal of a creature whose disposition rests on respect (Analytic, chapter on the incentives).
+  - citing: { kind: body, start: 739, fp: "— Endlich fasst er alle Pflichten 1) in" }
+    cited: { kind: body, start: 583, end: 591, fp: "Hiermit stimmt aber die Möglichkeit eine" }
+    type: paraphrase
+    note: >
+      Kant gathers the Gospel duties into the rule to love God above all and one's neighbor as oneself, and calls these precepts of holiness whose mere pursuit is virtue. The Critique of Practical Reason treats the same command as practical love, an ideal of holiness approached only in endless progress (Analytic, chapter on the incentives of pure practical reason).
+  - citing: { kind: body, start: 745, fp: "Wenn man hiermit vergleicht, was von der" }
+    cited: { kind: body, start: 865, end: 867, fp: "Diesem ungeachtet ist das christliche Pr" }
+    type: paraphrase
+    note: >
+      Kant insists that the Gospel's promise of reward is not an incentive of action but an object of veneration. The Critique of Practical Reason states that the Christian principle places the incentive in the representation of duty alone and keeps fear and hope out of the base (Dialectic, on the Christian concept of the highest good).
+  - citing: { kind: body, start: 796, fp: "Sie sagt: dass, wer in einer wahrhaften" }
+    cited: { kind: footnote, start: 51, fp: "Die christliche Moral, weil sie ihre Vor" }
+    type: paraphrase
+    note: >
+      Kant says reason may hope that the highest wisdom supplements, in a way it cannot specify, what lies beyond a dutiful person's power. The Critique of Practical Reason's note on Christian morals states the same hope that what exceeds our power will be made good whether we know the manner or not (Analytic, note on the Greek schools and Christian morals).
+  - citing: { kind: body, start: 935, end: 938, fp: "Der Mensch wendet sich gewöhnlicher Weis" }
+    cited: { kind: footnote, start: 54, fp: "Nach der Ordnung derselben ist er denn a" }
+    type: allusion
+    note: >
+      Kant shows the human being appealing to divine grace to escape holiness and justice, and recalls the separation of the attributes into a threefold personality. This is the same triad of holy lawgiver, good governor and just judge named in the note of the Critique of Practical Reason's Dialectic.
+  - citing: { kind: footnote, start: 17, fp: "Dass aber jedermann sich das höchste in " }
+    cited: { kind: body, start: 767, end: 769, fp: "Das aber, was sie zu einer schwer zu lös" }
+    type: paraphrase
+    note: >
+      That the highest good must be made an end is a synthetic practical proposition a priori, as the second Critique argues.
+  - citing: { kind: footnote, start: 24, fp: "— Wenn nun aber die strengste Beobachtun" }
+    cited: { kind: body, start: 772, end: 775, fp: "Da diese gegebene aber nicht analytisch " }
+    type: allusion
+    note: >
+      The strict observance of the laws as cause of the highest good depends on the connection argued in the second Critique's antinomy.
+  - citing: { kind: footnote, start: 78, end: 87, fp: "Wie Liebe überhaupt, so kann auch Selbst" }
+    cited: { kind: body, start: 496, end: 503, fp: "Diese ist entweder die der Selbstliebe, " }
+    type: paraphrase
+    note: >
+      Kant's note on benevolent and complacent self-love repeats the Critique's division of self-love and its rational, moral form.
+  - citing: { kind: footnote, start: 91, end: 93, fp: "Dass der Begriff der Freiheit der Willkü" }
+    cited: { kind: body, start: 195, end: 201, fp: "Dass dieses die wahre Unterordnung unser" }
+    type: paraphrase
+    note: >
+      Freedom is known from the moral law ('ought implies can'), with the example of the demand to testify falsely, as in the second Critique.
+  - citing: { kind: footnote, start: 94, fp: "Die, welche diese unerforschliche Eigens" }
+    cited: { kind: body, start: 672, end: 676, fp: "Es kommt nämlich bei der Frage nach derj" }
+    type: paraphrase
+    note: >
+      The charge that predeterminism is a sleight of hand repeats the second Critique's argument about the 'turnspit' freedom of psychological mechanism.
+  - citing: { kind: footnote, start: 266, end: 267, fp: "Erstlich: dass in ihr, was das theoretis" }
+    cited: { kind: body, start: 943, end: 946, fp: "Ein Bedürfnis der reinen Vernunft in ihr" }
+    type: allusion
+    note: >
+      Kant says religion needs only a problematic assumption about the supreme cause speculatively but a practical, assertoric belief for reason's final aim. This echoes the Critique of Practical Reason's contrast of speculative hypotheses with practical postulates grounded in duty (Dialectic, on the postulates).

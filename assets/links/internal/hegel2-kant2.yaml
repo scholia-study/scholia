@@ -1,0 +1,26 @@
+# Passage links: Hegel, Wissenschaft der Logik → Kant, Kritik der praktischen Vernunft.
+citing_book: wissenschaft-der-logik
+cited_book: kritik-der-praktischen-vernunft
+links:
+  - citing: { kind: body, start: 2173, end: 2175, fp: "Kant z. B. führt es als erhaben auf, (Kr" }
+    cited: { kind: body, start: 1043, end: 1045, fp: "Zwei Dinge erfüllen das Gemüt mit immer " }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes, as his example of the bad infinite progress presented as sublime, Kant's outer starry-heaven prospect of worlds above worlds and systems above systems (Conclusion, Ak 5:161-162); Hegel's quotation is loose and adds a closing simile not in Kant's text.
+  - citing: { kind: body, start: 2184, end: 2185, fp: "Der Unendlichkeit, die sich auf die äuße" }
+    cited: { kind: body, start: 1046, end: 1048, fp: "Das zweite fängt von meinem unsichtbaren" }
+    type: paraphrase
+    note: >
+      Hegel sets against the outer infinity the 'other infinity' of the I withdrawing into its invisible self and its free will; this restates the second half of the Conclusion (the moral law within, personality, Ak 5:162), in Hegel's own looser wording.
+  - citing: { kind: body, start: 2189, fp: "Kant fügt diesen beiden Erhabenheiten di" }
+    cited: { kind: body, start: 1049, fp: "Allein Bewunderung und Achtung können zw" }
+    type: verbatim
+    verbatim_kind: entirety
+    note: >
+      Hegel quotes Kant's remark that admiration (outer sublimity) and respect (inner) can spur inquiry but cannot make good its lack (Conclusion, Ak 5:163).
+  - citing: { kind: body, start: 2191, end: 2195, fp: "Als ein Letztes aber ist der unendliche " }
+    cited: { kind: body, start: 829, end: 831, fp: "Die völlige Angemessenheit des Willens a" }
+    type: paraphrase
+    note: >
+      Hegel criticizes the moral infinite progress: the will's complete adequacy to the moral law is displaced into an endless progress, which is Kant's holiness-as-unattainable and the postulate of immortality (Dialectic, the highest good, Ak 5:122-123).

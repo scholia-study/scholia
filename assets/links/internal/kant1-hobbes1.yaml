@@ -1,0 +1,13 @@
+# Passage links: Kant, Kritik der reinen Vernunft (B) → Hobbes, Leviathan.
+citing_book: kritik-der-reinen-vernunft-b
+cited_book: leviathan
+links:
+  - citing: { kind: body, start: 3835, fp: "Auch nötigen die endlosen Streitigkeiten" }
+    cited: { kind: body, start: 1304, fp: "The final Cause, End, or Design of men," }
+    type: allusion
+    note: >
+      Kant compares reason's escape from endless dogmatic quarrels into a critique to Hobbes's claim that the
+      state of nature is one of injustice and violence, which men must leave by submitting to lawful
+      constraint (Discipline of Pure Reason, B 780, the same in the first edition). Leviathan gives this as
+      the end of the commonwealth in chapter 17: men restrain themselves to get out of the miserable
+      condition of war. Kant names no work, and his wording is closer to De Cive, which is not on Scholia.

@@ -1,0 +1,1253 @@
+# Passage links: Milton, Paradise Lost → King James Bible.
+citing_book: paradise-lost
+cited_book: kjv-bible
+links:
+  - citing: { kind: body, start: 10, end: 14, fp: "OF Man's first disobedience, and the fru" }
+    cited: { kind: body, start: 30332, end: 30340, fp: "Wherefore, as by one man sin entered int" }
+    type: allusion
+    note: >
+      Milton's opening lines take over Paul's pattern: one man's disobedience brings death into the world, and one greater Man restores. Romans 5:12-19.
+  - citing: { kind: body, start: 28, end: 31, fp: "Instruct me, for thou know'st; thou from" }
+    cited: { kind: body, start: 1, end: 3, fp: "In the beginning God created the heaven " }
+    type: allusion
+    note: >
+      Milton invokes the Spirit who was present from the first and brooded over the abyss at the creation. Genesis 1:1-2, the Spirit of God moving upon the face of the waters.
+  - citing: { kind: body, start: 47, end: 50, fp: "Of rebel angels, by whose aid aspiring" }
+    cited: { kind: body, start: 19483, end: 19486, fp: "How art thou fallen from heaven, O Lucif" }
+    type: allusion
+    note: >
+      Satan's ambition to set himself above his peers and equal the most High follows the boast of the fallen king of Babylon, read as Lucifer. Isaiah 14:12-15.
+  - citing: { kind: body, start: 51, end: 56, fp: "Against the throne and monarchy of God" }
+    cited: { kind: body, start: 33351, end: 33353, fp: "And there was war in heaven: Michael and" }
+    type: paraphrase
+    note: >
+      Milton tells of the rebel angels' war in Heaven and of Satan hurled headlong from the sky. Revelation 12:7-9.
+  - citing: { kind: body, start: 315, end: 320, fp: "Hath vexed the Red-Sea coast, whose wave" }
+    cited: { kind: body, start: 2075, end: 2082, fp: "And the Egyptians pursued, and went in a" }
+    type: paraphrase
+    note: >
+      In a simile Milton recalls the Red Sea closing over Pharaoh's host while Israel watched from the shore. Exodus 14:23-30.
+  - citing: { kind: body, start: 347, end: 352, fp: "Innumerable. as when the potent rod" }
+    cited: { kind: body, start: 1946, end: 1949, fp: "And the LORD said unto Moses, Stretch ou" }
+    type: paraphrase
+    note: >
+      Another simile retells the plague of locusts that Moses' rod called up on the east wind to darken the land of Egypt. Exodus 10:12-15.
+  - citing: { kind: body, start: 377, end: 380, fp: "Of mankind they corrupted to forsake" }
+    cited: { kind: body, start: 30213, end: 30218, fp: "For the invisible things of him from the" }
+    type: allusion
+    note: >
+      The fallen angels lead men to forsake the invisible God and turn his glory into the image of a brute, as Paul describes idolatry. Romans 1:20-25.
+  - citing: { kind: body, start: 401, end: 405, fp: "First Moloch, horrid king besmear'd with" }
+    cited: { kind: body, start: 11252, fp: "And he defiled Topheth, which is in the" }
+    type: allusion
+    note: >
+      Milton's Moloch, to whom children "pass'd through fire", draws on the cult that Josiah ends in
+      2 Kings 23:10, "that no man might make his son or his daughter to pass through the fire to Molech".
+  - citing: { kind: body, start: 408, end: 412, fp: "Of utmost Anion. nor content with such" }
+    cited: { kind: body, start: 9928, end: 9929, fp: "Then did Solomon build an high place for" }
+    type: paraphrase
+    note: >
+      Moloch leads Solomon to build a temple for him on the hill facing the Temple of God. 1 Kings 11:7-8.
+  - citing: { kind: body, start: 421, end: 423, fp: "Peor his other name, when he entic'd" }
+    cited: { kind: body, start: 4699, end: 4708, fp: "And Israel abode in Shittim, and the peo" }
+    type: paraphrase
+    note: >
+      Peor draws Israel into licentious rites at Sittim, at a heavy cost. Numbers 25:1-9, Shittim and Baal-peor.
+  - citing: { kind: body, start: 441, end: 446, fp: "For those the race of Israel oft forsook" }
+    cited: { kind: body, start: 6855, end: 6859, fp: "And the children of Israel did evil in t" }
+    type: allusion
+    note: >
+      Israel forsakes the Lord for Baalim and Ashtaroth and is defeated before its enemies, the cycle told in Judges 2:11-15.
+  - citing: { kind: body, start: 451, end: 455, fp: "In Sion also not unsung, where stood" }
+    cited: { kind: body, start: 9922, end: 9927, fp: "But king Solomon loved many strange wome" }
+    type: paraphrase
+    note: >
+      Solomon's foreign wives turn his heart to Ashtoreth of the Zidonians, 1 Kings 11:1-6. The temple Milton
+      gives her on the hill is the high place of 2 Kings 23:13.
+  - citing: { kind: body, start: 463, end: 466, fp: "Whose wanton passions in the sacred porc" }
+    cited: { kind: body, start: 22298, end: 22299, fp: "He said also unto me, Turn thee yet agai" }
+    type: paraphrase
+    note: >
+      Ezekiel, led by the vision, sees the women weeping for Thammuz at the gate of the Lord's house. Ezekiel 8:13-14.
+  - citing: { kind: body, start: 467, end: 471, fp: "Who mourn'd in earnest, when the captive" }
+    cited: { kind: body, start: 7770, end: 7775, fp: "And the Philistines took the ark of God," }
+    type: paraphrase
+    note: >
+      The captive ark casts Dagon down in his own temple, his head and hands lopped off on the threshold. 1 Samuel 5:1-5.
+  - citing: { kind: body, start: 481, end: 485, fp: "Ahaz his sottish conqueror, whom he drew" }
+    cited: { kind: body, start: 11029, end: 11033, fp: "And king Ahaz went to Damascus to meet T" }
+    type: paraphrase
+    note: >
+      King Ahaz sets up a Syrian-style altar in place of God's altar, to burn offerings upon it. 2 Kings 16:10-14.
+  - citing: { kind: body, start: 491, end: 493, fp: "Rather than human. nor did Israel 'scape" }
+    cited: { kind: body, start: 2610, end: 2615, fp: "And when the people saw that Moses delay" }
+    type: paraphrase
+    note: >
+      Israel casts the golden calf from its borrowed gold. Exodus 32:1-6, with the borrowing in Exodus 12:35-36.
+  - citing: { kind: body, start: 492, end: 495, fp: "Th' infection when their borrow'd gold" }
+    cited: { kind: body, start: 17150, end: 17151, fp: "They made a calf in Horeb, and worshipped" }
+    type: allusion
+    note: >
+      "The calf in Oreb" and "Lik'ning his maker to the grazed ox" take up Psalm 106:19-20, where Israel
+      exchanges its glory for "the similitude of an ox that eateth grass".
+  - citing: { kind: body, start: 493, end: 495, fp: "The calf in Oreb: and the rebel king" }
+    cited: { kind: body, start: 9999, end: 10001, fp: "Whereupon the king took counsel, and mad" }
+    type: paraphrase
+    note: >
+      The rebel king Jeroboam repeats the sin, setting up golden calves at Bethel and Dan. 1 Kings 12:28-30.
+  - citing: { kind: body, start: 496, end: 498, fp: "Jehovah, who in one night when he pass'd" }
+    cited: { kind: body, start: 1987, fp: "For I will pass through the land of Egyp" }
+    type: paraphrase
+    note: >
+      On the night of the Passover God strikes Egypt's firstborn and judges all its gods. Exodus 12:12.
+  - citing: { kind: body, start: 510, end: 514, fp: "Darkens the streets, then wander forth the" }
+    cited: { kind: body, start: 7432, end: 7435, fp: "Now as they were making their hearts mer" }
+    type: paraphrase
+    note: >
+      At Gibeah the men of the city beset the house, and a woman is thrust out to avoid worse outrage. Judges 19:22-25,
+      whose attackers are also "sons of Belial"; the Sodom of the same line is Genesis 19:4-9.
+  - citing: { kind: body, start: 980, end: 982, fp: "What if the breath that kindl'd those" }
+    cited: { kind: body, start: 19810, fp: "For Tophet is ordained of old" }
+    type: allusion
+    note: >
+      Belial fears that the breath which kindled Hell's fires may blow them hotter. In Isaiah 30:33 the breath of
+      the LORD, "like a stream of brimstone", kindles the pile of Tophet.
+  - citing: { kind: body, start: 998, end: 1003, fp: "My voice dissuades; for what can force" }
+    cited: { kind: body, start: 15337, fp: "He that sitteth in the heavens shall lau" }
+    type: allusion
+    note: >
+      Belial argues that God sees the rebels' plots from Heaven's height and derides them, as in Psalm 2:4 he that
+      sitteth in the heavens laughs at the kings who conspire against him.
+  - citing: { kind: body, start: 1073, end: 1078, fp: "Of darkness do we dread? How oft amidst" }
+    cited: { kind: body, start: 15531, end: 15533, fp: "He made darkness his secret place; his p" }
+    type: allusion
+    note: >
+      Mammon argues that God himself often dwells amid thick clouds and darkness, with thunder sounding from his
+      throne. This is the picture of Psalm 18:11-13; Psalm 97:2 also sets clouds and darkness round about him.
+  - citing: { kind: body, start: 1129, end: 1138, fp: "From Heav'n's high jurisdiction, in new" }
+    cited: { kind: body, start: 15335, end: 15342, fp: "The kings of the earth set themselves" }
+    type: allusion
+    note: >
+      Beelzebub warns that rebels banded against God's throne remain his captives, ruled with an iron sceptre. In
+      Psalm 2:2-9 the kings who conspire to break the LORD's bands are given over to a "rod of iron".
+  - citing: { kind: body, start: 1156, end: 1161, fp: "(if ancient and prophetic fame in Heav'n" }
+    cited: { kind: body, start: 15412, end: 15413, fp: "What is man, that thou art mindful of hi" }
+    type: allusion
+    note: >
+      Man, as Beelzebub reports him, is to be less than the angels in power but more favoured by God. Psalm 8:4-5
+      likewise has him made "a little lower than the angels" and crowned with glory and honour.
+  - citing: { kind: body, start: 1212, end: 1214, fp: "Shall breathe her balm. But first whom" }
+    cited: { kind: body, start: 19310, end: 19311, fp: "Also I heard the voice of the Lord, sayi" }
+    type: allusion
+    note: >
+      Beelzebub's "whom shall we send" echoes God's question in Isaiah 6:8, "Whom shall I send, and who will go for
+      us?" The prophet answers at once; the devils sit mute until Satan offers himself.
+  - citing: { kind: body, start: 1501, end: 1502, fp: "Unbrok'n, and in proud rebellious arms" }
+    cited: { kind: body, start: 33348, fp: "And his tail drew the third part of the " }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Death accuses Satan of having drawn after him "the third part of Heav'n's Sons". In Revelation 12:4 the
+      dragon's tail "drew the third part of the stars of heaven".
+  - citing: { kind: body, start: 1587, end: 1597, fp: "Without my op'ning. Pensive here I sat" }
+    cited: { kind: body, start: 32709, end: 32710, fp: "But every man is tempted, when he is dra" }
+    type: allusion
+    note: >
+      Sin, pregnant by Satan, gives birth to Death. Milton makes a story of James 1:14-15: "when lust hath
+      conceived, it bringeth forth sin: and sin, when it is finished, bringeth forth death".
+  - citing: { kind: body, start: 1686, end: 1699, fp: "Could once have mov'd; then in the key-h" }
+    cited: { kind: body, start: 33292, end: 33293, fp: "And the fifth angel sounded, and I saw a" }
+    type: allusion
+    note: >
+      Sin unlocks the gates of Hell, and smoke pours out as from a furnace. In Revelation 9:1-2 the key of the
+      bottomless pit is given to a star fallen from heaven, and the opened pit smokes like a great furnace.
+  - citing: { kind: body, start: 1833, end: 1840, fp: "But he once past, soon after when man fe" }
+    cited: { kind: body, start: 25146, fp: "Enter ye in at the strait gate: for wide" }
+    type: allusion
+    note: >
+      Sin and Death pave "a broad and beaten way" from Hell to the world, giving a literal road to the saying of
+      Matthew 7:13: "broad is the way, that leadeth to destruction".
+  - citing: { kind: body, start: 1872, fp: "May I express thee unblam'd? since God" }
+    cited: { kind: body, start: 33004, fp: "This then is the message which we have" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Milton opens the invocation to Light with the First Epistle of John's statement that "God is light" (1
+      John 1:5).
+  - citing: { kind: body, start: 1873, end: 1874, fp: "And never but in unapproached light" }
+    cited: { kind: body, start: 32229, fp: "Who only hath immortality, dwelling in" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Light is said to be the place where God dwelt from eternity, "unapproached light"; the lines follow 1
+      Timothy 6:16, God "dwelling in the light which no man can approach unto".
+  - citing: { kind: body, start: 1931, end: 1933, fp: "Beatitude past utterance; on his right" }
+    cited: { kind: body, start: 32382, fp: "Who being the brightness of his glory," }
+    type: paraphrase
+    note: >
+      The Son sits at the Father's right hand as "the radiant image of his glory". The lines follow Hebrews
+      1:3, "the brightness of his glory, and the express image of his person ... sat down on the right hand of
+      the Majesty on high".
+  - citing: { kind: body, start: 2022, end: 2024, fp: "With his own folly? that be from thee" }
+    cited: { kind: body, start: 476, fp: "That be far from thee to do after this" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      The Son pleads for man in the words of Abraham pleading for Sodom, Genesis 18:25: "that be far from
+      thee: Shall not the Judge of all the earth do right?"
+  - citing: { kind: body, start: 2037, fp: "O Son, in whom my soul hath chief" }
+    cited: { kind: body, start: 20056, fp: "Behold my servant, whom I uphold; mine" }
+    type: paraphrase
+    note: >
+      The Father calls the Son the one "in whom my soul hath chief delight", as in Isaiah 42:1, "mine elect,
+      in whom my soul delighteth". Matthew 12:18 applies the verse to Christ.
+  - citing: { kind: body, start: 2057, end: 2059, fp: "Invites; for I will clear their senses" }
+    cited: { kind: body, start: 23096, fp: "A new heart also will I give you, and a" }
+    type: allusion
+    note: >
+      The Father promises to clear men's dark senses and "soften stony hearts" so that they can repent. In
+      Ezekiel 36:26 God promises to take away "the stony heart" and give a heart of flesh.
+  - citing: { kind: body, start: 2068, end: 2070, fp: "They who neglect and scorn, shall never" }
+    cited: { kind: body, start: 30524, end: 30529, fp: "Israel hath not obtained that which he" }
+    type: allusion
+    note: >
+      Those who scorn grace are to be hardened, blinded further, and made to "stumble on, and deeper fall".
+      Romans 11:7-11 says that the rest "were blinded" and asks whether they have "stumbled that they should
+      fall".
+  - citing: { kind: body, start: 2082, end: 2087, fp: "Say, heav'nly powers, where shall we" }
+    cited: { kind: body, start: 33219, end: 33221, fp: "And I saw a strong angel proclaiming" }
+    type: allusion
+    note: >
+      The Father asks who will die for man, and all Heaven stands mute. In Revelation 5:2-4 an angel asks "Who
+      is worthy to open the book", and no one in heaven or earth is able; the "silence in heaven" itself comes
+      from Revelation 8:1.
+  - citing: { kind: body, start: 2083, end: 2084, fp: "Which of ye will be mortal to redeem" }
+    cited: { kind: body, start: 32892, fp: "For Christ also hath once suffered for" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      The Father asks who will redeem man's crime and "just th' unjust to save", which follows 1 Peter 3:18,
+      "the just for the unjust".
+  - citing: { kind: body, start: 2087, end: 2090, fp: "And silence was in Heav'n: on man's" }
+    cited: { kind: body, start: 20413, fp: "And he saw that there was no man, and" }
+    type: allusion
+    note: >
+      In Heaven no patron or intercessor appears for man. In Isaiah 59:16 God sees "that there was no man" and
+      wonders "that there was no intercessor".
+  - citing: { kind: body, start: 2093, end: 2095, fp: "By doom severe, had not the Son of God," }
+    cited: { kind: body, start: 31915, fp: "For in him dwelleth all the fulness of" }
+    type: paraphrase
+    note: >
+      The Son, "In whom the fulness dwells of love divine", is described as in Colossians 2:9: "in him
+      dwelleth all the fulness of the Godhead bodily".
+  - citing: { kind: body, start: 2112, end: 2113, fp: "Lie vanquish'd; thou hast giv'n me to" }
+    cited: { kind: body, start: 28322, fp: "For as the Father hath life in himself;" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      The Son says the Father has given him "Life in myself for ever", following John 5:26, "so hath he given
+      to the Son to have life in himself".
+  - citing: { kind: body, start: 2116, end: 2118, fp: "Thou wilt not leave me in the loathsome" }
+    cited: { kind: body, start: 15504, fp: "For thou wilt not leave my soul in" }
+    type: paraphrase
+    note: >
+      The Son foretells that the Father will not leave him in the grave nor let him see corruption, following
+      Psalm 16:10, "thou wilt not leave my soul in hell; neither wilt thou suffer thine Holy One to see
+      corruption".
+  - citing: { kind: body, start: 2119, end: 2122, fp: "But I shall rise victorious, and subdue" }
+    cited: { kind: body, start: 31149, end: 31151, fp: "So when this corruptible shall have put" }
+    type: allusion
+    note: >
+      The Son foresees that he will rise victorious and that Death will lose his "mortal sting". In 1
+      Corinthians 15:54-55 death is "swallowed up in victory" and its sting taken away.
+  - citing: { kind: body, start: 2123, end: 2125, fp: "I through the ample air in triumph high" }
+    cited: { kind: body, start: 31921, fp: "And having spoiled principalities and" }
+    type: allusion
+    note: >
+      The Son will "lead Hell captive" and show the powers of darkness bound. Colossians 2:15 says he spoiled
+      principalities and powers and "made a shew of them openly"; Psalm 68:18 has "thou hast led captivity
+      captive".
+  - citing: { kind: body, start: 2130, end: 2134, fp: "Shall enter Heaven long absent, and" }
+    cited: { kind: body, start: 15505, fp: "Thou wilt shew me the path of life: in" }
+    type: allusion
+    note: >
+      The Son looks forward to his return and to "joy entire" in the Father's presence. Psalm 16:11 has "in
+      thy presence is fulness of joy", in the verse after the one he has just applied to his own burial.
+  - citing: { kind: body, start: 2156, end: 2158, fp: "As in him perish all men, so in thee" }
+    cited: { kind: body, start: 31113, end: 31114, fp: "For since by man came death, by man" }
+    type: paraphrase
+    note: >
+      As all perish in Adam, so all who are restored are restored in the Son, and none without him. The lines
+      retell 1 Corinthians 15:22, "as in Adam all die, even so in Christ shall all be made alive".
+  - citing: { kind: body, start: 2159, end: 2161, fp: "His crime makes guilty all his sons," }
+    cited: { kind: body, start: 30339, end: 30340, fp: "Therefore as by the offence of one" }
+    type: paraphrase
+    note: >
+      Adam's crime makes all his sons guilty, and the Son's merit absolves those who accept it. Romans 5:18-19
+      sets one man's disobedience, by which many were made sinners, against the obedience of one, by which
+      many are made righteous.
+  - citing: { kind: body, start: 2163, end: 2166, fp: "Receive new life. So man, as is most" }
+    cited: { kind: body, start: 25683, fp: "Even as the Son of man came not to be" }
+    type: allusion
+    note: >
+      The Son dies and rises, and raises his brethren "ransom'd with his own dear life". In Matthew 20:28 he
+      comes "to give his life a ransom for many".
+  - citing: { kind: body, start: 2174, end: 2183, fp: "Because thou hast, though thron'd in" }
+    cited: { kind: body, start: 31803, end: 31806, fp: "Who, being in the form of God, thought" }
+    type: paraphrase
+    note: >
+      The Father tells the Son that, though he was equal to God, he gave up all to save man, and therefore
+      will be exalted. The lines follow Philippians 2:6-9, from being "equal with God" through humbling
+      himself to "Wherefore God also hath highly exalted him".
+  - citing: { kind: body, start: 2184, end: 2189, fp: "Here shalt thou sit incarnate, here" }
+    cited: { kind: body, start: 31629, end: 31631, fp: "Which he wrought in Christ, when he" }
+    type: allusion
+    note: >
+      The Son is to sit and reign with all power, with thrones, princedoms, powers and dominions put under him
+      as head. Ephesians 1:20-22 sets Christ at God's right hand, far above all principality, power, might and
+      dominion, with all things under his feet and him head over all.
+  - citing: { kind: body, start: 2190, end: 2191, fp: "All knees to thee shall bow, of them" }
+    cited: { kind: body, start: 31807, fp: "That at the name of Jesus every knee" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      The Father promises the Son that all knees shall bow to him in Heaven, on Earth and under the Earth,
+      following Philippians 2:10, "every knee should bow, of things in heaven, and things in earth, and things
+      under the earth".
+  - citing: { kind: body, start: 2192, end: 2198, fp: "When thou attended gloriously from" }
+    cited: { kind: body, start: 25864, end: 25865, fp: "And then shall appear the sign of the" }
+    type: paraphrase
+    note: >
+      The Son will appear in the sky and send archangels to summon the living and the dead from all the winds.
+      Matthew 24:30-31 has the Son of man coming in the clouds of heaven and sending his angels with a trumpet
+      to gather his elect from the four winds.
+  - citing: { kind: body, start: 2203, end: 2204, fp: "The world shall burn, and from her" }
+    cited: { kind: body, start: 32991, end: 32992, fp: "Looking for and hasting unto the coming" }
+    type: paraphrase
+    note: >
+      The world will burn and a new heaven and earth spring up in which the just dwell. 2 Peter 3:12-13 has
+      the heavens on fire and dissolved, and "new heavens and a new earth, wherein dwelleth righteousness".
+  - citing: { kind: body, start: 2208, end: 2210, fp: "Then thou thy regal sceptre shalt lay" }
+    cited: { kind: body, start: 31116, end: 31121, fp: "Then cometh the end, when he shall have" }
+    type: paraphrase
+    note: >
+      After the judgment the Son lays down his sceptre and God shall be All in All. The lines follow 1
+      Corinthians 15:24-28, where the Son delivers up the kingdom so that "God may be all in all".
+  - citing: { kind: body, start: 2210, end: 2211, fp: "God shall be All in All. But all ye" }
+    cited: { kind: body, start: 16958, fp: "Confounded be all they that serve" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      The Father bids "all ye gods" adore the Son, following Psalm 97:7, "worship him, all ye gods".
+  - citing: { kind: body, start: 2212, fp: "Adore the Son, and honour him as me." }
+    cited: { kind: body, start: 28318, fp: "That all men should honour the Son," }
+    type: paraphrase
+    note: >
+      The Father commands that the Son be honoured as himself, following John 5:23, "That all men should
+      honour the Son, even as they honour the Father".
+  - citing: { kind: body, start: 2213, end: 2217, fp: "No sooner had th' Almighty ceas'd, but" }
+    cited: { kind: body, start: 33228, end: 33229, fp: "And I beheld, and I heard the voice of" }
+    type: allusion
+    note: >
+      A multitude of angels, "numbers without number", cry aloud in praise of the Son. Revelation 5:11-12 has
+      the voice of many angels about the throne, ten thousand times ten thousand, saying with a loud voice
+      "Worthy is the Lamb".
+  - citing: { kind: body, start: 2218, end: 2221, fp: "Th' eternal regions: lowly reverent" }
+    cited: { kind: body, start: 33216, fp: "The four and twenty elders fall down" }
+    type: paraphrase
+    note: >
+      The angels bow and cast down their crowns before the thrones, following Revelation 4:10, where the
+      elders worship and "cast their crowns before the throne".
+  - citing: { kind: body, start: 2223, end: 2228, fp: "In Paradise, fast by the Tree of Life" }
+    cited: { kind: body, start: 33554, end: 33555, fp: "And he shewed me a pure river of water" }
+    type: allusion
+    note: >
+      In Heaven the fount of life and the river of bliss run through flowers by the Tree of Life. Revelation
+      22:1-2 shows "a pure river of water of life" from the throne, with the tree of life "on either side of
+      the river".
+  - citing: { kind: body, start: 2242, end: 2244, fp: "Immutable, Immortal, Infinite," }
+    cited: { kind: body, start: 32135, fp: "Now unto the King eternal, immortal," }
+    type: paraphrase
+    note: >
+      The hymn calls the Father immortal, eternal King, and invisible, following 1 Timothy 1:17, "the King
+      eternal, immortal, invisible".
+  - citing: { kind: body, start: 2246, end: 2251, fp: "Thron'd inaccessible, but when thou" }
+    cited: { kind: body, start: 19303, end: 19304, fp: "In the year that king Uzziah died I saw" }
+    type: allusion
+    note: >
+      The Father's skirts appear dark with excess of light, and the brightest Seraphim veil their eyes with
+      both wings. In Isaiah 6:1-2 the Lord's train fills the temple and the seraphims cover their faces with
+      their wings.
+  - citing: { kind: body, start: 2252, end: 2256, fp: "Thee next they sang of all creation" }
+    cited: { kind: body, start: 31892, fp: "Who is the image of the invisible God," }
+    type: allusion
+    note: >
+      The Son is hymned as first of all creation and the divine likeness through whom the unseen Father is
+      made visible. Colossians 1:15 calls him "the image of the invisible God, the firstborn of every
+      creature".
+  - citing: { kind: body, start: 2259, end: 2260, fp: "He Heav'n of Heavens and all the powers" }
+    cited: { kind: body, start: 31893, fp: "For by him were all things created," }
+    type: paraphrase
+    note: >
+      The hymn says that Heaven and all its powers were created by the Son. Colossians 1:16 says "by him were
+      all things created", including thrones, dominions, principalities and powers.
+  - citing: { kind: body, start: 2309, end: 2310, fp: "So on this windy sea of land, the Fiend" }
+    cited: { kind: body, start: 14251, end: 14252, fp: "And the LORD said unto Satan, Whence" }
+    type: allusion
+    note: >
+      Satan walks "up and down alone bent on his prey". In Job 1:7 he tells the LORD that he comes "from
+      walking up and down" in the earth.
+  - citing: { kind: body, start: 2320, end: 2323, fp: "All who have their reward on Earth, the" }
+    cited: { kind: body, start: 25090, end: 25091, fp: "Therefore when thou doest thine alms," }
+    type: allusion
+    note: >
+      Those who sought only the praise of men find their retribution in the Paradise of Fools. In Matthew 6:2
+      the hypocrites act "that they may have glory of men", and Christ says "They have their reward".
+  - citing: { kind: body, start: 2332, end: 2334, fp: "Hither of ill-join'd sons and daughters" }
+    cited: { kind: body, start: 155, end: 157, fp: "That the sons of God saw the daughters" }
+    type: paraphrase
+    note: >
+      The giants of the ancient world are born of ill-joined sons and daughters and are renowned for vain
+      exploits. Genesis 6:2-4 tells of the sons of God and the daughters of men, and the giants who were "men
+      of renown".
+  - citing: { kind: body, start: 2335, end: 2337, fp: "The builders next of Babel on the Plain" }
+    cited: { kind: body, start: 284, end: 287, fp: "And it came to pass, as they journeyed" }
+    type: paraphrase
+    note: >
+      The builders of Babel on the plain of Sennaar are named among the vain. Genesis 11:2-4 tells how men
+      found a plain in the land of Shinar and said "let us build us a city and a tower".
+  - citing: { kind: body, start: 2345, end: 2346, fp: "Here pilgrims roam, that stray'd so far" }
+    cited: { kind: body, start: 28061, fp: "And as they were afraid, and bowed down" }
+    type: allusion
+    note: >
+      The pilgrims who seek in Golgotha "him dead, who lives in Heav'n" repeat the mistake corrected at the
+      tomb in Luke 24:5: "Why seek ye the living among the dead?"
+  - citing: { kind: body, start: 2353, end: 2354, fp: "And now Saint Peter at Heav'n's Wicket" }
+    cited: { kind: body, start: 25541, fp: "And I will give unto thee the keys of" }
+    type: allusion
+    note: >
+      Saint Peter waits at Heaven's wicket with his keys. In Matthew 16:19 Christ gives Peter "the keys of the
+      kingdom of heaven".
+  - citing: { kind: body, start: 2379, end: 2383, fp: "The stairs were such as whereon Jacob" }
+    cited: { kind: body, start: 838, end: 840, fp: "And Jacob went out from Beer-sheba, and" }
+    type: paraphrase
+    note: >
+      The stairs to Heaven's gate are like those on which Jacob saw angels ascending and descending when he
+      fled from Esau and dreamed in the open. Genesis 28:10-12 tells of Jacob's dream of the ladder with "the
+      angels of God ascending and descending on it".
+  - citing: { kind: body, start: 2384, fp: "And waking cri'd, This is the Gate of" }
+    cited: { kind: body, start: 845, fp: "And he was afraid, and said, How" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Jacob wakes and cries that this is the gate of Heaven, following Genesis 28:17, "this is the gate of
+      heaven".
+  - citing: { kind: body, start: 2389, end: 2391, fp: "Who after came from Earth, sailing" }
+    cited: { kind: body, start: 10478, fp: "And it came to pass, as they still went" }
+    type: allusion
+    note: >
+      Souls reach Heaven "Rapt in a chariot drawn by fiery steeds", as Elijah does in 2 Kings 2:11 with "a
+      chariot of fire, and horses of fire". Others are "Wafted by angels", like the beggar of Luke 16:22.
+  - citing: { kind: body, start: 2465, end: 2467, fp: "If stone, carbuncle most or chrysolite," }
+    cited: { kind: body, start: 2481, end: 2485, fp: "And thou shalt set in it settings of" }
+    type: allusion
+    note: >
+      The Sun's substance is compared with the twelve stones in Aaron's breastplate. Exodus 28:17-21 lists
+      them in four rows, with a topaz and a carbuncle in the first.
+  - citing: { kind: body, start: 2491, end: 2492, fp: "Saw within ken a glorious angel stand," }
+    cited: { kind: body, start: 33499, fp: "And I saw an angel standing in the sun;" }
+    type: paraphrase
+    note: >
+      Satan sees a glorious angel standing in the Sun, the same whom John saw. Revelation 19:17 says "I saw an
+      angel standing in the sun".
+  - citing: { kind: body, start: 2503, end: 2505, fp: "But first he casts to change his proper" }
+    cited: { kind: body, start: 31388, fp: "And no marvel; for Satan himself is" }
+    type: allusion
+    note: >
+      Satan changes his shape and appears as a young cherub in order to deceive. In 2 Corinthians 11:14 "Satan
+      himself is transformed into an angel of light".
+  - citing: { kind: body, start: 2517, end: 2519, fp: "Th' archangel Uriel, one of the sev'n" }
+    cited: { kind: body, start: 33280, fp: "And I saw the seven angels which stood" }
+    type: allusion
+    note: >
+      Uriel is "one of the sev'n" who stand ready in God's presence, the "seven angels which stood before God"
+      of Revelation 8:2.
+  - citing: { kind: body, start: 2519, end: 2521, fp: "Stand ready at command, and are his eyes" }
+    cited: { kind: body, start: 24706, fp: "For who hath despised the day of small" }
+    type: allusion
+    note: >
+      Uriel is one of the seven who are the Father's eyes, running through Heaven and down to Earth on his
+      errands. Zechariah 4:10 calls the seven "the eyes of the LORD, which run to and fro through the whole
+      earth".
+  - citing: { kind: body, start: 2571, end: 2573, fp: "For wonderful indeed are all his works," }
+    cited: { kind: body, start: 17277, end: 17279, fp: "The works of the LORD are great, sought" }
+    type: paraphrase
+    note: >
+      Uriel's praise of God's works as "Pleasant to know" and worthy to be "Had in remembrance always" follows
+      Psalm 111:2-4, where they are sought out by those who take pleasure in them and "made ... to be
+      remembered".
+  - citing: { kind: body, start: 2577, end: 2582, fp: "I saw when at his Word the formless" }
+    cited: { kind: body, start: 2, end: 4, fp: "And the earth was without form, and" }
+    type: paraphrase
+    note: >
+      Uriel recounts the creation: the formless mass answers God's word, and at his second bidding darkness
+      flees and light shines. Genesis 1:2-3 has the earth without form and void, and "God said, Let there be
+      light: and there was light".
+  - citing: { kind: body, start: 2618, end: 2629, fp: "O for that warning voice, which he who" }
+    cited: { kind: body, start: 33357, fp: "Woe to the inhabiters of the earth and" }
+    type: paraphrase
+    note: >
+      Milton wishes for the cry John heard when the dragon was cast down, Revelation 12:12: "Woe to the
+      inhabiters of the earth and of the sea! for the devil is come down unto you, having great wrath". Satan
+      is "th' accuser of mankind" from 12:10.
+  - citing: { kind: body, start: 2660, end: 2662, fp: "From me, whom he created what I was" }
+    cited: { kind: body, start: 32699, fp: "If any of you lack wisdom, let him ask" }
+    type: allusion
+    note: >
+      Satan admits that God "with his good Upbraided none". James 1:5 says that God "giveth to all men
+      liberally, and upbraideth not".
+  - citing: { kind: body, start: 2666, end: 2668, fp: "And wrought but malice; lifted up so" }
+    cited: { kind: body, start: 19484, end: 19485, fp: "For thou hast said in thine heart, I" }
+    type: allusion
+    note: >
+      Satan recalls that, lifted up, he disdained subjection and thought one step higher would make him
+      highest. The lines rework the boast of the fallen king of Babylon in Isaiah 14:13-14, "I will exalt my
+      throne above the stars of God ... I will be like the most High".
+  - citing: { kind: body, start: 2696, end: 2697, fp: "O then at last relent: is there no place" }
+    cited: { kind: body, start: 32652, fp: "For ye know how that afterward, when he" }
+    type: allusion
+    note: >
+      Satan asks whether any place is left for repentance. The question recalls Esau, who "found no place of
+      repentance, though he sought it carefully with tears" (Hebrews 12:17).
+  - citing: { kind: body, start: 2727, fp: "Evil be thou my good; by thee at least" }
+    cited: { kind: body, start: 19291, fp: "Woe unto them that call evil good, and" }
+    type: allusion
+    note: >
+      Satan's "Evil be thou my good" turns Isaiah 5:20, "Woe unto them that call evil good, and good evil",
+      into his own resolve.
+  - citing: { kind: body, start: 2800, end: 2810, fp: "Lights on his feet. As when a prowling" }
+    cited: { kind: body, start: 28597, fp: "Verily, verily, I say unto you, He that" }
+    type: allusion
+    note: >
+      Satan's leap over the wall is likened to a wolf and a thief breaking into the fold, and then to
+      hirelings climbing into the church. The image is that of John 10:1, the one who "climbeth up some other
+      way, the same is a thief and a robber"; the hireling and the wolf are in John 10:12.
+  - citing: { kind: body, start: 2825, end: 2827, fp: "A Heav'n on Earth, for blissful Paradise" }
+    cited: { kind: body, start: 43, fp: "And the LORD God planted a garden" }
+    type: paraphrase
+    note: >
+      Milton begins his description of Paradise with its planting by God in the east of Eden. The lines retell
+      Genesis 2:8, "the LORD God planted a garden eastward in Eden".
+  - citing: { kind: body, start: 2830, end: 2831, fp: "Or where the sons of Eden long before" }
+    cited: { kind: body, start: 19930, fp: "Have the gods of the nations delivered" }
+    type: paraphrase
+    note: >
+      Milton places Eden by the old dwelling of the "sons of Eden" in Telassar. The words are those of Isaiah
+      37:12, "the children of Eden which were in Telassar".
+  - citing: { kind: body, start: 2833, end: 2839, fp: "Out of the fertile ground he caus'd to" }
+    cited: { kind: body, start: 44, fp: "And out of the ground made the LORD God" }
+    type: paraphrase
+    note: >
+      God makes every noble tree grow out of the ground, with the tree of life in the midst and the tree of
+      knowledge beside it. The lines follow Genesis 2:9 clause by clause.
+  - citing: { kind: body, start: 2840, end: 2851, fp: "Southward through Eden went a river" }
+    cited: { kind: body, start: 45, fp: "And a river went out of Eden to water" }
+    type: paraphrase
+    note: >
+      A river goes through Eden to water the garden and then divides into four streams. The lines retell
+      Genesis 2:10, "a river went out of Eden to water the garden; and from thence it was parted, and became
+      into four heads".
+  - citing: { kind: body, start: 2908, end: 2916, fp: "And worthy seem'd, for in their looks" }
+    cited: { kind: body, start: 30975, fp: "For a man indeed ought not to cover his" }
+    type: allusion
+    note: >
+      The image of their Maker shines in both, but Adam is made "for God only, she for God in him". The
+      distinction is Paul's in 1 Corinthians 11:7: the man is "the image and glory of God: but the woman is
+      the glory of the man". In Genesis 1:27 both are made in God's image.
+  - citing: { kind: body, start: 2918, end: 2925, fp: "Absolute rule; and hyacinthine locks" }
+    cited: { kind: body, start: 30982, end: 30983, fp: "Doth not even nature itself teach you," }
+    type: allusion
+    note: >
+      Adam's hair stops above his shoulders, while Eve's falls "as a veil" that implies subjection. The
+      contrast is that of 1 Corinthians 11:14-15, where long hair is a shame to a man but is given to the
+      woman "for a covering".
+  - citing: { kind: body, start: 2929, end: 2937, fp: "Nor those mysterious parts were then" }
+    cited: { kind: body, start: 61, fp: "And they were both naked, the man and" }
+    type: paraphrase
+    note: >
+      The pair walk naked, without shame, and do not shun the sight of God or angel. The lines restate Genesis
+      2:25, "they were both naked, the man and his wife, and were not ashamed".
+  - citing: { kind: body, start: 2957, end: 2963, fp: "Alone as they. About them frisking" }
+    cited: { kind: body, start: 19433, end: 19434, fp: "The wolf also shall dwell with the" }
+    type: allusion
+    note: >
+      In Eden the lion plays with the kid and the other beasts frolic before the pair. The scene is that of
+      the peaceable kingdom in Isaiah 11:6-8, where the leopard lies down with the kid and the young lion and
+      the fatling are together.
+  - citing: { kind: body, start: 2977, end: 2979, fp: "creatures of other mould, earth-born" }
+    cited: { kind: body, start: 15413, fp: "For thou hast made him a little lower" }
+    type: allusion
+    note: >
+      Satan finds Adam and Eve "to heav'nly Spirits bright Little inferior". Psalm 8:5 says of man, "thou hast
+      made him a little lower than the angels".
+  - citing: { kind: body, start: 2997, end: 2998, fp: "Accept your Maker's work; he gave it me," }
+    cited: { kind: body, start: 25251, fp: "Heal the sick, cleanse the lepers," }
+    type: allusion
+    note: >
+      Satan offers Hell to mankind in a parody of Christ's charge to the apostles, Matthew 10:8: "freely ye
+      have received, freely give".
+  - citing: { kind: body, start: 2998, end: 3000, fp: "Which I as freely give; Hell shall" }
+    cited: { kind: body, start: 19480, fp: "Hell from beneath is moved for thee to" }
+    type: allusion
+    note: >
+      Hell will open her gates to receive Adam and Eve "And send forth all her kings". In Isaiah 14:9 Hell is
+      "moved for thee to meet thee at thy coming" and raises from their thrones "all the kings of the
+      nations".
+  - citing: { kind: body, start: 3018, end: 3024, fp: "By word or action mark'd: about them" }
+    cited: { kind: body, start: 32925, fp: "Be sober, be vigilant; because your" }
+    type: allusion
+    note: >
+      Satan prowls round Adam and Eve as a lion, then as a tiger watching two fawns. The first form echoes 1
+      Peter 5:8, "your adversary the devil, as a roaring lion, walketh about, seeking whom he may devour".
+  - citing: { kind: body, start: 3036, end: 3044, fp: "Aught whereof he hath need, he who" }
+    cited: { kind: body, start: 52, end: 53, fp: "And the LORD God commanded the man," }
+    type: paraphrase
+    note: >
+      Adam reminds Eve that God asks only that they keep one easy charge and not taste the tree of knowledge,
+      which he has pronounced death. The lines retell the prohibition of Genesis 2:16-17.
+  - citing: { kind: body, start: 3045, end: 3049, fp: "The only sign of our obedience left" }
+    cited: { kind: body, start: 31, fp: "And God blessed them, and God said unto" }
+    type: paraphrase
+    note: >
+      Adam names the dominion given to them over all creatures of earth, air and sea. The lines follow Genesis
+      1:28, "have dominion over the fish of the sea, and over the fowl of the air, and over every living
+      thing".
+  - citing: { kind: body, start: 3057, end: 3060, fp: "To whom thus Eve repli'd. O thou for" }
+    cited: { kind: body, start: 30976, end: 30977, fp: "For the man is not of the woman; but" }
+    type: allusion
+    note: >
+      Eve calls Adam him "for whom And from whom" she was formed, following 1 Corinthians 11:8-9: "the woman
+      of the man", and "the woman for the man". Her "guide And head" is from 11:3, "the head of the woman is
+      the man".
+  - citing: { kind: body, start: 3063, end: 3065, fp: "So far the happier lot, enjoying thee" }
+    cited: { kind: body, start: 56, fp: "And Adam gave names to all cattle, and" }
+    type: allusion
+    note: >
+      Eve says Adam can nowhere find a consort like himself, as Adam found none among the creatures. The
+      thought is that of Genesis 2:20, "for Adam there was not found an help meet for him".
+  - citing: { kind: body, start: 3090, end: 3092, fp: "Inseparably thine, to him shalt bear" }
+    cited: { kind: body, start: 84, fp: "And Adam called his wife’s name Eve;" }
+    type: paraphrase
+    note: >
+      Eve is told that she will be called "Mother of human race". In Genesis 3:20 Adam names her Eve "because
+      she was the mother of all living".
+  - citing: { kind: body, start: 3098, end: 3105, fp: "Thou following cried'st aloud, Return" }
+    cited: { kind: body, start: 57, end: 59, fp: "And the LORD God caused a deep sleep to" }
+    type: paraphrase
+    note: >
+      Adam tells Eve she is his flesh and bone, taken from his side. The lines retell the making of the woman
+      in Genesis 2:21-23, with Adam's "bone of my bones, and flesh of my flesh".
+  - citing: { kind: body, start: 3134, end: 3144, fp: "Envy them that? can it be sin to know," }
+    cited: { kind: body, start: 66, end: 67, fp: "And the serpent said unto the woman, Ye" }
+    type: allusion
+    note: >
+      Satan plans the temptation: knowledge withheld from envy, men made "equal with Gods", and death as the
+      outcome. The lines take over the serpent's arguments in Genesis 3:4-5, "Ye shall not surely die ... ye
+      shall be as gods, knowing good and evil".
+  - citing: { kind: body, start: 3341, end: 3342, fp: "And starry pole: Thou also mad'st the" }
+    cited: { kind: body, start: 16513, fp: "The day is thine, the night also is" }
+    type: paraphrase
+    note: >
+      In their evening prayer Adam and Eve say the Maker made the night and the day alike. The lines follow
+      Psalm 74:16, "The day is thine, the night also is thine".
+  - citing: { kind: body, start: 3349, end: 3350, fp: "But thou hast promis'd from us two a" }
+    cited: { kind: body, start: 31, fp: "And God blessed them, and God said unto" }
+    type: paraphrase
+    note: >
+      The prayer recalls God's promise of a race from the pair to fill the earth. The lines follow Genesis
+      1:28, "Be fruitful, and multiply, and replenish the earth".
+  - citing: { kind: body, start: 3351, end: 3352, fp: "Thy goodness infinite, both when we" }
+    cited: { kind: body, start: 17611, fp: "It is vain for you to rise up early, to" }
+    type: allusion
+    note: >
+      Adam and Eve call sleep God's gift, as in Psalm 127:2, "so he giveth his beloved sleep".
+  - citing: { kind: body, start: 3361, end: 3366, fp: "Whatever hypocrites austerely talk" }
+    cited: { kind: body, start: 32172, end: 32174, fp: "Speaking lies in hypocrisy; having" }
+    type: allusion
+    note: >
+      The narrator attacks hypocrites who call pure what God declares pure, and says it is the destroyer who
+      bids abstain. The argument follows 1 Timothy 4:2-4, where some in hypocrisy forbid marriage and command
+      abstinence from what "God hath created".
+  - citing: { kind: body, start: 3367, end: 3369, fp: "Hail wedded love, mysterious law, true" }
+    cited: { kind: body, start: 31741, fp: "This is a great mystery: but I speak" }
+    type: allusion
+    note: >
+      Milton hails wedded love as a "mysterious law". In Ephesians 5:32 Paul says of the union of man and
+      wife, "This is a great mystery".
+  - citing: { kind: body, start: 3375, end: 3379, fp: "Far be it, that I should write thee sin" }
+    cited: { kind: body, start: 32669, fp: "Marriage is honourable in all, and the" }
+    type: paraphrase
+    note: >
+      In the hymn to wedded love Milton declares marriage no sin, its bed undefiled and chaste. The lines
+      restate Hebrews 13:4, "Marriage is honourable in all, and the bed undefiled".
+  - citing: { kind: body, start: 3580, end: 3584, fp: "Fly thither whence thou fledst: if from" }
+    cited: { kind: body, start: 33505, end: 33507, fp: "And I saw an angel come down from" }
+    type: allusion
+    note: >
+      Gabriel threatens to drag Satan back to the pit in chains and seal him in. The threat is drawn from
+      Revelation 20:1-3, where the angel binds the dragon with a great chain, casts him into the bottomless
+      pit, and sets "a seal upon him".
+  - citing: { kind: body, start: 3590, end: 3593, fp: "From my prevailing arm, though Heav'n's" }
+    cited: { kind: body, start: 15530, fp: "And he rode upon a cherub, and did fly:" }
+    type: allusion
+    note: >
+      Satan sneers that God rides on the cherub's wings and that the cherub draws his triumphal wheels. The
+      image recalls Psalm 18:10, "he rode upon a cherub, and did fly: yea, he did fly upon the wings of the
+      wind".
+  - citing: { kind: body, start: 3613, end: 3618, fp: "Th' Eternal to prevent such horrid fray" }
+    cited: { kind: body, start: 20006, fp: "Who hath measured the waters in the" }
+    type: allusion
+    note: >
+      God hangs out golden scales in which he first weighed all created things and the earth. The picture
+      follows Isaiah 40:12, God who "weighed the mountains in scales, and the hills in a balance".
+  - citing: { kind: body, start: 3623, end: 3626, fp: "Satan, I know thy strength, and thou" }
+    cited: { kind: body, start: 29001, fp: "Jesus answered, Thou couldest have no" }
+    type: allusion
+    note: >
+      Gabriel tells Satan that neither his strength nor Gabriel's is their own, but given, and that Satan's is
+      no more than Heaven permits. The thought follows Jesus' words to Pilate in John 19:11, "Thou couldest
+      have no power at all against me, except it were given thee from above".
+  - citing: { kind: body, start: 3627, end: 3630, fp: "To trample thee as mire: for proof look" }
+    cited: { kind: body, start: 23637, fp: "TEKEL; Thou art weighed in the" }
+    type: allusion
+    note: >
+      Satan is told to read his lot in the sign where he is weighed and shown how light and weak he is. The
+      lines recall the writing on the wall in Daniel 5:27, "Thou art weighed in the balances, and art found
+      wanting".
+  - citing: { kind: body, start: 3652, end: 3655, fp: "Her hand soft touching, whisper'd thus." }
+    cited: { kind: body, start: 19085, end: 19089, fp: "My beloved spake, and said unto me," }
+    type: allusion
+    note: >
+      Adam wakes Eve with the bridegroom's call of the Song of Solomon: "Rise up, my love, my fair one, and
+      come away". His "Awake ... my fairest, my espous'd" and "the morning shines" give the spring invitation
+      of Song of Solomon 2:10-13 a morning setting.
+  - citing: { kind: body, start: 3655, end: 3660, fp: "Awake, the morning shines, and the" }
+    cited: { kind: body, start: 19166, end: 19167, fp: "Come, my beloved, let us go forth into" }
+    type: allusion
+    note: >
+      Adam's reasons for rising, the fresh field that calls and the plants and vines to be inspected, follow
+      the lovers' plan to "go forth into the field" and "get up early to the vineyards; let us see if the vine
+      flourish" (Song of Solomon 7:11-12).
+  - citing: { kind: body, start: 3671, end: 3684, fp: "Close at mine ear one call'd me forth" }
+    cited: { kind: body, start: 19123, end: 19128, fp: "I sleep, but my heart waketh: it is the" }
+    type: allusion
+    note: >
+      In her dream Eve hears a voice she takes for Adam's, rises at the call and cannot find him. In Song of
+      Solomon 5:2-6 the sleeping bride hears "the voice of my beloved", rises to open, and says, "I sought
+      him, but I could not find him". The visitor's "dewy locks" a few lines later also recall the beloved,
+      whose head is "filled with dew".
+  - citing: { kind: body, start: 3687, end: 3700, fp: "Of interdicted knowledge: fair it" }
+    cited: { kind: body, start: 68, fp: "And when the woman saw that the tree" }
+    type: allusion
+    note: >
+      In Eve's dream the forbidden tree looks fairer than by day, and the tempter plucks and tastes. The dream
+      rehearses her own act in Genesis 3:6, where she sees the tree "pleasant to the eyes" and "took of the
+      fruit thereof, and did eat".
+  - citing: { kind: body, start: 3704, end: 3713, fp: "Forbidd'n here, it seems, as only fit" }
+    cited: { kind: body, start: 67, fp: "For God doth know that in the day ye" }
+    type: paraphrase
+    note: >
+      The tempter says the fruit is "able to make Gods of men" and invites Eve to be "among the Gods Thy self
+      a goddess". This is the serpent's promise in Genesis 3:5: "ye shall be as gods, knowing good and evil".
+  - citing: { kind: body, start: 3765, end: 3766, fp: "But silently a gentle tear let fall" }
+    cited: { kind: body, start: 27225, fp: "And stood at his feet behind him" }
+    type: allusion
+    note: >
+      Eve sheds tears of remorse and wipes them with her hair. In Luke 7:38 the penitent woman washes Jesus'
+      feet with tears and wipes them "with the hairs of her head".
+  - citing: { kind: body, start: 3788, end: 3790, fp: "These are thy glorious works, parent of" }
+    cited: { kind: body, start: 33407, fp: "And they sing the song of Moses the" }
+    type: allusion
+    note: >
+      The morning hymn opens in the manner of the song of the redeemed in Revelation 15:3, "Great and
+      marvellous are thy works, Lord God Almighty".
+  - citing: { kind: body, start: 3791, end: 3794, fp: "Unspeakable, who first above these" }
+    cited: { kind: body, start: 30213, fp: "For the invisible things of him from" }
+    type: allusion
+    note: >
+      Adam and Eve praise a maker unseen above the heavens whose power shows in his lowest works. This follows
+      Romans 1:20, where "the invisible things of him ... are clearly seen, being understood by the things
+      that are made, even his eternal power and Godhead".
+  - citing: { kind: body, start: 3793, end: 3794, fp: "In these thy lowest works, yet these" }
+    cited: { kind: body, start: 15571, fp: "The heavens declare the glory of God;" }
+    type: allusion
+    note: >
+      God's works "declare" his goodness and power, as in Psalm 19:1: "The heavens declare the glory of God;
+      and the firmament sheweth his handywork".
+  - citing: { kind: body, start: 3795, end: 3800, fp: "Speak ye who best can tell, ye Sons of" }
+    cited: { kind: body, start: 17872, end: 17873, fp: "Praise ye the LORD from the heavens:" }
+    type: allusion
+    note: >
+      The hymn calls first on the angels and then on all creatures to praise, as Psalm 148:1-2 does: "Praise
+      ye him, all his angels: praise ye him, all his hosts."
+  - citing: { kind: body, start: 3800, fp: "Him first, him last, him midst, and" }
+    cited: { kind: body, start: 33567, fp: "I am Alpha and Omega, the beginning and" }
+    type: allusion
+    note: >
+      "Him first, him last" gives God the title Revelation 22:13 uses of himself, "the beginning and the end,
+      the first and the last".
+  - citing: { kind: body, start: 3801, end: 3814, fp: "Fairest of stars, last in the train of" }
+    cited: { kind: body, start: 17874, end: 17876, fp: "Praise ye him, sun and moon: praise" }
+    type: allusion
+    note: >
+      The hymn summons the morning star, the sun, the moon and the five planets to praise their maker in turn,
+      as Psalm 148:3-5 does: "Praise ye him, sun and moon: praise him, all ye stars of light ... for he
+      commanded, and they were created."
+  - citing: { kind: body, start: 3806, end: 3809, fp: "Thou sun, of this great world both eye" }
+    cited: { kind: body, start: 15575, end: 15577, fp: "In them hath he set a tabernacle for" }
+    type: allusion
+    note: >
+      The sun's praise is sung along its daily "course", when it climbs, reaches noon and falls. This takes up
+      Psalm 19:4-6, where the sun "rejoiceth as a strong man to run a race. His going forth is from the end of
+      the heaven, and his circuit unto the ends of it".
+  - citing: { kind: body, start: 3813, end: 3814, fp: "In mystic dance not without song," }
+    cited: { kind: body, start: 31247, fp: "For God, who commanded the light to" }
+    type: allusion
+    note: >
+      The hymn names God as he "who out of darkness call'd up light", as 2 Corinthians 4:6 does: "God, who
+      commanded the light to shine out of darkness".
+  - citing: { kind: body, start: 3820, end: 3829, fp: "Ye mists and exhalations that now rise" }
+    cited: { kind: body, start: 17879, end: 17880, fp: "Fire, and hail; snow, and vapours;" }
+    type: allusion
+    note: >
+      Mists, winds and pines are called to praise their maker. Psalm 148:8-9 calls on "snow, and vapours;
+      stormy wind fulfilling his word" and on "fruitful trees, and all cedars".
+  - citing: { kind: body, start: 3832, end: 3836, fp: "Join voices all ye living souls, ye" }
+    cited: { kind: body, start: 17881, fp: "Beasts, and all cattle; creeping" }
+    type: allusion
+    note: >
+      The birds, and all that swim, walk or creep, join the praise, as in Psalm 148:10: "Beasts, and all
+      cattle; creeping things, and flying fowl".
+  - citing: { kind: body, start: 3864, end: 3865, fp: "Go therefore, half this day as friend" }
+    cited: { kind: body, start: 2659, fp: "And the LORD spake unto Moses face to" }
+    type: allusion
+    note: >
+      Raphael is to talk with Adam "as friend with friend". In Exodus 33:11 the Lord speaks to Moses "face to
+      face, as a man speaketh unto his friend".
+  - citing: { kind: body, start: 3888, end: 3890, fp: "Through all th' empyreal road; till at" }
+    cited: { kind: body, start: 29568, fp: "When they were past the first and the" }
+    type: allusion
+    note: >
+      Heaven's gate opens by itself for Raphael, as the iron gate "opened to them of his own accord" for Peter
+      and the angel in Acts 12:10.
+  - citing: { kind: body, start: 3895, end: 3896, fp: "Earth and the gard'n of God, with" }
+    cited: { kind: body, start: 22946, fp: "The cedars in the garden of God could" }
+    type: allusion
+    note: >
+      Raphael sees "the gard'n of God, with cedars crown'd". Ezekiel 31:8 speaks of "the cedars in the garden
+      of God".
+  - citing: { kind: body, start: 3911, end: 3920, fp: "He lights, and to his proper shape" }
+    cited: { kind: body, start: 19304, fp: "Above it stood the seraphims: each one" }
+    type: allusion
+    note: >
+      Raphael resumes his shape as a seraph with six wings, two over the shoulders and breast, two girding the
+      waist, two shading the feet. The picture rearranges Isaiah 6:2, where each seraph "had six wings; with
+      twain he covered his face, and with twain he covered his feet, and with twain he did fly".
+  - citing: { kind: body, start: 3933, end: 3937, fp: "Him through the spicy forest onward come" }
+    cited: { kind: body, start: 447, end: 448, fp: "And the LORD appeared unto him in the" }
+    type: paraphrase
+    note: >
+      Adam sits in the door of his bower in the noon heat and sees the heavenly visitor approach. The scene
+      retells the opening of the Lord's visit to Abraham, who "sat in the tent door in the heat of the day"
+      and saw three men (Genesis 18:1-2).
+  - citing: { kind: body, start: 3943, end: 3951, fp: "Haste hither Eve, and worth thy sight" }
+    cited: { kind: body, start: 453, fp: "And Abraham hastened into the tent unto" }
+    type: allusion
+    note: >
+      Adam calls Eve to make haste and bring out her stores for the heavenly guest. In Genesis 18:6 Abraham
+      hastens to Sarah in the tent and tells her, "Make ready quickly three measures of fine meal".
+  - citing: { kind: body, start: 3951, end: 3953, fp: "Our heav'nly stranger; well we may" }
+    cited: { kind: body, start: 12362, fp: "But who am I, and what is my people," }
+    type: allusion
+    note: >
+      Adam would give the givers "their own gifts". David says the same of the offerings for the Temple in 1
+      Chronicles 29:14: "all things come of thee, and of thine own have we given thee".
+  - citing: { kind: body, start: 3993, end: 4007, fp: "Nearer his presence Adam though not" }
+    cited: { kind: body, start: 449, end: 451, fp: "And said, My Lord, if now I have found" }
+    type: paraphrase
+    note: >
+      Adam bows, begs the angel to stay and rest in the shade until the heat is over, and the angel answers "I
+      therefore came". The exchange follows Abraham's plea to the visitors to rest under the tree, "for
+      therefore are ye come to your servant" (Genesis 18:3-5).
+  - citing: { kind: body, start: 4020, end: 4023, fp: "Alter'd her cheek. On whom the angel" }
+    cited: { kind: body, start: 26880, fp: "And the angel came in unto her, and" }
+    type: paraphrase
+    note: >
+      Raphael greets Eve with the words later spoken to Mary, whom the poem calls the second Eve. Luke 1:28
+      gives them: "Hail, thou that art highly favoured, the Lord is with thee: blessed art thou among women."
+  - citing: { kind: body, start: 4033, end: 4034, fp: "These bounties which our nourisher," }
+    cited: { kind: body, start: 32712, fp: "Every good gift and every perfect gift" }
+    type: paraphrase
+    note: >
+      Adam thanks the "nourisher, from whom All perfect good unmeasur'd out, descends", close to James 1:17:
+      "Every good gift and every perfect gift is from above, and cometh down from the Father of lights".
+  - citing: { kind: body, start: 4063, end: 4065, fp: "Yield nectar, though from off the" }
+    cited: { kind: body, start: 2123, end: 2125, fp: "And it came to pass, that at even the" }
+    type: allusion
+    note: >
+      Raphael says that in Heaven each morning the angels brush "mellifluous dews" and find the ground
+      "cover'd with pearly grain". The dew round the camp and the small white round thing left on the ground
+      in Exodus 16:13-15 are the manna of the Israelites.
+  - citing: { kind: body, start: 4068, end: 4073, fp: "Think not I shall be nice. So down they" }
+    cited: { kind: body, start: 455, fp: "And he took butter, and milk, and the" }
+    type: paraphrase
+    note: >
+      Milton insists that the angel eats in earnest, "nor seemingly", with real hunger. Genesis 18:8 says that
+      Abraham set food before the visitors and "they did eat".
+  - citing: { kind: body, start: 4081, end: 4083, fp: "Deserving paradise: if ever, then," }
+    cited: { kind: body, start: 155, fp: "That the sons of God saw the daughters" }
+    type: allusion
+    note: >
+      The narrator says that if ever the Sons of God had excuse to be "enamour'd" at the sight of a woman, it
+      was then, at Eve's naked service. The reference is to Genesis 6:2, where "the sons of God saw the
+      daughters of men that they were fair; and they took them wives".
+  - citing: { kind: body, start: 4096, end: 4099, fp: "Inhabitant with God, now know I well" }
+    cited: { kind: body, start: 25172, fp: "The centurion answered and said, Lord," }
+    type: allusion
+    note: >
+      Adam thanks the angel for entering "Under whose lowly roof". The centurion says to Jesus in Matthew 8:8,
+      "I am not worthy that thou shouldest come under my roof".
+  - citing: { kind: body, start: 4104, end: 4105, fp: "O Adam, one almighty is, from whom" }
+    cited: { kind: body, start: 30556, fp: "For of him, and through him, and to" }
+    type: paraphrase
+    note: >
+      Raphael opens his account of creation with one God "from whom All things proceed, and up to him return",
+      which restates Romans 11:36: "For of him, and through him, and to him, are all things".
+  - citing: { kind: body, start: 4135, end: 4138, fp: "Here or in heav'nly paradises dwell;" }
+    cited: { kind: body, start: 19202, fp: "If ye be willing and obedient, ye shall" }
+    type: allusion
+    note: >
+      Raphael promises Adam and Eve lasting happiness "If ye be found obedient". Isaiah 1:19 sets a like
+      condition: "If ye be willing and obedient, ye shall eat the good of the land".
+  - citing: { kind: body, start: 4138, fp: "Whose progeny you are. Mean while enjoy" }
+    cited: { kind: body, start: 29788, fp: "For in him we live, and move, and have" }
+    type: allusion
+    note: >
+      Raphael reminds Adam that he is God's "progeny". Paul tells the Athenians in Acts 17:28, "we are also
+      his offspring".
+  - citing: { kind: body, start: 4151, fp: "Who form'd us from the dust, and plac'd" }
+    cited: { kind: body, start: 42, end: 43, fp: "And the LORD God formed man of the dust" }
+    type: paraphrase
+    note: >
+      Adam speaks of him "Who form'd us from the dust, and plac'd us here". Genesis 2:7-8 says that God
+      "formed man of the dust of the ground" and put him in the garden.
+  - citing: { kind: body, start: 4203, end: 4205, fp: "And perfect while they stood; how last" }
+    cited: { kind: body, start: 31415, fp: "How that he was caught up into" }
+    type: allusion
+    note: >
+      Raphael fears that to unfold the secrets of another world may be "Not lawful to reveal". Paul in 2
+      Corinthians 12:4, caught up into paradise, heard "unspeakable words, which it is not lawful for a man to
+      utter".
+  - citing: { kind: body, start: 4209, end: 4211, fp: "As may express them best, though what" }
+    cited: { kind: body, start: 32517, fp: "Who serve unto the example and shadow" }
+    type: allusion
+    note: >
+      Raphael wonders whether "Earth Be but the shadow of Heav'n, and things therein Each to other like".
+      Hebrews 8:5 calls the earthly tabernacle "the example and shadow of heavenly things".
+  - citing: { kind: body, start: 4220, end: 4223, fp: "Innumerable before th' Almighty's throne" }
+    cited: { kind: body, start: 23682, fp: "A fiery stream issued and came forth" }
+    type: allusion
+    note: >
+      The angels assemble before the Almighty's throne in "Ten thousand thousand" ensigns. The host recalls
+      Daniel 7:10, where "thousand thousands ministered unto him, and ten thousand times ten thousand stood
+      before him".
+  - citing: { kind: body, start: 4231, end: 4234, fp: "Orb within orb, the Father infinite," }
+    cited: { kind: body, start: 2365, fp: "And the sight of the glory of the LORD" }
+    type: allusion
+    note: >
+      The Father speaks "as from a flaming mount" whose top is hidden by its brightness. In Exodus 24:17 the
+      glory of the Lord on Sinai is "like devouring fire on the top of the mount".
+  - citing: { kind: body, start: 4237, end: 4240, fp: "Hear my decree, which unrevok't shall" }
+    cited: { kind: body, start: 15339, end: 15340, fp: "Yet have I set my king upon my holy" }
+    type: paraphrase
+    note: >
+      The Father's decree is built from Psalm 2:6-7: "Yet have I set my king upon my holy hill of Zion. I will
+      declare the decree: the LORD hath said unto me, Thou art my Son; this day have I begotten thee".
+  - citing: { kind: body, start: 4240, end: 4241, fp: "Him have anointed, whom ye now behold" }
+    cited: { kind: body, start: 31629, end: 31631, fp: "Which he wrought in Christ, when he" }
+    type: paraphrase
+    note: >
+      The Father seats the Son at his right hand and appoints him head over the angels. Ephesians 1:20-22 says
+      that God "set him at his own right hand ... Far above all principality, and power" and "gave him to be
+      the head over all things".
+  - citing: { kind: body, start: 4242, end: 4243, fp: "And by my self have sworn to him shall" }
+    cited: { kind: body, start: 20166, fp: "I have sworn by myself, the word is" }
+    type: paraphrase
+    note: >
+      The Father swears by himself that every knee shall bow to the Son. This follows the oath in Isaiah
+      45:23: "I have sworn by myself ... That unto me every knee shall bow".
+  - citing: { kind: body, start: 4242, end: 4243, fp: "And by my self have sworn to him shall" }
+    cited: { kind: body, start: 31807, end: 31808, fp: "That at the name of Jesus every knee" }
+    type: paraphrase
+    note: >
+      "All knees in Heav'n" shall bow and "confess him lord", as in Philippians 2:10-11: "every knee should
+      bow, of things in heaven ... that every tongue should confess that Jesus Christ is Lord".
+  - citing: { kind: body, start: 4247, end: 4249, fp: "Me disobeys, breaks union, and that day" }
+    cited: { kind: body, start: 25176, fp: "But the children of the kingdom shall" }
+    type: allusion
+    note: >
+      Whoever disobeys the Son is "Cast out from God and blessed vision" and falls "Into utter darkness", the
+      fate Matthew 8:12 gives to those who "shall be cast out into outer darkness".
+  - citing: { kind: body, start: 4267, end: 4268, fp: "Tables are set, and on a sudden pil'd" }
+    cited: { kind: body, start: 16593, fp: "Man did eat angels’ food: he sent them" }
+    type: allusion
+    note: >
+      The tables in Heaven are piled "With angels' food", the phrase of Psalm 78:25: "Man did eat angels'
+      food".
+  - citing: { kind: body, start: 4280, end: 4281, fp: "To grateful twilight (for night comes" }
+    cited: { kind: body, start: 33551, fp: "And the gates of it shall not be shut" }
+    type: allusion
+    note: >
+      In Heaven "night comes not there In darker veil", only a twilight. Revelation 21:25 says of the heavenly
+      city, "there shall be no night there".
+  - citing: { kind: body, start: 4344, end: 4345, fp: "The starry flock, allur'd them, and" }
+    cited: { kind: body, start: 33348, fp: "And his tail drew the third part of the" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Satan with lies "Drew after him the third part of Heav'n's host". The line keeps the words of Revelation
+      12:4, where the dragon's tail "drew the third part of the stars of heaven".
+  - citing: { kind: body, start: 4346, end: 4347, fp: "Mean while th' eternal eye, whose sight" }
+    cited: { kind: body, start: 32446, end: 32447, fp: "For the word of God is quick, and" }
+    type: allusion
+    note: >
+      God's eye "discerns Abstrusest thoughts". Hebrews 4:12-13 calls the word of God "a discerner of the
+      thoughts and intents of the heart" and says that all things are open to his eyes.
+  - citing: { kind: body, start: 4348, end: 4349, fp: "And from within the golden lamps that" }
+    cited: { kind: body, start: 33211, fp: "And out of the throne proceeded" }
+    type: allusion
+    note: >
+      The "golden lamps that burn Nightly before him" recall Revelation 4:5, where "seven lamps of fire" are
+      "burning before the throne".
+  - citing: { kind: body, start: 4354, end: 4355, fp: "Son, thou in whom my glory I behold" }
+    cited: { kind: body, start: 32381, end: 32382, fp: "Hath in these last days spoken unto us" }
+    type: paraphrase
+    note: >
+      The Father addresses the Son as the one "in whom my glory I behold In full resplendence, heir of all my
+      might". The words follow Hebrews 1:2-3: "heir of all things", "the brightness of his glory".
+  - citing: { kind: body, start: 4370, end: 4372, fp: "Made answer. Mighty Father, thou thy" }
+    cited: { kind: body, start: 15337, fp: "He that sitteth in the heavens shall" }
+    type: paraphrase
+    note: >
+      The Son says that the Father has his foes "in derision" and laughs at their designs. Psalm 2:4 says: "He
+      that sitteth in the heavens shall laugh: the Lord shall have them in derision".
+  - citing: { kind: body, start: 4390, end: 4401, fp: "At length into the limits of the north" }
+    cited: { kind: body, start: 19483, end: 19485, fp: "How art thou fallen from heaven, O" }
+    type: paraphrase
+    note: >
+      Satan's palace in the north, called Lucifer's, is built in imitation of the mount of the congregation,
+      as he affects equality with God. The lines retell Isaiah 14:12-14: "O Lucifer, son of the morning", "I
+      will sit also upon the mount of the congregation, in the sides of the north", "I will be like the most
+      High".
+  - citing: { kind: body, start: 4420, end: 4421, fp: "But what if better counsels might erect" }
+    cited: { kind: body, start: 15336, fp: "Let us break their bands asunder, and" }
+    type: allusion
+    note: >
+      Satan urges the legions to "cast off this yoke", as the rebellious kings of the second Psalm say of the
+      Lord and his anointed: "Let us break their bands asunder, and cast away their cords from us" (Psalm
+      2:3).
+  - citing: { kind: body, start: 4457, end: 4460, fp: "Shalt thou give law to God, shalt thou" }
+    cited: { kind: body, start: 30469, end: 30471, fp: "Nay but, O man, who art thou that" }
+    type: allusion
+    note: >
+      Abdiel asks whether Satan will dispute with the God "who made Thee what thou art, and form'd the pow'rs
+      of Heav'n Such as he pleas'd". Romans 9:20-21 answers a creature who argues with God: "Shall the thing
+      formed say to him that formed it, Why hast thou made me thus?"
+  - citing: { kind: body, start: 4470, end: 4477, fp: "Equal to him begotten Son, by whom" }
+    cited: { kind: body, start: 31893, end: 31895, fp: "For by him were all things created," }
+    type: paraphrase
+    note: >
+      Abdiel argues that the Son is the one by whom the Father "made All things", including the angels named
+      "Thrones, Dominations, Princedoms, virtues, Powers", and that he is "the head". Colossians 1:16-18 says
+      that "by him were all things created ... thrones, or dominions, or principalities, or powers" and that
+      "he is the head of the body".
+  - citing: { kind: body, start: 4490, end: 4491, fp: "From Father to his Son? strange point" }
+    cited: { kind: body, start: 29778, end: 29779, fp: "And they took him, and brought him unto" }
+    type: allusion
+    note: >
+      Satan mocks the teaching that the angels were made: "strange point and new! Doctrine which we would know
+      whence learnt". The Athenians say the same of Paul's teaching: "this new doctrine", "certain strange
+      things ... we would know therefore what these things mean" (Acts 17:19-20).
+  - citing: { kind: body, start: 4491, end: 4493, fp: "Doctrine which we would know whence" }
+    cited: { kind: body, start: 15184, fp: "Where wast thou when I laid the" }
+    type: allusion
+    note: >
+      Satan asks Abdiel who saw the creation and whether he remembers his own making. God puts such a question
+      to Job to humble him in Job 38:4, "Where wast thou when I laid the foundations of the earth?"; Satan
+      uses it to deny that he was created.
+  - citing: { kind: body, start: 4499, end: 4500, fp: "Our puissance is our own, our own right" }
+    cited: { kind: body, start: 16019, fp: "And in thy majesty ride prosperously" }
+    type: allusion
+    note: >
+      Satan boasts that "our own right hand Shall teach us highest deeds". Psalm 45:4 says to the king, "thy
+      right hand shall teach thee terrible things".
+  - citing: { kind: body, start: 4507, end: 4509, fp: "He said, and as the sound of waters deep" }
+    cited: { kind: body, start: 33486, fp: "And I heard as it were the voice of a" }
+    type: allusion
+    note: >
+      The rebel host applauds Satan with a murmur like "the sound of waters deep". In Revelation 19:6 the
+      multitude that praises God sounds "as the voice of many waters".
+  - citing: { kind: body, start: 4521, end: 4523, fp: "That golden sceptre which thou didst" }
+    cited: { kind: body, start: 15342, fp: "Thou shalt break them with a rod of" }
+    type: paraphrase
+    note: >
+      Abdiel warns that the sceptre Satan rejected "Is now an iron rod to bruise and break Thy disobedience".
+      This is the rod of Psalm 2:9: "Thou shalt break them with a rod of iron; thou shalt dash them in
+      pieces".
+  - citing: { kind: body, start: 4524, end: 4528, fp: "Yet not for thy advise or threats I fly" }
+    cited: { kind: body, start: 4434, fp: "And he spake unto the congregation," }
+    type: paraphrase
+    note: >
+      Abdiel leaves "These wicked tents" lest the wrath "Distinguish not" and he be consumed with them. Moses
+      gives the same warning in Numbers 16:26: "Depart, I pray you, from the tents of these wicked men ...
+      lest ye be consumed in all their sins."
+  - citing: { kind: body, start: 4527, end: 4528, fp: "Distinguish not: for soon expect to feel" }
+    cited: { kind: body, start: 19759, fp: "Thou shalt be visited of the LORD of" }
+    type: allusion
+    note: >
+      Abdiel warns Satan to expect God's "thunder on thy head, devouring fire". Isaiah 29:6 threatens a
+      visitation "with thunder" and "the flame of devouring fire".
+  - citing: { kind: body, start: 4541, end: 4542, fp: "And with retorted scorn his back he" }
+    cited: { kind: body, start: 32956, fp: "But there were false prophets also" }
+    type: allusion
+    note: >
+      Abdiel turns his back on towers doomed to "swift destruction". 2 Peter 2:1 says that those who deny the
+      Lord "bring upon themselves swift destruction".
+  - citing: { kind: body, start: 5465, end: 5469, fp: "Before the hills appear'd, or fountain flow'd," }
+    cited: { kind: body, start: 18131, end: 18137, fp: "When there were no depths, I was brought" }
+    type: allusion
+    note: >
+      Milton's Urania converses with her sister Wisdom before the hills appeared or fountains flowed, and plays
+      in the Father's presence, reworking Wisdom's account of herself in Proverbs 8:24-30.
+  - citing: { kind: body, start: 5639, end: 5640, fp: "Glory they sung to the most High, good w" }
+    cited: { kind: body, start: 26949, fp: "Glory to God in the highest, and on eart" }
+    type: paraphrase
+    note: >
+      The angels' hymn on hearing God's plan to create man follows the angels' song at Christ's birth, 'Glory to God in the highest, and on earth peace, good will toward men'; shared words: glory, most High/highest, good will, men, peace. Luke 2:14.
+  - citing: { kind: body, start: 5681, end: 5688, fp: "Then stay'd the fervid wheels, and in his hand" }
+    cited: { kind: body, start: 18134, fp: "When he prepared the heavens, I was there" }
+    type: allusion
+    note: >
+      The golden compasses with which the Son marks out the universe develop the image of Proverbs 8:27,
+      "when he set a compass upon the face of the depth".
+  - citing: { kind: body, start: 5689, end: 5692, fp: "Thus God the Heav'n created, thus the Ea" }
+    cited: { kind: body, start: 1, end: 3, fp: "In the beginning God created the heaven " }
+    type: paraphrase
+    note: >
+      Milton retells the first act of creation: God makes heaven and earth, the matter is formless and void, darkness covers the deep, and the Spirit of God broods over the waters. Genesis 1:1-2.
+  - citing: { kind: body, start: 5700, fp: "Let there be light, said God, and forthw" }
+    cited: { kind: body, start: 4, fp: "And God said, Let there be light: and th" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      'Let there be light, said God, and forthwith light' follows the first creative word nearly as the verse gives it. Genesis 1:3.
+  - citing: { kind: body, start: 5706, end: 5709, fp: "So journ'd the while. God saw the light " }
+    cited: { kind: body, start: 5, end: 7, fp: "And God saw the light, that it was good:" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      God sees that the light is good, divides light from darkness, names them day and night, and the first evening and morning close the day, as in the verse; shared words: saw, light, good, divided, darkness, day, night, even/evening, morn/morning, first day. Genesis 1:4-5.
+  - citing: { kind: body, start: 5718, end: 5721, fp: "Again, God said, let there be firmament" }
+    cited: { kind: body, start: 8, end: 9, fp: "And God said, Let there be a firmament i" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      The second day's command and act follow the verses closely: 'let there be firmament amid the waters, and let it divide the waters from the waters: and God made the firmament'. Genesis 1:6-7.
+  - citing: { kind: body, start: 5740, end: 5741, fp: "Be gather'd now ye waters under Heav'n" }
+    cited: { kind: body, start: 12, fp: "And God said, Let the waters under the h" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      The command that the waters gather and dry land appear follows the verse: 'Be gather'd now ye waters under Heav'n into one place, and let dry land appear'. Genesis 1:9.
+  - citing: { kind: body, start: 5742, end: 5748, fp: "Immediately the mountains huge appear" }
+    cited: { kind: body, start: 17053, end: 17055, fp: "Thou coveredst it with the deep as with" }
+    type: allusion
+    note: >
+      The rising mountains, the sunken bed and the waters hasting to it rework Psalm 104:6-8, where the waters
+      flee at God's rebuke to the place founded for them.
+  - citing: { kind: body, start: 5764, end: 5769, fp: "The dry land, Earth, and the great recep" }
+    cited: { kind: body, start: 13, end: 14, fp: "And God called the dry land Earth; and t" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      God names the dry land Earth and the gathered waters seas, sees that it is good, and commands the earth to put forth grass, herb yielding seed and fruit tree yielding fruit after its kind, whose seed is in itself. Genesis 1:10-11.
+  - citing: { kind: body, start: 5788, end: 5793, fp: "Her sacred shades: though God had yet no" }
+    cited: { kind: body, start: 40, end: 41, fp: "And every plant of the field before it w" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Milton pauses on the earth before rain and before man to till the ground, when a mist went up and watered the ground, and every plant of the field was made before it grew; the lines follow these verses closely. Genesis 2:5-6.
+  - citing: { kind: body, start: 5796, end: 5805, fp: "Again th' Almighty spake: Let there be l" }
+    cited: { kind: body, start: 17, end: 19, fp: "And God said, Let there be lights in the" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      The fourth day's command and its fulfilment follow the verses: lights in the firmament of heaven to divide the day from the night, for signs and seasons and days and years, to give light upon the earth, two great lights, the greater to rule the day and the lesser the night, and the stars. Genesis 1:14-16.
+  - citing: { kind: body, start: 5844, end: 5855, fp: "And God said, let the waters generate" }
+    cited: { kind: body, start: 23, end: 25, fp: "And God said, Let the waters bring forth" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      The fifth day follows the verses: let the waters bring forth, let fowl fly above the earth in the open firmament of heaven, God created great whales and every living creature after its kind, and blessed them with 'Be fruitful, and multiply'. Genesis 1:20-22.
+  - citing: { kind: body, start: 5907, end: 5910, fp: "With evening harps and matin, when God s" }
+    cited: { kind: body, start: 27, fp: "And God said, Let the earth bring forth " }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      The sixth day's first command follows the verse: 'Let the earth bring forth the living creature after his kind, cattle, and creeping thing, and beast of the earth'. Genesis 1:24.
+  - citing: { kind: body, start: 5976, end: 5980, fp: "Let us make now man in our image, man" }
+    cited: { kind: body, start: 29, fp: "And God said, Let us make man in our ima" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      God's decision to make man, with dominion over the creatures of sea, air and earth, follows the verse: 'Let us make man in our image' and 'let them have dominion'. Genesis 1:26.
+  - citing: { kind: body, start: 5981, end: 5985, fp: "This said, he form'd thee, Adam, thee O " }
+    cited: { kind: body, start: 42, fp: "And the LORD God formed man of the dust " }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Adam is told how he was formed of the dust of the ground, with the breath of life breathed into his nostrils, and became a living soul. Genesis 2:7.
+  - citing: { kind: body, start: 5986, end: 5991, fp: "Male he created thee, but thy consort" }
+    cited: { kind: body, start: 30, end: 31, fp: "So God created man in his own image, in " }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Man is created male and female and blessed with 'Be fruitful, multiply, and fill the Earth, subdue it' and dominion over fish, fowl and every living thing that moves on the earth. Genesis 1:27-28.
+  - citing: { kind: body, start: 5993, end: 5996, fp: "Is yet distinct by name, thence, as thou" }
+    cited: { kind: body, start: 43, end: 44, fp: "And the LORD God planted a garden eastwa" }
+    type: paraphrase
+    note: >
+      Raphael recalls how God brought Adam into the garden planted in Eden, with its trees pleasant to behold and good for food. Genesis 2:8-9.
+  - citing: { kind: body, start: 5999, end: 6001, fp: "Variety without end; but of the tree" }
+    cited: { kind: body, start: 53, fp: "But of the tree of the knowledge of good" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      The prohibition follows the verse: of the tree of the knowledge of good and evil thou mayest not eat, for in the day thou eatest thereof thou shalt die. Genesis 2:17.
+  - citing: { kind: body, start: 6005, end: 6007, fp: "Here finish'd he, and all that he had ma" }
+    cited: { kind: body, start: 34, end: 35, fp: "And God saw every thing that he had made" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      God views all he has made, finds it entirely good, and the evening and morning complete the sixth day, as the verses say: 'God saw every thing that he had made, and, behold, it was very good'. Genesis 1:31.
+  - citing: { kind: body, start: 6022, end: 6024, fp: "Open, ye everlasting gates, they sung," }
+    cited: { kind: body, start: 15653, fp: "Lift up your heads, O ye gates; and be y" }
+    type: paraphrase
+    note: >
+      The angels call on the gates of Heaven to open for the returning Creator, in the words of the psalm: 'Lift up your heads, O ye gates; and be ye lift up, ye everlasting doors'. Psalms 24:7.
+  - citing: { kind: body, start: 6048, end: 6050, fp: "Author and end of all things, and from w" }
+    cited: { kind: body, start: 37, end: 38, fp: "And on the seventh day God ended his wor" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      On the seventh day the Son, his work done, rests, blesses and hallows the day as God does in the verses: 'God blessed the seventh day, and sanctified it', resting from all his work. Genesis 2:2-3.

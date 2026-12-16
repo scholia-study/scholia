@@ -1,0 +1,515 @@
+# Passage links: Hegel, Wissenschaft der Logik → Kant, Kritik der reinen Vernunft (B).
+citing_book: wissenschaft-der-logik
+cited_book: kritik-der-reinen-vernunft-b
+links:
+  - citing: { kind: body, start: 225, fp: "Kant preist sonst die Logik, nämlich das" }
+    cited: { kind: body, start: 14, end: 15, fp: "Dass die Logik diesen sicheren Gang scho" }
+    type: paraphrase
+    note: >
+      Hegel reports Kant's praise of logic: since Aristotle it has taken no
+      step backward, and none forward, because it appears closed and
+      complete. This is Preface B, B viii.
+  - citing: { kind: body, start: 274, end: 276, fp: "Kant hat die Dialektik höher gestellt, –" }
+    cited: { kind: body, start: 1876, end: 1878, fp: "Der transzendentale Schein dagegen hört" }
+    type: paraphrase
+    note: >
+      Hegel credits Kant with presenting dialectic as a necessary doing of
+      reason, with the contradictions of the antinomies resting on an
+      illusion that is not arbitrary. Kant states that transcendental
+      illusion persists even after being exposed and cannot be avoided
+      (Introduction to the Transcendental Dialectic, B 353-354).
+  - citing: { kind: body, start: 326, end: 328, fp: "Kant hat in neuern Zeiten dem, was gewöh" }
+    cited: { kind: body, start: 541, end: 548, fp: "In diesem Falle würde es eine Logik gebe" }
+    type: paraphrase
+    note: >
+      Hegel summarizes Kant's marking-off of transcendental from general
+      logic: it does not abstract from all content, concerns concepts
+      referring a priori to objects, and asks after the origin of cognition
+      so far as it is not due to the objects. Kant draws the distinction in
+      the Introduction to the Transcendental Logic, section I (B 79-82).
+  - citing: { kind: body, start: 496, fp: "Das Maß kann auch für eine Modalität, we" }
+    cited: { kind: body, start: 651, fp: "4. Die Modalität der Urteile ist eine ga" }
+    type: paraphrase
+    note: >
+      Hegel notes that for Kant modality does not determine the content but only its relation to thinking and the subjective, so it does not fit measure. Kant says this of the modality of judgments in the Metaphysical Deduction, B 99-100.
+  - citing: { kind: body, start: 496, fp: "Das Maß kann auch für eine Modalität, we" }
+    cited: { kind: body, start: 1465, end: 1467, fp: "Die Kategorien der Modalität haben das B" }
+    type: paraphrase
+    note: >
+      Same point on modality at the level of the categories: they add nothing to the concept of the object and only express its relation to the faculty of knowledge. Kant, Postulates of Empirical Thought, B 266.
+  - citing: { kind: body, start: 548, fp: "Sein und Nichtsein ist dasselbe; also is" }
+    cited: { kind: body, start: 3141, end: 3143, fp: "Hundert wirkliche Taler enthalten nicht " }
+    type: allusion
+    note: >
+      Hegel's objection example, whether the hundred thalers are or are not in my financial estate, evokes Kant's hundred thalers, which Hegel names as Kant's a few sentences later. Kant, Impossibility of an ontological proof, B 626-627.
+  - citing: { kind: body, start: 557, end: 561, fp: "Diese Betrachtung enthält dasselbe, was " }
+    cited: { kind: body, start: 3134, end: 3141, fp: "Sein ist offenbar kein reales Prädikat, " }
+    type: paraphrase
+    note: >
+      Hegel sets out Kant's critique of the ontological proof: being is no real predicate, so a hundred actual thalers contain no more than a hundred possible ones. Kant, Impossibility of an ontological proof, B 626-627.
+  - citing: { kind: body, start: 564, end: 565, fp: "– »Hingegen, erinnert Kant, in meinem Ve" }
+    cited: { kind: body, start: 3143, end: 3144, fp: "Aber in meinem Vermögenszustande ist meh" }
+    type: verbatim
+    verbatim_kind: entirety
+    note: >
+      Hegel quotes Kant's reply that one's financial position holds more with a hundred actual thalers, since the object is added synthetically to the concept. Kant, Impossibility of an ontological proof, B 627.
+  - citing: { kind: body, start: 567, fp: "Für den einen wie für den andern, das Ve" }
+    cited: { kind: body, start: 3144, fp: "Denn der Gegenstand ist bei der Wirklich" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes Kant's phrase that the object is added to the concept synthetically, and reads it as two states (representation and estate). Kant, B 627.
+  - citing: { kind: body, start: 574, end: 576, fp: "Wie Kant sich ausdrückt, so kommt »durch" }
+    cited: { kind: body, start: 3152, fp: "Denn durch den Begriff wird der Gegensta" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes Kant that through existence an object enters the context of all experience and gives one more possible perception while the concept is not enlarged. Kant, Impossibility of an ontological proof, B 628.
+  - citing: { kind: body, start: 585, end: 587, fp: "Es ist noch die unmittelbare Verbindung " }
+    cited: { kind: body, start: 3141, end: 3143, fp: "Hundert wirkliche Taler enthalten nicht " }
+    type: paraphrase
+    note: >
+      Hegel describes the popular thaler example as Kant's refutation of the ontological proof (concept differs from being, so God's concept differs from his being) and contests carrying this over from finite things to God. The example is in Kant, B 626-627.
+  - citing: { kind: body, start: 739, fp: "– Die Kantische Antinomie über die Endli" }
+    cited: { kind: body, start: 2314, end: 2322, fp: "Die Welt hat einen Anfang in der Zeit un" }
+    type: allusion
+    note: >
+      Hegel defers Kant's antinomy on the finitude or infinity of the world in space and time to the treatment of quantitative infinity. This is the thesis of the first antinomy, B 454-455.
+  - citing: { kind: body, start: 739, fp: "– Die Kantische Antinomie über die Endli" }
+    cited: { kind: body, start: 2323, end: 2331, fp: "Die Welt hat keinen Anfang und keine Gre" }
+    type: allusion
+    note: >
+      Same pointer, to the antithesis of the first antinomy (the world has no beginning and no limits in space, B 455-456).
+  - citing: { kind: body, start: 741, end: 747, fp: "Es wird auf folgende Art bewiesen, dass " }
+    cited: { kind: body, start: 2324, end: 2327, fp: "Denn man setze: sie habe einen Anfang." }
+    type: allusion
+    note: >
+      Hegel presents the dialectic that nothing can begin, since a beginning in nothing is impossible, which he ties to the beginning-of-the-world antinomy named just before. It matches the antithesis proof that no coming-to-be is possible in an empty time before the world, B 455.
+  - citing: { kind: body, start: 851, end: 852, fp: "Bei dem Ausdrucke: Realität ist der sons" }
+    cited: { kind: body, start: 3119, end: 3120, fp: "Wider alle diese allgemeine Schlüsse (de" }
+    type: allusion
+    note: >
+      Hegel recalls the old metaphysical concept of God as the sum of all realities, free of contradiction, which underlies the ontological proof. Kant presents and criticises exactly this concept of the most real being, B 625-626.
+  - citing: { kind: body, start: 1736, end: 1737, fp: "Kant gibt diesen Begriff von den Antinom" }
+    cited: { kind: body, start: 2297, fp: "Ein dialektischer Lehrsatz der reinen Ve" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes Kant that the antinomies are not sophistical tricks but contradictions reason must run into, and that the natural illusion still deceives after it is seen through. Kant, Antithetic of Pure Reason, introduction, B 450.
+  - citing: { kind: body, start: 1744, fp: "Eine jede zusammengesetzte Substanz in d" }
+    cited: { kind: body, start: 2362, fp: "Eine jede zusammengesetzte Substanz in d" }
+    type: verbatim
+    verbatim_kind: entirety
+    note: >
+      Hegel states Kant's thesis of the second antinomy: every composite substance consists of simple parts. Kant, Second Conflict of the Transcendental Ideas, B 461.
+  - citing: { kind: body, start: 1759, fp: "»Nehmet an, (beginnt er,) die zusammenge" }
+    cited: { kind: body, start: 2363, fp: "Denn nehmet an, die zusammengesetzten Su" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes the opening of Kant's apagogic proof of the second thesis, before criticising its detour. Kant, Second Conflict, B 461.
+  - citing: { kind: body, start: 1761, end: 1763, fp: "»Entweder lässt sich unmöglich alle Zusa" }
+    cited: { kind: body, start: 2364, end: 2366, fp: "Entweder also lässt sich unmöglich alle " }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes the dilemma that closes Kant's proof of the second thesis, then argues the decisive ground sits in a parenthesis. Kant, Second Conflict, B 461-464.
+  - citing: { kind: body, start: 1777, fp: "»Hieraus folgt unmittelbar, dass die Din" }
+    cited: { kind: body, start: 2367, fp: "Hieraus folgt unmittelbar, dass die Ding" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes the conclusion Kant draws from the proof of the thesis, that composition is only an external state of substances. Kant, Second Conflict, B 461-464.
+  - citing: { kind: body, start: 1779, fp: "Kant protestiert sehr, dass er bei den w" }
+    cited: { kind: body, start: 2332, fp: "Ich habe bei diesen einander widerstreit" }
+    type: paraphrase
+    note: >
+      Hegel says Kant protests that he sought no sophistries or advocate's proof in the conflicting arguments. Kant makes this protest after the first antinomy, B 456-457.
+  - citing: { kind: body, start: 1782, fp: "Kein zusammengesetztes Ding in der Welt " }
+    cited: { kind: body, start: 2368, fp: "Kein zusammengesetztes Ding in der Welt " }
+    type: verbatim
+    verbatim_kind: entirety
+    note: >
+      Hegel states Kant's antithesis of the second antinomy: no composite thing consists of simple parts. Kant, Second Conflict, B 464.
+  - citing: { kind: body, start: 1784, end: 1791, fp: "»Setzet, heißt es, ein zusammengesetztes" }
+    cited: { kind: body, start: 2369, end: 2375, fp: "Setzet: ein zusammengesetztes Ding (als " }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes Kant's apagogic proof of the second antithesis, that the simple would occupy space and so be composite, and then dissects it. Kant, Second Conflict, B 464.
+  - citing: { kind: body, start: 1799, fp: "Ferner ist vorausgesetzt, dass der Raum," }
+    cited: { kind: body, start: 313, end: 314, fp: "3) Der Raum ist kein diskursiver oder, w" }
+    type: paraphrase
+    note: >
+      Hegel recalls that Kant takes space to be an intuition, given only through a single object, not a discursive concept. Kant, Transcendental Aesthetic, metaphysical exposition of space, B 39.
+  - citing: { kind: body, start: 1806, fp: "Es ist bei Kant die ausdrückliche Bestim" }
+    cited: { kind: body, start: 315, end: 316, fp: "Diese Teile können auch nicht vor dem ei" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes, with page reference to the second edition, Kant's statement that the parts of space do not precede the one all-embracing space as its components. Kant, Transcendental Aesthetic, B 39.
+  - citing: { kind: body, start: 1810, fp: "In der Anmerkung zu dem Beweis der Antit" }
+    cited: { kind: body, start: 2401, end: 2402, fp: "Indessen sind die Monadisten fein genug " }
+    type: paraphrase
+    note: >
+      Hegel cites Kant's remark to the antithesis proof that we know bodies only as appearances and that these presuppose space as the condition of outer appearance. Kant, Second Conflict, remark to the antithesis, B 469.
+  - citing: { kind: body, start: 1812, fp: "Der Beweis der Antithesis war also kurz " }
+    cited: { kind: body, start: 2376, end: 2379, fp: "Der zweite Satz der Antithesis, dass in " }
+    type: paraphrase
+    note: >
+      Hegel restates Kant's second part of the antithesis as the claim that no experience ever gives anything simple, so reason should not look for it. Kant, Second Conflict, B 465.
+  - citing: { kind: body, start: 1833, end: 1834, fp: "Die Kantische Auflösung der Antinomie be" }
+    cited: { kind: body, start: 2705, end: 2706, fp: "Daher werde ich auch sagen müssen: die M" }
+    type: paraphrase
+    note: >
+      Hegel characterises Kant's resolution of the mathematical antinomy as telling reason not to overreach sense perception and to take appearance as it is. Kant, Critical Decision of the Cosmological Conflict, B 533-534.
+  - citing: { kind: body, start: 1937, end: 1941, fp: "Kant hat (in der Einleitung zur Kritik d" }
+    cited: { kind: body, start: 201, end: 204, fp: "Man sollte anfänglich zwar denken: dass " }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes Kant's argument that 7 + 5 = 12 is synthetic because the concept of the sum does not contain twelve and intuition (five fingers) is needed. Kant, Introduction V, B 15-16.
+  - citing: { kind: body, start: 1948, end: 1950, fp: "Im Zusammenhange hiermit kann hinzugefüg" }
+    cited: { kind: body, start: 209, end: 212, fp: "Dass die gerade Linie zwischen zwei Punk" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes Kant's argument that the straight line being the shortest is synthetic, then disputes it. Kant, Introduction V, B 16-17.
+  - citing: { kind: body, start: 2108, end: 2110, fp: "Kant hat einen eigentümlichen Gebrauch v" }
+    cited: { kind: body, start: 2167, end: 2168, fp: "— Allein er bedachte nicht, dass, wenn w" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes, citing page 414, Kant's reply to the argument from the simplicity of the soul: a simple soul still has intensive magnitude, a degree that can diminish. Kant, Paralogisms, refutation of Mendelssohn's proof, B 414.
+  - citing: { kind: body, start: 2225, fp: "»Die Welt hat einen Anfang in der Zeit, " }
+    cited: { kind: body, start: 2314, fp: "Die Welt hat einen Anfang in der Zeit un" }
+    type: verbatim
+    verbatim_kind: entirety
+    note: >
+      Hegel states Kant's thesis of the first antinomy: the world has a beginning in time and is enclosed in limits in space. Kant, First Conflict, B 453.
+  - citing: { kind: body, start: 2227, end: 2229, fp: "»die Welt habe der Zeit nach keinen Anfa" }
+    cited: { kind: body, start: 2315, end: 2317, fp: "Denn man nehme an, die Welt habe der Zei" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes Kant's apagogic proof of the temporal half of the first thesis. Kant, First Conflict, B 453.
+  - citing: { kind: body, start: 2230, end: 2231, fp: "Der andere Teil des Beweises, der den Ra" }
+    cited: { kind: body, start: 2318, end: 2322, fp: "In Ansehung des zweiten nehme man wieder" }
+    type: paraphrase
+    note: >
+      Hegel summarises Kant's proof of the spatial half of the first thesis as reducing to the time argument. Kant, First Conflict, B 453-455.
+  - citing: { kind: body, start: 2248, fp: "»Die Welt hat keinen Anfang und keine Gr" }
+    cited: { kind: body, start: 2323, fp: "Die Welt hat keinen Anfang und keine Gre" }
+    type: verbatim
+    verbatim_kind: entirety
+    note: >
+      Hegel states Kant's antithesis of the first antinomy: the world has no beginning and no limits in space, and is infinite. Kant, First Conflict, B 456.
+  - citing: { kind: body, start: 2250, end: 2253, fp: "»Die Welt habe einen Anfang." }
+    cited: { kind: body, start: 2324, end: 2327, fp: "Denn man setze: sie habe einen Anfang." }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes Kant's proof of the temporal half of the first antithesis, from the empty time before a beginning. Kant, First Conflict, B 456.
+  - citing: { kind: body, start: 2262, fp: "Apogogischer Weise wird die räumliche En" }
+    cited: { kind: body, start: 2328, end: 2331, fp: "Was das zweite betrifft, so nehme man zu" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes part of Kant's proof of the spatial half of the first antithesis, the relation of the world to empty space. Kant, First Conflict, B 456.
+  - citing: { kind: body, start: 2268, end: 2269, fp: "Die Auflösung dieser Antinomien ist, wie" }
+    cited: { kind: body, start: 2707, end: 2713, fp: "So wird demnach die Antinomie der reinen" }
+    type: paraphrase
+    note: >
+      Hegel says Kant resolves these antinomies transcendentally, by the ideality of space and time, and so shifts the contradiction into reason. Kant, Critical Decision of the Cosmological Conflict, B 534-535.
+  - citing: { kind: body, start: 2331, end: 2334, fp: "Um das anzuführen, wie Kant jene Bestimm" }
+    cited: { kind: body, start: 2335, end: 2340, fp: "Unendlich ist eine Größe, über die keine" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes Kant's remark that the usual concept of an infinite magnitude, as a maximum, does not fit what is meant by an infinite whole. Kant, remark to the first thesis, B 457-458.
+  - citing: { kind: body, start: 2340, fp: "Kants Begriff der Unendlichkeit dagegen," }
+    cited: { kind: body, start: 2341, fp: "Der wahre (transzendentale) Begriff der " }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes Kant's true transcendental concept of infinity, that the successive synthesis of unity in measuring a quantum can never be completed. Kant, remark to the first thesis, B 460.
+  - citing: { kind: body, start: 2410, fp: "– Man sieht, Spinoza verwirft jene Vorst" }
+    cited: { kind: body, start: 2341, fp: "Der wahre (transzendentale) Begriff der " }
+    type: allusion
+    note: >
+      Hegel recalls Kant's expression, used above, that the synthesis cannot be completed into a discrete quantum, to explain Spinoza's infinite. Kant, remark to the first thesis, B 460.
+  - citing: { kind: body, start: 3037, fp: "Diese Kategorie hat daselbst die Bedeutu" }
+    cited: { kind: body, start: 651, fp: "4. Die Modalität der Urteile ist eine ga" }
+    type: paraphrase
+    note: >
+      Hegel restates that modality in Kant is only the relation of the object to thinking, not a determination of its content; he cites B 99 for it in the following sentence. Kant says this of the modality of judgments, which contribute nothing to the content and concern only the value of the copula (Metaphysical Exposition of the table of judgments, B 99-100).
+  - citing: { kind: body, start: 3039, fp: "Insofern die andern Kategorien nur die t" }
+    cited: { kind: body, start: 1465, end: 1467, fp: "Die Kategorien der Modalität haben das B" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes Kant's remark that the categories of modality do not increase the concept as a determination of the object but only express its relation to the faculty of cognition. This is the opening of the Postulates of Empirical Thinking (B 265-266).
+  - citing: { kind: body, start: 3646, fp: "Eben so ist die Kantische Erscheinung ei" }
+    cited: { kind: body, start: 280, end: 285, fp: "Die Fähigkeit (Rezeptivität), Vorstellun" }
+    type: allusion
+    note: >
+      Hegel says Kant's appearance is a given content of perception that presupposes affections of the subject. This evokes the definition of sensibility as receptivity to being affected, of sensation as that effect, and of appearance as the undetermined object of empirical intuition (Transcendental Aesthetic, section 1, B 33-34).
+  - citing: { kind: body, start: 4258, end: 4259, fp: "Es ist schon über den ontologischen Bewe" }
+    cited: { kind: body, start: 3119, end: 3121, fp: "Wider alle diese allgemeine Schlüsse (de" }
+    type: allusion
+    note: >
+      Hegel recalls that the ontological proof rests on the sum of all realities and that this concept is held possible because it contains no contradiction. Kant states exactly this premise in his refutation, granting the all-real being as non-contradictory while denying that this proves its possibility or existence (Ideal of Pure Reason, section 4, B 625-626).
+  - citing: { kind: body, start: 4259, end: 4261, fp: "Von dieser Bestimmung pflegt zuerst geze" }
+    cited: { kind: body, start: 1760, end: 1765, fp: "Zweitens, der Grundsatz: dass Realitäten" }
+    type: allusion
+    note: >
+      Hegel attacks the customary view that realities, as mere affirmations, cannot conflict, and argues that distinguished realities pass into opposition and contradiction. Kant treats the same Leibniz-Wolffian principle, that realities never logically conflict and can be united in one being, and answers with real opposition (Amphiboly of Concepts of Reflection, B 320-321); closeness is moderate.
+  - citing: { kind: body, start: 4756, end: 4758, fp: "Es ist bereits oben (I. Th. I. Abth. S. 47.f.) a" }
+    cited: { kind: body, start: 3151, end: 3155, fp: "Wäre von einem Gegenstande der Sinne die Rede" }
+    type: paraphrase
+    note: >
+      Hegel restates Kant's objection to the ontological proof: existence means entering the context of
+      all experience, whereas the concept stands only for itself without mediation. Kant's passage is in
+      the Ideal of Pure Reason, on the impossibility of an ontological proof (B 628-629).
+  - citing: { kind: body, start: 5183, end: 5187, fp: "Es ist oben (I. Abth. S. 113.ff.) die Antinomie" }
+    cited: { kind: body, start: 2362, end: 2368, fp: "Eine jede zusammengesetzte Substanz in der Wel" }
+    type: allusion
+    note: >
+      Hegel recalls his earlier treatment of the antinomy of the infinite divisibility of matter and
+      traces it to the whole-and-parts relation. This is Kant's Second Antinomy, thesis and antithesis
+      (B 462-465).
+  - citing: { kind: body, start: 5985, end: 5987, fp: "– Objekt, sagt Kant, Kritik der r. V. S." }
+    cited: { kind: body, start: 827, end: 829, fp: "Objekt aber ist das, in dessen Begriff d" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes Kant's definition of the object as that in whose concept
+      the manifold of a given intuition is united (he cites B 137), and then
+      repeats the argument that all unification of representations requires
+      unity of consciousness, which alone constitutes their relation to an
+      object. The last sentence omits Kant's clause 'folglich dass sie
+      Erkenntnisse werden'. B-Deduction, section 17 (B 137).
+  - citing: { kind: body, start: 5988, fp: "Kant unterscheidet die subjektive Einhei" }
+    cited: { kind: body, start: 839, end: 840, fp: "Sie heißt darum objektiv und muss von de" }
+    type: paraphrase
+    note: >
+      Hegel restates Kant's distinction between the objective,
+      transcendental unity of apperception and the subjective unity of
+      consciousness, which depends on empirical conditions such as whether
+      the manifold is given simultaneously or successively. B-Deduction,
+      section 18 (B 139-140).
+  - citing: { kind: body, start: 5989, fp: "Die Prinzipien dagegen der objektiven Be" }
+    cited: { kind: body, start: 849, fp: "Damit ich zwar nicht sagen will, diese V" }
+    type: paraphrase
+    note: >
+      Hegel restates that the principles of the objective determination of
+      representations are derived from the principle of the transcendental
+      unity of apperception. B-Deduction, section 19 (B 142).
+  - citing: { kind: body, start: 5990, fp: "Durch die Kategorien, welche diese objek" }
+    cited: { kind: body, start: 854, end: 856, fp: "Also ist alles Mannigfaltige, sofern es" }
+    type: paraphrase
+    note: >
+      Hegel restates that the categories are the objective determinations by
+      which the manifold of given intuition is brought to the unity of
+      consciousness, because they are the logical functions of judgment.
+      B-Deduction, section 20 (B 143).
+  - citing: { kind: body, start: 6002, fp: "Vors erste sind der Stufe des Verstands," }
+    cited: { kind: body, start: 512, fp: "Gedanken ohne Inhalt sind leer, Anschauu" }
+    type: paraphrase
+    note: >
+      Hegel cites as an essential proposition of Kant's transcendental
+      philosophy that concepts without intuition are empty. Kant's wording
+      is 'Gedanken ohne Inhalt sind leer, Anschauungen ohne Begriffe sind
+      blind' (Introduction to the Transcendental Logic, B 75).
+  - citing: { kind: body, start: 6037, fp: "Kant hat diese Betrachtung durch den höc" }
+    cited: { kind: body, start: 227, fp: "Die eigentliche Aufgabe der reinen Vernu" }
+    type: allusion
+    note: >
+      Hegel credits Kant with introducing the thought that there are
+      synthetic judgments a priori. The passage is the Introduction's
+      formulation of the proper problem of pure reason as the question how
+      synthetic judgments a priori are possible (section VI, B 19).
+  - citing: { kind: body, start: 6043, fp: "Auch gehört hierher, dass der Begriff wi" }
+    cited: { kind: body, start: 512, fp: "Gedanken ohne Inhalt sind leer, Anschauu" }
+    type: allusion
+    note: >
+      Hegel objects to the claim that the concept is empty without the
+      manifold of intuition although it is an a priori synthesis; the claim
+      is Kant's 'thoughts without content are empty' (B 75).
+  - citing: { kind: body, start: 6049, fp: "Es wird für einen Mißbrauch erklärt, das" }
+    cited: { kind: body, start: 565, fp: "Gleichwohl liegt so etwas Verleitendes i" }
+    type: paraphrase
+    note: >
+      Hegel restates Kant's charge that general logic, which is only a canon
+      of judging, is misused when taken as an organon for actually producing
+      objective assertions. Introduction to the Transcendental Logic,
+      section III (B 85).
+  - citing: { kind: body, start: 6053, fp: "Es ist vorhin aus der Kantischen Dedukti" }
+    cited: { kind: body, start: 827, fp: "Objekt aber ist das, in dessen Begriff d" }
+    type: paraphrase
+    note: >
+      Hegel recalls Kant's definition of the object, as that in whose
+      concept the manifold of intuition is united, to draw the identity of
+      concept and thing from it. B-Deduction, section 17 (B 137).
+  - citing: { kind: body, start: 6074, fp: "– Kant, indem er (Kr. der r. Vern. S. 83" }
+    cited: { kind: body, start: 550, fp: "Die Namenerklärung der Wahrheit, dass si" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel cites B 83 for Kant's remark that the nominal definition of
+      truth, the agreement of cognition with its object, is granted and
+      presupposed. Introduction to the Transcendental Logic, section III (B
+      82).
+  - citing: { kind: body, start: 6077, fp: "»Das, was man zu wissen verlange, gibt K" }
+    cited: { kind: body, start: 550, end: 555, fp: "Die Namenerklärung der Wahrheit, dass si" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes at length Kant's argument that no universal and
+      sufficient criterion of the truth of every cognition is possible,
+      because such a criterion would abstract from all content, which is
+      what truth concerns. Introduction to the Transcendental Logic, section
+      III (B 82-83).
+  - citing: { kind: body, start: 6646, end: 6648, fp: "– Der Namen des unendlichen Urteils pfle" }
+    cited: { kind: body, start: 632, end: 640, fp: "2. Ebenso müssen in einer transzendental" }
+    type: allusion
+    note: >
+      Hegel remarks that ordinary logics list the infinite judgment without making clear what it is, and gives examples such as "spirit is not red". Kant is not named, but he is the logician who sets the infinite judgment ("the soul is non-mortal") apart from the affirmative one in transcendental logic (Metaphysical Deduction, remark on the table of judgments, B 97-98).
+  - citing: { kind: body, start: 6828, end: 6829, fp: "Man hat das Urteil des Begriffs Urteil d" }
+    cited: { kind: body, start: 651, end: 652, fp: "4. Die Modalität der Urteile ist eine ga" }
+    type: paraphrase
+    note: >
+      Hegel restates the received (Kantian) view of the judgment of the concept as the judgment of modality, which concerns only the value of the copula in relation to thinking, with its problematic, assertoric and apodictic moments. Kant gives this in the Table of Judgments, Metaphysical Deduction, B 99-100.
+  - citing: { kind: body, start: 7347, end: 7348, fp: "Es erhellt von selbst, dass dieser letztere" }
+    cited: { kind: body, start: 3159, end: 3160, fp: "Es ist also an dem so berühmten ontologischen" }
+    type: allusion
+    note: >
+      Hegel identifies the concept's transition to objectivity with the ontological proof and says it gave way to the critique of reason and the thought that existence cannot be picked out of the concept. This evokes Kant's verdict that all labour on the ontological (Cartesian) proof is lost and that it is a scholastic novelty to pick out the existence of an object from an arbitrarily framed idea (Transcendental Dialectic, Ideal of Pure Reason, impossibility of an ontological proof, B 630).
+  - citing: { kind: body, start: 7349, fp: "Einiges diesen Beweis betreffende ist sch" }
+    cited: { kind: body, start: 3141, end: 3144, fp: "Hundert wirkliche Taler enthalten nicht d" }
+    type: paraphrase
+    note: >
+      Hegel recalls the confusion in the hundred-thalers example, where a determinate content is set beside my perception and my state of assets and the difference is mistaken for that between being and the concept. He restates Kant's argument that a hundred actual thalers contain no more than a hundred possible ones, yet make a difference to my financial state (Ideal of Pure Reason, ontological proof, B 627).
+  - citing: { kind: body, start: 7350, fp: "Ferner ist daselbst (S. 64. f. und II. Th" }
+    cited: { kind: body, start: 3019, end: 3021, fp: "Wenn also der durchgängigen Bestimmung in" }
+    type: allusion
+    note: >
+      Hegel points back to his earlier treatment of the sum total of all realities that figures in the ontological proof. This is Kant's idea of the omnitudo realitatis and the concept of the ens realissimum as the transcendental substratum of thoroughgoing determination (Ideal of Pure Reason, B 604).
+  - citing: { kind: body, start: 7363, fp: "Unüberwindlich aber wird allerdings die S" }
+    cited: { kind: body, start: 3143, end: 3144, fp: "Aber in meinem Vermögenszustande ist mehr" }
+    type: allusion
+    note: >
+      Hegel again takes up the hundred thalers in my state of assets, as a being found in outer experience or sense perception that cannot be located in the concept of God. He evokes Kant's point that actuality is added synthetically to the concept as a determination of my state (Ideal of Pure Reason, ontological proof, B 627).
+  - citing: { kind: body, start: 7665, end: 7666, fp: "Die Thesis der hier zu betrachtenden laut" }
+    cited: { kind: body, start: 2410, end: 2411, fp: "Die Kausalität nach Gesetzen der Natur is" }
+    type: verbatim
+    verbatim_kind: entirety
+    note: >
+      Hegel quotes the thesis of the third antinomy word for word as the opposition of freedom and necessity underlying teleology versus mechanism. Kant's thesis is at Antinomy of Pure Reason, third conflict, B 473.
+  - citing: { kind: body, start: 7667, fp: "Die Antithesis: Es ist keine Freiheit, son" }
+    cited: { kind: body, start: 2419, fp: "Es ist keine Freiheit, sondern alles in d" }
+    type: verbatim
+    verbatim_kind: entirety
+    note: >
+      Hegel quotes the antithesis of Kant's third antinomy word for word. It is at Antinomy of Pure Reason, third conflict, B 474.
+  - citing: { kind: body, start: 7669, end: 7670, fp: "Zum Beweise der Thesis soll nämlich zuers" }
+    cited: { kind: body, start: 2412, end: 2418, fp: "Man nehme an, es gebe keine andere Kausal" }
+    type: paraphrase
+    note: >
+      Hegel restates Kant's apagogic proof of the thesis, in which the supposition of natural causality alone contradicts itself because the law of nature requires a sufficiently a priori determined cause, hence absolute spontaneity. He objects that the argument merely asserts the thesis (third antinomy, proof of the thesis, B 473-474).
+  - citing: { kind: body, start: 7671, end: 7672, fp: "Zum Behufe des Beweises der Antithesis so" }
+    cited: { kind: body, start: 2420, end: 2422, fp: "Setzet: es gebe eine Freiheit im transzend" }
+    type: paraphrase
+    note: >
+      Hegel restates Kant's proof of the antithesis, in which a first beginning of action presupposes a state with no causal connection to the preceding one and so violates the law of causality and the unity of experience. He objects that it merely asserts the antithesis (third antinomy, proof of the antithesis, B 474-475).
+  - citing: { kind: body, start: 7838, end: 7840, fp: "Kant hat den Ausdruck: Idee wieder dem Ve" }
+    cited: { kind: body, start: 1949, end: 1951, fp: "Die Benennung eines Vernunftbegriffs aber" }
+    type: paraphrase
+    note: >
+      Hegel reports Kant's reclaiming of the word idea for the concept of reason as a concept of the unconditioned, transcendent with respect to appearances, serving to comprehend as the concepts of the understanding serve to understand perceptions. Kant's sentence is almost quoted (Transcendental Dialectic, Of Concepts of Pure Reason, B 367-368).
+  - citing: { kind: body, start: 7848, end: 7849, fp: "In Ansehung der praktischen Ideen erkennt" }
+    cited: { kind: body, start: 1972, fp: "Denn nichts kann Schädlicheres und eines " }
+    type: verbatim
+    verbatim_kind: entirety
+    note: >
+      Hegel quotes Kant on the vulgar appeal to experience supposedly contradicting an idea, which would not exist had state institutions been set up according to ideas. It is in the discussion of Plato's Republic in the Of the Ideas section, B 373.
+  - citing: { kind: body, start: 7850, fp: "Kant sieht die Idee als etwas notwendiges" }
+    cited: { kind: body, start: 1974, fp: "Ob nun gleich das letztere niemals zustan" }
+    type: paraphrase
+    note: >
+      Hegel summarises Kant's view of the idea as necessary, an archetype set up as a maximum to which actuality is to be brought ever closer. In Kant it is the idea of a constitution of greatest human freedom, in the discussion of Plato's Republic (Of the Ideas, B 374).
+  - citing: {kind: body, start: 8055, fp: – Kant in seiner Kritik der rationalen S}
+    cited: {kind: body, start: 2116, fp: 'Das mindeste Objekt der Wahrnehmung (z. '}
+    type: paraphrase
+    note: Hegel restates Kant's point that adding even the least perceptual object to the bare self-consciousness
+      would turn rational psychology into empirical psychology. Paralogisms, B 400-401 (Kant's Topik of
+      rational psychology).
+  - citing: {kind: body, start: 8056, end: 8057, fp: – Es bleibe somit nichts als die einfach}
+    cited: {kind: body, start: 2124, end: 2125, fp: Zum Grunde derselben können wir aber nic}
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: Hegel quotes Kant's description of the I as a wholly empty representation, a mere consciousness
+      accompanying all concepts, and of the transcendental subject = x with its inconvenience of always
+      already having to use it. Paralogisms, B 404.
+  - citing: {kind: body, start: 8058, fp: '– Der Paralogismus, den die rationale Se'}
+    cited: {kind: body, start: 2137, end: 2146, fp: Alle modi des Selbstbewusstseins im Denk}
+    type: paraphrase
+    note: Hegel summarizes Kant's diagnosis that modes of self-consciousness in thinking are mistaken for
+      concepts of an object, yielding substance, simplicity, identity and independence from spatial things.
+      Paralogisms, B 407-409 (the four predicates examined).
+  - citing: {kind: body, start: 8064, end: 8065, fp: '– Sonderbar ist der Gedanke, – wenn es a'}
+    cited: {kind: body, start: 2125, fp: Durch dieses Ich oder Er oder Es (das Di}
+    type: allusion
+    note: Hegel answers Kant's complaint that we turn in a circle because we must use the I to judge about
+      it, calling it the very nature of self-consciousness rather than a defect. Paralogisms, B 404.
+  - citing: {kind: body, start: 8067, fp: 'Der Mangel, den diese barbarisch zu nenn'}
+    cited: {kind: body, start: 2162, end: 2164, fp: Dass diese Auflösung des berühmten Argum}
+    type: paraphrase
+    note: Hegel restates Kant's argument that the concept of a thing existing only as subject has no objective
+      reality because the permanent intuition is missing. Paralogisms (first paralogism, B 412 and surrounding).
+  - citing: {kind: body, start: 8074, end: 8080, fp: Nur des Mendelssohnschen Beweises von de}
+    cited: {kind: body, start: 2165, end: 2169, fp: Dieser scharfsinnige Philosoph merkte ba}
+    type: paraphrase
+    note: Hegel recounts and criticizes Kant's refutation of Mendelssohn's proof of the soul's persistence
+      from its simplicity by intensive magnitude and gradual vanishing. Refutation of Mendelssohn's proof,
+      B 413-415.
+  - citing: {kind: body, start: 8181, fp: Indem Kant die tiefe Bemerkung von synth}
+    cited: {kind: body, start: 828, end: 830, fp: 'Nun erfordert aber alle Vereinigung der '}
+    type: allusion
+    note: Hegel praises Kant's synthetic principles a priori rooted in the unity of self-consciousness while
+      faulting him for not deriving the categories from it. Transcendental Deduction, B 131-137 (principle
+      of original synthetic unity of apperception).
+  - citing: {kind: body, start: 8196, end: 8197, fp: 'Kant hat zwar den Satz 5+7=12 für einen '}
+    cited: {kind: body, start: 201, end: 206, fp: 'Man sollte anfänglich zwar denken: dass '}
+    type: paraphrase
+    note: Hegel takes up Kant's claim that 5+7=12 is synthetic because the sum concept contains only the
+      union of 5 and 7, and argues it is merely analytic counting on. Introduction V, B 15-16.
+  - citing: {kind: body, start: 8417, end: 8418, fp: Andererseits ist der abstrakte Gegenstan}
+    cited: {kind: body, start: 3618, end: 3622, fp: Die philosophische Erkenntnis ist die Ve}
+    type: allusion
+    note: Hegel rejects the recent praise of geometry for resting on sensible intuition, echoing Kant's
+      view that mathematics constructs concepts in pure intuition. Discipline of Pure Reason, B 741-744.
+  - citing: { kind: footnote, start: 9, fp: "Das bei uns am weitesten verbreitete Phi" }
+    cited: { kind: body, start: 82, fp: "Ich musste also das Wissen aufheben, um" }
+    type: allusion
+    note: >
+      Hegel's remark that current philosophizing rests on the Kantian result
+      that reason cannot cognize true content and that absolute truth is
+      left to faith recalls Kant's Preface to the B edition, where he says
+      he had to deny knowledge to make room for faith (B xxx).
+  - citing: { kind: footnote, start: 15, fp: "(Kants Kritik der r. Vern. 2te Aufl. S. " }
+    cited: { kind: body, start: 3152, end: 3155, fp: "Denn durch den Begriff wird der Gegensta" }
+    type: allusion
+    note: >
+      Hegel's footnote gives a page reference to Kant's critique of the ontological proof (B 628 ff.), where existence is tied to the context of experience.
+  - citing: { kind: footnote, start: 18, fp: "ZumUeberfluß des Beweisens selbst kommt " }
+    cited: { kind: body, start: 2365, fp: "Im ersteren Falle aber würde das Zusamme" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel's note quotes Kant's parenthesis that composition is only an accidental relation of substances. Kant, Second Conflict, proof of the thesis, B 464.
+  - citing: { kind: footnote, start: 19, fp: "In der Anmerkung zur Thesis der ersten k" }
+    cited: { kind: body, start: 2335, end: 2341, fp: "Unendlich ist eine Größe, über die keine" }
+    type: allusion
+    note: >
+      Hegel's note names the passage he cites: Kant's remark to the thesis of the first cosmological antinomy. Kant, remark to the first thesis, B 457-460.

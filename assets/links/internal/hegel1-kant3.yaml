@@ -1,0 +1,9 @@
+# Passage links: Hegel, Phänomenologie des Geistes → Kant, Kritik der Urteilskraft.
+citing_book: phaenomenologie-des-geistes
+cited_book: kritik-der-urteilskraft
+links:
+  - citing: { kind: body, start: 1531, end: 1532, fp: "So an dem realen Wesen selbst sich nicht" }
+    cited: { kind: body, start: 1389, end: 1390, fp: "Man sieht hieraus leicht ein, dass die ä" }
+    type: allusion
+    note: >
+      Hegel says that where necessity is not found in the real essence, it goes by the name of teleological relation, a relation external to its terms. This evokes Kant's distinction in the Critique of Teleological Judgment (§ 63) of external or relative purposiveness (usefulness of one thing for another), which cannot ground an absolute teleological judgment.

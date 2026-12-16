@@ -1,0 +1,18 @@
+# Passage links: Hegel, Phänomenologie des Geistes → Kant, Grundlegung zur Metaphysik der Sitten.
+citing_book: phaenomenologie-des-geistes
+cited_book: grundlegung-zur-metaphysik-der-sitten
+links:
+  - citing: { kind: body, start: 3523, fp: "Das Selbstbewusstsein wei\xDF die Pflicht, " }
+    cited: { kind: body, start: 322, end: 323, fp: "Man sah den Menschen durch seine Pflicht" }
+    type: allusion
+    note: >
+      Hegel says duty is the substance of self-consciousness's own pure consciousness and never
+      acquires the form of something alien. This evokes Kant's principle of autonomy, that the
+      human being is bound only by his own universal legislation and not by a law that arrives
+      from something other (Groundwork, section 2; Ak. 4:432-433); autonomy recurs in other
+      works of Kant.
+  - citing: { kind: body, start: 3936, end: 3937, fp: "Indem in der Handlung \xFCberhaupt das Hand" }
+    cited: { kind: body, start: 129, fp: "Denn es ist zwar bisweilen der Fall, das" }
+    type: allusion
+    note: >
+      Hegel's judging consciousness reduces every action to a hidden drive toward happiness or moral vanity, since pure duty done for duty's sake is unactual. This is close to Kant's remark that no self-examination can exclude a secret impulse of self-love beneath the semblance of the moral motive (Groundwork, section 2; Ak. 4:407); Hegel gives no clear sign he means this passage.

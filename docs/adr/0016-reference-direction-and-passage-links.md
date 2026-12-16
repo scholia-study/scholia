@@ -73,11 +73,31 @@ The left column is one fact seen from both ends.
    both passages' text so a reviewer can approve or reject the link without
    opening the reader.
 
+8. **Bulk links are curated files, applied by an importer.** Links found in
+   bulk (for example by an agent reading one work against another) live in
+   `assets/links/internal/<citing>-<cited>.yaml`, one block per link. Each block gives
+   both ends as sentence kind, number and range, plus a fingerprint (the
+   opening words of the start sentence), the closeness type and a note.
+   They are reviewed as a git diff, not through the submissions queue.
+   `link_import` (`just links`, also the last step of `just db-reload`)
+   applies each file as approved editorial rows named by
+   `resources.import_key` (`<file stem>:<citing>><cited>`). A re-run inserts,
+   updates and removes only that file's rows, and never touches references
+   made in the reader. Rows are keyed by sentence number rather than UUID,
+   because UUIDs differ between databases. The fingerprint check refuses the
+   whole file if a renumbered text no longer matches. A file whose two books
+   are not both imported is skipped. It is not a migration: migrations change
+   the schema, while link files keep growing and are applied wherever the
+   corpora are.
+
 ## Consequences
 
 - A link is one row, so it has one review status and one scope, and it
   disappears from both ends when either end's sentences are deleted (the
   target FK cascades).
+- An editor's change to an imported link lasts only until the next import;
+  the file is its source of truth. An editor's delete (archive) does stay,
+  and the importer reports it.
 - A link can be edited only from its citing end. The cited end offers delete
   only.
 - The panel shows two colours for direction and four for kind. Changing

@@ -1,0 +1,52 @@
+# Passage links: Hegel, Wissenschaft der Logik, Das Seyn (1812) → Hegel, Phänomenologie des Geistes.
+citing_book: das-seyn-1812
+cited_book: phaenomenologie-des-geistes
+links:
+  - citing: { kind: body, start: 29, fp: "Die Philosophie, indem sie Wissenschaft " }
+    cited: { kind: body, start: 316, end: 323, fp: "Denn die Methode ist nichts anderes als " }
+    type: paraphrase
+    note: >
+      Hegel recalls that philosophy cannot borrow its method from mathematics, as he noted elsewhere; the
+      Phenomenology's Preface criticizes the mathematical method as external to its subject.
+  - citing: { kind: body, start: 38, end: 43, fp: "— In dieser Weise habe ich das Bewußtsei" }
+    cited: { kind: body, start: 512, end: 515, fp: "Aus diesem Grunde soll hier die Darstell" }
+    type: allusion
+    note: >
+      Hegel says he tried to present consciousness this way in the Phenomenology and fixes its relation to
+      the Logic; the Phenomenology's Introduction announces the presentation of appearing knowing as the
+      path toward science.
+  - citing: { kind: body, start: 107, end: 109, fp: "In der Phänomenologie des Geistes (Bamb." }
+    cited: { kind: body, start: 530, end: 532, fp: "Indem dagegen das Resultat, wie es in Wa" }
+    type: paraphrase
+    note: >
+      Hegel summarizes the Phenomenology as the progress of consciousness through all relations to the
+      object to absolute knowing; the Introduction states this path as determinate negation ending where
+      concept and object correspond.
+  - citing: { kind: body, start: 116, end: 118, fp: "Der Begriff der reinen Wissenschaft und " }
+    cited: { kind: body, start: 4763, end: 4766, fp: "Indem also der Geist den Begriff gewonne" }
+    type: paraphrase
+    note: >
+      The Phenomenology is called the deduction of the concept of pure science, absolute knowing being the
+      truth of all modes of consciousness; the last chapter shows spirit gaining the concept and becoming
+      science.
+  - citing: { kind: body, start: 159, fp: "Ich habe über diese Methode und überhaup" }
+    cited: { kind: body, start: 281, end: 290, fp: "Die eigentliche Mangelhaftigkeit dieses " }
+    type: allusion
+    note: >
+      Hegel points to the Phenomenology's Preface for what is essential about mathematical
+      scientificity as a subordinate method; the link shows its critique of mathematical
+      knowing.
+  - citing: { kind: body, start: 163, end: 164, fp: "Ich habe in der Phänomenologie des Geist" }
+    cited: { kind: body, start: 527, end: 530, fp: "Sie ist nämlich der Skeptizismus, der in" }
+    type: paraphrase
+    note: >
+      Hegel cites the Phenomenology as an example of the method applied to consciousness, each shape
+      dissolving into its negation and passing to a higher one; this is the Introduction's account of
+      determinate negation.
+  - citing: { kind: body, start: 244, fp: "Aus der Phänomenologie des Geistes, oder" }
+    cited: { kind: body, start: 4763, end: 4766, fp: "Indem also der Geist den Begriff gewonne" }
+    type: allusion
+    note: >
+      The Logic presupposes the Phenomenology's result that pure knowing is the last absolute
+      truth of appearing spirit; the link shows the end of the Phenomenology where spirit gains
+      the concept and becomes science.

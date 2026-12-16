@@ -11,6 +11,7 @@
 #                 from curated/ in seconds, kept out of git
 assets/*
 !assets/LICENSE
+!assets/links/
 !assets/kant1/
 assets/kant1/*
 !assets/kant1/curated/
