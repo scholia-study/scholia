@@ -3,7 +3,7 @@ citing_book: phaenomenologie-des-geistes
 cited_book: die-religion-innerhalb-der-grenzen-der-blossen-vernunft
 links:
   - citing: { kind: body, start: 3689, end: 3690, fp: "Die Moralit\xE4t also im moralischen Bewuss" }
-    cited: { kind: body, start: 658, fp: "Diesem Bed\xFCrfnisse der praktischen Vernu" }
+    cited: { kind: body, start: 655, fp: "Diesem Bed\xFCrfnisse der praktischen Vernu" }
     type: allusion
     note: >
       Hegel concludes that morality, being incomplete in consciousness, resides in another

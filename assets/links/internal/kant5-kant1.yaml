@@ -2,7 +2,7 @@
 citing_book: die-religion-innerhalb-der-grenzen-der-blossen-vernunft
 cited_book: kritik-der-reinen-vernunft-b
 links:
-  - citing: { kind: body, start: 706, fp: "Diejenige, in welcher ich vorher wissen" }
+  - citing: { kind: body, start: 703, fp: "Diejenige, in welcher ich vorher wissen" }
     cited: { kind: body, start: 4175, end: 4176, fp: "Denn diese waren es eben, deren innere p" }
     type: paraphrase
     note: >

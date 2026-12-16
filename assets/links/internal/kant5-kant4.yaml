@@ -7,12 +7,12 @@ links:
     type: allusion
     note: >
       That the maxim of another or even of oneself cannot be observed echoes the Groundwork's remark that no experience proves a purely dutiful maxim.
-  - citing: { kind: body, start: 126, end: 130, fp: "Es ist aber zwischen einem Menschen von " }
+  - citing: { kind: body, start: 123, end: 127, fp: "Es ist aber zwischen einem Menschen von " }
     cited: { kind: body, start: 68, end: 73, fp: "Dagegen sein Leben zu erhalten, ist Pfli" }
     type: paraphrase
     note: >
       The distinction between dutiful conduct from love of honor or sympathy and moral goodness repeats the Groundwork's dutiful-but-inclined cases.
-  - citing: { kind: body, start: 283, end: 285, fp: "Es bedarf also keines Beispiels der Erfa" }
+  - citing: { kind: body, start: 280, end: 282, fp: "Es bedarf also keines Beispiels der Erfa" }
     cited: { kind: body, start: 138, end: 141, fp: "Selbst der Heilige des Evangelii muss zu" }
     type: paraphrase
     note: >
