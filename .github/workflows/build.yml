@@ -10,6 +10,7 @@ on:
             - "db/migrations/**"
             - ".sqlx/**"
             - "assets/*/curated/**"
+            - "assets/links/**"
             - "scripts/**"
             - "Cargo.toml"
             - "Cargo.lock"
@@ -87,12 +88,14 @@ jobs:
                       # the `structs` job below builds + uploads them).
                       ingest:
                         - 'packages/struct_to_db/**'
+                        - 'packages/link_import/**'
                         - 'packages/text_struct/**'
                         - 'packages/common/**'
                         - 'packages/reconcile/**'
                         - 'packages/dataduct/**'
                         - 'jobs/ingest/**'
                         - 'scripts/ingest.sh'
+                        - 'scripts/links.sh'
                         - 'scripts/lib.sh'
                         - 'Cargo.toml'
                         - 'Cargo.lock'
@@ -247,8 +250,29 @@ jobs:
                       hashes=$(jq -c --arg c "$c" --arg h "$h" '. + {($c): $h}' <<< "$hashes")
                   done
                   echo "hashes=$hashes" >> "$GITHUB_OUTPUT"
+
+            - name: Hash, upload link files
+              id: links
+              env:
+                  AWS_ACCESS_KEY_ID: ${{ secrets.ASSETS_BUCKET_ACCESS_KEY_ID }}
+                  AWS_SECRET_ACCESS_KEY: ${{ secrets.ASSETS_BUCKET_SECRET_ACCESS_KEY }}
+              run: |
+                  source scripts/lib.sh
+                  scholia_rclone_config
+
+                  h=$(bash scripts/links_hash.sh)
+                  dest="scholia:scholia-assets-auto/links/files@$h"
+                  if rclone lsf "$dest" --max-depth 1 | grep -qxF ".complete"; then
+                      echo "links@$h already in bucket"
+                  else
+                      rclone copy assets/links "$dest" --transfers=8
+                      rclone touch "$dest/.complete"
+                      echo "uploaded links@$h (+ .complete marker)"
+                  fi
+                  echo "hash=$h" >> "$GITHUB_OUTPUT"
         outputs:
             hashes: ${{ steps.structs.outputs.hashes }}
+            links_hash: ${{ steps.links.outputs.hash }}
 
     # One commit updates the whole dev overlay: image tags AND ingest Job
     # content hashes. Atomic by construction — Argo can never see a new
@@ -311,6 +335,13 @@ jobs:
                       " "$f"
                       echo "ingest-$c -> $h"
                   done
+
+            # After the corpora, because the links Job is named after their
+            # hashes as well as its own files.
+            - name: Rewrite links Job hash
+              env:
+                  LINKS_HASH: ${{ needs.structs.outputs.links_hash }}
+              run: bash scripts/links_job_bump.sh infra/k8s/overlays/dev/ingest-jobs "$LINKS_HASH"
 
             - name: Commit + push if changed
               env:

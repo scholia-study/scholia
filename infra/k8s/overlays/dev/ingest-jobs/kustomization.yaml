@@ -13,6 +13,10 @@
 #     (= re-run) a TTL-deleted Job. Prune-on-rename is the cleanup.
 #   - sync-wave 1: waits for wave 0 (api — migrations run in its init
 #     container) before importing.
+#   - ingest-links.yaml (assets/links/, ADR 0016) is the one Job in wave 2:
+#     links resolve against imported sentences, so every corpus Job must
+#     have succeeded first. Its name covers the link files and all corpus
+#     hashes, so it also re-runs when only a text changed.
 #   - backoffLimit 0: a reconcile abort (e.g. ambiguous sentence rewrite,
 #     sim < 0.90) must surface as a red Job / Degraded app, not retry.
 #   - Image deliberately UNPINNED (:main + pull Always), unlike the
@@ -51,3 +55,4 @@ resources:
   - ingest-peirce1.yaml
   - ingest-plato1.yaml
   - ingest-plato2.yaml
+  - ingest-links.yaml

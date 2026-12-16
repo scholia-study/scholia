@@ -176,6 +176,7 @@ CI — .github/workflows/build.yml  (one workflow, one final commit)
                scripts/struct.sh <corpus>  ──►  derived JSON (the waist)
                scripts/derived_hash.sh <corpus> ──► <hash12>
                upload if absent ──► scholia-assets-auto/<corpus>/derived@<hash>
+               assets/links/ ─────► scholia-assets-auto/links/files@<hash>
                                                         │
       bump (joins build + structs, convergent):         │
         one commit to infra/k8s/overlays/dev — image newTags +
@@ -188,6 +189,9 @@ ARGO (dev cluster, app scholia-dev; prune + selfHeal)
       wave 1: Job ingest-<corpus>-<hash12>
               new name = new resource → Argo creates it, prunes the old
               (kills a still-running predecessor; safe — one tx per edition)
+      wave 2: Job ingest-links-<hash12>, once every wave 1 Job succeeded
+              pulls scholia-assets-auto/links/files@<hash> → scripts/links.sh
+              (<hash12> covers the link files and all corpus hashes)
       │
       ▼
 JOB POD (image ghcr.io/…/scholia-ingest:main, CORPUS env)
@@ -246,7 +250,9 @@ flowchart TD
         IMPORT["ingest.sh → struct_to_db<br/>source edition, then translation<br/>reconcile in place"]
         PG[("Postgres")]
         PURGE["proxy cache purge"]
+        LINKS["wave 2: Job<br/>ingest-links-&lt;hash12&gt;<br/>links.sh → link_import"]
         ARGO --> W0 --> JOB --> ENTRY --> IMPORT
+        JOB -->|"all succeeded"| LINKS --> PG
         IMPORT --> PG
         IMPORT --> PURGE
     end

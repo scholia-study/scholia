@@ -65,13 +65,15 @@ The left column is one fact seen from both ends.
    Otherwise the stored edition is shown. The submissions queue shows links
    exactly as stored.
 
-7. **The community submits links through review, like any reference.** A
-   reader starts a link on one passage ("Link from here"), selects the other
+7. **Editors make links in the reader; the community suggests references.**
+   An editor starts a link on one passage ("Link passage"), selects the other
    passage in any pane or book, and chooses "Complete link". The pending end
    lives in sessionStorage. The form shows both ends and can swap which one
-   cites. Non-editors' links enter the existing review queue, which shows
-   both passages' text so a reviewer can approve or reject the link without
-   opening the reader.
+   cites. Other readers see no linking controls, because picking two ends is
+   too involved for casual use; they can still suggest published sources. The
+   API accepts links from any logged-in user: a non-editor's link enters the
+   review queue, which shows both passages' text so a reviewer can approve or
+   reject it without opening the reader.
 
 8. **Bulk links are curated files, applied by an importer.** Links found in
    bulk (for example by an agent reading one work against another) live in
@@ -89,6 +91,15 @@ The left column is one fact seen from both ends.
    are not both imported is skipped. It is not a migration: migrations change
    the schema, while link files keep growing and are applied wherever the
    corpora are.
+
+   On the clusters the files are applied by an Argo-managed Job that follows
+   ADR 0007: CI uploads them under their content hash, and the Job runs in
+   sync-wave 2, after the migrations (wave 0) and every corpus Job (wave 1).
+   Its name covers all corpus hashes as well as the link files, because a
+   replaced book loses its links and a renumbered one must be checked again.
+   A file that fails leaves its own links as they were, the other files are
+   still applied, and the Job ends red. The Bible import is manual and does
+   not trigger the Job.
 
    References between a book and a work not on Scholia use the same importer
    and the same ownership rule. They live in
