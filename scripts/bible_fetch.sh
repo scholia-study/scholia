@@ -3,7 +3,7 @@
 # assets/bible/<translation>/<book>/<chapter>.json. Both translations are
 # public domain. Slugs match bible-api.com's normalized book identifiers
 # (no spaces/hyphens) so they double as URL fragments and filesystem dirs.
-# Existing files are skipped — safe to re-run after a partial fetch.
+# Complete files are skipped — safe to re-run after a partial fetch.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -32,6 +32,11 @@ BOOKS_ORDERED=(
     "revelation:22"
 )
 
+# No Bible chapter has a single verse, so a one-verse file is a truncated one.
+is_whole_chapter() {
+    [[ -s "$1" ]] && jq -e '.verses | length > 1' "$1" >/dev/null 2>&1
+}
+
 for translation in kjv web asv bbe darby; do
     for entry in "${BOOKS_ORDERED[@]}"; do
         book="${entry%%:*}"
@@ -40,14 +45,15 @@ for translation in kjv web asv bbe darby; do
         mkdir -p "$out_dir"
         for ((c=1; c<=chapters; c++)); do
             out="${out_dir}/${c}.json"
-            if [[ -s "$out" ]]; then
+            if is_whole_chapter "$out"; then
                 continue
             fi
-            url="https://bible-api.com/${book}%20${c}?translation=${translation}"
+            # Without `indifferent`, "jude 1" means verse 1 of a one-chapter book.
+            url="https://bible-api.com/${book}%20${c}?translation=${translation}&single_chapter_book_matching=indifferent"
             echo "fetch ${translation} ${book} ${c}"
             success=0
             for attempt in 1 2 3 4 5 6 7 8; do
-                if curl -sfL --max-time 30 "$url" -o "$out"; then
+                if curl -sfL --max-time 30 "$url" -o "$out" && is_whole_chapter "$out"; then
                     success=1
                     break
                 fi
