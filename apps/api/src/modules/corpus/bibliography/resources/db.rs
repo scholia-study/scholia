@@ -451,19 +451,13 @@ struct LinkedPassageRow {
 }
 
 #[derive(Clone)]
-struct ShownPassage {
-    passage: LinkedPassage,
+pub(crate) struct ShownPassage {
+    pub(crate) passage: LinkedPassage,
     /// Set when the passage is shown in another edition than the one the
     /// link is stored on; the row's `source` becomes that edition's source.
     localized_source_id: Option<Uuid>,
 }
 
-/// Resolve every row's Scholia counterpart in one query, keyed by the stored
-/// (start, end-or-start) sentence ids. With a `reader_language`, a counterpart
-/// stored in another language is shown in a sibling edition in that language,
-/// mapped through canonical passages (ADR 0008) — the oldest such edition
-/// when there are several. Counterparts without canonical passages, or works
-/// with no edition in that language, stay in the stored edition.
 async fn fetch_linked_passages(
     pool: &PgPool,
     rows: &[ResourceRow],
@@ -476,6 +470,21 @@ async fn fetch_linked_passages(
                 .map(|start| (start, r.counterpart_end_id.unwrap_or(start)))
         })
         .unzip();
+    resolve_passages(pool, &starts, &ends, reader_language).await
+}
+
+/// Resolve sentence ranges to passages in one query, keyed by the given
+/// (start, end) sentence ids. With a `reader_language`, a passage stored in
+/// another language is shown in a sibling edition in that language, mapped
+/// through canonical passages (ADR 0008) — the oldest such edition when there
+/// are several. Passages without canonical passages, or of works with no
+/// edition in that language, stay in the stored edition.
+pub(crate) async fn resolve_passages(
+    pool: &PgPool,
+    starts: &[Uuid],
+    ends: &[Uuid],
+    reader_language: Option<&str>,
+) -> Result<HashMap<(Uuid, Uuid), ShownPassage>, AppError> {
     if starts.is_empty() {
         return Ok(HashMap::new());
     }
@@ -550,8 +559,8 @@ async fn fetch_linked_passages(
                ) x
            ) passage
            JOIN toc_nodes n ON n.id = passage.node_id"#,
-        &starts,
-        &ends,
+        starts,
+        ends,
         reader_language,
     )
     .fetch_all(pool)

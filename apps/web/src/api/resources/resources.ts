@@ -8,12 +8,16 @@
 import type {
     DataTag,
     DefinedInitialDataOptions,
+    DefinedUseInfiniteQueryResult,
     DefinedUseQueryResult,
+    InfiniteData,
     MutationFunction,
     QueryClient,
     QueryFunction,
     QueryKey,
     UndefinedInitialDataOptions,
+    UseInfiniteQueryOptions,
+    UseInfiniteQueryResult,
     UseMutationOptions,
     UseMutationResult,
     UseQueryOptions,
@@ -23,6 +27,7 @@ import type {
 } from "@tanstack/react-query";
 import {
     queryOptions as queryOptionsBuilder,
+    useInfiniteQuery,
     useMutation,
     useQuery,
     useSuspenseQuery,
@@ -31,9 +36,12 @@ import { customFetch } from ".././fetcher.ts";
 import type {
     CreateResourceRequest,
     ListReferenceMarksParams,
+    ListReferencePassagesParams,
     ListResourceSubmissionsParams,
     ListResourcesParams,
+    ReferenceGraphResponse,
     ReferenceMarksResponse,
+    ReferencePassageListResponse,
     ResourceListResponse,
     ResourceSubmissionListResponse,
     ResourceSubmissionResponse,
@@ -1743,3 +1751,867 @@ export const useDeleteResource = <TError = void, TContext = unknown>(
 > => {
     return useMutation(getDeleteResourceMutationOptions(options), queryClient);
 };
+export type getReferenceGraphResponse200 = {
+    data: ReferenceGraphResponse;
+    status: 200;
+};
+
+export type getReferenceGraphResponseSuccess = getReferenceGraphResponse200 & {
+    headers: Headers;
+};
+
+export const getGetReferenceGraphUrl = () => {
+    return `/api/references/graph`;
+};
+
+/**
+ * @summary Get the graph of references between works, counted per pair.
+ */
+export const getReferenceGraph = async (
+    options?: Parameters<typeof customFetch>[1],
+): Promise<getReferenceGraphResponseSuccess> => {
+    return customFetch<getReferenceGraphResponseSuccess>(
+        getGetReferenceGraphUrl(),
+        {
+            ...options,
+            method: "GET",
+        },
+    );
+};
+
+export const getGetReferenceGraphQueryKey = () => {
+    return [`/api/references/graph`] as const;
+};
+
+export const getGetReferenceGraphQueryOptions = <
+    TData = Awaited<ReturnType<typeof getReferenceGraph>>,
+    TError = unknown,
+>(options?: {
+    query?: Partial<
+        UseQueryOptions<
+            Awaited<ReturnType<typeof getReferenceGraph>>,
+            TError,
+            TData
+        >
+    >;
+    request?: SecondParameter<typeof customFetch>;
+}) => {
+    const { query: queryOptions, request: requestOptions } = options ?? {};
+
+    const queryKey = queryOptions?.queryKey ?? getGetReferenceGraphQueryKey();
+
+    const queryFn: QueryFunction<
+        Awaited<ReturnType<typeof getReferenceGraph>>
+    > = ({ signal }) => getReferenceGraph({ signal, ...requestOptions });
+
+    return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+        Awaited<ReturnType<typeof getReferenceGraph>>,
+        TError,
+        TData
+    > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type GetReferenceGraphQueryResult = NonNullable<
+    Awaited<ReturnType<typeof getReferenceGraph>>
+>;
+export type GetReferenceGraphQueryError = unknown;
+
+/** @summary Get the graph of references between works, counted per pair. */
+export function useGetReferenceGraph<
+    TData = Awaited<ReturnType<typeof getReferenceGraph>>,
+    TError = unknown,
+>(
+    options: {
+        query: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof getReferenceGraph>>,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                DefinedInitialDataOptions<
+                    Awaited<ReturnType<typeof getReferenceGraph>>,
+                    TError,
+                    Awaited<ReturnType<typeof getReferenceGraph>>
+                >,
+                "initialData"
+            >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/** @summary Get the graph of references between works, counted per pair. */
+export function useGetReferenceGraph<
+    TData = Awaited<ReturnType<typeof getReferenceGraph>>,
+    TError = unknown,
+>(
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof getReferenceGraph>>,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                UndefinedInitialDataOptions<
+                    Awaited<ReturnType<typeof getReferenceGraph>>,
+                    TError,
+                    Awaited<ReturnType<typeof getReferenceGraph>>
+                >,
+                "initialData"
+            >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/** @summary Get the graph of references between works, counted per pair. */
+export function useGetReferenceGraph<
+    TData = Awaited<ReturnType<typeof getReferenceGraph>>,
+    TError = unknown,
+>(
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof getReferenceGraph>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/** @summary Get the graph of references between works, counted per pair. */
+export function useGetReferenceGraph<
+    TData = Awaited<ReturnType<typeof getReferenceGraph>>,
+    TError = unknown,
+>(
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof getReferenceGraph>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+} {
+    const queryOptions = getGetReferenceGraphQueryOptions(options);
+
+    const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+        TData,
+        TError
+    > & { queryKey: DataTag<QueryKey, TData, TError> };
+
+    return withQueryKey(query, queryOptions.queryKey);
+}
+
+export const getGetReferenceGraphSuspenseQueryOptions = <
+    TData = Awaited<ReturnType<typeof getReferenceGraph>>,
+    TError = unknown,
+>(options?: {
+    query?: Partial<
+        UseSuspenseQueryOptions<
+            Awaited<ReturnType<typeof getReferenceGraph>>,
+            TError,
+            TData
+        >
+    >;
+    request?: SecondParameter<typeof customFetch>;
+}) => {
+    const { query: queryOptions, request: requestOptions } = options ?? {};
+
+    const queryKey = queryOptions?.queryKey ?? getGetReferenceGraphQueryKey();
+
+    const queryFn: QueryFunction<
+        Awaited<ReturnType<typeof getReferenceGraph>>
+    > = ({ signal }) => getReferenceGraph({ signal, ...requestOptions });
+
+    return queryOptionsBuilder({
+        queryKey,
+        ...queryOptions,
+        queryFn: queryOptions?.queryFn ?? queryFn,
+    }) as UseSuspenseQueryOptions<
+        Awaited<ReturnType<typeof getReferenceGraph>>,
+        TError,
+        TData
+    > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+        throwOnError?: ((this: never, error: TError) => boolean) & {
+            readonly __inferenceOnly: never;
+        };
+    };
+};
+
+export type GetReferenceGraphSuspenseQueryResult = NonNullable<
+    Awaited<ReturnType<typeof getReferenceGraph>>
+>;
+export type GetReferenceGraphSuspenseQueryError = unknown;
+
+/** @summary Get the graph of references between works, counted per pair. */
+export function useGetReferenceGraphSuspense<
+    TData = Awaited<ReturnType<typeof getReferenceGraph>>,
+    TError = unknown,
+>(
+    options: {
+        query: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof getReferenceGraph>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseSuspenseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/** @summary Get the graph of references between works, counted per pair. */
+export function useGetReferenceGraphSuspense<
+    TData = Awaited<ReturnType<typeof getReferenceGraph>>,
+    TError = unknown,
+>(
+    options?: {
+        query?: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof getReferenceGraph>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseSuspenseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/** @summary Get the graph of references between works, counted per pair. */
+export function useGetReferenceGraphSuspense<
+    TData = Awaited<ReturnType<typeof getReferenceGraph>>,
+    TError = unknown,
+>(
+    options?: {
+        query?: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof getReferenceGraph>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseSuspenseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/** @summary Get the graph of references between works, counted per pair. */
+export function useGetReferenceGraphSuspense<
+    TData = Awaited<ReturnType<typeof getReferenceGraph>>,
+    TError = unknown,
+>(
+    options?: {
+        query?: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof getReferenceGraph>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseSuspenseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+} {
+    const queryOptions = getGetReferenceGraphSuspenseQueryOptions(options);
+
+    const query = useSuspenseQuery(
+        queryOptions,
+        queryClient,
+    ) as UseSuspenseQueryResult<TData, TError> & {
+        queryKey: DataTag<QueryKey, TData, TError>;
+    };
+
+    return withQueryKey(query, queryOptions.queryKey);
+}
+
+export type listReferencePassagesResponse200 = {
+    data: ReferencePassageListResponse;
+    status: 200;
+};
+
+export type listReferencePassagesResponseSuccess =
+    listReferencePassagesResponse200 & {
+        headers: Headers;
+    };
+
+export const getListReferencePassagesUrl = (
+    params: ListReferencePassagesParams,
+) => {
+    const normalizedParams = new URLSearchParams();
+
+    Object.entries(params || {}).forEach(([key, value]) => {
+        if (value !== undefined) {
+            normalizedParams.append(
+                key,
+                value === null ? "null" : String(value),
+            );
+        }
+    });
+
+    const stringifiedParams = normalizedParams.toString();
+
+    return stringifiedParams.length > 0
+        ? `/api/references/passages?${stringifiedParams}`
+        : `/api/references/passages`;
+};
+
+/**
+ * @summary List the references from one work to another, in the order of the text
+they are anchored in.
+ */
+export const listReferencePassages = async (
+    params: ListReferencePassagesParams,
+    options?: Parameters<typeof customFetch>[1],
+): Promise<listReferencePassagesResponseSuccess> => {
+    return customFetch<listReferencePassagesResponseSuccess>(
+        getListReferencePassagesUrl(params),
+        {
+            ...options,
+            method: "GET",
+        },
+    );
+};
+
+export const getListReferencePassagesInfiniteQueryKey = (
+    params?: ListReferencePassagesParams,
+) => {
+    return [
+        "infinite",
+        `/api/references/passages`,
+        ...(params ? [params] : []),
+    ] as const;
+};
+
+export const getListReferencePassagesQueryKey = (
+    params?: ListReferencePassagesParams,
+) => {
+    return [`/api/references/passages`, ...(params ? [params] : [])] as const;
+};
+
+export const getListReferencePassagesInfiniteQueryOptions = <
+    TData = InfiniteData<
+        Awaited<ReturnType<typeof listReferencePassages>>,
+        ListReferencePassagesParams["offset"]
+    >,
+    TError = unknown,
+>(
+    params: ListReferencePassagesParams,
+    options?: {
+        query?: Partial<
+            UseInfiniteQueryOptions<
+                Awaited<ReturnType<typeof listReferencePassages>>,
+                TError,
+                TData,
+                QueryKey,
+                ListReferencePassagesParams["offset"]
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+) => {
+    const { query: queryOptions, request: requestOptions } = options ?? {};
+
+    const queryKey =
+        queryOptions?.queryKey ??
+        getListReferencePassagesInfiniteQueryKey(params);
+
+    const queryFn: QueryFunction<
+        Awaited<ReturnType<typeof listReferencePassages>>,
+        QueryKey,
+        ListReferencePassagesParams["offset"]
+    > = ({ signal, pageParam }) =>
+        listReferencePassages(
+            { ...params, offset: pageParam ?? params?.["offset"] },
+            { signal, ...requestOptions },
+        );
+
+    return { queryKey, queryFn, ...queryOptions } as UseInfiniteQueryOptions<
+        Awaited<ReturnType<typeof listReferencePassages>>,
+        TError,
+        TData,
+        QueryKey,
+        ListReferencePassagesParams["offset"]
+    > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type ListReferencePassagesInfiniteQueryResult = NonNullable<
+    Awaited<ReturnType<typeof listReferencePassages>>
+>;
+export type ListReferencePassagesInfiniteQueryError = unknown;
+
+/**
+ * @summary List the references from one work to another, in the order of the text
+they are anchored in.
+ */
+export function useListReferencePassagesInfinite<
+    TData = InfiniteData<
+        Awaited<ReturnType<typeof listReferencePassages>>,
+        ListReferencePassagesParams["offset"]
+    >,
+    TError = unknown,
+>(
+    params: ListReferencePassagesParams,
+    options: {
+        query: Partial<
+            UseInfiniteQueryOptions<
+                Awaited<ReturnType<typeof listReferencePassages>>,
+                TError,
+                TData,
+                QueryKey,
+                ListReferencePassagesParams["offset"]
+            >
+        > &
+            Pick<
+                DefinedInitialDataOptions<
+                    Awaited<ReturnType<typeof listReferencePassages>>,
+                    TError,
+                    Awaited<ReturnType<typeof listReferencePassages>>,
+                    QueryKey
+                >,
+                "initialData"
+            >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): DefinedUseInfiniteQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/**
+ * @summary List the references from one work to another, in the order of the text
+they are anchored in.
+ */
+export function useListReferencePassagesInfinite<
+    TData = InfiniteData<
+        Awaited<ReturnType<typeof listReferencePassages>>,
+        ListReferencePassagesParams["offset"]
+    >,
+    TError = unknown,
+>(
+    params: ListReferencePassagesParams,
+    options?: {
+        query?: Partial<
+            UseInfiniteQueryOptions<
+                Awaited<ReturnType<typeof listReferencePassages>>,
+                TError,
+                TData,
+                QueryKey,
+                ListReferencePassagesParams["offset"]
+            >
+        > &
+            Pick<
+                UndefinedInitialDataOptions<
+                    Awaited<ReturnType<typeof listReferencePassages>>,
+                    TError,
+                    Awaited<ReturnType<typeof listReferencePassages>>,
+                    QueryKey
+                >,
+                "initialData"
+            >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseInfiniteQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/**
+ * @summary List the references from one work to another, in the order of the text
+they are anchored in.
+ */
+export function useListReferencePassagesInfinite<
+    TData = InfiniteData<
+        Awaited<ReturnType<typeof listReferencePassages>>,
+        ListReferencePassagesParams["offset"]
+    >,
+    TError = unknown,
+>(
+    params: ListReferencePassagesParams,
+    options?: {
+        query?: Partial<
+            UseInfiniteQueryOptions<
+                Awaited<ReturnType<typeof listReferencePassages>>,
+                TError,
+                TData,
+                QueryKey,
+                ListReferencePassagesParams["offset"]
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseInfiniteQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/**
+ * @summary List the references from one work to another, in the order of the text
+they are anchored in.
+ */
+export function useListReferencePassagesInfinite<
+    TData = InfiniteData<
+        Awaited<ReturnType<typeof listReferencePassages>>,
+        ListReferencePassagesParams["offset"]
+    >,
+    TError = unknown,
+>(
+    params: ListReferencePassagesParams,
+    options?: {
+        query?: Partial<
+            UseInfiniteQueryOptions<
+                Awaited<ReturnType<typeof listReferencePassages>>,
+                TError,
+                TData,
+                QueryKey,
+                ListReferencePassagesParams["offset"]
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseInfiniteQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+} {
+    const queryOptions = getListReferencePassagesInfiniteQueryOptions(
+        params,
+        options,
+    );
+
+    const query = useInfiniteQuery(
+        queryOptions,
+        queryClient,
+    ) as UseInfiniteQueryResult<TData, TError> & {
+        queryKey: DataTag<QueryKey, TData, TError>;
+    };
+
+    return withQueryKey(query, queryOptions.queryKey);
+}
+
+export const getListReferencePassagesQueryOptions = <
+    TData = Awaited<ReturnType<typeof listReferencePassages>>,
+    TError = unknown,
+>(
+    params: ListReferencePassagesParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof listReferencePassages>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+) => {
+    const { query: queryOptions, request: requestOptions } = options ?? {};
+
+    const queryKey =
+        queryOptions?.queryKey ?? getListReferencePassagesQueryKey(params);
+
+    const queryFn: QueryFunction<
+        Awaited<ReturnType<typeof listReferencePassages>>
+    > = ({ signal }) =>
+        listReferencePassages(params, { signal, ...requestOptions });
+
+    return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+        Awaited<ReturnType<typeof listReferencePassages>>,
+        TError,
+        TData
+    > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type ListReferencePassagesQueryResult = NonNullable<
+    Awaited<ReturnType<typeof listReferencePassages>>
+>;
+export type ListReferencePassagesQueryError = unknown;
+
+/**
+ * @summary List the references from one work to another, in the order of the text
+they are anchored in.
+ */
+export function useListReferencePassages<
+    TData = Awaited<ReturnType<typeof listReferencePassages>>,
+    TError = unknown,
+>(
+    params: ListReferencePassagesParams,
+    options: {
+        query: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof listReferencePassages>>,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                DefinedInitialDataOptions<
+                    Awaited<ReturnType<typeof listReferencePassages>>,
+                    TError,
+                    Awaited<ReturnType<typeof listReferencePassages>>
+                >,
+                "initialData"
+            >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/**
+ * @summary List the references from one work to another, in the order of the text
+they are anchored in.
+ */
+export function useListReferencePassages<
+    TData = Awaited<ReturnType<typeof listReferencePassages>>,
+    TError = unknown,
+>(
+    params: ListReferencePassagesParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof listReferencePassages>>,
+                TError,
+                TData
+            >
+        > &
+            Pick<
+                UndefinedInitialDataOptions<
+                    Awaited<ReturnType<typeof listReferencePassages>>,
+                    TError,
+                    Awaited<ReturnType<typeof listReferencePassages>>
+                >,
+                "initialData"
+            >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/**
+ * @summary List the references from one work to another, in the order of the text
+they are anchored in.
+ */
+export function useListReferencePassages<
+    TData = Awaited<ReturnType<typeof listReferencePassages>>,
+    TError = unknown,
+>(
+    params: ListReferencePassagesParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof listReferencePassages>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/**
+ * @summary List the references from one work to another, in the order of the text
+they are anchored in.
+ */
+export function useListReferencePassages<
+    TData = Awaited<ReturnType<typeof listReferencePassages>>,
+    TError = unknown,
+>(
+    params: ListReferencePassagesParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof listReferencePassages>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+} {
+    const queryOptions = getListReferencePassagesQueryOptions(params, options);
+
+    const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+        TData,
+        TError
+    > & { queryKey: DataTag<QueryKey, TData, TError> };
+
+    return withQueryKey(query, queryOptions.queryKey);
+}
+
+export const getListReferencePassagesSuspenseQueryOptions = <
+    TData = Awaited<ReturnType<typeof listReferencePassages>>,
+    TError = unknown,
+>(
+    params: ListReferencePassagesParams,
+    options?: {
+        query?: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof listReferencePassages>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+) => {
+    const { query: queryOptions, request: requestOptions } = options ?? {};
+
+    const queryKey =
+        queryOptions?.queryKey ?? getListReferencePassagesQueryKey(params);
+
+    const queryFn: QueryFunction<
+        Awaited<ReturnType<typeof listReferencePassages>>
+    > = ({ signal }) =>
+        listReferencePassages(params, { signal, ...requestOptions });
+
+    return queryOptionsBuilder({
+        queryKey,
+        ...queryOptions,
+        queryFn: queryOptions?.queryFn ?? queryFn,
+    }) as UseSuspenseQueryOptions<
+        Awaited<ReturnType<typeof listReferencePassages>>,
+        TError,
+        TData
+    > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+        throwOnError?: ((this: never, error: TError) => boolean) & {
+            readonly __inferenceOnly: never;
+        };
+    };
+};
+
+export type ListReferencePassagesSuspenseQueryResult = NonNullable<
+    Awaited<ReturnType<typeof listReferencePassages>>
+>;
+export type ListReferencePassagesSuspenseQueryError = unknown;
+
+/**
+ * @summary List the references from one work to another, in the order of the text
+they are anchored in.
+ */
+export function useListReferencePassagesSuspense<
+    TData = Awaited<ReturnType<typeof listReferencePassages>>,
+    TError = unknown,
+>(
+    params: ListReferencePassagesParams,
+    options: {
+        query: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof listReferencePassages>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseSuspenseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/**
+ * @summary List the references from one work to another, in the order of the text
+they are anchored in.
+ */
+export function useListReferencePassagesSuspense<
+    TData = Awaited<ReturnType<typeof listReferencePassages>>,
+    TError = unknown,
+>(
+    params: ListReferencePassagesParams,
+    options?: {
+        query?: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof listReferencePassages>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseSuspenseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/**
+ * @summary List the references from one work to another, in the order of the text
+they are anchored in.
+ */
+export function useListReferencePassagesSuspense<
+    TData = Awaited<ReturnType<typeof listReferencePassages>>,
+    TError = unknown,
+>(
+    params: ListReferencePassagesParams,
+    options?: {
+        query?: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof listReferencePassages>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseSuspenseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+};
+/**
+ * @summary List the references from one work to another, in the order of the text
+they are anchored in.
+ */
+export function useListReferencePassagesSuspense<
+    TData = Awaited<ReturnType<typeof listReferencePassages>>,
+    TError = unknown,
+>(
+    params: ListReferencePassagesParams,
+    options?: {
+        query?: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof listReferencePassages>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseSuspenseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+} {
+    const queryOptions = getListReferencePassagesSuspenseQueryOptions(
+        params,
+        options,
+    );
+
+    const query = useSuspenseQuery(
+        queryOptions,
+        queryClient,
+    ) as UseSuspenseQueryResult<TData, TError> & {
+        queryKey: DataTag<QueryKey, TData, TError>;
+    };
+
+    return withQueryKey(query, queryOptions.queryKey);
+}

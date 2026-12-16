@@ -30,6 +30,12 @@ export default defineConfig({
                             useInfiniteQueryParam: "after",
                         },
                     },
+                    list_reference_passages: {
+                        query: {
+                            useInfinite: true,
+                            useInfiniteQueryParam: "offset",
+                        },
+                    },
                     list_article_references: {
                         query: {
                             useInfinite: true,

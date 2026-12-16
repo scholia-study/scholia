@@ -3801,6 +3801,108 @@
                 }
             }
         },
+        "/api/references/graph": {
+            "get": {
+                "tags": ["resources"],
+                "summary": "Get the graph of references between works, counted per pair.",
+                "operationId": "get_reference_graph",
+                "responses": {
+                    "200": {
+                        "description": "Reference graph",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ReferenceGraphResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/references/passages": {
+            "get": {
+                "tags": ["resources"],
+                "summary": "List the references from one work to another, in the order of the text\nthey are anchored in.",
+                "operationId": "list_reference_passages",
+                "parameters": [
+                    {
+                        "name": "citing_work_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "citing_part",
+                        "in": "query",
+                        "description": "Limits the citing end to one part of a compilation.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "cited_work_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "cited_part",
+                        "in": "query",
+                        "description": "Limits the cited end to one part of a compilation.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "resource_type",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceType"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "References with the passages at both ends",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ReferencePassageListResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/review/articles/{article_id}/activity": {
             "get": {
                 "tags": ["article-reviews"],
@@ -8302,6 +8404,107 @@
                 "description": "Stored as the Postgres enum `reference_direction` (ADR 0016). Always read\nfrom the anchor's side: `refers_to` = the anchored passage cites its\ncounterpart, `referenced_by` = the counterpart cites the anchored passage.",
                 "enum": ["refers_to", "referenced_by"]
             },
+            "ReferenceGraphEdge": {
+                "type": "object",
+                "description": "References of one type from one end to the other. An end inside a\ncompilation names its part, so a whole work's count is a sum over parts.",
+                "required": [
+                    "citing_work_id",
+                    "cited_work_id",
+                    "resource_type",
+                    "count"
+                ],
+                "properties": {
+                    "cited_part": {
+                        "type": ["string", "null"]
+                    },
+                    "cited_work_id": {
+                        "type": "string"
+                    },
+                    "citing_part": {
+                        "type": ["string", "null"]
+                    },
+                    "citing_work_id": {
+                        "type": "string"
+                    },
+                    "count": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "resource_type": {
+                        "$ref": "#/components/schemas/ResourceType"
+                    }
+                }
+            },
+            "ReferenceGraphPart": {
+                "type": "object",
+                "required": ["slug", "label"],
+                "properties": {
+                    "label": {
+                        "type": "string"
+                    },
+                    "slug": {
+                        "type": "string"
+                    }
+                }
+            },
+            "ReferenceGraphResponse": {
+                "type": "object",
+                "description": "Every work on Scholia, every external source referenced, and how often\neach cites the others.",
+                "required": ["works", "edges"],
+                "properties": {
+                    "edges": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ReferenceGraphEdge"
+                        }
+                    },
+                    "works": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ReferenceGraphWork"
+                        }
+                    }
+                }
+            },
+            "ReferenceGraphWork": {
+                "type": "object",
+                "description": "A work, not an edition: translations share one entry.",
+                "required": ["work_id", "title", "year_circa", "parts"],
+                "properties": {
+                    "author": {
+                        "type": ["string", "null"]
+                    },
+                    "book_slug": {
+                        "type": ["string", "null"],
+                        "description": "The edition to open. Absent for an external source."
+                    },
+                    "parts": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ReferenceGraphPart"
+                        },
+                        "description": "The works inside a compilation, in reading order."
+                    },
+                    "short_title": {
+                        "type": ["string", "null"]
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "The English edition's title where there is one, as in the library."
+                    },
+                    "work_id": {
+                        "type": "string"
+                    },
+                    "year": {
+                        "type": ["integer", "null"],
+                        "format": "int32",
+                        "description": "Negative is BCE. Absent for a work of no single date (the Bible)."
+                    },
+                    "year_circa": {
+                        "type": "boolean"
+                    }
+                }
+            },
             "ReferenceMarksResponse": {
                 "type": "object",
                 "description": "How many references each sentence has, as\n`[first, last, referenced_by, refers_to]`: an inclusive range of sentence\nnumbers and the counts every sentence in it has. Ascending; sentences\nwithout references are left out.",
@@ -8326,6 +8529,75 @@
                                 "format": "int32"
                             }
                         }
+                    }
+                }
+            },
+            "ReferencePassage": {
+                "type": "object",
+                "required": ["id", "resource_type"],
+                "properties": {
+                    "cited": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/ReferencePassageEnd"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "citing": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/ReferencePassageEnd",
+                                "description": "Absent when this end is an external source, or is anchored on a whole\nsection rather than on sentences."
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "editor_note": {
+                        "type": ["string", "null"]
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "resource_type": {
+                        "$ref": "#/components/schemas/ResourceType"
+                    },
+                    "source_location": {
+                        "type": ["string", "null"],
+                        "description": "Where in the external source, when one end is external."
+                    }
+                }
+            },
+            "ReferencePassageEnd": {
+                "type": "object",
+                "required": ["locator", "passage"],
+                "properties": {
+                    "locator": {
+                        "type": "string",
+                        "description": "Where the passage stands in its work: \"Isaiah 45:10\", \"Book II · 1000\",\nor the section and sentence where the edition numbers neither verses\nnor lines."
+                    },
+                    "passage": {
+                        "$ref": "#/components/schemas/LinkedPassage"
+                    }
+                }
+            },
+            "ReferencePassageListResponse": {
+                "type": "object",
+                "required": ["passages", "total"],
+                "properties": {
+                    "passages": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ReferencePassage"
+                        }
+                    },
+                    "total": {
+                        "type": "integer",
+                        "format": "int64"
                     }
                 }
             },

@@ -4,6 +4,8 @@
 // same colour from the shelf into the text.
 
 export type Genre = "philosophy" | "poetry" | "drama" | "unclassified";
+/** Scripture is no genre, but takes the place of one wherever works are told apart. */
+export type WorkGenre = Genre | "scripture";
 export type Era =
     | "ancient"
     | "medieval"
@@ -115,15 +117,20 @@ export function eraOf(year: number | null | undefined): Era {
     return "lateModern";
 }
 
+export function genreOf(authorLabel: string, slug?: string): WorkGenre {
+    if (isScripture(authorLabel, slug)) return "scripture";
+    return GENRE_BY_AUTHOR[authorLabel] ?? "unclassified";
+}
+
 export function accentFor(
     authorLabel: string,
     year: number | null | undefined,
     slug?: string,
 ): string {
-    if (isScripture(authorLabel, slug)) return SCRIPTURE_ACCENT;
-    return GENRE_RAMPS[GENRE_BY_AUTHOR[authorLabel] ?? "unclassified"][
-        eraOf(year)
-    ];
+    const genre = genreOf(authorLabel, slug);
+    return genre === "scripture"
+        ? SCRIPTURE_ACCENT
+        : GENRE_RAMPS[genre][eraOf(year)];
 }
 
 function relativeLuminance(hex: string): number {

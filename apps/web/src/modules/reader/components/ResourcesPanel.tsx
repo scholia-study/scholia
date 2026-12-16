@@ -597,7 +597,9 @@ export function ResourcesPanel({
         >
             {/* Header - matches TextPanel toolbar height */}
             <div
-                className="border-b border-stone-200 bg-stone-50 shrink-0 py-2 flex items-center px-3"
+                className={`border-b border-stone-200 bg-stone-50 shrink-0 py-2 flex items-center px-3 ${
+                    accent ? "md:-ml-px" : ""
+                }`}
                 style={
                     accent
                         ? {
