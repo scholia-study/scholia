@@ -2,7 +2,7 @@
 #
 # Apply every curated link file with link_import: passage links between two
 # books (assets/links/internal/*.yaml), then references to external sources
-# (assets/links/external/*.yaml, sources in assets/links/bibliography.yaml).
+# (assets/links/external/<author>/*.yaml, sources in assets/links/bibliography.yaml).
 # Run after the corpora are imported: a file whose books are not all in the
 # database is skipped, so this is safe on a partial shelf. A file that fails
 # applies nothing; the others still run, and the script then exits non-zero.
@@ -26,7 +26,7 @@ fi
 
 shopt -s nullglob
 failed=()
-for file in assets/links/internal/*.yaml assets/links/external/*.yaml; do
+for file in assets/links/internal/*.yaml assets/links/external/*.yaml assets/links/external/*/*.yaml; do
     "$BIN" --input-file "$file" "$@" || failed+=("$file")
 done
 

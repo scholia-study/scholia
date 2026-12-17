@@ -356,8 +356,8 @@ links:
         let link = &file.links[0];
         assert!(link.check().is_ok());
         assert_eq!(
-            link.import_key("hegel2-kant1"),
-            "hegel2-kant1:body:384>body:802-803"
+            link.import_key("hegel2--kant1"),
+            "hegel2--kant1:body:384>body:802-803"
         );
     }
 

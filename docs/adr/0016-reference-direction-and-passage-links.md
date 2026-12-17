@@ -77,7 +77,7 @@ The left column is one fact seen from both ends.
 
 8. **Bulk links are curated files, applied by an importer.** Links found in
    bulk (for example by an agent reading one work against another) live in
-   `assets/links/internal/<citing>-<cited>.yaml`, one block per link. Each block gives
+   `assets/links/internal/<citing>--<cited>.yaml`, one block per link. Each block gives
    both ends as sentence kind, number and range, plus a fingerprint (the
    opening words of the start sentence), the closeness type and a note.
    They are reviewed as a git diff, not through the submissions queue.
@@ -103,7 +103,13 @@ The left column is one fact seen from both ends.
 
    References between a book and a work not on Scholia use the same importer
    and the same ownership rule. They live in
-   `assets/links/external/<book>-<source key>.yaml`. Each block gives one
+   `assets/links/external/<author>/<citing>--<cited>.yaml`, ordered like the
+   internal files: `<source key>--<book>` when the source cites the book,
+   `<book>--<source key>` when the book cites the source. Both ends are
+   hyphenated slugs, so a double hyphen marks the boundary. One folder per
+   author of the source. Rows are keyed by the file name alone, not its
+   folder, so a name must stay unique across folders and must not change once
+   applied. Each block gives one
    passage, pages or a location in the source, and optionally the quoted
    text; the file gives the direction. Page numbers cannot be checked by
    machine, so a person checks them against the edition. Sources and persons

@@ -1,6 +1,6 @@
 //! Applies a curated link file to the database: passage links between two books
-//! (`assets/links/internal/<citing>-<cited>.yaml`), or references between a book
-//! and an external source (`assets/links/external/<book>-<source>.yaml`), whose
+//! (`assets/links/internal/<citing>--<cited>.yaml`), or references between a book
+//! and an external source (`assets/links/external/<author>/<citing>--<cited>.yaml`), whose
 //! source and persons come from the bibliography. The file owns the rows it creates: each is named by an
 //! `import_key` prefixed with the file's stem, so a re-run inserts new links,
 //! updates changed ones and removes links dropped from the file, without
@@ -26,7 +26,7 @@ type Error = Box<dyn std::error::Error>;
 #[derive(Parser)]
 #[command(about = "Apply a curated passage-link YAML file to PostgreSQL")]
 struct Cli {
-    /// Link file, e.g. assets/links/internal/hegel2-kant1.yaml.
+    /// Link file, e.g. assets/links/internal/hegel2--kant1.yaml.
     #[arg(long)]
     input_file: String,
 

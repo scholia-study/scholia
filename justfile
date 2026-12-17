@@ -29,7 +29,7 @@ db-reload:
     just db-bible
     just links
 
-# apply the curated links (assets/links/{internal,external}/*.yaml); flags reach link_import (e.g. --dry-run)
+# apply the curated links (assets/links/internal/*.yaml, assets/links/external/<author>/*.yaml); flags reach link_import (e.g. --dry-run)
 [group("corpus")]
 links *flags:
     bash scripts/links.sh {{ flags }}
