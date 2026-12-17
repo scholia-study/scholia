@@ -18,6 +18,7 @@ interface ExplorerStageProps {
     layout: ExplorerLayout;
     selection: Target | null;
     isMap: boolean;
+    isFree: boolean;
     onMapChange: (isMap: boolean) => void;
     onSelect: (target: Target | null) => void;
     onOpen: (nodeId: string) => void;
@@ -28,6 +29,7 @@ export function ExplorerStage({
     layout,
     selection,
     isMap,
+    isFree,
     onMapChange,
     onSelect,
     onOpen,
@@ -80,6 +82,7 @@ export function ExplorerStage({
 
     useEffect(() => scene?.setSelection(selection), [scene, selection]);
     useEffect(() => scene?.setMap(isMap), [scene, isMap]);
+    useEffect(() => scene?.setFree(isFree), [scene, isFree]);
     useEffect(
         () => scene?.setDark(colorScheme === "dark"),
         [scene, colorScheme],

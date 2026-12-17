@@ -12,11 +12,11 @@ const ROOT_Y = 0.25;
 const COIL_HEIGHT = 1.4;
 const FIRST_YEAR_Y = 0.4;
 const LAST_YEAR_Y = 5.4;
-const MAP_COIL_INNER = 0.25;
-const MAP_COIL_OUTER = 0.95;
-const MAP_FIRST_YEAR = 1.2;
-const MAP_LAST_YEAR = 2.8;
-const MAP_UNDATED = 3.1;
+const MAP_COIL_INNER = 0.3;
+const MAP_COIL_OUTER = 1.8;
+const MAP_FIRST_YEAR = 2.2;
+const MAP_LAST_YEAR = 3.5;
+const MAP_UNDATED = 3.8;
 const COIL_TURNS = 3;
 const COIL_RADIUS = 0.8;
 /** Empty space between two authors, as a share of one work's slot. */

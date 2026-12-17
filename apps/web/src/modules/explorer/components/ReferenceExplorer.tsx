@@ -29,6 +29,7 @@ export function ReferenceExplorer({ data }: { data: ReferenceGraphResponse }) {
     );
     const [showExternal, setShowExternal] = useState(true);
     const [isMap, setIsMap] = useState(false);
+    const [isFree, setIsFree] = useState(false);
     const [selection, setSelection] = useState<Target | null>(null);
 
     const graph = useMemo(
@@ -62,6 +63,7 @@ export function ReferenceExplorer({ data }: { data: ReferenceGraphResponse }) {
                     layout={layout}
                     selection={selection}
                     isMap={isMap}
+                    isFree={isFree}
                     onMapChange={setIsMap}
                     onSelect={setSelection}
                     onOpen={openNode}
@@ -72,6 +74,12 @@ export function ReferenceExplorer({ data }: { data: ReferenceGraphResponse }) {
                         onClick={() => setIsMap(!isMap)}
                     >
                         Flat map
+                    </ToggleButton>
+                    <ToggleButton
+                        pressed={isFree}
+                        onClick={() => setIsFree(!isFree)}
+                    >
+                        Free camera
                     </ToggleButton>
                     {compilations.map((work) => (
                         <ToggleButton
@@ -112,7 +120,9 @@ export function ReferenceExplorer({ data }: { data: ReferenceGraphResponse }) {
                     <p>
                         {isMap
                             ? "Oldest at the centre. Drag up to raise the tree"
-                            : "Drag to turn, scroll to zoom. Look from above for a map"}
+                            : isFree
+                              ? "Drag to turn, right-drag to move, scroll to zoom. Click a star to fly to it"
+                              : "Drag to turn, scroll to zoom. Look from above for a map"}
                     </p>
                 </div>
             </div>

@@ -74,6 +74,16 @@ const OVERHEAD_ANGLE = 0.001;
 const RING_STEPS = 128;
 const HOME = new Vector3(5.2, 4.1, 8.8);
 const HOME_ANGLE = 1.45;
+const FLY_MS = 250;
+const FLY_NEAR = 3;
+const FREE_MIN_DISTANCE = 0.5;
+const FREE_MAX_DISTANCE = 40;
+const FLY_ARRIVED = 0.002;
+
+interface Flight {
+    target: Vector3;
+    distance: number;
+}
 
 /** A geometry whose vertices each belong to one node or link. */
 interface Layer {
@@ -126,6 +136,8 @@ export class ExplorerScene {
     private eraLabels: EraLabel[] = [];
 
     private isMap = false;
+    private isFree = false;
+    private flight: Flight | null = null;
     private mapProgress = 0;
     private orbiting = false;
     /** Set while the camera swings back down after the map is closed. */
@@ -255,6 +267,8 @@ export class ExplorerScene {
 
     setSelection(selection: Target | null) {
         this.selection = selection;
+        const focus = this.isFree && this.selectedNodeCentre();
+        if (focus) this.flight = { target: focus, distance: FLY_NEAR };
         this.applySelection();
     }
 
@@ -262,6 +276,24 @@ export class ExplorerScene {
         if (isMap === this.isMap) return;
         this.isMap = isMap;
         this.descending = !isMap;
+        const focus = this.isFree && this.selectedNodeCentre(isMap ? 1 : 0);
+        if (focus) this.flight = { target: focus, distance: FLY_NEAR };
+        this.restartIdle();
+        this.dirty = true;
+    }
+
+    setFree(isFree: boolean) {
+        if (isFree === this.isFree) return;
+        this.isFree = isFree;
+        this.controls.enablePan = isFree;
+        this.controls.minDistance = isFree ? FREE_MIN_DISTANCE : 3;
+        this.controls.maxDistance = isFree ? FREE_MAX_DISTANCE : 22;
+        const focus = isFree && this.selectedNodeCentre();
+        this.flight = focus
+            ? { target: focus, distance: FLY_NEAR }
+            : isFree
+              ? null
+              : this.homeFlight();
         this.restartIdle();
         this.dirty = true;
     }
@@ -343,6 +375,46 @@ export class ExplorerScene {
         this.dirty = true;
     }
 
+    private selectedNodeCentre(flatness?: number): Vector3 | null {
+        return this.selection?.type === "node"
+            ? this.centreOf(this.selection.id, flatness)
+            : null;
+    }
+
+    private homeFlight(): Flight {
+        const middle = (this.layout?.height ?? 6) / 2;
+        const pullBack = Math.max(1, 1.15 / this.camera.aspect);
+        return {
+            target: new Vector3(0, middle, 0),
+            distance:
+                HOME.clone()
+                    .setY(HOME.y - middle)
+                    .length() * pullBack,
+        };
+    }
+
+    /** Slides the orbit centre and distance toward the flight's goal. */
+    private fly(elapsed: number) {
+        const { flight } = this;
+        if (!flight) return;
+        const offset = this.camera.position.clone().sub(this.controls.target);
+        const distance = offset.length();
+        const remaining = flight.target.clone().sub(this.controls.target);
+        const distanceLeft = flight.distance - distance;
+        if (
+            remaining.length() < FLY_ARRIVED &&
+            Math.abs(distanceLeft) < FLY_ARRIVED
+        ) {
+            this.flight = null;
+            return;
+        }
+        const share = this.reducedMotion ? 1 : 1 - Math.exp(-elapsed / FLY_MS);
+        this.controls.target.addScaledVector(remaining, share);
+        offset.setLength(distance + distanceLeft * share);
+        this.camera.position.copy(this.controls.target).add(offset);
+        this.dirty = true;
+    }
+
     private invalidate = () => {
         this.dirty = true;
     };
@@ -351,6 +423,7 @@ export class ExplorerScene {
         this.idleSince = Number.POSITIVE_INFINITY;
         this.orbiting = true;
         this.descending = false;
+        this.flight = null;
     };
 
     private release = () => {
@@ -372,6 +445,8 @@ export class ExplorerScene {
         const leave = this.isMap && this.orbiting && angle > LEAVE_MAP_ANGLE;
         if (!enter && !leave) return;
         this.isMap = enter;
+        const focus = this.isFree && this.selectedNodeCentre(enter ? 1 : 0);
+        if (focus) this.flight = { target: focus, distance: FLY_NEAR };
         this.callbacks.onMapChange(enter);
     }
 
@@ -447,9 +522,11 @@ export class ExplorerScene {
             !this.reducedMotion &&
             !this.selection &&
             !this.isMap &&
+            !this.isFree &&
             !this.descending &&
             now - this.idleSince > IDLE_MS;
         this.glide(elapsed);
+        this.fly(elapsed);
         this.controls.update(elapsed / 1000);
         this.followCamera();
         this.morph(elapsed);
@@ -477,14 +554,14 @@ export class ExplorerScene {
         };
     }
 
-    private centreOf(id: string): Vector3 | null {
+    private centreOf(
+        id: string,
+        flatness = this.uniforms.uMap.value,
+    ): Vector3 | null {
         const standing = this.layout?.positions.get(id);
         const onMap = this.layout?.mapPositions.get(id);
         if (!standing || !onMap) return null;
-        return new Vector3(...standing).lerp(
-            new Vector3(...onMap),
-            this.uniforms.uMap.value,
-        );
+        return new Vector3(...standing).lerp(new Vector3(...onMap), flatness);
     }
 
     private pixelsPerUnit(at: Vector3): number {
@@ -543,8 +620,8 @@ export class ExplorerScene {
         for (const { element, mark } of this.eraLabels) {
             const beside = this.toScreen(new Vector3(0, mark.y, 0));
             const onRing = this.toScreen(
-                this.controls.target
-                    .clone()
+                new Vector3(0, this.layout?.height ?? 0, 0)
+                    .multiplyScalar(0.5)
                     .addScaledVector(screenDown, mark.mapRadius),
             );
             const x = MathUtils.lerp(
