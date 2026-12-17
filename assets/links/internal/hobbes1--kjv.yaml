@@ -7497,3 +7497,269 @@ links:
     note: >
       "They put new wine into new bottles, and both are preserved" (Matthew 9:17). Hobbes offers his new
       doctrines to a state still deliberating as new wine put into new cask.
+  - citing: { kind: body, start: 2408, end: 2409, fp: "For before the Law, there is no" }
+    cited: { kind: body, start: 30330, fp: "Because the law worketh wrath: for" }
+    type: allusion
+    note: >
+      "Where no law is, there is no transgression" (Romans 4:15). Hobbes argues that harm inflicted for a deed
+      done before any law forbade it is hostility, not punishment.
+  - citing: { kind: body, start: 2428, fp: "As where a Law exacteth a Pecuniary" }
+    cited: { kind: body, start: 2227, fp: "Thou shalt not take the name of the" }
+    type: allusion
+    note: >
+      "Thou shalt not take the name of the LORD thy God in vain" (Exodus 20:7). Hobbes's example of a law no
+      fine can dispense from: a mulct on swearing punishes the breach, it does not sell a licence to swear.
+  - citing: { kind: body, start: 2437, end: 2438, fp: "The former is not Punishment; because" }
+    cited: { kind: body, start: 28495, fp: "Doth our law judge any man, before it" }
+    type: allusion
+    note: >
+      Nicodemus asks, "Doth our law judge any man, before it hear him" (John 7:51). Hobbes holds that no one
+      is punished before he is judicially heard, and that custody beyond what is needed breaks the law of
+      nature.
+  - citing: { kind: body, start: 2456, end: 2457, fp: "And upon this ground it is, that also" }
+    cited: { kind: body, start: 2225, fp: "Thou shalt not bow down thyself to" }
+    type: allusion
+    note: >
+      God visits iniquity "unto the third and fourth generation" (Exodus 20:5). Hobbes says vengeance on
+      rebels may reach their descendants not yet born, because rebellion is war renewed, not a crime under
+      law.
+  - citing: { kind: body, start: 2469, end: 2472, fp: "Hitherto I have set forth the nature of" }
+    cited: { kind: body, start: 15309, end: 15310, fp: "Upon earth there is not his like, who" }
+    type: paraphrase
+    note: >
+      "Upon earth there is not his like ... he is a king over all the children of pride" (Job 41:33-34).
+      Hobbes names these two verses as the source of his comparison of the sovereign to Leviathan, King of the
+      Proud.
+  - citing: { kind: body, start: 2493, fp: "Another doctrine repugnant to Civil" }
+    cited: { kind: body, start: 30648, fp: "And he that doubteth is damned if he" }
+    type: allusion
+    note: >
+      "Whatsoever is not of faith is sin" (Romans 14:23) is the usual ground for holding that whatever a man
+      does against his conscience is sin. Hobbes answers that in a commonwealth the law is the public
+      conscience.
+  - citing: { kind: body, start: 2497, fp: "It hath been also commonly taught, That" }
+    cited: { kind: body, start: 4259, fp: "And Moses said unto him, Enviest thou" }
+    type: allusion
+    note: >
+      Moses wishes "that all the LORD'S people were prophets" (Numbers 11:29). Hobbes turns the wish into an
+      objection: if faith is infused, why is not every Christian a prophet, ruled by his own inspiration
+      rather than the law?
+  - citing: { kind: body, start: 2497, fp: "It hath been also commonly taught, That" }
+    cited: { kind: body, start: 32934, fp: "But sanctify the Lord God in your" }
+    type: allusion
+    note: >
+      Peter bids believers give "a reason of the hope that is in you" (1 Peter 3:15). Hobbes objects that if
+      faith came only by inspiration, no one need render a reason of his faith.
+  - citing: { kind: body, start: 2499, fp: "Faith comes by hearing, and hearing by" }
+    cited: { kind: body, start: 30525, fp: "So then faith cometh by hearing, and" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "Faith cometh by hearing, and hearing by the word of God" (Romans 10:17). Hobbes quotes it to argue that
+      faith comes by natural means God contrives, not by supernatural inspiration.
+  - citing: { kind: body, start: 2516, fp: "So the people of the Jews were stirred" }
+    cited: { kind: body, start: 7832, end: 7835, fp: "And said unto him, Behold, thou art" }
+    type: paraphrase
+    note: >
+      The elders ask Samuel for "a king to judge us like all the nations," and God says "they have rejected
+      me" (1 Samuel 8:5-7). Hobbes's example of a people unsettled by their neighbours' form of government.
+  - citing: { kind: body, start: 2532, fp: "Now seeing it is manifest, that the" }
+    cited: { kind: body, start: 26236, fp: "And if a kingdom be divided against" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "If a kingdom be divided against itself, that kingdom cannot stand" (Mark 3:24). Hobbes applies it to a
+      state where one power makes laws and another makes canons: two commonwealths over the same subjects.
+  - citing: { kind: body, start: 2533, end: 2534, fp: "For notwithstanding the insignificant" }
+    cited: { kind: body, start: 25138, end: 25139, fp: "No man can serve two masters: for" }
+    type: paraphrase
+    note: >
+      "No man can serve two masters" (Matthew 6:24). Hobbes says a subject of both a civil and a ghostly power
+      must obey two masters whose commands both claim to be law, which is impossible.
+  - citing: { kind: body, start: 2534, fp: "For seeing the Ghostly Power" }
+    cited: { kind: body, start: 33095, fp: "Whosoever committeth sin transgresseth" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "Sin is the transgression of the law" (1 John 3:4). Hobbes argues that a power claiming to declare what
+      is sin thereby claims to declare what is law.
+  - citing: { kind: body, start: 2539, end: 2540, fp: "And this is a Disease which not unfitly" }
+    cited: { kind: body, start: 25586, fp: "Lord, have mercy on my son: for he is" }
+    type: paraphrase
+    note: >
+      The lunatic boy "falleth into the fire, and oft into the water" (Matthew 17:15). Hobbes compares a state
+      torn by spiritual and civil power to the epilepsy the Jews took for possession, whose victim falls into
+      water and fire.
+  - citing: { kind: body, start: 2559, fp: "And this proceeding of popular, and" }
+    cited: { kind: body, start: 8095, end: 8096, fp: "For rebellion is as the sin of" }
+    type: allusion
+    note: >
+      "Rebellion is as the sin of witchcraft" (1 Samuel 15:23). Hobbes says popular and ambitious men who draw
+      the people from the laws commit plain rebellion, which resembles the effects of witchcraft.
+  - citing: { kind: body, start: 2597, end: 2598, fp: "This desire of change, is like the" }
+    cited: { kind: body, start: 2223, fp: "Thou shalt have no other gods before me." }
+    type: paraphrase
+    note: >
+      "Thou shalt have no other gods before me" (Exodus 20:3), which Hobbes gives as Non habebis Deos alienos.
+      He compares the people's desire for a neighbour's government to breaking the first Commandment.
+  - citing: { kind: body, start: 2598, fp: "For there God says, Non habebis Does" }
+    cited: { kind: body, start: 16697, fp: "I have said, Ye are gods; and all of" }
+    type: allusion
+    note: >
+      "I have said, Ye are gods" (Psalms 82:6), said of rulers. Hobbes cites the place where Scripture calls
+      kings gods, so that preferring foreign government is like having other gods.
+  - citing: { kind: body, start: 2600, fp: "For that Sovereign, cannot be imagined" }
+    cited: { kind: body, start: 2224, end: 2225, fp: "Thou shalt not make unto thee any" }
+    type: allusion
+    note: >
+      The second Commandment ends "I the LORD thy God am a jealous God" (Exodus 20:4-5). Hobbes says a
+      sovereign must likewise be jealous of popular men who seduce his people from their loyalty.
+  - citing: { kind: body, start: 2601, end: 2602, fp: "Thirdly, in consequence to this, they" }
+    cited: { kind: body, start: 2227, fp: "Thou shalt not take the name of the" }
+    type: allusion
+    note: >
+      "Thou shalt not take the name of the LORD thy God in vain" (Exodus 20:7). Hobbes says the third
+      Commandment points by resemblance to the fault of speaking evil of the sovereign or using his name
+      irreverently.
+  - citing: { kind: body, start: 2601, fp: "Thirdly, in consequence to this, they" }
+    cited: { kind: body, start: 2310, fp: "Thou shalt not revile the gods, nor" }
+    type: paraphrase
+    note: >
+      "Thou shalt not revile the gods, nor curse the ruler of thy people" (Exodus 22:28). The law behind
+      Hobbes's teaching that subjects must not speak evil of the sovereign.
+  - citing: { kind: body, start: 2603, end: 2604, fp: "Fourthly, seeing people cannot be" }
+    cited: { kind: body, start: 2228, end: 2231, fp: "Remember the sabbath day, to keep it" }
+    type: paraphrase
+    note: >
+      The Sabbath commandment: God "rested the seventh day" after making the world in six (Exodus 20:8-11).
+      Hobbes argues that a sovereign must likewise set apart days for the people to hear their duties.
+  - citing: { kind: body, start: 2604, fp: "To this end had the Jews every seventh" }
+    cited: { kind: body, start: 5304, fp: "And remember that thou wast a servant" }
+    type: allusion
+    note: >
+      The Sabbath recalls "that thou wast a servant in the land of Egypt" (Deuteronomy 5:15). Hobbes reads it
+      as a reminder that the God who redeemed them from servile labour was their King.
+  - citing: { kind: body, start: 2606, end: 2609, fp: "And because the first instruction of" }
+    cited: { kind: body, start: 2232, fp: "Honour thy father and thy mother: that" }
+    type: allusion
+    note: >
+      "Honour thy father and thy mother" (Exodus 20:12). Hobbes says that fathers, once sovereign over their
+      children, keep a right to honour for their education, which accords with the fifth Commandment.
+  - citing: { kind: body, start: 2610, end: 2613, fp: "Again, every Sovereign Ought to cause" }
+    cited: { kind: body, start: 2233, end: 2236, fp: "Thou shalt not kill." }
+    type: paraphrase
+    note: >
+      "Thou shalt not kill ... commit adultery ... steal ... bear false witness" (Exodus 20:13-16). Hobbes
+      reads the sixth to ninth Commandments as teaching justice: no violence to persons, marriage or goods,
+      and no corrupt judgement.
+  - citing: { kind: body, start: 2614, end: 2615, fp: "Lastly, they are to be taught, that not" }
+    cited: { kind: body, start: 2237, fp: "Thou shalt not covet thy neighbour’s" }
+    type: allusion
+    note: >
+      "Thou shalt not covet thy neighbour's house" (Exodus 20:17). Hobbes says the tenth Commandment counts
+      the design to do injustice, not only the act, as injustice.
+  - citing: { kind: body, start: 2614, fp: "Lastly, they are to be taught, that not" }
+    cited: { kind: body, start: 25088, fp: "But I say unto you, That whosoever" }
+    type: allusion
+    note: >
+      Whoever looks on a woman to lust after her "hath committed adultery with her already in his heart"
+      (Matthew 5:28). The gospel form of Hobbes's point that intentions, though hindered, are injustice.
+  - citing: { kind: body, start: 2615, fp: "And this is the intention of the tenth" }
+    cited: { kind: body, start: 25805, end: 25808, fp: "Jesus said unto him, Thou shalt love" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      The two great commandments: love of God and "Thou shalt love thy neighbour as thyself" (Matthew
+      22:37-40). Hobbes sums the second Table in love of neighbour and the first in love of God, whom the Jews
+      had newly received as their King.
+  - citing: { kind: body, start: 2640, end: 2643, fp: "To Equal Justice, appertaineth also the" }
+    cited: { kind: body, start: 30608, end: 30612, fp: "For he is the minister of God to thee" }
+    type: allusion
+    note: >
+      The ruler "beareth not the sword in vain," and "for this cause pay ye tribute also" (Romans 13:4-7).
+      Hobbes calls taxes the wages due to those who hold the public sword in defence of private men.
+  - citing: { kind: body, start: 2642, fp: "They must either do as the Jews did" }
+    cited: { kind: body, start: 13694, fp: "They which builded on the wall, and" }
+    type: allusion
+    note: >
+      The returned exiles rebuilt the wall: "with one of his hands wrought in the work, and with the other
+      hand held a weapon" (Nehemiah 4:17). Hobbes says men must either work and fight at once, or hire others
+      to fight for them.
+  - citing: { kind: body, start: 2725, fp: "God is King, let the Earth rejoice," }
+    cited: { kind: body, start: 16952, fp: "The LORD reigneth; let the earth" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "The LORD reigneth; let the earth rejoice" (Psalms 97:1). The margin reads Psal. 96. 1, the Vulgate
+      number of this psalm. Hobbes opens his account of the natural Kingdom of God with it.
+  - citing: { kind: body, start: 2726, fp: "And again,God is King though the" }
+    cited: { kind: body, start: 16973, fp: "The LORD reigneth; let the people" }
+    type: paraphrase
+    note: >
+      "The LORD reigneth; let the people tremble: he sitteth between the cherubims; let the earth be moved"
+      (Psalms 99:1). The margin reads Psal. 98. 1, the Vulgate number. Hobbes renders it "though the Nations
+      be angry".
+  - citing: { kind: body, start: 2750, fp: "How Good (saith David) is the God of" }
+    cited: { kind: body, start: 16470, end: 16472, fp: "Truly God is good to Israel, even to" }
+    type: paraphrase
+    note: >
+      "My feet were almost gone; my steps had well nigh slipped ... when I saw the prosperity of the wicked"
+      (Psalms 73:1-3). The margin reads Psal. 72, the Vulgate number. The psalmist's doubt shows the question
+      has shaken even the saints.
+  - citing: { kind: body, start: 2751, end: 2753, fp: "And Job, how earnestly does he" }
+    cited: { kind: body, start: 15184, fp: "Where wast thou when I laid the" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "Where wast thou when I laid the foundations of the earth?" (Job 38:4). Hobbes says God settled Job's
+      case by arguments from his power, not from Job's sin, so the right to afflict comes from omnipotence.
+  - citing: { kind: body, start: 2754, fp: "Conformable to this doctrine is the" }
+    cited: { kind: body, start: 28570, fp: "Jesus answered, Neither hath this man" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "Neither hath this man sinned, nor his parents: but that the works of God should be made manifest in
+      him" (John 9:3). Hobbes, who prints "fathers", adds the man born blind as proof that affliction is not
+      always for sin.
+  - citing: { kind: body, start: 2755, fp: "And though it be said, That Death" }
+    cited: { kind: body, start: 30352, fp: "Wherefore, as by one man sin entered" }
+    type: paraphrase
+    note: >
+      "By one man sin entered into the world, and death by sin" (Romans 5:12). Hobbes grants that Adam would
+      not have died had he not sinned, but denies that God could not justly have afflicted him anyway.
+  - citing: { kind: body, start: 2811, fp: "For there is but one Name to signify" }
+    cited: { kind: body, start: 1736, fp: "And God said unto Moses, I AM THAT I" }
+    type: allusion
+    note: >
+      God tells Moses his name: "I AM THAT I AM" (Exodus 3:14). Hobbes calls I AM the one name signifying our
+      conception of God's nature, as God is the one name of his relation to us.
+  - citing: { kind: body, start: 2816, fp: "Fourthly, Not to swear by any but God," }
+    cited: { kind: body, start: 5336, fp: "Thou shalt fear the LORD thy God, and" }
+    type: allusion
+    note: >
+      "Thou shalt fear the LORD thy God, and serve him, and shalt swear by his name" (Deuteronomy 6:13).
+      Hobbes reasons that to swear by none but God is naturally a sign of honour.
+  - citing: { kind: body, start: 2818, end: 2819, fp: "Hence followeth, That the name of God" }
+    cited: { kind: body, start: 2227, fp: "Thou shalt not take the name of the" }
+    type: paraphrase
+    note: >
+      "Thou shalt not take the name of the LORD thy God in vain" (Exodus 20:7). Hobbes derives from reason
+      that God's name is not to be used rashly, except in oaths ordered by the commonwealth.
+  - citing: { kind: body, start: 2819, fp: "And it is to no purpose, unless it be" }
+    cited: { kind: body, start: 32525, fp: "For men verily swear by the greater:" }
+    type: allusion
+    note: >
+      "An oath for confirmation is to them an end of all strife" (Hebrews 6:16). Hobbes allows God's name in
+      oaths that make judgements certain or avoid war between commonwealths.
+  - citing: { kind: body, start: 2832, end: 2833, fp: "Lastly, Obedience to his Laws (that is," }
+    cited: { kind: body, start: 8093, end: 8094, fp: "And Samuel said, Hath the LORD as great" }
+    type: paraphrase
+    note: >
+      Samuel tells Saul "to obey is better than sacrifice" (1 Samuel 15:22). Hobbes calls obedience to the
+      laws of nature the greatest worship, as obedience is more acceptable to God than sacrifice.
+  - citing: { kind: body, start: 2843, fp: "And that which is said in the" }
+    cited: { kind: body, start: 29303, fp: "Then Peter and the other apostles" }
+    type: paraphrase
+    note: >
+      Peter answers the council, "We ought to obey God rather than men" (Acts 5:29). Hobbes confines the
+      saying to the kingdom of God by pact, not by nature, where the sovereign appoints the signs of worship.
