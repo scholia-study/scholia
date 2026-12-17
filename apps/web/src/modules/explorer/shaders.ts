@@ -3,6 +3,9 @@ attribute vec3 aMapPosition;
 attribute vec3 aColor;
 attribute float aAlpha;
 attribute float aDelay;
+// 1 for what is on its way out of the graph, which uLeave fades away.
+attribute float aLeave;
+uniform float uLeave;
 // 0 for what the selection leaves out, 1 for what it touches, 2 for itself.
 attribute float aMark;
 uniform float uGrow;
@@ -26,7 +29,8 @@ float grown() {
 void shade(float faded) {
     vLit = min(aMark, 1.0) * uDim;
     vColor = mix(aColor, vec3(1.0), uLift);
-    vAlpha = mix(aAlpha, mix(aAlpha * faded, 1.0, min(aMark, 1.0)), uDim);
+    vAlpha = mix(aAlpha, mix(aAlpha * faded, 1.0, min(aMark, 1.0)), uDim)
+        * (1.0 - aLeave * uLeave);
 }
 float pixelsPerUnit(float w) {
     return projectionMatrix[1][1] * uViewport.y * 0.5 / w;

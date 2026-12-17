@@ -3,7 +3,6 @@
 // the same way. Seen from above the tree flattens into a map, where distance
 // from the centre takes over from height. Pure geometry, no three.js.
 
-import { type Era, eraOf } from "../../genre";
 import { type ExplorerGraph, type ExplorerNode, nodeWeight } from "./graph";
 
 export type Vec3 = [number, number, number];
@@ -17,13 +16,33 @@ const MAP_COIL_OUTER = 1.8;
 const MAP_FIRST_YEAR = 2.2;
 const MAP_LAST_YEAR = 3.5;
 const MAP_UNDATED = 3.8;
+const MAP_EXTERNAL = 4.9;
+const GROUND_RADIUS = 1.8;
+const EXTERNAL_RADIUS = 3.1;
 const COIL_TURNS = 3;
+/** How far past the scale's ends an external source may stand. */
+const OVERSHOOT_MAX = 0.4;
 const COIL_RADIUS = 0.8;
 /** Empty space between two authors, as a share of one work's slot. */
 const AUTHOR_GAP = 0.6;
 
+const PERIODS = [
+    { before: 500, label: "Antiquity" },
+    { before: 1450, label: "Middle Ages" },
+    { before: 1800, label: "1450–1800" },
+    { before: 1850, label: "1800–1850" },
+    { before: 1900, label: "1850–1900" },
+    { before: 1950, label: "1900–1950" },
+    { before: Number.POSITIVE_INFINITY, label: "After 1950" },
+];
+
+function periodOf(year: number | null | undefined): string {
+    const period = PERIODS.find((p) => (year ?? 0) < p.before);
+    return (period ?? PERIODS[PERIODS.length - 1]).label;
+}
+
 export interface EraMark {
-    era: Era;
+    period: string;
     y: number;
     /** Where the era's ring runs on the map, just inside its first work. */
     mapRadius: number;
@@ -58,6 +77,32 @@ export function yearHeights(years: number[]): Map<number, number> {
             FIRST_YEAR_Y + (raw[i] / span) * (LAST_YEAR_Y - FIRST_YEAR_Y),
         ]),
     );
+}
+
+/**
+ * Heights for years the scale was not built from: external sources hang off
+ * the scale of the works on Scholia, so showing them never moves the rest.
+ */
+function overshoot(years: number): number {
+    return OVERSHOOT_MAX * (1 - Math.exp(-years / 50));
+}
+
+function heightInterpolator(
+    heights: Map<number, number>,
+): (year: number) => number {
+    const known = [...heights].sort((a, b) => a[0] - b[0]);
+    return (year) => {
+        if (known.length === 0) return FIRST_YEAR_Y;
+        const after = known.findIndex(([y]) => y >= year);
+        if (after === 0) return known[0][1] - overshoot(known[0][0] - year);
+        if (after === -1) {
+            const [lastYear, lastHeight] = known[known.length - 1];
+            return lastHeight + overshoot(year - lastYear);
+        }
+        const [y0, h0] = known[after - 1];
+        const [y1, h1] = known[after];
+        return h0 + ((year - y0) / (y1 - y0)) * (h1 - h0);
+    };
 }
 
 function onCircle(angle: number, radius: number, y: number): Vec3 {
@@ -100,12 +145,14 @@ export function layoutGraph(graph: ExplorerGraph): ExplorerLayout {
     };
     const nodes = [...graph.nodes.values()];
 
-    const dated = nodes
-        .filter((n) => n.year != null)
-        .sort((a, b) => (a.year ?? 0) - (b.year ?? 0));
-    const heights = yearHeights(dated.map((n) => n.year ?? 0));
-    const groups = byAuthor(dated);
-    const step = (2 * Math.PI) / (dated.length + groups.length * AUTHOR_GAP);
+    const byYear = (a: ExplorerNode, b: ExplorerNode) =>
+        (a.year ?? 0) - (b.year ?? 0);
+    const dated = nodes.filter((n) => n.year != null).sort(byYear);
+    const crowned = dated.filter((n) => !n.external);
+    const heights = yearHeights(crowned.map((n) => n.year ?? 0));
+    const heightAt = heightInterpolator(heights);
+    const groups = byAuthor(crowned);
+    const step = (2 * Math.PI) / (crowned.length + groups.length * AUTHOR_GAP);
     let angle = 0;
     for (const group of groups) {
         for (const node of group) {
@@ -115,6 +162,23 @@ export function layoutGraph(graph: ExplorerGraph): ExplorerLayout {
         }
         angle += step * AUTHOR_GAP;
     }
+
+    const outsiders = nodes
+        .filter((n) => n.external)
+        .sort(
+            (a, b) =>
+                Number(a.year == null) - Number(b.year == null) || byYear(a, b),
+        );
+    outsiders.forEach((node, i) => {
+        const y = node.year == null ? 0.1 : heightAt(node.year);
+        place(
+            node.id,
+            (i / outsiders.length) * 2 * Math.PI,
+            EXTERNAL_RADIUS,
+            y,
+            MAP_EXTERNAL,
+        );
+    });
 
     const parts = nodes.filter((n) => n.partSlug && n.year == null);
     parts.forEach((node, i) => {
@@ -129,24 +193,17 @@ export function layoutGraph(graph: ExplorerGraph): ExplorerLayout {
     });
 
     const undated = nodes
-        .filter((n) => n.year == null && !n.partSlug)
-        .sort(
-            (a, b) =>
-                Number(a.external) - Number(b.external) ||
-                nodeWeight(b) - nodeWeight(a),
-        );
+        .filter((n) => n.year == null && !n.partSlug && !n.external)
+        .sort((a, b) => nodeWeight(b) - nodeWeight(a));
     // The undated work everything grows from stands on the axis.
-    const root =
-        parts.length === 0 && undated[0] && !undated[0].external
-            ? undated[0]
-            : null;
+    const root = parts.length === 0 && undated[0] ? undated[0] : null;
     if (root) place(root.id, 0, 0, ROOT_Y, 0);
     const grounded = undated.filter((n) => n !== root);
     grounded.forEach((node, i) => {
         place(
             node.id,
             (i / grounded.length) * 2 * Math.PI,
-            1.8,
+            GROUND_RADIUS,
             0.1,
             MAP_UNDATED,
         );
@@ -154,12 +211,12 @@ export function layoutGraph(graph: ExplorerGraph): ExplorerLayout {
 
     const eras: EraMark[] = [];
     let previousRadius = MAP_COIL_OUTER;
-    for (const node of dated) {
-        const era = eraOf(node.year);
+    for (const node of crowned) {
+        const period = periodOf(node.year);
         const y = heights.get(node.year ?? 0) ?? 0;
         const radius = mapRadius(y);
-        if (eras.at(-1)?.era !== era) {
-            eras.push({ era, y, mapRadius: (previousRadius + radius) / 2 });
+        if (eras.at(-1)?.period !== period) {
+            eras.push({ period, y, mapRadius: (previousRadius + radius) / 2 });
         }
         previousRadius = radius;
     }

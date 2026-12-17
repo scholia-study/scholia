@@ -1,17 +1,8 @@
 import { useColorScheme } from "@mui/material/styles";
 import { useEffect, useRef, useState } from "react";
-import type { Era } from "../../../genre";
 import { type ExplorerGraph, formatYear } from "../graph";
 import type { ExplorerLayout } from "../layout";
 import type { ExplorerScene, PointerTarget, Target } from "../scene";
-
-const ERA_LABELS: Record<Era, string> = {
-    ancient: "Antiquity",
-    medieval: "Middle Ages",
-    earlyModern: "1450–1800",
-    modern: "1800–1850",
-    lateModern: "After 1850",
-};
 
 interface ExplorerStageProps {
     graph: ExplorerGraph;
@@ -19,6 +10,7 @@ interface ExplorerStageProps {
     selection: Target | null;
     isMap: boolean;
     isFree: boolean;
+    isSpinPaused: boolean;
     onMapChange: (isMap: boolean) => void;
     onSelect: (target: Target | null) => void;
     onOpen: (nodeId: string) => void;
@@ -30,13 +22,14 @@ export function ExplorerStage({
     selection,
     isMap,
     isFree,
+    isSpinPaused,
     onMapChange,
     onSelect,
     onOpen,
 }: ExplorerStageProps) {
     const hostRef = useRef<HTMLDivElement>(null);
     const labelRefs = useRef(new Map<string, HTMLElement>());
-    const eraRefs = useRef(new Map<Era, HTMLElement>());
+    const eraRefs = useRef(new Map<string, HTMLElement>());
     const [scene, setScene] = useState<ExplorerScene | null>(null);
     const [failed, setFailed] = useState(false);
     const [hover, setHover] = useState<PointerTarget | null>(null);
@@ -73,7 +66,7 @@ export function ExplorerStage({
         scene.setLabels(
             labelRefs.current,
             layout.eras.flatMap((mark) => {
-                const element = eraRefs.current.get(mark.era);
+                const element = eraRefs.current.get(mark.period);
                 return element ? [{ element, mark }] : [];
             }),
         );
@@ -83,6 +76,7 @@ export function ExplorerStage({
     useEffect(() => scene?.setSelection(selection), [scene, selection]);
     useEffect(() => scene?.setMap(isMap), [scene, isMap]);
     useEffect(() => scene?.setFree(isFree), [scene, isFree]);
+    useEffect(() => scene?.setSpinPaused(isSpinPaused), [scene, isSpinPaused]);
     useEffect(
         () => scene?.setDark(colorScheme === "dark"),
         [scene, colorScheme],
@@ -102,18 +96,19 @@ export function ExplorerStage({
                 <div
                     className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${scene ? "" : "opacity-0"}`}
                 >
-                    {layout.eras.map(({ era }) => (
+                    {layout.eras.map(({ period }) => (
                         <span
-                            key={era}
+                            key={period}
                             ref={(element) => {
-                                if (element) eraRefs.current.set(era, element);
+                                if (element)
+                                    eraRefs.current.set(period, element);
                                 return () => {
-                                    eraRefs.current.delete(era);
+                                    eraRefs.current.delete(period);
                                 };
                             }}
                             className="absolute top-0 left-0 whitespace-nowrap text-xs italic text-stone-500 [text-shadow:0_0_3px_var(--color-white),0_0_3px_var(--color-white),0_0_6px_var(--color-white)]"
                         >
-                            {ERA_LABELS[era]}
+                            {period}
                         </span>
                     ))}
                     {[...graph.nodes.values()].map((node) => (

@@ -34,6 +34,8 @@ import {
     buildStars,
     linkCurve,
     mapCurve,
+    type Ribbons,
+    type Stars,
     starRadius,
 } from "./shapes";
 
@@ -62,6 +64,7 @@ const IDLE_MS = 3000;
 const CLICK_SLOP_PX = 4;
 const LINK_REACH_PX = 9;
 const FADE_MS = 250;
+const LEAVE_MS = 600;
 const ERA_LABEL_LEFT_PX = 16;
 const MAP_MS = 1000;
 const GLIDE_MS = 180;
@@ -74,6 +77,7 @@ const OVERHEAD_ANGLE = 0.001;
 const RING_STEPS = 128;
 const HOME = new Vector3(5.2, 4.1, 8.8);
 const HOME_ANGLE = 1.45;
+const HOME_PULL_BACK = 1.4;
 const FLY_MS = 250;
 const FLY_NEAR = 3;
 const FREE_MIN_DISTANCE = 0.5;
@@ -108,6 +112,7 @@ export class ExplorerScene {
         uGrow: { value: 0 },
         uMap: { value: 0 },
         uDim: { value: 0 },
+        uLeave: { value: 0 },
         uLift: { value: 0 },
         uTime: { value: 0 },
         uPixelRatio: { value: 1 },
@@ -126,6 +131,7 @@ export class ExplorerScene {
     private graph: ExplorerGraph | null = null;
     private layout: ExplorerLayout | null = null;
     private ownersDrawn = new Set<string>();
+    private leaving = false;
     private linkSamples = new Map<
         string,
         { standing: Vector3; onMap: Vector3 }[]
@@ -137,6 +143,7 @@ export class ExplorerScene {
 
     private isMap = false;
     private isFree = false;
+    private spinPaused = false;
     private flight: Flight | null = null;
     private mapProgress = 0;
     private orbiting = false;
@@ -215,18 +222,27 @@ export class ExplorerScene {
 
     setGraph(graph: ExplorerGraph, layout: ExplorerLayout) {
         const first = this.graph === null;
+        const previous =
+            this.graph && this.layout && !this.reducedMotion
+                ? { graph: this.graph, layout: this.layout }
+                : null;
         this.graph = graph;
         this.layout = layout;
 
         const stars = buildStars(graph, layout, this.ownersDrawn);
         const ribbons = buildRibbons(graph, layout, this.ownersDrawn);
         this.ownersDrawn = new Set([...stars.owner, ...ribbons.owner]);
+        this.leaving = previous
+            ? appendDeparted(stars, ribbons, previous, graph)
+            : false;
+        this.uniforms.uLeave.value = this.leaving ? 0 : 1;
         fillLayer(this.stars, stars.owner, {
             position: [stars.position, 3],
             aMapPosition: [stars.mapPosition, 3],
             aColor: [stars.color, 3],
             aAlpha: [stars.alpha, 1],
             aDelay: [stars.delay, 1],
+            aLeave: [stars.leave, 1],
             aRadius: [stars.radius, 1],
             aRays: [stars.rays, 1],
         });
@@ -237,6 +253,7 @@ export class ExplorerScene {
             aColor: [ribbons.color, 3],
             aAlpha: [ribbons.alpha, 1],
             aDelay: [ribbons.delay, 1],
+            aLeave: [ribbons.leave, 1],
             aTangent: [ribbons.tangent, 3],
             aSide: [ribbons.side, 1],
             aWidth: [ribbons.width, 1],
@@ -282,6 +299,11 @@ export class ExplorerScene {
         this.dirty = true;
     }
 
+    setSpinPaused(paused: boolean) {
+        this.spinPaused = paused;
+        this.dirty = true;
+    }
+
     setFree(isFree: boolean) {
         if (isFree === this.isFree) return;
         this.isFree = isFree;
@@ -310,11 +332,19 @@ export class ExplorerScene {
         this.dirty = true;
     }
 
+    /** Far enough out for the ring of external sources, wider on a narrow stage. */
+    private pullBack(): number {
+        return Math.max(
+            HOME_PULL_BACK,
+            (1.15 * HOME_PULL_BACK) / this.camera.aspect,
+        );
+    }
+
     resetView = () => {
         const middle = (this.layout?.height ?? 6) / 2;
         this.controls.target.set(0, middle, 0);
         // A narrow stage needs more distance to fit the tree's width.
-        const pullBack = Math.max(1, 1.15 / this.camera.aspect);
+        const pullBack = this.pullBack();
         const offset = new Spherical().setFromVector3(
             HOME.clone()
                 .setY(HOME.y - middle)
@@ -383,7 +413,7 @@ export class ExplorerScene {
 
     private homeFlight(): Flight {
         const middle = (this.layout?.height ?? 6) / 2;
-        const pullBack = Math.max(1, 1.15 / this.camera.aspect);
+        const pullBack = this.pullBack();
         return {
             target: new Vector3(0, middle, 0),
             distance:
@@ -468,6 +498,15 @@ export class ExplorerScene {
         this.camera.position.setFromSpherical(offset).add(this.controls.target);
     }
 
+    private fadeDeparted(elapsed: number) {
+        if (!this.leaving || !this.graph || !this.layout) return;
+        const leave = this.uniforms.uLeave;
+        leave.value = Math.min(1, leave.value + elapsed / LEAVE_MS);
+        this.dirty = true;
+        if (leave.value < 1) return;
+        this.setGraph(this.graph, this.layout);
+    }
+
     private morph(elapsed: number) {
         const goal = this.isMap ? 1 : 0;
         if (this.mapProgress === goal) return;
@@ -520,11 +559,13 @@ export class ExplorerScene {
         }
         this.controls.autoRotate =
             !this.reducedMotion &&
+            !this.spinPaused &&
             !this.selection &&
             !this.isMap &&
             !this.isFree &&
             !this.descending &&
             now - this.idleSince > IDLE_MS;
+        this.fadeDeparted(elapsed);
         this.glide(elapsed);
         this.fly(elapsed);
         this.controls.update(elapsed / 1000);
@@ -735,6 +776,53 @@ function ringGeometry(layout: ExplorerLayout): BufferGeometry {
         for (let i = 0; i < RING_STEPS; i++) points.push(at(i), at(i + 1));
     }
     return new BufferGeometry().setFromPoints(points);
+}
+
+/**
+ * Keeps what the new graph dropped on screen, marked to fade, until the fade
+ * has run and the layers are rebuilt without it.
+ */
+function appendDeparted(
+    stars: Stars,
+    ribbons: Ribbons,
+    previous: { graph: ExplorerGraph; layout: ExplorerLayout },
+    graph: ExplorerGraph,
+): boolean {
+    const everDrawn = new Set([
+        ...previous.graph.nodes.keys(),
+        ...previous.graph.links.keys(),
+    ]);
+    const goneNodes = new Map(
+        [...previous.graph.nodes].filter(([id]) => !graph.nodes.has(id)),
+    );
+    const goneLinks = new Map(
+        [...previous.graph.links].filter(([id]) => !graph.links.has(id)),
+    );
+    if (goneNodes.size === 0 && goneLinks.size === 0) return false;
+    const goneStars = buildStars(
+        { nodes: goneNodes, links: new Map() },
+        previous.layout,
+        everDrawn,
+    );
+    const goneRibbons = buildRibbons(
+        { nodes: previous.graph.nodes, links: goneLinks },
+        previous.layout,
+        everDrawn,
+    );
+    goneStars.leave.fill(1);
+    goneRibbons.leave.fill(1);
+    const offset = ribbons.owner.length;
+    for (const key of Object.keys(goneStars) as (keyof Stars)[]) {
+        (stars[key] as unknown[]).push(...goneStars[key]);
+    }
+    for (const key of Object.keys(goneRibbons) as (keyof Ribbons)[]) {
+        const values =
+            key === "index"
+                ? goneRibbons.index.map((i) => i + offset)
+                : goneRibbons[key];
+        (ribbons[key] as unknown[]).push(...values);
+    }
+    return true;
 }
 
 function fillLayer(

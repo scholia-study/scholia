@@ -30,6 +30,7 @@ export function ReferenceExplorer({ data }: { data: ReferenceGraphResponse }) {
     const [showExternal, setShowExternal] = useState(true);
     const [isMap, setIsMap] = useState(false);
     const [isFree, setIsFree] = useState(false);
+    const [isSpinPaused, setIsSpinPaused] = useState(false);
     const [selection, setSelection] = useState<Target | null>(null);
 
     const graph = useMemo(
@@ -64,6 +65,7 @@ export function ReferenceExplorer({ data }: { data: ReferenceGraphResponse }) {
                     selection={selection}
                     isMap={isMap}
                     isFree={isFree}
+                    isSpinPaused={isSpinPaused}
                     onMapChange={setIsMap}
                     onSelect={setSelection}
                     onOpen={openNode}
@@ -80,6 +82,12 @@ export function ReferenceExplorer({ data }: { data: ReferenceGraphResponse }) {
                         onClick={() => setIsFree(!isFree)}
                     >
                         Free camera
+                    </ToggleButton>
+                    <ToggleButton
+                        pressed={isSpinPaused}
+                        onClick={() => setIsSpinPaused(!isSpinPaused)}
+                    >
+                        Pause rotation
                     </ToggleButton>
                     {compilations.map((work) => (
                         <ToggleButton
@@ -98,7 +106,7 @@ export function ReferenceExplorer({ data }: { data: ReferenceGraphResponse }) {
                                 setShowExternal(!showExternal);
                             }}
                         >
-                            Works not on Scholia
+                            External sources
                         </ToggleButton>
                     )}
                 </div>

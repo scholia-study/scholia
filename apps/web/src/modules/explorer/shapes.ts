@@ -24,6 +24,8 @@ interface Vertices {
     alpha: number[];
     /** When in the growth animation the vertex appears; below 0, at once. */
     delay: number[];
+    /** 1 while the vertex fades out as its node or link leaves the graph. */
+    leave: number[];
     /** Id of the node or link each vertex belongs to. */
     owner: string[];
 }
@@ -136,6 +138,7 @@ export function buildStars(
         color: [],
         alpha: [],
         delay: [],
+        leave: [],
         owner: [],
         radius: [],
         rays: [],
@@ -151,6 +154,7 @@ export function buildStars(
         stars.delay.push(
             growthDelay(node.id, position[1], layout, alreadyGrown),
         );
+        stars.leave.push(0);
         stars.owner.push(node.id);
         stars.radius.push(starRadius(node));
         stars.rays.push(STAR_RAYS[node.genre]);
@@ -169,6 +173,7 @@ export function buildRibbons(
         color: [],
         alpha: [],
         delay: [],
+        leave: [],
         owner: [],
         tangent: [],
         mapTangent: [],
@@ -210,6 +215,7 @@ export function buildRibbons(
                 );
                 ribbons.alpha.push(0.8);
                 ribbons.delay.push(delay);
+                ribbons.leave.push(0);
                 ribbons.owner.push(link.id);
                 ribbons.side.push(side);
                 ribbons.width.push(width);
