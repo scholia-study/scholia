@@ -7763,3 +7763,521 @@ links:
     note: >
       Peter answers the council, "We ought to obey God rather than men" (Acts 5:29). Hobbes confines the
       saying to the kingdom of God by pact, not by nature, where the sovereign appoints the signs of worship.
+  - citing: { kind: body, start: 2077, fp: "The Laws of Nature therefore need not" }
+    cited: { kind: body, start: 25165, fp: "Therefore all things whatsoever ye" }
+    type: allusion
+    note: >
+      "All things whatsoever ye would that men should do to you, do ye even so to them" (Matthew 7:12). Hobbes
+      puts the Golden Rule in negative form as the one sentence that contains every law of nature.
+  - citing: { kind: body, start: 2086, fp: "And for the same reason Solomon" }
+    cited: { kind: body, start: 18081, end: 18083, fp: "My son, keep my words, and lay up my" }
+    type: paraphrase
+    note: >
+      "Keep my commandments ... Bind them upon thy fingers" (Proverbs 7:1-3). Hobbes reads Solomon as advising
+      a man to bind the ten Commandments upon his ten fingers, so the law is kept in memory.
+  - citing: { kind: body, start: 2087, fp: "And for the Law which Moses gave to the" }
+    cited: { kind: body, start: 5465, end: 5466, fp: "And ye shall teach them your children," }
+    type: paraphrase
+    note: >
+      "Speaking of them when thou sittest in thine house ... write them upon the door posts of thine house"
+      (Deuteronomy 11:19-20). Moses bids Israel teach the law to their children, at home, on the way, at
+      bedtime and rising.
+  - citing: { kind: body, start: 2087, fp: "And for the Law which Moses gave to the" }
+    cited: { kind: body, start: 5995, end: 5997, fp: "And Moses commanded them, saying, At" }
+    type: paraphrase
+    note: >
+      "Gather the people together, men, and women, and children ... that they may hear" (Deuteronomy
+      31:10-12). At the renewing of the covenant the law is read to the whole people, Hobbes's proof that law
+      must be published.
+  - citing: { kind: body, start: 2099, fp: "For when a man doubts whether the act" }
+    cited: { kind: body, start: 30648, fp: "And he that doubteth is damned if he" }
+    type: allusion
+    note: >
+      "He that doubteth is damned if he eat" (Romans 14:23). Hobbes says that when a man doubts whether an act
+      is just and could inform himself from the written law, the doing is unlawful.
+  - citing: { kind: body, start: 2120, fp: "Princes succeed one another; and one" }
+    cited: { kind: body, start: 25078, fp: "For verily I say unto you, Till heaven" }
+    type: paraphrase
+    note: >
+      "Till heaven and earth pass, one jot or one tittle shall in no wise pass from the law" (Matthew 5:18).
+      Hobbes applies it to the law of nature: judges pass, but not one title of that eternal law of God.
+  - citing: { kind: body, start: 2207, fp: "Faith of Supernatural Law, is not a" }
+    cited: { kind: body, start: 31660, fp: "For by grace are ye saved through" }
+    type: allusion
+    note: >
+      "Through faith; and that not of yourselves: it is the gift of God" (Ephesians 2:8). Hobbes says faith in
+      supernatural law is no duty we owe God, but a gift God freely gives to whom he pleases.
+  - citing: { kind: body, start: 2209, end: 2210, fp: "The Covenant God made with Abraham (in" }
+    cited: { kind: body, start: 429, fp: "This is my covenant, which ye shall" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "This is my covenant, which ye shall keep, between me and you and thy seed after thee" (Genesis 17:10).
+      Abraham's seed had no revelation, yet were bound to obey what Abraham declared as God's law.
+  - citing: { kind: body, start: 2211, end: 2212, fp: "Again, where God saith to Abraham, In" }
+    cited: { kind: body, start: 469, end: 470, fp: "Seeing that Abraham shall surely become" }
+    type: paraphrase
+    note: >
+      "All the nations of the earth shall be blessed in him. For I know him, that he will command his children
+      and his household after him" (Genesis 18:18-19). Hobbes infers that his family obeyed by their prior
+      duty to him.
+  - citing: { kind: body, start: 2213, fp: "At Mount Sinai Moses only went up to" }
+    cited: { kind: body, start: 2207, fp: "And thou shalt set bounds unto the" }
+    type: allusion
+    note: >
+      "Whosoever toucheth the mount shall be surely put to death" (Exodus 19:12). At Sinai only Moses went up
+      to God; the people were kept back, yet bound to obey what Moses declared as God's law.
+  - citing: { kind: body, start: 2214, end: 2215, fp: "Upon what ground, but on this" }
+    cited: { kind: body, start: 2239, fp: "And they said unto Moses, Speak thou" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "Speak thou with us, and we will hear: but let not God speak with us, lest we die" (Exodus 20:19).
+      Hobbes finds the people's obligation in this submission of their own, and so subjects without revelation
+      obey the commonwealth.
+  - citing: { kind: body, start: 2237, fp: "A Sin, is not only a Transgression of a" }
+    cited: { kind: body, start: 33095, fp: "Whosoever committeth sin transgresseth" }
+    type: allusion
+    note: >
+      "Sin is the transgression of the law" (1 John 3:4). Hobbes widens the definition: sin is not only a
+      transgression of law, but any contempt of the legislator, even in intention.
+  - citing: { kind: body, start: 2241, fp: "To be delighted in the Imagination" }
+    cited: { kind: body, start: 2237, fp: "Thou shalt not covet thy neighbour’s" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "Thou shalt not covet thy neighbour's house ... wife, nor his manservant" (Exodus 20:17). Hobbes holds
+      that delight in merely imagining another's goods, servants or wife does not break this law; only the
+      resolve to act does.
+  - citing: { kind: body, start: 2241, end: 2243, fp: "To be delighted in the Imagination" }
+    cited: { kind: body, start: 25088, fp: "But I say unto you, That whosoever" }
+    type: allusion
+    note: >
+      Whoever looks on a woman to lust after her "hath committed adultery with her already in his heart"
+      (Matthew 5:28). Hobbes thinks those too severe who make the first motions of the mind sins, though safer
+      to err that way.
+  - citing: { kind: body, start: 2247, fp: "To intend to steal, or kill, is a sin," }
+    cited: { kind: body, start: 16914, fp: "The LORD knoweth the thoughts of man," }
+    type: allusion
+    note: >
+      "The LORD knoweth the thoughts of man" (Psalms 94:11). Hobbes says an intention to steal or kill is a
+      sin, since God sees the thoughts, but no crime until it appears by word or deed to a human judge.
+  - citing: { kind: body, start: 2250, fp: "From this relation of Sin to the Law," }
+    cited: { kind: body, start: 30353, fp: "(For until the law sin was in the" }
+    type: allusion
+    note: >
+      "Sin is not imputed when there is no law" (Romans 5:13). Hobbes infers from the relation of sin to law
+      that where law ceases, sin ceases, though the law of nature never ceases.
+  - citing: { kind: body, start: 2320, fp: "When a man is destitute of food, or" }
+    cited: { kind: body, start: 18075, fp: "Men do not despise a thief, if he steal" }
+    type: allusion
+    note: >
+      "Men do not despise a thief, if he steal to satisfy his soul when he is hungry" (Proverbs 6:30). Hobbes
+      totally excuses the man who in famine takes food by force or stealth to preserve his life.
+  - citing: { kind: body, start: 2350, end: 2351, fp: "The examples of Princes, to those that" }
+    cited: { kind: body, start: 25818, fp: "All therefore whatsoever they bid you" }
+    type: paraphrase
+    note: >
+      "Whatsoever they bid you observe, that observe and do; but do not ye after their works" (Matthew 23:3).
+      Hobbes says it is our duty to do what princes say, not what they do, but only grace makes men follow
+      that precept.
+  - citing: { kind: body, start: 2359, fp: "And generally all Crimes are the" }
+    cited: { kind: body, start: 30917, fp: "But take heed lest by any means this" }
+    type: allusion
+    note: >
+      "Take heed lest by any means this liberty of yours become a stumblingblock to them that are weak" (1
+      Corinthians 8:9). Crimes are greater by the scandal they give, as stumbling-blocks to the weak.
+  - citing: { kind: body, start: 1834, fp: "Such was the case of St. Paul at" }
+    cited: { kind: body, start: 29870, end: 29881, fp: "For a certain man named Demetrius, a" }
+    type: paraphrase
+    note: >
+      Demetrius the silversmith stirs up the craftsmen, they seize "Gaius and Aristarchus ... Paul's
+      companions," and all cry "with one voice ... Great is Diana of the Ephesians" (Acts 19:24-34). Hobbes's
+      example of an unlawful tumult.
+  - citing: { kind: body, start: 1835, end: 1838, fp: "The occasion here, considering the Laws" }
+    cited: { kind: body, start: 29885, end: 29887, fp: "Wherefore if Demetrius, and the" }
+    type: paraphrase
+    note: >
+      The town clerk: "if Demetrius ... have a matter against any man, the law is open ... it shall be
+      determined in a lawful assembly" (Acts 19:38-40). The margin cites 19:40 alone. Hobbes reads the speech
+      as condemning a concourse no one can account for.
+  - citing: { kind: body, start: 1860, fp: "They also that have authority to teach," }
+    cited: { kind: body, start: 32161, fp: "For kings, and for all that are in" }
+    type: allusion
+    note: >
+      Prayer for kings, "that we may lead a quiet and peaceable life in all godliness" (1 Timothy 2:2). Hobbes
+      calls public ministers those who teach the people their duty to the sovereign, so they may live in
+      godliness and peace.
+  - citing: { kind: body, start: 1909, fp: "The Children of Israel, were a" }
+    cited: { kind: body, start: 4493, fp: "And, behold, I have given the children" }
+    type: paraphrase
+    note: >
+      "I have given the children of Levi all the tenth in Israel for an inheritance" (Numbers 18:21). Hobbes
+      notes that the tribe of Levi had no land but the tenth part of the whole fruits.
+  - citing: { kind: body, start: 1909, fp: "The Children of Israel, were a" }
+    cited: { kind: body, start: 6470, end: 6473, fp: "And these are the countries which the" }
+    type: paraphrase
+    note: >
+      The land was divided by "Eleazar the priest, and Joshua the son of Nun"; "the children of Joseph were
+      two tribes ... they gave no part unto the Levites" (Joshua 14:1-4). Hobbes calls the division arbitrary,
+      made by the sovereign.
+  - citing: { kind: body, start: 1975, end: 1976, fp: "Examples of the difference between" }
+    cited: { kind: body, start: 2223, end: 2235, fp: "Thou shalt have no other gods before me." }
+    type: paraphrase
+    note: >
+      "Thou shalt have no other gods before me ... Thou shalt not steal" (Exodus 20:3-15). Hobbes gives the
+      Commandments in short form as Scripture's example of command: the reason for obeying is the will of God
+      our King.
+  - citing: { kind: body, start: 1977, fp: "But these words, Sell all thou hast;" }
+    cited: { kind: body, start: 27773, fp: "Now when Jesus heard these things, he" }
+    type: paraphrase
+    note: >
+      "Sell all that thou hast, and distribute unto the poor, and thou shalt have treasure in heaven: and
+      come, follow me" (Luke 18:22). Hobbes calls it counsel, not command, because its reason is our own
+      benefit.
+  - citing: { kind: body, start: 1978, fp: "These words, Go into the Village over" }
+    cited: { kind: body, start: 25711, fp: "Saying unto them, Go into the village" }
+    type: paraphrase
+    note: >
+      "Ye shall find an ass tied, and a colt with her: loose them, and bring them unto me" (Matthew 21:2).
+      Hobbes's example of a command, whose reason is the will of the Master.
+  - citing: { kind: body, start: 1978, fp: "These words, Go into the Village over" }
+    cited: { kind: body, start: 29199, fp: "Then Peter said unto them, Repent, and" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "Repent, and be baptized every one of you in the name of Jesus Christ" (Acts 2:38). Hobbes calls it
+      counsel, because its reason is not God's benefit but our own escape from the punishment of sin.
+  - citing: { kind: body, start: 1529, fp: "For as to the Generation, God hath" }
+    cited: { kind: body, start: 54, fp: "And the LORD God said, It is not good" }
+    type: allusion
+    note: >
+      "I will make him an help meet for him" (Genesis 2:18). Hobbes says God ordained man a helper, so a child
+      always has two parents, and dominion cannot belong to both equally.
+  - citing: { kind: body, start: 1529, fp: "For as to the Generation, God hath" }
+    cited: { kind: body, start: 25138, end: 25139, fp: "No man can serve two masters: for" }
+    type: paraphrase
+    note: >
+      "No man can serve two masters" (Matthew 6:24). Hobbes uses it against equal dominion of both parents:
+      the child cannot obey two masters, so dominion must rest with one.
+  - citing: { kind: body, start: 1565, end: 1567, fp: "Let us now consider what the Scripture" }
+    cited: { kind: body, start: 2239, fp: "And they said unto Moses, Speak thou" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "Speak thou with us, and we will hear: but let not God speak with us, lest we die" (Exodus 20:19).
+      Hobbes opens his scriptural proof of sovereign right with it, calling it absolute obedience to Moses.
+  - citing: { kind: body, start: 1568, end: 1574, fp: "Concerning the Right of Kings, God" }
+    cited: { kind: body, start: 7839, end: 7845, fp: "And he said, This will be the manner of" }
+    type: paraphrase
+    note: >
+      "He will take your sons ... He will take the tenth of your sheep: and ye shall be his servants" (1
+      Samuel 8:11-17). Hobbes reads Samuel's account as God's statement of the right of kings: absolute power.
+  - citing: { kind: body, start: 1575, end: 1576, fp: "Again, when the people heard what power" }
+    cited: { kind: body, start: 7847, end: 7848, fp: "Nevertheless the people refused to obey" }
+    type: paraphrase
+    note: >
+      "That we also may be like all the nations; and that our king may judge us, and go out before us, and
+      fight our battles" (1 Samuel 8:19-20). Hobbes's margin prints verse 10, but the people's words are in
+      8:19-20.
+  - citing: { kind: body, start: 1577, end: 1579, fp: "Again, the prayer of King Salomon to" }
+    cited: { kind: body, start: 9624, fp: "Give therefore thy servant an" }
+    type: paraphrase
+    note: >
+      "Give therefore thy servant an understanding heart to judge thy people, that I may discern between good
+      and bad" (1 Kings 3:9). From Solomon's prayer Hobbes gives the sovereign the rules of good and evil, and
+      so legislation.
+  - citing: { kind: body, start: 1580, fp: "Saul sought the life of David; yet when" }
+    cited: { kind: body, start: 8415, end: 8420, fp: "And the men of David said unto him," }
+    type: paraphrase
+    note: >
+      "The LORD forbid that I should do this thing unto my master, the LORD'S anointed" (1 Samuel 24:4-7).
+      Hobbes's margin prints 24:9, but David's words to his servants are in 24:6, and he stays them in 24:7.
+  - citing: { kind: body, start: 1581, end: 1582, fp: "For obedience of servants St. Paul" }
+    cited: { kind: body, start: 31969, fp: "Children, obey your parents in all" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "Children, obey your parents in all things" (Colossians 3:20). Hobbes cites Paul for the simple
+      obedience owed under paternal dominion.
+  - citing: { kind: body, start: 1581, end: 1582, fp: "For obedience of servants St. Paul" }
+    cited: { kind: body, start: 31971, fp: "Servants, obey in all things your" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "Servants, obey in all things your masters according to the flesh" (Colossians 3:22). Hobbes cites Paul
+      for the simple obedience owed under despotical dominion.
+  - citing: { kind: body, start: 1583, end: 1584, fp: "Again, The Scribes and Pharisees sit in" }
+    cited: { kind: body, start: 25817, end: 25818, fp: "Saying, The scribes and the Pharisees" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "The scribes and the Pharisees sit in Moses' seat: All therefore whatsoever they bid you observe, that
+      observe and do" (Matthew 23:2-3). Hobbes takes it as another proof of simple obedience.
+  - citing: { kind: body, start: 1585, end: 1586, fp: "And St Paul, Warn them that they" }
+    cited: { kind: body, start: 32380, fp: "Put them in mind to be subject to" }
+    type: paraphrase
+    note: >
+      "Put them in mind to be subject to principalities and powers, to obey magistrates" (Titus 3:1). Hobbes's
+      margin prints Titus 3:2, but the words are in 3:1. He calls this obedience simple too.
+  - citing: { kind: body, start: 1587, fp: "Lastly, our Saviour himself" }
+    cited: { kind: body, start: 25596, end: 25601, fp: "And when they were come to Capernaum," }
+    type: allusion
+    note: >
+      "Doth not your master pay tribute?" (Matthew 17:24-27). Christ pays the tribute with the coin from the
+      fish's mouth, which is how Hobbes can say he "payed such taxes himself."
+  - citing: { kind: body, start: 1587, fp: "Lastly, our Saviour himself" }
+    cited: { kind: body, start: 25787, end: 25788, fp: "They say unto him, Caesar’s." }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "Render therefore unto Caesar the things which are Caesar's" (Matthew 22:21). Hobbes says Christ
+      acknowledged that men ought to pay the taxes kings impose.
+  - citing: { kind: body, start: 1588, end: 1592, fp: "And that the Kings word, is sufficient" }
+    cited: { kind: body, start: 25711, end: 25712, fp: "Saying unto them, Go into the village" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "Loose them, and bring them unto me. And if any man say ought unto you, ye shall say, The Lord hath need
+      of them" (Matthew 21:2-3). Hobbes infers that the king's word suffices to take what he needs, and he
+      judges the need.
+  - citing: { kind: body, start: 1593, fp: "To these places may be added also that" }
+    cited: { kind: body, start: 67, fp: "For God doth know that in the day ye" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "Ye shall be as gods, knowing good and evil" (Genesis 3:5). Hobbes adds the serpent's promise: to eat
+      was to take upon oneself God's office of judging good and evil.
+  - citing: { kind: body, start: 1594, end: 1595, fp: "And verse 11." }
+    cited: { kind: body, start: 73, end: 74, fp: "And he said, Who told thee that thou" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "Who told thee that thou wast naked? Hast thou eaten of the tree, whereof I commanded thee that thou
+      shouldest not eat?" (Genesis 3:11). Hobbes reads God's question as a rebuke of subjects who judge their
+      sovereign's commands.
+  - citing: { kind: body, start: 1596, fp: "For the Cognisance or Judicature of" }
+    cited: { kind: body, start: 53, fp: "But of the tree of the knowledge of" }
+    type: allusion
+    note: >
+      "Of the tree of the knowledge of good and evil, thou shalt not eat of it" (Genesis 2:17). Hobbes says
+      the judicature of good and evil was forbidden under the name of this fruit, as a trial of Adam's
+      obedience.
+  - citing: { kind: body, start: 1598, fp: "And whereas it is said, that having" }
+    cited: { kind: body, start: 69, fp: "And the eyes of them both were opened," }
+    type: allusion
+    note: >
+      "The eyes of them both were opened, and they knew that they were naked" (Genesis 3:7). Hobbes reads it
+      as their first judging the nakedness God created to be uncomely, and so tacitly censuring God.
+  - citing: { kind: body, start: 1609, fp: "For though in all places of the world," }
+    cited: { kind: body, start: 25180, fp: "And every one that heareth these" }
+    type: allusion
+    note: >
+      The foolish man "which built his house upon the sand" (Matthew 7:26). Hobbes says that even if men
+      everywhere built on sand, it would not follow that they ought to.
+  - citing: { kind: body, start: 1642, end: 1643, fp: "As when Jeptha caused his daughter to" }
+    cited: { kind: body, start: 7197, end: 7209, fp: "And Jephthah vowed a vow unto the LORD," }
+    type: allusion
+    note: >
+      Jephthah vows to offer whatever first meets him, and his daughter returns to her father, "who did with
+      her according to his vow" (Judges 11:30-39). Hobbes's example of a subject put to death without injury.
+  - citing: { kind: body, start: 1645, end: 1647, fp: "For though the action be against the" }
+    cited: { kind: body, start: 8944, end: 8947, fp: "And it came to pass in the morning," }
+    type: allusion
+    note: >
+      "Set ye Uriah in the forefront of the hottest battle" (2 Samuel 11:14-17). Hobbes says David's killing
+      of Uriah was against equity, yet no injury to Uriah, who had authorised him, but an injury to God.
+  - citing: { kind: body, start: 1648, fp: "Which distinction, David himself, when" }
+    cited: { kind: body, start: 16121, fp: "Against thee, thee only, have I sinned," }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "Against thee, thee only, have I sinned" (Psalms 51:4). Hobbes says David confirmed the distinction
+      himself when he repented: his sin was against God, not Uriah.
+  - citing: { kind: body, start: 1329, fp: "This is the Generation of that great" }
+    cited: { kind: body, start: 15277, fp: "Canst thou draw out leviathan with an" }
+    type: allusion
+    note: >
+      "Canst thou draw out leviathan with an hook?" (Job 41:1). Hobbes names the commonwealth after the sea
+      creature of Job 41, then calls it more reverently a "Mortal God" under the Immortal God.
+  - citing: { kind: body, start: 1395, end: 1396, fp: "And this division is it, whereof it is" }
+    cited: { kind: body, start: 26236, fp: "And if a kingdom be divided against" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "If a kingdom be divided against itself, that kingdom cannot stand" (Mark 3:24). Hobbes applies Christ's
+      saying to dividing the rights of sovereignty, which precedes division into opposite armies.
+  - citing: { kind: body, start: 1004, end: 1005, fp: "This is that Law of the Gospel;" }
+    cited: { kind: body, start: 25165, fp: "Therefore all things whatsoever ye" }
+    type: paraphrase
+    note: >
+      "All things whatsoever ye would that men should do to you, do ye even so to them" (Matthew 7:12). Hobbes
+      calls his second law of nature "that Law of the Gospel" and sets it beside the negative maxim of all
+      men.
+  - citing: { kind: body, start: 1127, end: 1128, fp: "The Fool hath said in his heart, there" }
+    cited: { kind: body, start: 15480, end: 15481, fp: "The fool hath said in his heart, There" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "The fool hath said in his heart, There is no God" (Psalms 14:1). Hobbes gives the Fool a second saying,
+      that there is no such thing as justice, and answers it in the rest of the chapter.
+  - citing: { kind: body, start: 1129, fp: "The Kingdom of God is gotten by" }
+    cited: { kind: body, start: 25321, fp: "And from the days of John the Baptist" }
+    type: paraphrase
+    note: >
+      "The kingdom of heaven suffereth violence, and the violent take it by force" (Matthew 11:12). Hobbes
+      puts the saying in the Fool's mouth, who asks whether the kingdom could be gotten by unjust violence
+      too.
+  - citing: { kind: body, start: 903, fp: "It is true, that God is King of all the" }
+    cited: { kind: body, start: 16054, fp: "For God is the King of all the earth:" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "For God is the King of all the earth" (Psalms 47:7). Hobbes grants it before adding that God may also
+      be King of a peculiar, chosen nation, as a general keeps a regiment of his own.
+  - citing: { kind: body, start: 904, end: 906, fp: "Yet may he be King of a peculiar, and" }
+    cited: { kind: body, start: 2197, end: 2199, fp: "Now therefore, if ye will obey my voice" }
+    type: allusion
+    note: >
+      "Ye shall be a peculiar treasure unto me above all people: for all the earth is mine ... a kingdom of
+      priests" (Exodus 19:5-6). Hobbes's "peculiar, and chosen Nation" ruled by covenant rests on this offer
+      at Sinai.
+  - citing: { kind: body, start: 920, fp: "First, we have the Example of the" }
+    cited: { kind: body, start: 2366, fp: "And Moses went into the midst of the" }
+    type: allusion
+    note: >
+      "Moses was in the mount forty days and forty nights" (Exodus 24:18). Hobbes's "absent but 40. days"
+      counts the absence from here.
+  - citing: { kind: body, start: 920, fp: "First, we have the Example of the" }
+    cited: { kind: body, start: 2610, end: 2613, fp: "And when the people saw that Moses" }
+    type: paraphrase
+    note: >
+      "When the people saw that Moses delayed to come down out of the mount ... he had made it a molten calf"
+      (Exodus 32:1-4). The margin cites 32:1-2; the calf itself is made in 32:4. Hobbes's first example of
+      faith failing with miracles.
+  - citing: { kind: body, start: 921, end: 922, fp: "And again, after Moses, Aaron, Joshua," }
+    cited: { kind: body, start: 6854, end: 6855, fp: "And also all that generation were" }
+    type: paraphrase
+    note: >
+      "There arose another generation after them, which knew not the LORD ... and served Baalim" (Judges
+      2:10-11). The margin cites 2:11 only. Hobbes concludes that when miracles failed, faith also failed.
+  - citing: { kind: body, start: 923, fp: "Again, when the sons of Samuel, being" }
+    cited: { kind: body, start: 7829, end: 7830, fp: "Now the name of his firstborn was Joel;" }
+    type: paraphrase
+    note: >
+      Samuel's sons were "judges in Beer-sheba", and "took bribes, and perverted judgment" (1 Samuel 8:2-3).
+      The margin cites 8:3; Hobbes's "Bersabee" comes from 8:2.
+  - citing: { kind: body, start: 923, end: 925, fp: "Again, when the sons of Samuel, being" }
+    cited: { kind: body, start: 7832, end: 7835, fp: "And said unto him, Behold, thou art" }
+    type: paraphrase
+    note: >
+      "Make us a king to judge us like all the nations ... they have rejected me, that I should not reign over
+      them" (1 Samuel 8:5-7). Hobbes concludes that when justice failed, faith failed, and the people deposed
+      their God.
+  - citing: { kind: body, start: 592, end: 593, fp: "When God is said, Numb. 11. 25. to take" }
+    cited: { kind: body, start: 4255, fp: "And the LORD came down in a cloud, and" }
+    type: paraphrase
+    note: >
+      God "took of the spirit that was upon him, and gave it unto the seventy elders" (Numbers 11:25). Hobbes
+      cites it to show the Spirit of God is not a divided substance, but a man's spirit inclined to godliness.
+  - citing: { kind: body, start: 594, end: 595, fp: "And where it is said Exod. 28. 3." }
+    cited: { kind: body, start: 2467, fp: "And thou shalt speak unto all that are" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "Whom I have filled with the spirit of wisdom, that they may make Aaron's garments" (Exodus 28:3).
+      Hobbes reads the spirit here as the workmen's own wisdom in their craft, not a spirit put into them.
+  - citing: { kind: body, start: 597, fp: "Neither did the other Prophets of the" }
+    cited: { kind: body, start: 4273, fp: "And he said, Hear now my words: If" }
+    type: allusion
+    note: >
+      "I the LORD will make myself known unto him in a vision, and will speak unto him in a dream" (Numbers
+      12:6). Hobbes says the prophets received God's word "by Voice, Vision, or Dream", not by possession.
+  - citing: { kind: body, start: 601, fp: "And hence it came to pass, when our" }
+    cited: { kind: body, start: 26233, end: 26234, fp: "And when his friends heard of it, they" }
+    type: paraphrase
+    note: >
+      "He is beside himself ... He hath Beelzebub" (Mark 3:21-22). Hobbes cites Mark 3:21: Christ's own people
+      thought him mad, the scribes possessed, "as if the greater mad-man had awed the lesser."
+  - citing: { kind: body, start: 602, fp: "And that (John 10. 20.) some said, He" }
+    cited: { kind: body, start: 28638, end: 28640, fp: "And many of them said, He hath a devil," }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "He hath a devil, and is mad ... These are not the words of him that hath a devil" (John 10:20-21).
+      Hobbes cites it as the Jews treating madness and possession as one.
+  - citing: { kind: body, start: 603, fp: "So in the old Testament he that came to" }
+    cited: { kind: body, start: 10764, end: 10765, fp: "Then Jehu came forth to the servants of" }
+    type: paraphrase
+    note: >
+      "Wherefore came this mad fellow to thee?" (2 Kings 9:11). Hobbes's Old Testament case: the prophet who
+      anointed Jehu was called a mad-man by Jehu's company.
+  - citing: { kind: body, start: 604, fp: "So that in sum, it is manifest, that" }
+    cited: { kind: body, start: 30013, fp: "For the Sadducees say that there is no" }
+    type: allusion
+    note: >
+      "The Sadducees say that there is no resurrection, neither angel, nor spirit" (Acts 23:8). Hobbes says
+      the Sadducees erred the other way, believing no spirits at all, which is "very near to direct Atheism."
+  - citing: { kind: body, start: 610, fp: "For is not Christ also said (Math. 8." }
+    cited: { kind: body, start: 25211, end: 25212, fp: "And he saith unto them, Why are ye" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "Then he arose, and rebuked the winds and the sea" (Matthew 8:26). Hobbes's proof that speaking to a
+      thing as a person does not make it a person, let alone a devil.
+  - citing: { kind: body, start: 611, end: 612, fp: "Is not he said also (Luk. 4. 39.) to" }
+    cited: { kind: body, start: 27092, fp: "And he stood over her, and rebuked the" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "He stood over her, and rebuked the fever" (Luke 4:39). Hobbes's second example: rebuking a fever "does
+      not argue that a Fever is a Devil."
+  - citing: { kind: body, start: 614, fp: "And whereas our Saviour (Math. 12. 43.)" }
+    cited: { kind: body, start: 25387, end: 25390, fp: "When the unclean spirit is gone out of" }
+    type: paraphrase
+    note: >
+      "He walketh through dry places, seeking rest, and findeth none ... seven other spirits more wicked than
+      himself" (Matthew 12:43-45). Hobbes reads it as a parable of a man who tries to quit his lusts and is
+      vanquished by them.
+  - citing: { kind: body, start: 703, fp: "The King of Persia, Honoured Mordecai," }
+    cited: { kind: body, start: 14161, end: 14164, fp: "Let the royal apparel be brought which" }
+    type: paraphrase
+    note: >
+      "Thus shall it be done unto the man whom the king delighteth to honour" (Esther 6:8-11). Hobbes's
+      example of honour conferred by the sovereign: Mordecai led through the city in the king's apparel on the
+      king's horse.
+  - citing: { kind: body, start: 1, fp: "Non est postestas Super terram quae" }
+    cited: { kind: body, start: 15309, fp: "Upon earth there is not his like, who" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "Upon earth there is not his like" (Job 41:33). The title page's motto quotes the Vulgate, "Non est
+      postestas Super terram quae Comparetur ei" (sic), and cites Job 41:24, the Vulgate's verse number for
+      KJV 41:33.
+  - citing: { kind: body, start: 27, fp: "Lastly, the Pacts and Covenants, by" }
+    cited: { kind: body, start: 29, fp: "And God said, Let us make man in our" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      "And God said, Let us make man in our image" (Genesis 1:26). Hobbes likens the covenants that first
+      unite the body politic to the "Fiat, or the Let us make man" of creation.
+  - citing: { kind: body, start: 133, fp: "For the Thought of the war, introduced" }
+    cited: { kind: body, start: 25965, end: 25968, fp: "Then one of the twelve, called Judas" }
+    type: allusion
+    note: >
+      "They covenanted with him for thirty pieces of silver" (Matthew 26:14-16). In Hobbes's example of a
+      wandering train of thought, the King's betrayal recalls Christ's, and that the "30 pence" paid for it.
+  - citing: { kind: body, start: 181, end: 183, fp: "The first author of Speech was God" }
+    cited: { kind: body, start: 55, end: 56, fp: "And out of the ground the LORD God" }
+    type: paraphrase
+    note: >
+      God "brought them unto Adam to see what he would call them" (Genesis 2:19-20). Hobbes makes God the
+      first author of speech, but finds nothing in Scripture to show that Adam was taught more than these
+      names.
+  - citing: { kind: body, start: 184, end: 185, fp: "But all this language gotten, and" }
+    cited: { kind: body, start: 290, end: 292, fp: "Go to, let us go down, and there" }
+    type: paraphrase
+    note: >
+      "The LORD did there confound the language of all the earth: and from thence did the LORD scatter them
+      abroad" (Genesis 11:7-9). Hobbes says Adam's language was lost at Babel, and the diversity of tongues
+      grew from the dispersion.
