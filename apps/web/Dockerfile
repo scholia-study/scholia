@@ -1,4 +1,4 @@
-FROM node:22-alpine AS base
+FROM node:26.15.1-alpine AS base
 RUN corepack enable
 WORKDIR /build
 
@@ -27,7 +27,7 @@ COPY apps/api/package.json apps/api/
 COPY apps/proxy/package.json apps/proxy/
 RUN pnpm install --frozen-lockfile --filter @apps/web... --ignore-scripts --prod
 
-FROM node:22-alpine AS runtime
+FROM node:26.15.1-alpine AS runtime
 ENV NODE_ENV=production PORT=3000
 # Sentry-SDK SSR instrumentation: --import loads it before the server
 # entry (the build script copied it into dist/server). Inert until the
