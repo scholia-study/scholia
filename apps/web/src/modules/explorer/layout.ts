@@ -26,19 +26,26 @@ const COIL_RADIUS = 0.8;
 /** Empty space between two authors, as a share of one work's slot. */
 const AUTHOR_GAP = 0.6;
 
+const THIS_YEAR = new Date().getFullYear();
+
 const PERIODS = [
-    { before: 500, label: "Antiquity" },
-    { before: 1450, label: "Middle Ages" },
-    { before: 1800, label: "1450–1800" },
-    { before: 1850, label: "1800–1850" },
-    { before: 1900, label: "1850–1900" },
-    { before: 1950, label: "1900–1950" },
-    { before: Number.POSITIVE_INFINITY, label: "After 1950" },
+    { start: Number.NEGATIVE_INFINITY, label: "Antiquity" },
+    { start: 500, label: "Middle Ages" },
+    { start: 1450, label: "1450–1800" },
+    { start: 1800, label: "1800–1850" },
+    { start: 1850, label: "1850–1900" },
+    { start: 1900, label: "1900–1950" },
+    { start: 1950, label: "1950–1990" },
+    { start: 1990, label: "1990–2010" },
+    { start: 2010, label: "Since 2010" },
 ];
 
-function periodOf(year: number | null | undefined): string {
-    const period = PERIODS.find((p) => (year ?? 0) < p.before);
-    return (period ?? PERIODS[PERIODS.length - 1]).label;
+/** Fixed years on the time scale, so a recent work never moves an old one. */
+const RECENT_ANCHORS = [1950, 1990, 2010, THIS_YEAR];
+
+function periodIndexOf(year: number | null | undefined): number {
+    const after = PERIODS.findIndex((p) => (year ?? 0) < p.start);
+    return after === -1 ? PERIODS.length - 1 : Math.max(0, after - 1);
 }
 
 export interface EraMark {
@@ -149,7 +156,10 @@ export function layoutGraph(graph: ExplorerGraph): ExplorerLayout {
         (a.year ?? 0) - (b.year ?? 0);
     const dated = nodes.filter((n) => n.year != null).sort(byYear);
     const crowned = dated.filter((n) => !n.external);
-    const heights = yearHeights(crowned.map((n) => n.year ?? 0));
+    const heights = yearHeights([
+        ...crowned.map((n) => n.year ?? 0),
+        ...RECENT_ANCHORS,
+    ]);
     const heightAt = heightInterpolator(heights);
     const groups = byAuthor(crowned);
     const step = (2 * Math.PI) / (crowned.length + groups.length * AUTHOR_GAP);
@@ -210,15 +220,18 @@ export function layoutGraph(graph: ExplorerGraph): ExplorerLayout {
     });
 
     const eras: EraMark[] = [];
-    let previousRadius = MAP_COIL_OUTER;
-    for (const node of crowned) {
-        const period = periodOf(node.year);
-        const y = heights.get(node.year ?? 0) ?? 0;
-        const radius = mapRadius(y);
-        if (eras.at(-1)?.period !== period) {
-            eras.push({ period, y, mapRadius: (previousRadius + radius) / 2 });
-        }
-        previousRadius = radius;
+    const occupied = new Set(dated.map((n) => periodIndexOf(n.year)));
+    for (const index of [...occupied].sort((a, b) => a - b)) {
+        const { start, label } = PERIODS[index];
+        const y = index === 0 ? FIRST_YEAR_Y : heightAt(start);
+        eras.push({
+            period: label,
+            y,
+            mapRadius:
+                index === 0
+                    ? (MAP_COIL_OUTER + mapRadius(y)) / 2
+                    : mapRadius(y),
+        });
     }
 
     return {
