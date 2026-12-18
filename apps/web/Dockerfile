@@ -1,5 +1,5 @@
 FROM node:26.15.1-alpine AS base
-RUN corepack enable
+RUN npm install -g corepack@0.37.0 && corepack enable
 WORKDIR /build
 
 FROM base AS deps
