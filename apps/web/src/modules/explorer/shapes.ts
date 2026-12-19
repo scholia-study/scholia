@@ -14,6 +14,8 @@ import { linkStrength } from "./strength";
 
 const RIBBON_STEPS = 64;
 const RIBBON_WIDTH = 0.0026;
+/** External sources are drawn finer than the links between hosted texts. */
+const SATELLITE_LINK_SHARE = 0.35;
 
 /** What stars and ribbons have in common, one entry per vertex. */
 interface Vertices {
@@ -24,6 +26,8 @@ interface Vertices {
     alpha: number[];
     /** When in the growth animation the vertex appears; below 0, at once. */
     delay: number[];
+    /** 1 for external sources and the links they make: hidden until lit. */
+    satellite: number[];
     /** 1 while the vertex fades out as its node or link leaves the graph. */
     leave: number[];
     /** Id of the node or link each vertex belongs to. */
@@ -55,6 +59,9 @@ function hexToRgb(hex: string): Rgb {
 
 /** From the centre of the star to the tips of its long rays. */
 export function starRadius(node: ExplorerNode): number {
+    if (node.external) {
+        return 0.08 + Math.min(0.06, 0.006 * Math.sqrt(nodeWeight(node)));
+    }
     const base = node.partSlug ? 0.07 : 0.16;
     return base + Math.min(0.36, 0.013 * Math.sqrt(nodeWeight(node)));
 }
@@ -139,6 +146,7 @@ export function buildStars(
         alpha: [],
         delay: [],
         leave: [],
+        satellite: [],
         owner: [],
         radius: [],
         rays: [],
@@ -155,6 +163,7 @@ export function buildStars(
             growthDelay(node.id, position[1], layout, alreadyGrown),
         );
         stars.leave.push(0);
+        stars.satellite.push(node.external ? 1 : 0);
         stars.owner.push(node.id);
         stars.radius.push(starRadius(node));
         stars.rays.push(STAR_RAYS[node.genre]);
@@ -174,6 +183,7 @@ export function buildRibbons(
         alpha: [],
         delay: [],
         leave: [],
+        satellite: [],
         owner: [],
         tangent: [],
         mapTangent: [],
@@ -192,7 +202,11 @@ export function buildRibbons(
         const onMap = mapCurve(layout, link);
         const start = hexToRgb(cited.color);
         const end = hexToRgb(citing.color);
-        const width = RIBBON_WIDTH * linkStrength(link.total);
+        const isSatelliteLink = citing.external || cited.external;
+        const width =
+            RIBBON_WIDTH *
+            linkStrength(link.total) *
+            (isSatelliteLink ? SATELLITE_LINK_SHARE : 1);
         const first = ribbons.owner.length;
         const along = curve.getLengths(RIBBON_STEPS);
 
@@ -216,6 +230,7 @@ export function buildRibbons(
                 ribbons.alpha.push(0.8);
                 ribbons.delay.push(delay);
                 ribbons.leave.push(0);
+                ribbons.satellite.push(isSatelliteLink ? 1 : 0);
                 ribbons.owner.push(link.id);
                 ribbons.side.push(side);
                 ribbons.width.push(width);

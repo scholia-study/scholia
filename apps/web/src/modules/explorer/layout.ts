@@ -20,13 +20,11 @@ const MAP_EXTERNAL = 4.9;
 const GROUND_RADIUS = 1.8;
 const EXTERNAL_RADIUS = 3.1;
 const COIL_TURNS = 3;
-/** How far past the scale's ends an external source may stand. */
-const OVERSHOOT_MAX = 0.4;
+/** How far a satellite floats from the point it is pulled toward. */
+const SATELLITE_ORBIT = 0.22;
 const COIL_RADIUS = 0.8;
 /** Empty space between two authors, as a share of one work's slot. */
 const AUTHOR_GAP = 0.6;
-
-const THIS_YEAR = new Date().getFullYear();
 
 const PERIODS = [
     { start: Number.NEGATIVE_INFINITY, label: "Antiquity" },
@@ -39,9 +37,6 @@ const PERIODS = [
     { start: 1990, label: "1990–2010" },
     { start: 2010, label: "Since 2010" },
 ];
-
-/** Fixed years on the time scale, so a recent work never moves an old one. */
-const RECENT_ANCHORS = [1950, 1990, 2010, THIS_YEAR];
 
 function periodIndexOf(year: number | null | undefined): number {
     const after = PERIODS.findIndex((p) => (year ?? 0) < p.start);
@@ -90,10 +85,7 @@ export function yearHeights(years: number[]): Map<number, number> {
  * Heights for years the scale was not built from: external sources hang off
  * the scale of the works on Scholia, so showing them never moves the rest.
  */
-function overshoot(years: number): number {
-    return OVERSHOOT_MAX * (1 - Math.exp(-years / 50));
-}
-
+/** Height of a boundary year that no work of the scale stands on. */
 function heightInterpolator(
     heights: Map<number, number>,
 ): (year: number) => number {
@@ -101,15 +93,21 @@ function heightInterpolator(
     return (year) => {
         if (known.length === 0) return FIRST_YEAR_Y;
         const after = known.findIndex(([y]) => y >= year);
-        if (after === 0) return known[0][1] - overshoot(known[0][0] - year);
-        if (after === -1) {
-            const [lastYear, lastHeight] = known[known.length - 1];
-            return lastHeight + overshoot(year - lastYear);
-        }
+        if (after === 0) return known[0][1];
+        if (after === -1) return known[known.length - 1][1];
         const [y0, h0] = known[after - 1];
         const [y1, h1] = known[after];
         return h0 + ((year - y0) / (y1 - y0)) * (h1 - h0);
     };
+}
+
+/** A stable number in [0, 1) for an id and a salt. */
+function unitHash(id: string, salt: number): number {
+    let hash = 2166136261 ^ salt;
+    for (let i = 0; i < id.length; i++) {
+        hash = Math.imul(hash ^ id.charCodeAt(i), 16777619);
+    }
+    return ((hash ^ (hash >>> 15)) >>> 0) / 2 ** 32;
 }
 
 function onCircle(angle: number, radius: number, y: number): Vec3 {
@@ -136,6 +134,92 @@ function byAuthor(nodes: ExplorerNode[]): ExplorerNode[][] {
     return [...groups.values()];
 }
 
+/**
+ * External sources circle the hosted works they refer to. A source pulled
+ * toward several is drawn toward the one it cites most, squared so a clear
+ * favourite wins and a real tie lands midway. Each keeps a fixed offset taken
+ * from its id, so clusters never reshuffle when other sources come and go.
+ */
+function placeSatellites(
+    graph: ExplorerGraph,
+    positions: Map<string, Vec3>,
+    mapPositions: Map<string, Vec3>,
+    height: number,
+) {
+    const pulls = new Map<string, Map<string, number>>();
+    for (const { citingId, citedId, total } of graph.links.values()) {
+        for (const [satellite, host] of [
+            [citingId, citedId],
+            [citedId, citingId],
+        ]) {
+            if (!graph.nodes.get(satellite)?.external) continue;
+            if (!positions.has(host) || graph.nodes.get(host)?.external) {
+                continue;
+            }
+            const toHosts = pulls.get(satellite) ?? new Map<string, number>();
+            toHosts.set(host, (toHosts.get(host) ?? 0) + total);
+            pulls.set(satellite, toHosts);
+        }
+    }
+
+    const closest = new Map<string, string>();
+    const crowd = new Map<string, number>();
+    for (const [satellite, toHosts] of pulls) {
+        const [top] = [...toHosts].sort((a, b) => b[1] - a[1])[0];
+        closest.set(satellite, top);
+        crowd.set(top, (crowd.get(top) ?? 0) + 1);
+    }
+
+    let strays = 0;
+    const unattached = [...graph.nodes.values()].filter(
+        (n) => n.external && !pulls.has(n.id),
+    );
+    for (const node of graph.nodes.values()) {
+        if (!node.external) continue;
+        const toHosts = pulls.get(node.id);
+        const top = closest.get(node.id);
+        if (!toHosts || !top) {
+            const angle = (strays++ / unattached.length) * 2 * Math.PI;
+            positions.set(node.id, onCircle(angle, EXTERNAL_RADIUS, 0.1));
+            mapPositions.set(
+                node.id,
+                onCircle(angle, MAP_EXTERNAL, height / 2),
+            );
+            continue;
+        }
+        const standing: Vec3 = [0, 0, 0];
+        const flat: Vec3 = [0, 0, 0];
+        let weight = 0;
+        for (const [host, count] of toHosts) {
+            const pull = count * count;
+            weight += pull;
+            for (let axis = 0; axis < 3; axis++) {
+                standing[axis] += pull * (positions.get(host)?.[axis] ?? 0);
+                flat[axis] += pull * (mapPositions.get(host)?.[axis] ?? 0);
+            }
+        }
+        const orbit =
+            SATELLITE_ORBIT * Math.sqrt(1 + (crowd.get(top) ?? 1) / 4);
+        const reach = orbit * (0.6 + 0.4 * Math.cbrt(unitHash(node.id, 3)));
+        const turn = 2 * Math.PI * unitHash(node.id, 1);
+        const lift = 2 * unitHash(node.id, 2) - 1;
+        const ring = Math.sqrt(1 - lift * lift);
+        positions.set(node.id, [
+            standing[0] / weight + Math.cos(turn) * ring * reach,
+            standing[1] / weight + lift * reach,
+            standing[2] / weight + Math.sin(turn) * ring * reach,
+        ]);
+        const turnOnMap = 2 * Math.PI * unitHash(node.id, 4);
+        const reachOnMap =
+            orbit * (0.6 + 0.4 * Math.sqrt(unitHash(node.id, 5)));
+        mapPositions.set(node.id, [
+            flat[0] / weight + Math.cos(turnOnMap) * reachOnMap,
+            flat[1] / weight,
+            flat[2] / weight + Math.sin(turnOnMap) * reachOnMap,
+        ]);
+    }
+}
+
 export function layoutGraph(graph: ExplorerGraph): ExplorerLayout {
     const height = LAST_YEAR_Y + 0.5;
     const positions = new Map<string, Vec3>();
@@ -156,10 +240,7 @@ export function layoutGraph(graph: ExplorerGraph): ExplorerLayout {
         (a.year ?? 0) - (b.year ?? 0);
     const dated = nodes.filter((n) => n.year != null).sort(byYear);
     const crowned = dated.filter((n) => !n.external);
-    const heights = yearHeights([
-        ...crowned.map((n) => n.year ?? 0),
-        ...RECENT_ANCHORS,
-    ]);
+    const heights = yearHeights(crowned.map((n) => n.year ?? 0));
     const heightAt = heightInterpolator(heights);
     const groups = byAuthor(crowned);
     const step = (2 * Math.PI) / (crowned.length + groups.length * AUTHOR_GAP);
@@ -172,23 +253,6 @@ export function layoutGraph(graph: ExplorerGraph): ExplorerLayout {
         }
         angle += step * AUTHOR_GAP;
     }
-
-    const outsiders = nodes
-        .filter((n) => n.external)
-        .sort(
-            (a, b) =>
-                Number(a.year == null) - Number(b.year == null) || byYear(a, b),
-        );
-    outsiders.forEach((node, i) => {
-        const y = node.year == null ? 0.1 : heightAt(node.year);
-        place(
-            node.id,
-            (i / outsiders.length) * 2 * Math.PI,
-            EXTERNAL_RADIUS,
-            y,
-            MAP_EXTERNAL,
-        );
-    });
 
     const parts = nodes.filter((n) => n.partSlug && n.year == null);
     parts.forEach((node, i) => {
@@ -219,8 +283,10 @@ export function layoutGraph(graph: ExplorerGraph): ExplorerLayout {
         );
     });
 
+    placeSatellites(graph, positions, mapPositions, height);
+
     const eras: EraMark[] = [];
-    const occupied = new Set(dated.map((n) => periodIndexOf(n.year)));
+    const occupied = new Set(crowned.map((n) => periodIndexOf(n.year)));
     for (const index of [...occupied].sort((a, b) => a - b)) {
         const { start, label } = PERIODS[index];
         const y = index === 0 ? FIRST_YEAR_Y : heightAt(start);

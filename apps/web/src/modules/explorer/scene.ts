@@ -143,7 +143,9 @@ export class ExplorerScene {
 
     private isMap = false;
     private isFree = false;
+    private ribbonMesh: Mesh | null = null;
     private spinPaused = false;
+    private linksShown = true;
     private flight: Flight | null = null;
     private mapProgress = 0;
     private orbiting = false;
@@ -184,6 +186,7 @@ export class ExplorerScene {
         const starMaterial = material(STAR_VERTEX, STAR_FRAGMENT);
         this.materials = [ribbonMaterial, starMaterial];
         const ribbonMesh = new Mesh(this.ribbons.geometry, ribbonMaterial);
+        this.ribbonMesh = ribbonMesh;
         const starPoints = new Points(this.stars.geometry, starMaterial);
         ribbonMesh.renderOrder = 1;
         starPoints.renderOrder = 2;
@@ -243,6 +246,7 @@ export class ExplorerScene {
             aAlpha: [stars.alpha, 1],
             aDelay: [stars.delay, 1],
             aLeave: [stars.leave, 1],
+            aSatellite: [stars.satellite, 1],
             aRadius: [stars.radius, 1],
             aRays: [stars.rays, 1],
         });
@@ -254,6 +258,7 @@ export class ExplorerScene {
             aAlpha: [ribbons.alpha, 1],
             aDelay: [ribbons.delay, 1],
             aLeave: [ribbons.leave, 1],
+            aSatellite: [ribbons.satellite, 1],
             aTangent: [ribbons.tangent, 3],
             aSide: [ribbons.side, 1],
             aWidth: [ribbons.width, 1],
@@ -296,6 +301,12 @@ export class ExplorerScene {
         const focus = this.isFree && this.selectedNodeCentre(isMap ? 1 : 0);
         if (focus) this.flight = { target: focus, distance: FLY_NEAR };
         this.restartIdle();
+        this.dirty = true;
+    }
+
+    setLinksShown(shown: boolean) {
+        if (this.ribbonMesh) this.ribbonMesh.visible = shown;
+        this.linksShown = shown;
         this.dirty = true;
     }
 
@@ -647,7 +658,9 @@ export class ExplorerScene {
                     box.top < other.bottom &&
                     box.bottom > other.top,
             );
-            const shown = z < 1 && (!crowded || id === this.selection?.id);
+            const hidden = node.external && !lit?.has(id);
+            const shown =
+                z < 1 && !hidden && (!crowded || id === this.selection?.id);
             element.style.transform = `translate(${Math.round(box.x)}px, ${Math.round(box.y)}px)`;
             element.style.visibility = shown ? "visible" : "hidden";
             if (shown) taken.push(box);
@@ -683,7 +696,9 @@ export class ExplorerScene {
         if (!graph) return null;
 
         let node: { id: string; distance: number } | null = null;
+        const lit = this.litIds();
         for (const candidate of graph.nodes.values()) {
+            if (candidate.external && !lit?.has(candidate.id)) continue;
             const centre = this.centreOf(candidate.id);
             if (!centre) continue;
             const at = this.toScreen(centre);
@@ -697,7 +712,13 @@ export class ExplorerScene {
         if (node) return { type: "node", id: node.id };
 
         let link: { id: string; distance: number } | null = null;
+        if (!this.linksShown) return null;
         for (const [id, samples] of this.linkSamples) {
+            const ends = graph.links.get(id);
+            const external =
+                graph.nodes.get(ends?.citingId ?? "")?.external ||
+                graph.nodes.get(ends?.citedId ?? "")?.external;
+            if (external && !lit?.has(id)) continue;
             const [first, ...rest] = samples.map(({ standing, onMap }) =>
                 this.toScreen(
                     standing.clone().lerp(onMap, this.uniforms.uMap.value),

@@ -31,6 +31,7 @@ export function ReferenceExplorer({ data }: { data: ReferenceGraphResponse }) {
     const [isMap, setIsMap] = useState(false);
     const [isFree, setIsFree] = useState(false);
     const [isSpinPaused, setIsSpinPaused] = useState(false);
+    const [showLinks, setShowLinks] = useState(true);
     const [selection, setSelection] = useState<Target | null>(null);
 
     const graph = useMemo(
@@ -66,6 +67,7 @@ export function ReferenceExplorer({ data }: { data: ReferenceGraphResponse }) {
                     isMap={isMap}
                     isFree={isFree}
                     isSpinPaused={isSpinPaused}
+                    showLinks={showLinks}
                     onMapChange={setIsMap}
                     onSelect={setSelection}
                     onOpen={openNode}
@@ -98,6 +100,12 @@ export function ReferenceExplorer({ data }: { data: ReferenceGraphResponse }) {
                             {work.title} by book
                         </ToggleButton>
                     ))}
+                    <ToggleButton
+                        pressed={showLinks}
+                        onClick={() => setShowLinks(!showLinks)}
+                    >
+                        Links
+                    </ToggleButton>
                     {hasExternal && (
                         <ToggleButton
                             pressed={showExternal}

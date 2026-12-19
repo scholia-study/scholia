@@ -11,6 +11,7 @@ interface ExplorerStageProps {
     isMap: boolean;
     isFree: boolean;
     isSpinPaused: boolean;
+    showLinks: boolean;
     onMapChange: (isMap: boolean) => void;
     onSelect: (target: Target | null) => void;
     onOpen: (nodeId: string) => void;
@@ -23,6 +24,7 @@ export function ExplorerStage({
     isMap,
     isFree,
     isSpinPaused,
+    showLinks,
     onMapChange,
     onSelect,
     onOpen,
@@ -77,6 +79,7 @@ export function ExplorerStage({
     useEffect(() => scene?.setMap(isMap), [scene, isMap]);
     useEffect(() => scene?.setFree(isFree), [scene, isFree]);
     useEffect(() => scene?.setSpinPaused(isSpinPaused), [scene, isSpinPaused]);
+    useEffect(() => scene?.setLinksShown(showLinks), [scene, showLinks]);
     useEffect(
         () => scene?.setDark(colorScheme === "dark"),
         [scene, colorScheme],

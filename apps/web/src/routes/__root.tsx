@@ -108,9 +108,10 @@ function RootComponent() {
     const isReader = READER_PATH.test(pathname);
     // Footer lives inside <main> and scrolls with the content.
     // Suppressed on the root library page (which has its own info links)
-    // and on the reader route, which fills the viewport with internally
-    // scrolling panels and has nowhere to put a non-overlapping footer.
-    const showFooter = pathname !== "/" && !isReader;
+    // and on the reader and reference explorer routes, which fill the
+    // viewport and have nowhere to put a non-overlapping footer.
+    const showFooter =
+        pathname !== "/" && !isReader && pathname !== "/references";
 
     return (
         <PostHogProvider client={posthog}>

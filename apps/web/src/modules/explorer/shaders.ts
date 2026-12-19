@@ -5,6 +5,8 @@ attribute float aAlpha;
 attribute float aDelay;
 // 1 for what is on its way out of the graph, which uLeave fades away.
 attribute float aLeave;
+// 1 for an external source or a link it makes, which only shows when lit.
+attribute float aSatellite;
 uniform float uLeave;
 // 0 for what the selection leaves out, 1 for what it touches, 2 for itself.
 attribute float aMark;
@@ -22,6 +24,9 @@ varying float vLit;
 
 vec3 place() {
     return mix(position, aMapPosition, uMap);
+}
+float unlit() {
+    return aSatellite * (1.0 - min(aMark, 1.0) * uDim);
 }
 float grown() {
     return aDelay < 0.0 ? 1.0 : smoothstep(0.0, 0.15, uGrow - aDelay);
@@ -51,6 +56,7 @@ void main() {
     vRays = aRays;
     vTwinkle = 0.5 + 0.5 * sin(uTime * 1.6 + dot(position, vec3(7.0, 11.0, 5.0)));
     float size = 2.0 * aRadius * (1.0 + 0.2 * vFocus)
+        * (1.0 - 0.5 * unlit())
         * pixelsPerUnit(gl_Position.w) * grown();
     gl_PointSize = size;
     vPixel = 2.0 / max(size, 1.0);
@@ -133,6 +139,7 @@ void main() {
     direction = len > 1e-5 ? direction / len : vec2(0.0, 1.0);
 
     shade(0.04);
+    vAlpha *= 1.0 - unlit();
     float width = max(1.25 * uPixelRatio, aWidth * pixelsPerUnit(here.w));
     vHalfWidth = width * 0.5 + vLit * (0.15 * width + 0.6 * uPixelRatio);
     vReach = vHalfWidth + 1.0 + vLit * (7.0 * uPixelRatio + width);
