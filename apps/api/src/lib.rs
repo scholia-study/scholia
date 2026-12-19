@@ -36,6 +36,7 @@ pub fn api_router() -> OpenApiRouter<AppState> {
         .layer(rate_limit_layer);
     let user_router = OpenApiRouter::new()
         .merge(crate::modules::identity::user_router())
+        .merge(crate::modules::corpus::user_router())
         .merge(crate::modules::writing::user_router())
         .merge(crate::modules::collegia::user_router())
         .merge(crate::modules::feedback::user_router())

@@ -25,6 +25,11 @@ pub fn public_router() -> OpenApiRouter<AppState> {
     reading::public_router().merge(bibliography::public_router())
 }
 
+/// Signed-in reader endpoints.
+pub fn user_router() -> OpenApiRouter<AppState> {
+    bibliography::user_router()
+}
+
 /// Editor endpoints — entirely bibliographic CRUD.
 pub fn editor_router() -> OpenApiRouter<AppState> {
     bibliography::editor_router()

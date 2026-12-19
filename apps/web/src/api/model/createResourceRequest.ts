@@ -37,4 +37,9 @@ export interface CreateResourceRequest {
     source_page_start?: number | null;
     target?: PassageTarget | null;
     verbatim_kind?: VerbatimKind | null;
+    /**
+     * Editor only: 1 passing, 2 substantive (default), 3 central.
+     * @nullable
+     */
+    weight?: number | null;
 }

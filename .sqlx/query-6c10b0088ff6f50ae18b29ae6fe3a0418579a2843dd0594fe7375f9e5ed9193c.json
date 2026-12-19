@@ -1,6 +1,6 @@
 {
     "db_name": "PostgreSQL",
-    "query": "INSERT INTO resources (\n               book_id, resource_type, anchor_node_id,\n               anchor_sentence_start_id, anchor_sentence_end_id,\n               sentence_kind, source_id,\n               source_page_start, source_page_end, source_location_freeform,\n               verbatim_kind, quoted_text, editor_note, is_featured, admin_notes,\n               review_status, submitted_by, scope,\n               direction, target_sentence_start_id, target_sentence_end_id\n           ) VALUES (\n               $1, $2::resource_type, $3, $4, $5,\n               $6::sentence_kind, $7, $8, $9, $10,\n               $11::verbatim_kind, $12, $13, $14, $15,\n               $16::resource_review_status, $17, $18::resource_scope,\n               $19::reference_direction, $20, $21\n           )\n           RETURNING id",
+    "query": "INSERT INTO resources (\n               book_id, resource_type, anchor_node_id,\n               anchor_sentence_start_id, anchor_sentence_end_id,\n               sentence_kind, source_id,\n               source_page_start, source_page_end, source_location_freeform,\n               verbatim_kind, quoted_text, editor_note, is_featured, admin_notes,\n               review_status, submitted_by, scope,\n               direction, target_sentence_start_id, target_sentence_end_id, weight\n           ) VALUES (\n               $1, $2::resource_type, $3, $4, $5,\n               $6::sentence_kind, $7, $8, $9, $10,\n               $11::verbatim_kind, $12, $13, $14, $15,\n               $16::resource_review_status, $17, $18::resource_scope,\n               $19::reference_direction, $20, $21, $22\n           )\n           RETURNING id",
     "describe": {
         "columns": [
             {
@@ -79,10 +79,11 @@
                     }
                 },
                 "Uuid",
-                "Uuid"
+                "Uuid",
+                "Int2"
             ]
         },
         "nullable": [false]
     },
-    "hash": "267912a8a4f4cee28d46b4101f38be4bef55eeac35a09822664f7c2baa306f18"
+    "hash": "6c10b0088ff6f50ae18b29ae6fe3a0418579a2843dd0594fe7375f9e5ed9193c"
 }

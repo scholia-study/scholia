@@ -30,6 +30,14 @@ pub fn public_router() -> OpenApiRouter<AppState> {
         ))
 }
 
+/// Signed-in readers marking references helpful.
+pub fn user_router() -> OpenApiRouter<AppState> {
+    OpenApiRouter::new().routes(utoipa_axum::routes!(
+        resources::handlers::upvote_resource,
+        resources::handlers::remove_upvote
+    ))
+}
+
 /// Editor CRUD over resources, sources, and persons. Auth is enforced
 /// inside each handler via `Permission::*`.
 pub fn editor_router() -> OpenApiRouter<AppState> {

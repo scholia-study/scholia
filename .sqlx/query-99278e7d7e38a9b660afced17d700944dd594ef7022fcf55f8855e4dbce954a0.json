@@ -1,6 +1,6 @@
 {
     "db_name": "PostgreSQL",
-    "query": "WITH target_span AS (\n               SELECT cp.work_root, MIN(cp.ordinal) AS lo, MAX(cp.ordinal) AS hi\n               FROM sentences ts\n               JOIN canonical_passages cp ON cp.id = ts.canonical_passage_id\n               WHERE ts.book_id = $1\n                 AND cp.sentence_kind = $2::sentence_kind\n                 AND ts.sentence_number BETWEEN $3 AND $4\n               GROUP BY cp.work_root\n           )\n           SELECT r.id,\n                  'referenced_by'::reference_direction AS \"direction!: ReferenceDirection\",\n                  r.resource_type AS \"resource_type: ResourceType\",\n                  r.verbatim_kind AS \"verbatim_kind?: VerbatimKind\",\n                  ls.sentence_number AS \"start_number?\",\n                  le.sentence_number AS \"end_number?\",\n                  cps.sentence_kind AS \"sentence_kind!: SentenceKind\",\n                  r.quoted_text, r.editor_note,\n                  r.source_page_start, r.source_page_end, r.source_location_freeform,\n                  r.is_featured,\n                  NULL::TEXT AS \"admin_notes?\",\n                  r.review_status AS \"review_status: ResourceReviewStatus\",\n                  'work'::resource_scope AS \"scope!: ResourceScope\",\n                  r.created_at,\n                  s.id AS \"src_id?\",\n                  s.source_type AS \"src_type?: SourceType\",\n                  s.title AS \"src_title?\",\n                  s.title_display AS \"src_title_display?\",\n                  s.publication_year AS \"src_year?\",\n                  s.original_year AS \"src_original_year?\",\n                  s.original_year_circa AS \"src_original_year_circa?\",\n                  s.publisher AS \"src_publisher?\",\n                  s.publication_place AS \"src_publication_place?\",\n                  s.isbn AS \"src_isbn?\",\n                  s.doi AS \"src_doi?\",\n                  s.edition AS \"src_edition?\",\n                  s.volume AS \"src_volume?\",\n                  s.journal_name AS \"src_journal_name?\",\n                  s.url AS \"src_url?\",\n                  s.page_start AS \"src_page_start?\",\n                  s.page_end AS \"src_page_end?\",\n                  s.parent_source_id AS \"src_parent_id?\",\n                  s.translation_of_id AS \"src_translation_of_id?\",\n                  s.created_by AS \"src_created_by?\",\n                  s.protected AS \"src_protected?\",\n                  r.anchor_sentence_start_id AS \"counterpart_start_id?\",\n                  r.anchor_sentence_end_id AS counterpart_end_id,\n                  lb.slug AS origin_book_slug,\n                  lb.language AS origin_language,\n                  (SELECT MIN(t2.sentence_number)\n                   FROM sentences t2\n                   JOIN canonical_passages c2 ON c2.id = t2.canonical_passage_id\n                   WHERE t2.book_id = $1\n                     AND c2.work_root = tsp.work_root\n                     AND c2.sentence_kind = $2::sentence_kind\n                     AND c2.ordinal BETWEEN cps.ordinal\n                                        AND COALESCE(cpe.ordinal, cps.ordinal)\n                  ) AS \"projected_start?\",\n                  (SELECT MAX(t2.sentence_number)\n                   FROM sentences t2\n                   JOIN canonical_passages c2 ON c2.id = t2.canonical_passage_id\n                   WHERE t2.book_id = $1\n                     AND c2.work_root = tsp.work_root\n                     AND c2.sentence_kind = $2::sentence_kind\n                     AND c2.ordinal BETWEEN cps.ordinal\n                                        AND COALESCE(cpe.ordinal, cps.ordinal)\n                  ) AS \"projected_end?\"\n           FROM resources r\n           JOIN sentences ls ON ls.id = r.target_sentence_start_id\n           JOIN books lb ON lb.id = ls.book_id\n           JOIN canonical_passages cps ON cps.id = ls.canonical_passage_id\n           LEFT JOIN sentences le ON le.id = r.target_sentence_end_id\n           LEFT JOIN canonical_passages cpe ON cpe.id = le.canonical_passage_id\n           JOIN target_span tsp ON tsp.work_root = cps.work_root\n           JOIN books abk ON abk.id = r.book_id\n           LEFT JOIN sources s ON s.id = abk.source_id\n           WHERE ls.book_id <> $1\n             AND r.archived_at IS NULL\n             AND r.review_status = 'approved'\n             AND cps.sentence_kind = $2::sentence_kind\n             AND cps.ordinal <= tsp.hi\n             AND COALESCE(cpe.ordinal, cps.ordinal) >= tsp.lo",
+    "query": "SELECT r.id,\n                  'referenced_by'::reference_direction AS \"direction!: ReferenceDirection\",\n                  r.resource_type AS \"resource_type: ResourceType\",\n                  r.verbatim_kind AS \"verbatim_kind?: VerbatimKind\",\n                  ts.sentence_number AS \"start_number?\",\n                  te.sentence_number AS \"end_number?\",\n                  $2::sentence_kind AS \"sentence_kind!: SentenceKind\",\n                  r.quoted_text, r.editor_note,\n                  r.source_page_start, r.source_page_end, r.source_location_freeform,\n                  r.is_featured, r.weight, r.admin_notes,\n                  r.review_status AS \"review_status: ResourceReviewStatus\",\n                  'work'::resource_scope AS \"scope!: ResourceScope\",\n                  r.created_at,\n                  s.id AS \"src_id?\",\n                  s.source_type AS \"src_type?: SourceType\",\n                  s.title AS \"src_title?\",\n                  s.title_display AS \"src_title_display?\",\n                  s.publication_year AS \"src_year?\",\n                  s.original_year AS \"src_original_year?\",\n                  s.original_year_circa AS \"src_original_year_circa?\",\n                  s.publisher AS \"src_publisher?\",\n                  s.publication_place AS \"src_publication_place?\",\n                  s.isbn AS \"src_isbn?\",\n                  s.doi AS \"src_doi?\",\n                  s.edition AS \"src_edition?\",\n                  s.volume AS \"src_volume?\",\n                  s.journal_name AS \"src_journal_name?\",\n                  s.url AS \"src_url?\",\n                  s.page_start AS \"src_page_start?\",\n                  s.page_end AS \"src_page_end?\",\n                  s.parent_source_id AS \"src_parent_id?\",\n                  s.translation_of_id AS \"src_translation_of_id?\",\n                  s.created_by AS \"src_created_by?\",\n                  s.protected AS \"src_protected?\",\n                  r.anchor_sentence_start_id AS \"counterpart_start_id?\",\n                  r.anchor_sentence_end_id AS counterpart_end_id\n           FROM resources r\n           JOIN sentences ts ON ts.id = r.target_sentence_start_id\n           LEFT JOIN sentences te ON te.id = r.target_sentence_end_id\n           JOIN books abk ON abk.id = r.book_id\n           LEFT JOIN sources s ON s.id = abk.source_id\n           WHERE ts.book_id = $1\n             AND r.archived_at IS NULL\n             AND CASE $2::sentence_kind\n                     WHEN 'body' THEN ts.block_id IS NOT NULL\n                     WHEN 'footnote' THEN ts.footnote_id IS NOT NULL\n                     ELSE false\n                 END\n             AND ts.sentence_number <= $4\n             AND COALESCE(te.sentence_number, ts.sentence_number) >= $3\n             AND (r.review_status = 'approved'\n                  OR (r.submitted_by = $5 AND r.review_status = 'pending'))",
     "describe": {
         "columns": [
             {
@@ -96,12 +96,7 @@
                         }
                     }
                 },
-                "origin": {
-                    "Table": {
-                        "table": "canonical_passages",
-                        "name": "sentence_kind"
-                    }
-                }
+                "origin": "Expression"
             },
             {
                 "ordinal": 7,
@@ -171,12 +166,28 @@
             },
             {
                 "ordinal": 13,
-                "name": "admin_notes?",
-                "type_info": "Text",
-                "origin": "Expression"
+                "name": "weight",
+                "type_info": "Int2",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "weight"
+                    }
+                }
             },
             {
                 "ordinal": 14,
+                "name": "admin_notes",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "admin_notes"
+                    }
+                }
+            },
+            {
+                "ordinal": 15,
                 "name": "review_status: ResourceReviewStatus",
                 "type_info": {
                     "Custom": {
@@ -194,7 +205,7 @@
                 }
             },
             {
-                "ordinal": 15,
+                "ordinal": 16,
                 "name": "scope!: ResourceScope",
                 "type_info": {
                     "Custom": {
@@ -207,7 +218,7 @@
                 "origin": "Expression"
             },
             {
-                "ordinal": 16,
+                "ordinal": 17,
                 "name": "created_at",
                 "type_info": "Timestamptz",
                 "origin": {
@@ -218,7 +229,7 @@
                 }
             },
             {
-                "ordinal": 17,
+                "ordinal": 18,
                 "name": "src_id?",
                 "type_info": "Uuid",
                 "origin": {
@@ -229,7 +240,7 @@
                 }
             },
             {
-                "ordinal": 18,
+                "ordinal": 19,
                 "name": "src_type?: SourceType",
                 "type_info": {
                     "Custom": {
@@ -253,7 +264,7 @@
                 }
             },
             {
-                "ordinal": 19,
+                "ordinal": 20,
                 "name": "src_title?",
                 "type_info": "Text",
                 "origin": {
@@ -264,7 +275,7 @@
                 }
             },
             {
-                "ordinal": 20,
+                "ordinal": 21,
                 "name": "src_title_display?",
                 "type_info": "Text",
                 "origin": {
@@ -275,7 +286,7 @@
                 }
             },
             {
-                "ordinal": 21,
+                "ordinal": 22,
                 "name": "src_year?",
                 "type_info": "Int2",
                 "origin": {
@@ -286,7 +297,7 @@
                 }
             },
             {
-                "ordinal": 22,
+                "ordinal": 23,
                 "name": "src_original_year?",
                 "type_info": "Int2",
                 "origin": {
@@ -297,7 +308,7 @@
                 }
             },
             {
-                "ordinal": 23,
+                "ordinal": 24,
                 "name": "src_original_year_circa?",
                 "type_info": "Bool",
                 "origin": {
@@ -308,7 +319,7 @@
                 }
             },
             {
-                "ordinal": 24,
+                "ordinal": 25,
                 "name": "src_publisher?",
                 "type_info": "Text",
                 "origin": {
@@ -319,7 +330,7 @@
                 }
             },
             {
-                "ordinal": 25,
+                "ordinal": 26,
                 "name": "src_publication_place?",
                 "type_info": "Text",
                 "origin": {
@@ -330,7 +341,7 @@
                 }
             },
             {
-                "ordinal": 26,
+                "ordinal": 27,
                 "name": "src_isbn?",
                 "type_info": "TextArray",
                 "origin": {
@@ -341,7 +352,7 @@
                 }
             },
             {
-                "ordinal": 27,
+                "ordinal": 28,
                 "name": "src_doi?",
                 "type_info": "Text",
                 "origin": {
@@ -352,7 +363,7 @@
                 }
             },
             {
-                "ordinal": 28,
+                "ordinal": 29,
                 "name": "src_edition?",
                 "type_info": "Text",
                 "origin": {
@@ -363,7 +374,7 @@
                 }
             },
             {
-                "ordinal": 29,
+                "ordinal": 30,
                 "name": "src_volume?",
                 "type_info": "Text",
                 "origin": {
@@ -374,7 +385,7 @@
                 }
             },
             {
-                "ordinal": 30,
+                "ordinal": 31,
                 "name": "src_journal_name?",
                 "type_info": "Text",
                 "origin": {
@@ -385,7 +396,7 @@
                 }
             },
             {
-                "ordinal": 31,
+                "ordinal": 32,
                 "name": "src_url?",
                 "type_info": "Text",
                 "origin": {
@@ -396,7 +407,7 @@
                 }
             },
             {
-                "ordinal": 32,
+                "ordinal": 33,
                 "name": "src_page_start?",
                 "type_info": "Int4",
                 "origin": {
@@ -407,7 +418,7 @@
                 }
             },
             {
-                "ordinal": 33,
+                "ordinal": 34,
                 "name": "src_page_end?",
                 "type_info": "Int4",
                 "origin": {
@@ -418,7 +429,7 @@
                 }
             },
             {
-                "ordinal": 34,
+                "ordinal": 35,
                 "name": "src_parent_id?",
                 "type_info": "Uuid",
                 "origin": {
@@ -429,7 +440,7 @@
                 }
             },
             {
-                "ordinal": 35,
+                "ordinal": 36,
                 "name": "src_translation_of_id?",
                 "type_info": "Uuid",
                 "origin": {
@@ -440,7 +451,7 @@
                 }
             },
             {
-                "ordinal": 36,
+                "ordinal": 37,
                 "name": "src_created_by?",
                 "type_info": "Uuid",
                 "origin": {
@@ -451,7 +462,7 @@
                 }
             },
             {
-                "ordinal": 37,
+                "ordinal": 38,
                 "name": "src_protected?",
                 "type_info": "Bool",
                 "origin": {
@@ -462,7 +473,7 @@
                 }
             },
             {
-                "ordinal": 38,
+                "ordinal": 39,
                 "name": "counterpart_start_id?",
                 "type_info": "Uuid",
                 "origin": {
@@ -473,7 +484,7 @@
                 }
             },
             {
-                "ordinal": 39,
+                "ordinal": 40,
                 "name": "counterpart_end_id",
                 "type_info": "Uuid",
                 "origin": {
@@ -482,40 +493,6 @@
                         "name": "anchor_sentence_end_id"
                     }
                 }
-            },
-            {
-                "ordinal": 40,
-                "name": "origin_book_slug",
-                "type_info": "Text",
-                "origin": {
-                    "Table": {
-                        "table": "books",
-                        "name": "slug"
-                    }
-                }
-            },
-            {
-                "ordinal": 41,
-                "name": "origin_language",
-                "type_info": "Text",
-                "origin": {
-                    "Table": {
-                        "table": "books",
-                        "name": "language"
-                    }
-                }
-            },
-            {
-                "ordinal": 42,
-                "name": "projected_start?",
-                "type_info": "Int4",
-                "origin": "Expression"
-            },
-            {
-                "ordinal": 43,
-                "name": "projected_end?",
-                "type_info": "Int4",
-                "origin": "Expression"
             }
         ],
         "parameters": {
@@ -530,7 +507,8 @@
                     }
                 },
                 "Int4",
-                "Int4"
+                "Int4",
+                "Uuid"
             ]
         },
         "nullable": [
@@ -540,17 +518,18 @@
             true,
             true,
             true,
+            null,
+            true,
+            true,
+            true,
+            true,
+            true,
             false,
-            true,
-            true,
-            true,
-            true,
+            false,
             true,
             false,
             null,
             false,
-            null,
-            false,
             true,
             true,
             true,
@@ -573,12 +552,8 @@
             true,
             true,
             true,
-            true,
-            false,
-            false,
-            null,
-            null
+            true
         ]
     },
-    "hash": "a5d5a6c894f4f5e5d20be33fe9d11c32f7f504321c2c0af7a825c0bf94f05615"
+    "hash": "99278e7d7e38a9b660afced17d700944dd594ef7022fcf55f8855e4dbce954a0"
 }

@@ -155,6 +155,11 @@ pub struct ResourceResponse {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_location_freeform: Option<String>,
     pub is_featured: bool,
+    /// Editorial weight: 1 passing, 2 substantive, 3 central (ADR 0017).
+    pub weight: i16,
+    /// Whether the signed-in caller has marked this reference helpful.
+    /// Upvote counts are never exposed.
+    pub viewer_upvoted: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub admin_notes: Option<String>,
     /// Lifecycle: "approved" for live resources, "pending" for a community
@@ -407,6 +412,8 @@ pub struct CreateResourceRequest {
     pub quoted_text: Option<String>,
     pub editor_note: Option<String>,
     pub is_featured: Option<bool>,
+    /// Editor only: 1 passing, 2 substantive (default), 3 central.
+    pub weight: Option<i16>,
     pub admin_notes: Option<String>,
     /// "work" (default) | "language" | "edition" — see ResourceResponse.scope.
     pub scope: Option<ResourceScope>,
@@ -438,6 +445,8 @@ pub struct UpdateResourceRequest {
     #[serde(default, deserialize_with = "double_option")]
     pub editor_note: Option<Option<String>>,
     pub is_featured: Option<bool>,
+    /// 1 passing, 2 substantive, 3 central.
+    pub weight: Option<i16>,
     #[serde(default, deserialize_with = "double_option")]
     pub admin_notes: Option<Option<String>>,
     /// NOT NULL column: plain Option — omit to leave unchanged.

@@ -2615,3 +2615,235 @@ export function useListReferencePassagesSuspense<
 
     return withQueryKey(query, queryOptions.queryKey);
 }
+
+export type upvoteResourceResponse200 = {
+    data: void;
+    status: 200;
+};
+
+export type upvoteResourceResponse400 = {
+    data: void;
+    status: 400;
+};
+
+export type upvoteResourceResponse401 = {
+    data: void;
+    status: 401;
+};
+
+export type upvoteResourceResponse404 = {
+    data: void;
+    status: 404;
+};
+
+export type upvoteResourceResponseSuccess = upvoteResourceResponse200 & {
+    headers: Headers;
+};
+export type upvoteResourceResponseError = (
+    | upvoteResourceResponse400
+    | upvoteResourceResponse401
+    | upvoteResourceResponse404
+) & {
+    headers: Headers;
+};
+
+export const getUpvoteResourceUrl = (id: string) => {
+    return `/api/resources/${id}/upvote`;
+};
+
+/**
+ * @summary Mark a reference helpful. Any signed-in reader with a verified email may
+upvote each reference once; the count only orders the list (ADR 0017).
+ */
+export const upvoteResource = async (
+    id: string,
+    options?: Parameters<typeof customFetch>[1],
+): Promise<upvoteResourceResponseSuccess> => {
+    return customFetch<upvoteResourceResponseSuccess>(
+        getUpvoteResourceUrl(id),
+        {
+            ...options,
+            method: "PUT",
+        },
+    );
+};
+
+export const getUpvoteResourceMutationKey = () => ["upvoteResource"] as const;
+
+export const getUpvoteResourceMutationOptions = <
+    TError = void,
+    TContext = unknown,
+>(options?: {
+    mutation?: UseMutationOptions<
+        Awaited<ReturnType<typeof upvoteResource>>,
+        TError,
+        UpvoteResourceMutationVariables,
+        TContext
+    >;
+    request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+    Awaited<ReturnType<typeof upvoteResource>>,
+    TError,
+    UpvoteResourceMutationVariables,
+    TContext
+> => {
+    const mutationKey = getUpvoteResourceMutationKey();
+    const { mutation: mutationOptions, request: requestOptions } = options
+        ? options.mutation &&
+          "mutationKey" in options.mutation &&
+          options.mutation.mutationKey
+            ? options
+            : { ...options, mutation: { ...options.mutation, mutationKey } }
+        : { mutation: { mutationKey }, request: undefined };
+
+    const mutationFn: MutationFunction<
+        Awaited<ReturnType<typeof upvoteResource>>,
+        UpvoteResourceMutationVariables
+    > = (props) => {
+        const { id } = props ?? {};
+
+        return upvoteResource(id, requestOptions);
+    };
+
+    return { mutationFn, ...mutationOptions };
+};
+
+export type UpvoteResourceMutationResult = NonNullable<
+    Awaited<ReturnType<typeof upvoteResource>>
+>;
+
+export type UpvoteResourceMutationError = void;
+export type UpvoteResourceMutationVariables = { id: string };
+
+/**
+ * @summary Mark a reference helpful. Any signed-in reader with a verified email may
+upvote each reference once; the count only orders the list (ADR 0017).
+ */
+export const useUpvoteResource = <TError = void, TContext = unknown>(
+    options?: {
+        mutation?: UseMutationOptions<
+            Awaited<ReturnType<typeof upvoteResource>>,
+            TError,
+            UpvoteResourceMutationVariables,
+            TContext
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseMutationResult<
+    Awaited<ReturnType<typeof upvoteResource>>,
+    TError,
+    UpvoteResourceMutationVariables,
+    TContext
+> => {
+    return useMutation(getUpvoteResourceMutationOptions(options), queryClient);
+};
+export type removeUpvoteResponse200 = {
+    data: void;
+    status: 200;
+};
+
+export type removeUpvoteResponse400 = {
+    data: void;
+    status: 400;
+};
+
+export type removeUpvoteResponse401 = {
+    data: void;
+    status: 401;
+};
+
+export type removeUpvoteResponseSuccess = removeUpvoteResponse200 & {
+    headers: Headers;
+};
+export type removeUpvoteResponseError = (
+    | removeUpvoteResponse400
+    | removeUpvoteResponse401
+) & {
+    headers: Headers;
+};
+
+export const getRemoveUpvoteUrl = (id: string) => {
+    return `/api/resources/${id}/upvote`;
+};
+
+/**
+ * @summary Withdraw the caller's upvote; a no-op when there is none.
+ */
+export const removeUpvote = async (
+    id: string,
+    options?: Parameters<typeof customFetch>[1],
+): Promise<removeUpvoteResponseSuccess> => {
+    return customFetch<removeUpvoteResponseSuccess>(getRemoveUpvoteUrl(id), {
+        ...options,
+        method: "DELETE",
+    });
+};
+
+export const getRemoveUpvoteMutationKey = () => ["removeUpvote"] as const;
+
+export const getRemoveUpvoteMutationOptions = <
+    TError = void,
+    TContext = unknown,
+>(options?: {
+    mutation?: UseMutationOptions<
+        Awaited<ReturnType<typeof removeUpvote>>,
+        TError,
+        RemoveUpvoteMutationVariables,
+        TContext
+    >;
+    request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+    Awaited<ReturnType<typeof removeUpvote>>,
+    TError,
+    RemoveUpvoteMutationVariables,
+    TContext
+> => {
+    const mutationKey = getRemoveUpvoteMutationKey();
+    const { mutation: mutationOptions, request: requestOptions } = options
+        ? options.mutation &&
+          "mutationKey" in options.mutation &&
+          options.mutation.mutationKey
+            ? options
+            : { ...options, mutation: { ...options.mutation, mutationKey } }
+        : { mutation: { mutationKey }, request: undefined };
+
+    const mutationFn: MutationFunction<
+        Awaited<ReturnType<typeof removeUpvote>>,
+        RemoveUpvoteMutationVariables
+    > = (props) => {
+        const { id } = props ?? {};
+
+        return removeUpvote(id, requestOptions);
+    };
+
+    return { mutationFn, ...mutationOptions };
+};
+
+export type RemoveUpvoteMutationResult = NonNullable<
+    Awaited<ReturnType<typeof removeUpvote>>
+>;
+
+export type RemoveUpvoteMutationError = void;
+export type RemoveUpvoteMutationVariables = { id: string };
+
+/** @summary Withdraw the caller's upvote; a no-op when there is none. */
+export const useRemoveUpvote = <TError = void, TContext = unknown>(
+    options?: {
+        mutation?: UseMutationOptions<
+            Awaited<ReturnType<typeof removeUpvote>>,
+            TError,
+            RemoveUpvoteMutationVariables,
+            TContext
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+    queryClient?: QueryClient,
+): UseMutationResult<
+    Awaited<ReturnType<typeof removeUpvote>>,
+    TError,
+    RemoveUpvoteMutationVariables,
+    TContext
+> => {
+    return useMutation(getRemoveUpvoteMutationOptions(options), queryClient);
+};

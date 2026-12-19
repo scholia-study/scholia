@@ -74,4 +74,11 @@ export interface ResourceResponse {
     /** @nullable */
     source_page_start?: number | null;
     verbatim_kind?: VerbatimKind | null;
+    /**
+     * Whether the signed-in caller has marked this reference helpful.
+     * Upvote counts are never exposed.
+     */
+    viewer_upvoted: boolean;
+    /** Editorial weight: 1 passing, 2 substantive, 3 central (ADR 0017). */
+    weight: number;
 }

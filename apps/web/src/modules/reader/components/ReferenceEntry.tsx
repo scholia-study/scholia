@@ -2,6 +2,8 @@ import ExpandLessOutlined from "@mui/icons-material/ExpandLessOutlined";
 import ExpandMoreOutlined from "@mui/icons-material/ExpandMoreOutlined";
 import OpenInNewOutlined from "@mui/icons-material/OpenInNewOutlined";
 import StarOutlined from "@mui/icons-material/StarOutlined";
+import ThumbUp from "@mui/icons-material/ThumbUp";
+import ThumbUpOutlined from "@mui/icons-material/ThumbUpOutlined";
 import VerticalSplitOutlined from "@mui/icons-material/VerticalSplitOutlined";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
@@ -39,6 +41,10 @@ interface ReferenceEntryProps {
     /** Opens a linked passage in a new reader pane; absent when no pane can
      *  be added. */
     onOpenBeside?: (focus: PassageFocus) => void;
+    /** Marks the reference helpful or withdraws that; absent for readers
+     *  who are not signed in. */
+    onToggleUpvote?: (resource: ResourceResponse) => void;
+    upvotePending?: boolean;
 }
 
 const ACTION_BUTTON =
@@ -96,6 +102,8 @@ export function ReferenceEntry({
     onEdit,
     onDelete,
     onOpenBeside,
+    onToggleUpvote,
+    upvotePending = false,
 }: ReferenceEntryProps) {
     const [expanded, setExpanded] = useState(false);
     const source = resource.source;
@@ -394,6 +402,28 @@ export function ReferenceEntry({
                             )}
                         </p>
                     </Field>
+
+                    {onToggleUpvote &&
+                        resource.review_status === "approved" && (
+                            <button
+                                type="button"
+                                aria-pressed={resource.viewer_upvoted}
+                                aria-label="Helpful"
+                                disabled={upvotePending}
+                                onClick={() => onToggleUpvote(resource)}
+                                title="Helpful references are listed higher"
+                                className="cursor-pointer text-stone-400 transition-colors hover:text-stone-600 disabled:cursor-default disabled:opacity-60"
+                            >
+                                {resource.viewer_upvoted ? (
+                                    <ThumbUp
+                                        sx={{ fontSize: 16 }}
+                                        className="text-stone-600"
+                                    />
+                                ) : (
+                                    <ThumbUpOutlined sx={{ fontSize: 16 }} />
+                                )}
+                            </button>
+                        )}
 
                     {isEditor && !resource.is_projected && (
                         <div className="flex gap-2 pt-1">

@@ -776,6 +776,7 @@ export function ResourcesPanel({
                     knownCounts={knownCounts}
                     initialKinds={resolvedView.kinds}
                     isEditor={isEditor}
+                    canUpvote={isAuthenticated}
                     onEdit={handleEditResource}
                     onOpenBeside={
                         canAddPanel

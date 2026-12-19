@@ -73,6 +73,14 @@ interface ResourceFormModalProps {
     isEditor?: boolean;
 }
 
+/** Editorial weight (ADR 0017): orders a passage's references with readers'
+ *  upvotes. */
+const WEIGHTS = [
+    { value: 1, label: "1 · Passing mention" },
+    { value: 2, label: "2 · Substantive" },
+    { value: 3, label: "3 · Central to the argument" },
+];
+
 const SCOPES = [
     { value: "work", label: "The work (all editions)" },
     { value: "language", label: "This language's editions" },
@@ -94,6 +102,7 @@ interface InitialFormState {
     quotedText: string;
     editorNote: string;
     isFeatured: boolean;
+    weight: number;
     adminNotes: string;
     scope: ResourceScope;
 }
@@ -135,6 +144,7 @@ function getInitialFormState(
             quotedText: initialData.quoted_text ?? "",
             editorNote: initialData.editor_note ?? "",
             isFeatured: initialData.is_featured,
+            weight: initialData.weight,
             adminNotes: initialData.admin_notes ?? "",
             scope: initialData.scope,
         };
@@ -158,6 +168,7 @@ function getInitialFormState(
             defaults.type === "verbatim" ? (defaults.quotedText ?? "") : "",
         editorNote: "",
         isFeatured: false,
+        weight: 2,
         adminNotes: "",
         scope: "work",
     };
@@ -237,6 +248,7 @@ export function ResourceFormModal({
     const [quotedText, setQuotedText] = useState(initial.quotedText);
     const [editorNote, setEditorNote] = useState(initial.editorNote);
     const [isFeatured, setIsFeatured] = useState(initial.isFeatured);
+    const [weight, setWeight] = useState(initial.weight);
     const [adminNotes, setAdminNotes] = useState(initial.adminNotes);
     const [scope, setScope] = useState(initial.scope);
 
@@ -308,6 +320,7 @@ export function ResourceFormModal({
                     },
                     editor_note: editorNote.trim() || null,
                     is_featured: isFeatured,
+                    weight,
                     admin_notes: adminNotes.trim() || null,
                     scope,
                 },
@@ -359,6 +372,7 @@ export function ResourceFormModal({
             ...sourceFields,
             editor_note: editorNote.trim() || null,
             is_featured: isFeatured,
+            weight,
             admin_notes: adminNotes.trim() || null,
             scope,
         };
@@ -890,6 +904,27 @@ export function ResourceFormModal({
                                             },
                                         }}
                                     />
+                                    <FormControl size="small" fullWidth>
+                                        <InputLabel>Weight</InputLabel>
+                                        <Select
+                                            value={weight}
+                                            onChange={(e) =>
+                                                setWeight(
+                                                    Number(e.target.value),
+                                                )
+                                            }
+                                            label="Weight"
+                                        >
+                                            {WEIGHTS.map((w) => (
+                                                <MenuItem
+                                                    key={w.value}
+                                                    value={w.value}
+                                                >
+                                                    {w.label}
+                                                </MenuItem>
+                                            ))}
+                                        </Select>
+                                    </FormControl>
                                 </div>
                             )}
 

@@ -57,6 +57,13 @@ fn validate_resource_fields(
     Ok(())
 }
 
+/// Weight of a reference an editor creates without choosing one: substantive.
+const DEFAULT_WEIGHT: i16 = 2;
+
+fn validate_weight(weight: i16) -> Result<(), AppError> {
+    check_int_range("Weight", weight, 1, 3)
+}
+
 /// A link to a Scholia passage is stored from its citing end, so it is always
 /// `refers_to`, and its counterpart is the target rather than a source.
 fn validate_link_shape(
@@ -201,14 +208,16 @@ pub async fn create_resource(
 
     // Editor-only fields never originate from a community submission; ignore
     // them on that path rather than trusting the client.
-    let (is_featured, admin_notes) = if can_manage {
+    let (is_featured, weight, admin_notes) = if can_manage {
         (
             body.is_featured.unwrap_or(false),
+            body.weight.unwrap_or(DEFAULT_WEIGHT),
             body.admin_notes.as_deref(),
         )
     } else {
-        (false, None)
+        (false, DEFAULT_WEIGHT, None)
     };
+    validate_weight(weight)?;
 
     validate_resource_fields(
         body.quoted_text.as_deref(),
@@ -268,6 +277,7 @@ pub async fn create_resource(
             quoted_text: body.quoted_text.as_deref(),
             editor_note: body.editor_note.as_deref(),
             is_featured,
+            weight,
             admin_notes,
             review_status,
             submitted_by,
@@ -346,6 +356,9 @@ pub async fn update_resource(
         body.source_page_start.flatten(),
         body.source_page_end.flatten(),
     )?;
+    if let Some(weight) = body.weight {
+        validate_weight(weight)?;
+    }
     if body.target.is_some() {
         validate_link_shape(
             body.direction.unwrap_or(ReferenceDirection::RefersTo),
@@ -377,6 +390,7 @@ pub async fn update_resource(
             quoted_text: body.quoted_text.as_ref().map(|o| o.as_deref()),
             editor_note: body.editor_note.as_ref().map(|o| o.as_deref()),
             is_featured: body.is_featured,
+            weight: body.weight,
             admin_notes: body.admin_notes.as_ref().map(|o| o.as_deref()),
             scope: body.scope,
         },
@@ -421,6 +435,64 @@ pub async fn delete_resource(
     )
     .await?;
 
+    Ok(Json(()))
+}
+
+/// Mark a reference helpful. Any signed-in reader with a verified email may
+/// upvote each reference once; the count only orders the list (ADR 0017).
+#[utoipa::path(
+    put,
+    path = "/api/resources/{id}/upvote",
+    params(("id" = String, Path, description = "Resource ID")),
+    responses(
+        (status = 200, description = "Upvote recorded"),
+        (status = 400, description = "Invalid resource ID"),
+        (status = 401, description = "Not authenticated"),
+        (status = 404, description = "Resource not found")
+    ),
+    tag = "resources"
+)]
+pub async fn upvote_resource(
+    State(state): State<AppState>,
+    user: AuthUser,
+    Path(id): Path<String>,
+) -> Result<Json<()>, AppError> {
+    let resource_id = uuid::Uuid::parse_str(&id)
+        .map_err(|_| AppError::BadRequest("Invalid resource ID".into()))?;
+    crate::modules::corpus::bibliography::resources::db::upvote_resource(
+        &state.pool,
+        resource_id,
+        user.id,
+    )
+    .await?;
+    Ok(Json(()))
+}
+
+/// Withdraw the caller's upvote; a no-op when there is none.
+#[utoipa::path(
+    delete,
+    path = "/api/resources/{id}/upvote",
+    params(("id" = String, Path, description = "Resource ID")),
+    responses(
+        (status = 200, description = "Upvote withdrawn"),
+        (status = 400, description = "Invalid resource ID"),
+        (status = 401, description = "Not authenticated")
+    ),
+    tag = "resources"
+)]
+pub async fn remove_upvote(
+    State(state): State<AppState>,
+    user: AuthUser,
+    Path(id): Path<String>,
+) -> Result<Json<()>, AppError> {
+    let resource_id = uuid::Uuid::parse_str(&id)
+        .map_err(|_| AppError::BadRequest("Invalid resource ID".into()))?;
+    crate::modules::corpus::bibliography::resources::db::remove_upvote(
+        &state.pool,
+        resource_id,
+        user.id,
+    )
+    .await?;
     Ok(Json(()))
 }
 

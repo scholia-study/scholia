@@ -25,6 +25,7 @@ import {
 } from "../references";
 import { getSentenceRange, type ReaderSelection } from "../selection";
 import { useArticleReferences } from "../useArticleReferences";
+import { useResourceUpvote } from "../useResourceUpvote";
 import { ArticleReferenceEntry } from "./ArticleReferenceEntry";
 import { type PassageFocus, ReferenceEntry } from "./ReferenceEntry";
 import { ReferenceOverlayToggle } from "./ReferenceOverlayToggle";
@@ -45,6 +46,8 @@ interface ReferencesViewProps {
     /** Kinds to show on open; every kind when absent. */
     initialKinds?: ReferenceKind[];
     isEditor: boolean;
+    /** Signed-in readers can mark references helpful. */
+    canUpvote: boolean;
     onEdit: (resource: ResourceResponse) => void;
     onOpenBeside?: (focus: PassageFocus) => void;
 }
@@ -61,6 +64,7 @@ export function ReferencesView({
     knownCounts,
     initialKinds,
     isEditor,
+    canUpvote,
     onEdit,
     onOpenBeside,
 }: ReferencesViewProps) {
@@ -105,6 +109,7 @@ export function ReferencesView({
         showArticles && knownCounts?.referenced_by !== 0,
     );
 
+    const upvote = useResourceUpvote();
     const queryClient = useQueryClient();
     const deleteMutation = useDeleteResource({
         mutation: {
@@ -307,6 +312,12 @@ export function ReferencesView({
                         onEdit={onEdit}
                         onDelete={handleDelete}
                         onOpenBeside={onOpenBeside}
+                        onToggleUpvote={
+                            canUpvote
+                                ? (r) => upvote.toggle(r.id, r.viewer_upvoted)
+                                : undefined
+                        }
+                        upvotePending={upvote.isPending}
                     />
                 ))}
 

@@ -38,4 +38,9 @@ export interface UpdateResourceRequest {
     source_page_start?: number | null;
     target?: PassageTarget | null;
     verbatim_kind?: VerbatimKind | null;
+    /**
+     * 1 passing, 2 substantive, 3 central.
+     * @nullable
+     */
+    weight?: number | null;
 }

@@ -25,6 +25,7 @@ struct ResourceRow {
     source_page_end: Option<i32>,
     source_location_freeform: Option<String>,
     is_featured: bool,
+    weight: i16,
     admin_notes: Option<String>,
     review_status: ResourceReviewStatus,
     scope: ResourceScope,
@@ -84,7 +85,7 @@ pub async fn list_resources(
                   r.sentence_kind AS "sentence_kind: SentenceKind",
                   r.quoted_text, r.editor_note,
                   r.source_page_start, r.source_page_end, r.source_location_freeform,
-                  r.is_featured, r.admin_notes,
+                  r.is_featured, r.weight, r.admin_notes,
                   r.review_status AS "review_status: ResourceReviewStatus",
                   r.scope AS "scope: ResourceScope",
                   r.created_at,
@@ -124,9 +125,7 @@ pub async fn list_resources(
              AND COALESCE(se.sentence_number, ss.sentence_number) >= $3
              AND (r.review_status = 'approved'
                   OR (r.submitted_by = $5 AND r.review_status = 'pending'))
-           ORDER BY r.is_featured DESC,
-                    s.publication_year DESC NULLS LAST,
-                    r.source_page_start ASC NULLS LAST"#,
+           "#,
         book_id,
         kind as _,
         start,
@@ -161,12 +160,10 @@ pub async fn list_resources(
     let projected = list_projected_resources(pool, book_id, start, end, kind, lang).await?;
     let projected_cited = list_projected_linked_here(pool, book_id, start, end, kind, lang).await?;
 
-    if !(cited_here.is_empty() && projected.is_empty() && projected_cited.is_empty()) {
-        resources.extend(cited_here);
-        resources.extend(projected);
-        resources.extend(projected_cited);
-        sort_resources(&mut resources);
-    }
+    resources.extend(cited_here);
+    resources.extend(projected);
+    resources.extend(projected_cited);
+    rank_resources(pool, &mut resources, viewer_id).await?;
 
     Ok(resources)
 }
@@ -196,7 +193,7 @@ async fn list_linked_here(
                   $2::sentence_kind AS "sentence_kind!: SentenceKind",
                   r.quoted_text, r.editor_note,
                   r.source_page_start, r.source_page_end, r.source_location_freeform,
-                  r.is_featured, r.admin_notes,
+                  r.is_featured, r.weight, r.admin_notes,
                   r.review_status AS "review_status: ResourceReviewStatus",
                   'work'::resource_scope AS "scope!: ResourceScope",
                   r.created_at,
@@ -251,13 +248,54 @@ async fn list_linked_here(
     build_resource_responses(pool, rows, include_admin_notes, reader_language).await
 }
 
-/// The SQL ordering of the same-book query, applied over the merged
-/// native + projected list: featured first, then source year (newest
-/// first, unknown last), then source page (unknown last).
-fn sort_resources(resources: &mut [ResourceResponse]) {
+/// Upvotes worth one step of editorial weight (ADR 0017). Small while few
+/// readers vote; raise it as votes grow, so they reorder within a weight
+/// before they can lift a link past the editor's judgement.
+const UPVOTES_PER_WEIGHT_STEP: i64 = 5;
+
+/// Order a passage's references: featured first, then by score (editorial
+/// weight plus upvotes, see `UPVOTES_PER_WEIGHT_STEP`), then source year
+/// (newest first, unknown last), then source page (unknown last). Also marks
+/// the ones the viewer has upvoted. Upvote counts never leave this function.
+async fn rank_resources(
+    pool: &PgPool,
+    resources: &mut [ResourceResponse],
+    viewer_id: Option<Uuid>,
+) -> Result<(), AppError> {
+    let ids: Vec<Uuid> = resources
+        .iter()
+        .filter_map(|r| Uuid::parse_str(&r.id).ok())
+        .collect();
+    let tallies = sqlx::query!(
+        r#"SELECT resource_id,
+                  count(*) AS "upvotes!",
+                  bool_or(user_id = $2) AS "viewer_upvoted!"
+           FROM resource_upvotes
+           WHERE resource_id = ANY($1)
+           GROUP BY resource_id"#,
+        &ids,
+        viewer_id,
+    )
+    .fetch_all(pool)
+    .await?;
+    let tallies: HashMap<String, (i64, bool)> = tallies
+        .into_iter()
+        .map(|t| (t.resource_id.to_string(), (t.upvotes, t.viewer_upvoted)))
+        .collect();
+
+    let mut scores = HashMap::with_capacity(resources.len());
+    for r in resources.iter_mut() {
+        let (upvotes, viewer_upvoted) = tallies.get(&r.id).copied().unwrap_or_default();
+        r.viewer_upvoted = viewer_upvoted;
+        scores.insert(
+            r.id.clone(),
+            i64::from(r.weight) * UPVOTES_PER_WEIGHT_STEP + upvotes,
+        );
+    }
     resources.sort_by(|a, b| {
         b.is_featured
             .cmp(&a.is_featured)
+            .then_with(|| scores[&b.id].cmp(&scores[&a.id]))
             .then_with(|| {
                 let ya = a.source.as_ref().and_then(|s| s.publication_year);
                 let yb = b.source.as_ref().and_then(|s| s.publication_year);
@@ -275,6 +313,7 @@ fn sort_resources(resources: &mut [ResourceResponse]) {
                 (None, None) => std::cmp::Ordering::Equal,
             })
     });
+    Ok(())
 }
 
 /// Map raw resource rows into their nested response shape, batch-fetching the
@@ -414,6 +453,8 @@ async fn build_resource_responses(
                 source_page_end: r.source_page_end,
                 source_location_freeform: r.source_location_freeform,
                 is_featured: r.is_featured,
+                weight: r.weight,
+                viewer_upvoted: false,
                 admin_notes: if include_admin_notes {
                     r.admin_notes
                 } else {
@@ -611,6 +652,7 @@ struct PeerResourceRow {
     source_page_end: Option<i32>,
     source_location_freeform: Option<String>,
     is_featured: bool,
+    weight: i16,
     admin_notes: Option<String>,
     review_status: ResourceReviewStatus,
     scope: ResourceScope,
@@ -673,6 +715,7 @@ impl PeerResourceRow {
             source_page_end: self.source_page_end,
             source_location_freeform: self.source_location_freeform,
             is_featured: self.is_featured,
+            weight: self.weight,
             admin_notes: self.admin_notes,
             review_status: self.review_status,
             scope: self.scope,
@@ -743,6 +786,7 @@ async fn list_projected_resources(
                   r.quoted_text, r.editor_note,
                   r.source_page_start, r.source_page_end, r.source_location_freeform,
                   r.is_featured,
+                  r.weight,
                   NULL::TEXT AS "admin_notes?",
                   r.review_status AS "review_status: ResourceReviewStatus",
                   r.scope AS "scope: ResourceScope",
@@ -866,6 +910,7 @@ async fn list_projected_linked_here(
                   r.quoted_text, r.editor_note,
                   r.source_page_start, r.source_page_end, r.source_location_freeform,
                   r.is_featured,
+                  r.weight,
                   NULL::TEXT AS "admin_notes?",
                   r.review_status AS "review_status: ResourceReviewStatus",
                   'work'::resource_scope AS "scope!: ResourceScope",
@@ -1058,6 +1103,8 @@ pub struct ResourceCreate<'a> {
     pub quoted_text: Option<&'a str>,
     pub editor_note: Option<&'a str>,
     pub is_featured: bool,
+    /// 1 passing, 2 substantive, 3 central (ADR 0017).
+    pub weight: i16,
     pub admin_notes: Option<&'a str>,
     /// "approved" when an editor creates directly, "pending" for a community
     /// submission awaiting review.
@@ -1105,13 +1152,13 @@ pub async fn create_resource(
                source_page_start, source_page_end, source_location_freeform,
                verbatim_kind, quoted_text, editor_note, is_featured, admin_notes,
                review_status, submitted_by, scope,
-               direction, target_sentence_start_id, target_sentence_end_id
+               direction, target_sentence_start_id, target_sentence_end_id, weight
            ) VALUES (
                $1, $2::resource_type, $3, $4, $5,
                $6::sentence_kind, $7, $8, $9, $10,
                $11::verbatim_kind, $12, $13, $14, $15,
                $16::resource_review_status, $17, $18::resource_scope,
-               $19::reference_direction, $20, $21
+               $19::reference_direction, $20, $21, $22
            )
            RETURNING id"#,
         book_id,
@@ -1135,6 +1182,7 @@ pub async fn create_resource(
         entry.direction as _,
         target_start_id,
         target_end_id,
+        entry.weight,
     )
     .fetch_one(pool)
     .await?;
@@ -1157,6 +1205,7 @@ pub struct ResourceUpdate<'a> {
     pub quoted_text: Option<Option<&'a str>>,
     pub editor_note: Option<Option<&'a str>>,
     pub is_featured: Option<bool>,
+    pub weight: Option<i16>,
     pub admin_notes: Option<Option<&'a str>>,
     pub scope: Option<ResourceScope>,
 }
@@ -1306,6 +1355,9 @@ pub async fn update_resource(
     if let Some(v) = patch.is_featured {
         qb.push(", is_featured = ").push_bind(v);
     }
+    if let Some(v) = patch.weight {
+        qb.push(", weight = ").push_bind(v);
+    }
     if let Some(v) = patch.admin_notes {
         qb.push(", admin_notes = ").push_bind(v);
     }
@@ -1337,6 +1389,51 @@ pub async fn soft_delete_resource(
         return Err(AppError::NotFound("Resource not found".to_string()));
     }
 
+    Ok(())
+}
+
+/// Record the viewer's upvote. Only a live, approved reference can be
+/// upvoted; upvoting twice is a no-op.
+pub async fn upvote_resource(
+    pool: &PgPool,
+    resource_id: Uuid,
+    user_id: Uuid,
+) -> Result<(), AppError> {
+    let live = sqlx::query_scalar!(
+        r#"SELECT EXISTS (
+               SELECT 1 FROM resources
+               WHERE id = $1 AND archived_at IS NULL AND review_status = 'approved'
+           ) AS "live!""#,
+        resource_id,
+    )
+    .fetch_one(pool)
+    .await?;
+    if !live {
+        return Err(AppError::NotFound("Resource not found".into()));
+    }
+    sqlx::query!(
+        "INSERT INTO resource_upvotes (resource_id, user_id) VALUES ($1, $2)
+         ON CONFLICT DO NOTHING",
+        resource_id,
+        user_id,
+    )
+    .execute(pool)
+    .await?;
+    Ok(())
+}
+
+pub async fn remove_upvote(
+    pool: &PgPool,
+    resource_id: Uuid,
+    user_id: Uuid,
+) -> Result<(), AppError> {
+    sqlx::query!(
+        "DELETE FROM resource_upvotes WHERE resource_id = $1 AND user_id = $2",
+        resource_id,
+        user_id,
+    )
+    .execute(pool)
+    .await?;
     Ok(())
 }
 
@@ -1400,6 +1497,7 @@ struct SubmissionRow {
     source_page_end: Option<i32>,
     source_location_freeform: Option<String>,
     is_featured: bool,
+    weight: i16,
     admin_notes: Option<String>,
     review_status: ResourceReviewStatus,
     scope: ResourceScope,
@@ -1484,6 +1582,7 @@ impl SubmissionRow {
             source_page_end: self.source_page_end,
             source_location_freeform: self.source_location_freeform,
             is_featured: self.is_featured,
+            weight: self.weight,
             admin_notes: self.admin_notes,
             review_status: self.review_status,
             scope: self.scope,
@@ -1569,7 +1668,7 @@ pub async fn list_submissions(
     r.sentence_kind AS "sentence_kind: SentenceKind",
     r.quoted_text, r.editor_note,
     r.source_page_start, r.source_page_end, r.source_location_freeform,
-    r.is_featured, r.admin_notes,
+    r.is_featured, r.weight, r.admin_notes,
     r.review_status AS "review_status: ResourceReviewStatus",
     r.scope AS "scope: ResourceScope",
     r.created_at,
@@ -1681,7 +1780,7 @@ pub async fn get_submission(
     r.sentence_kind AS "sentence_kind!: SentenceKind",
     r.quoted_text, r.editor_note,
     r.source_page_start, r.source_page_end, r.source_location_freeform,
-    r.is_featured AS "is_featured!", r.admin_notes,
+    r.is_featured AS "is_featured!", r.weight AS "weight!", r.admin_notes,
     r.review_status AS "review_status!: ResourceReviewStatus",
     r.scope AS "scope!: ResourceScope",
     r.created_at AS "created_at!",
