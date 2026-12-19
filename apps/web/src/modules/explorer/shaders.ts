@@ -140,9 +140,10 @@ void main() {
 
     shade(0.04);
     vAlpha *= 1.0 - unlit();
-    float width = max(1.25 * uPixelRatio, aWidth * pixelsPerUnit(here.w));
-    vHalfWidth = width * 0.5 + vLit * (0.15 * width + 0.6 * uPixelRatio);
-    vReach = vHalfWidth + 1.0 + vLit * (7.0 * uPixelRatio + width);
+    float fine = 1.0 - 0.6 * aSatellite;
+    float width = max(1.25 * uPixelRatio * fine, aWidth * pixelsPerUnit(here.w));
+    vHalfWidth = width * 0.5 + vLit * fine * (0.15 * width + 0.6 * uPixelRatio);
+    vReach = vHalfWidth + 1.0 + vLit * fine * (7.0 * uPixelRatio + width);
     vOffset = aSide * vReach;
     vec2 normal = vec2(-direction.y, direction.x);
     here.xy += normal * vOffset * 2.0 / uViewport * here.w;

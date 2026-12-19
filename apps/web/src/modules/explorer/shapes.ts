@@ -15,7 +15,7 @@ import { linkStrength } from "./strength";
 const RIBBON_STEPS = 64;
 const RIBBON_WIDTH = 0.0026;
 /** External sources are drawn finer than the links between hosted texts. */
-const SATELLITE_LINK_SHARE = 0.35;
+const SATELLITE_LINK_SHARE = 0.2;
 
 /** What stars and ribbons have in common, one entry per vertex. */
 interface Vertices {
@@ -60,7 +60,7 @@ function hexToRgb(hex: string): Rgb {
 /** From the centre of the star to the tips of its long rays. */
 export function starRadius(node: ExplorerNode): number {
     if (node.external) {
-        return 0.08 + Math.min(0.06, 0.006 * Math.sqrt(nodeWeight(node)));
+        return 0.04 + Math.min(0.03, 0.003 * Math.sqrt(nodeWeight(node)));
     }
     const base = node.partSlug ? 0.07 : 0.16;
     return base + Math.min(0.36, 0.013 * Math.sqrt(nodeWeight(node)));
