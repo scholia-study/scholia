@@ -2,6 +2,7 @@
 // per link. Ribbons are widened in the shader so they always face the camera.
 
 import { CubicBezierCurve3, Vector3 } from "three";
+import { STAR_RAYS } from "../../genre";
 import {
     type ExplorerGraph,
     type ExplorerLink,
@@ -9,7 +10,6 @@ import {
     nodeWeight,
 } from "./graph";
 import type { ExplorerLayout } from "./layout";
-import { STAR_RAYS } from "./rays";
 import { linkStrength } from "./strength";
 
 const RIBBON_STEPS = 64;

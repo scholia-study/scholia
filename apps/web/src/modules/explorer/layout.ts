@@ -26,7 +26,7 @@ const COIL_RADIUS = 0.8;
 /** Empty space between two authors, as a share of one work's slot. */
 const AUTHOR_GAP = 0.6;
 
-const PERIODS = [
+export const PERIODS = [
     { start: Number.NEGATIVE_INFINITY, label: "Antiquity" },
     { start: 500, label: "Middle Ages" },
     { start: 1450, label: "1450–1800" },
@@ -38,7 +38,7 @@ const PERIODS = [
     { start: 2010, label: "Since 2010" },
 ];
 
-function periodIndexOf(year: number | null | undefined): number {
+export function periodIndexOf(year: number | null | undefined): number {
     const after = PERIODS.findIndex((p) => (year ?? 0) < p.start);
     return after === -1 ? PERIODS.length - 1 : Math.max(0, after - 1);
 }

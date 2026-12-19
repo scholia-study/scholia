@@ -21,7 +21,14 @@ import type {
 } from "../api/model";
 import { DevServerNotice } from "../components/DevServerNotice";
 import { InfoLinks } from "../components/InfoLinks";
-import { accentFor, SCRIPTURE_ACCENT, SPINE_SHEEN } from "../genre";
+import { StarMark } from "../components/StarMark";
+import {
+    accentFor,
+    genreOf,
+    SCRIPTURE_ACCENT,
+    SPINE_SHEEN,
+    type WorkGenre,
+} from "../genre";
 import {
     getLocalStorage,
     LOC_STORAGE_KEYS,
@@ -240,6 +247,7 @@ type Spine = {
     /** Each edition the work exists in, so the hover card can link them. */
     editions: SpineEdition[];
     accent: string;
+    genre: WorkGenre;
     /** Body-text characters of the edition shown; 0 when unmeasured. */
     length: number;
     height: number;
@@ -341,6 +349,7 @@ function buildSpines(
                     target: targetOf(v),
                 })),
                 accent,
+                genre: genreOf(group.primary_label),
                 length: active?.text_length ?? versions[0]?.text_length ?? 0,
                 height: spineHeight(group.id, group.primary_label),
                 target: slug ? { bookSlug: slug } : null,
@@ -359,6 +368,7 @@ function buildSpines(
                 year: "",
                 editions: [],
                 accent,
+                genre: genreOf(group.primary_label),
                 length: 0,
                 height: spineHeight(group.id, group.primary_label),
                 target: slug ? { bookSlug: slug } : null,
@@ -385,6 +395,7 @@ function buildSpines(
                 // Per work, not per author: two works by one hand can fall
                 // either side of an era boundary and should show it.
                 accent: accentFor(group.primary_label, work.publication_year),
+                genre: genreOf(group.primary_label),
                 length: edition?.text_length ?? 0,
                 height: spineHeight(
                     work.work_id,
@@ -505,12 +516,15 @@ function SpineLink({
 
 /**
  * Binder's tooling rather than photographic detail: a gilt double rule at head
- * and tail, and darkened caps where the covers turn over the boards. All of it
- * sits clear of the title panel, so the lettering keeps a flat field to sit on
- * and stays readable at this size.
+ * and tail with the genre's star stamped outside each, and darkened caps where
+ * the covers turn over the boards. All of it sits clear of the title panel, so
+ * the lettering keeps a flat field to sit on and stays readable at this size.
  */
 function SpineFace({ spine }: { spine: Spine }) {
     const rule = "pointer-events-none absolute inset-x-1 h-px";
+    const star =
+        "pointer-events-none absolute left-1/2 size-2.5 -translate-x-1/2 opacity-60";
+    const gilt = "var(--color-fixed-gilt)";
     return (
         <>
             <span aria-hidden className={`${rule} top-6 bg-fixed-gilt/55`} />
@@ -530,6 +544,16 @@ function SpineFace({ spine }: { spine: Spine }) {
             <span
                 aria-hidden
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-2.5 bg-black/25"
+            />
+            <StarMark
+                genre={spine.genre}
+                color={gilt}
+                className={`${star} top-3`}
+            />
+            <StarMark
+                genre={spine.genre}
+                color={gilt}
+                className={`${star} bottom-3`}
             />
             <span className="[writing-mode:vertical-rl] max-h-[calc(100%-2rem)] overflow-hidden text-ellipsis whitespace-nowrap text-[0.78rem] tracking-[0.06em] text-fixed-white/90">
                 {spine.lettering}

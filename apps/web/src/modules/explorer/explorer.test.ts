@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import type { ReferenceGraphResponse } from "../../api/model";
 import { buildGraph, formatYear } from "./graph";
 import { layoutGraph, yearHeights } from "./layout";
+import { layoutLineage, lineageOf } from "./lineage";
+import { shelfEntries, shelfFilters } from "./shelf";
 
 const data: ReferenceGraphResponse = {
     works: [
@@ -154,4 +156,147 @@ describe("yearHeights", () => {
 it("writes ancient years as circa BCE", () => {
     const republic = buildGraph(data, collapsed).nodes.get("republic");
     expect(republic && formatYear(republic)).toBe("c. 375 BCE");
+});
+
+describe("layoutLineage", () => {
+    const layout = layoutLineage(buildGraph(data, collapsed));
+
+    it("fills a large room and never shrinks for a small one", () => {
+        const graph = buildGraph(data, collapsed);
+        const room = {
+            width: layout.width * 1.5,
+            height: layout.height * 1.2,
+        };
+        const large = layoutLineage(graph, room);
+        expect(large.width).toBeCloseTo(room.width);
+        expect(large.height).toBeLessThanOrEqual(room.height);
+        expect(large.height).toBeGreaterThan(room.height - 3);
+
+        const small = layoutLineage(graph, { width: 100, height: 100 });
+        expect(small.width).toBe(layout.width);
+    });
+
+    it("stands later works higher, on the undated one as ground", () => {
+        const y = (id: string) => layout.boxes.get(id)?.y ?? Number.NaN;
+        expect(y("milton")).toBeLessThan(y("republic"));
+        expect(y("republic")).toBeLessThan(y("bible"));
+    });
+
+    it("opens a compilation into a row of its parts", () => {
+        const opened = layoutLineage(
+            buildGraph(data, {
+                expandedWorkIds: new Set(["bible"]),
+                showExternal: true,
+            }),
+        );
+        const genesis = opened.boxes.get("bible/genesis");
+        const job = opened.boxes.get("bible/job");
+        expect(genesis && job && genesis.x + genesis.width < job.x).toBe(true);
+        expect(genesis?.y).toBe(job?.y);
+        expect(opened.paths.filter((p) => p.inFan)).toHaveLength(2);
+        expect(opened.width).toBe(layout.width);
+    });
+
+    it("leaves external sources to the shelf", () => {
+        expect(layout.boxes.has("commentary")).toBe(false);
+        expect(layout.paths.map((p) => p.link.id)).toEqual(["milton>bible"]);
+    });
+
+    it("keeps every card clear of the others", () => {
+        const works = Array.from({ length: 30 }, (_, i) => ({
+            work_id: `w${i}`,
+            title: `Work ${i}`,
+            author: `Author ${i % 7}`,
+            year: 1780 + ((i * 11) % 40),
+            year_circa: false,
+            book_slug: `w${i}`,
+            parts: [],
+        }));
+        const edges = works.slice(1).map((work, i) => ({
+            citing_work_id: work.work_id,
+            cited_work_id: `w${Math.floor(i / 2)}`,
+            resource_type: "allusion" as const,
+            count: 1,
+        }));
+        const { boxes, paths } = layoutLineage(
+            buildGraph({ works, edges }, collapsed),
+        );
+        const cards = [...boxes.values()];
+        for (const [i, a] of cards.entries()) {
+            for (const b of cards.slice(i + 1)) {
+                const apart =
+                    Math.abs(a.x - b.x) >= a.width ||
+                    Math.abs(a.y - b.y) >= a.height;
+                expect(apart).toBe(true);
+            }
+        }
+        expect(paths.every((p) => !p.d.includes("NaN"))).toBe(true);
+    });
+});
+
+it("follows references both ways, however many steps", () => {
+    const { ancestors, descendants } = lineageOf(
+        buildGraph(data, collapsed),
+        "bible",
+    );
+    expect(ancestors.size).toBe(1);
+    expect(descendants.get("milton")).toBe(1);
+    expect(descendants.get("commentary")).toBe(2);
+});
+
+describe("the commentary shelf", () => {
+    const source = (id: string, author: string, year: number) => ({
+        work_id: id,
+        title: id,
+        author,
+        year,
+        year_circa: false,
+        parts: [],
+    });
+    const cites = (from: string, to: string, count: number) => ({
+        citing_work_id: from,
+        cited_work_id: to,
+        resource_type: "allusion" as const,
+        count,
+    });
+    const graph = buildGraph(
+        {
+            works: [
+                ...data.works.filter((w) => w.book_slug),
+                source("early", "Ann Lee", 1950),
+                source("late", "Ann Lee", 2000),
+                source("other", "Bo Ek", 1970),
+            ],
+            edges: [
+                cites("early", "milton", 1),
+                cites("late", "milton", 9),
+                cites("other", "republic", 4),
+            ],
+        },
+        collapsed,
+    );
+    const ids = (options: Partial<Parameters<typeof shelfEntries>[1]>) =>
+        shelfEntries(graph, {
+            subjectId: null,
+            filters: [],
+            ...options,
+        }).map((e) => e.node.id);
+
+    it("holds everything by date until a work is chosen", () => {
+        expect(ids({})).toEqual(["early", "other", "late"]);
+        expect(ids({ subjectId: "milton" })).toEqual(["late", "early"]);
+    });
+
+    it("narrows to chosen authors and works, keeping the selected source", () => {
+        const options = shelfFilters(graph);
+        const lee = options.filter((o) => o.label === "Ann Lee");
+        const other = options.filter((o) => o.value === "other");
+        expect(lee).toMatchObject([{ type: "author", count: 2 }]);
+        expect(ids({ filters: lee })).toEqual(["early", "late"]);
+        expect(ids({ filters: [...lee, ...other] })).toHaveLength(3);
+        expect(ids({ filters: other, selectedId: "early" })).toEqual([
+            "early",
+            "other",
+        ]);
+    });
 });

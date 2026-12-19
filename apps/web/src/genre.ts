@@ -59,6 +59,18 @@ export const GENRE_RAMPS: Record<Genre, Record<Era, string>> = {
     },
 };
 
+/**
+ * A work's star: so many long rays, with as many short ones between them.
+ * Drawn in the reference explorer and stamped on spines.
+ */
+export const STAR_RAYS: Record<WorkGenre, number> = {
+    philosophy: 4,
+    poetry: 5,
+    drama: 6,
+    scripture: 8,
+    unclassified: 4,
+};
+
 /** Scripture stands outside the scheme, and outside the era ramp with it. */
 export const SCRIPTURE_ACCENT = "#4b0082";
 

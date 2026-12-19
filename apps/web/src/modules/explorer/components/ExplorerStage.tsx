@@ -15,6 +15,7 @@ interface ExplorerStageProps {
     onMapChange: (isMap: boolean) => void;
     onSelect: (target: Target | null) => void;
     onOpen: (nodeId: string) => void;
+    onOpenLineage: () => void;
 }
 
 export function ExplorerStage({
@@ -28,6 +29,7 @@ export function ExplorerStage({
     onMapChange,
     onSelect,
     onOpen,
+    onOpenLineage,
 }: ExplorerStageProps) {
     const hostRef = useRef<HTMLDivElement>(null);
     const labelRefs = useRef(new Map<string, HTMLElement>());
@@ -91,10 +93,19 @@ export function ExplorerStage({
             className="absolute inset-0 overflow-hidden select-none"
         >
             {failed ? (
-                <p className="absolute inset-0 grid place-items-center p-8 text-center text-sm text-stone-500">
-                    The 3D view needs WebGL, which this browser does not
-                    provide. The list holds the same references.
-                </p>
+                <div className="absolute inset-0 grid place-content-center justify-items-center gap-3 p-8 text-center text-sm text-stone-500">
+                    <p>
+                        The 3D view needs WebGL, which this browser does not
+                        provide.
+                    </p>
+                    <button
+                        type="button"
+                        onClick={onOpenLineage}
+                        className="cursor-pointer underline hover:text-stone-900"
+                    >
+                        Open the lineage view instead
+                    </button>
+                </div>
             ) : (
                 <div
                     className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${scene ? "" : "opacity-0"}`}
