@@ -103,3 +103,7 @@ docs/db/schema.sql
 
 # Local working files, scoped to a branch — never committed.
 .localdev/
+
+/assets/links/external
+/.agents/skills/commentary-links
+/.claude/skills/commentary-links

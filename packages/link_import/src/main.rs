@@ -34,7 +34,7 @@ struct Cli {
     input_files: Vec<String>,
 
     /// Persons and sources cited by external link files.
-    #[arg(long, default_value = "assets/links/bibliography.yaml")]
+    #[arg(long, default_value = "assets/links/external/bibliography.yaml")]
     bibliography: String,
 
     /// PostgreSQL connection URL (overrides POSTGRES_*/DATABASE_URL env).

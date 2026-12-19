@@ -95,7 +95,6 @@ def main() -> None:
     weights_from_type = "--weights-from-type" in args
     files = [a for a in args if not a.startswith("--")] or sorted(
         glob.glob("assets/links/internal/*.yaml")
-        + glob.glob("assets/links/external/*.yaml")
         + glob.glob("assets/links/external/*/*.yaml")
     )
     total = 0

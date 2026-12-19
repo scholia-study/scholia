@@ -113,8 +113,10 @@ The left column is one fact seen from both ends.
    passage, pages or a location in the source, and optionally the quoted
    text; the file gives the direction. Page numbers cannot be checked by
    machine, so a person checks them against the edition. Sources and persons
-   are declared in `assets/links/bibliography.yaml`, and a file's source,
-   with its parents and persons, is written in that file's own transaction.
+   are declared in `assets/links/external/bibliography.yaml`, and a file's
+   source, with its parents and persons, is written in that file's own
+   transaction. `assets/links/external/` is a clone of the private `catena`
+   repository; without it only the internal links are applied.
    `sources.import_key` holds the bibliography key, so a corrected title
    updates the source instead of adding a second one. An existing source
    with the same title, type and year and no key is adopted: it takes the

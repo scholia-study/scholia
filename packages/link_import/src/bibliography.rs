@@ -1,4 +1,4 @@
-//! The curated bibliography (`assets/links/bibliography.yaml`) and the
+//! The curated bibliography (`assets/links/external/bibliography.yaml`) and the
 //! `sources` rows it keeps in step for external references.
 
 use std::collections::BTreeMap;

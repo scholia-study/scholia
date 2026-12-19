@@ -2,7 +2,9 @@
 #
 # Apply every curated link file with link_import: passage links between two
 # books (assets/links/internal/*.yaml), then references to external sources
-# (assets/links/external/<author>/*.yaml, sources in assets/links/bibliography.yaml).
+# (assets/links/external/<author>/*.yaml, sources in its bibliography.yaml).
+# external/ is a clone of the private catena repository; without it only the
+# internal links are applied.
 # All files go to one link_import run, which checks link ids across them
 # before writing anything (ADR 0017). Run after the corpora are imported: a
 # file whose books are not all in the database is skipped, so this is safe on
@@ -28,7 +30,7 @@ fi
 
 shopt -s nullglob
 files=()
-for file in assets/links/internal/*.yaml assets/links/external/*.yaml assets/links/external/*/*.yaml; do
+for file in assets/links/internal/*.yaml assets/links/external/*/*.yaml; do
     files+=(--input-file "$file")
 done
 
