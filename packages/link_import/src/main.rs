@@ -1,15 +1,16 @@
 //! Applies a curated link file to the database: passage links between two books
 //! (`assets/links/internal/<citing>--<cited>.yaml`), or references between a book
 //! and an external source (`assets/links/external/<author>/<citing>--<cited>.yaml`), whose
-//! source and persons come from the bibliography. The file owns the rows it creates: each is named by an
-//! `import_key` prefixed with the file's stem, so a re-run inserts new links,
-//! updates changed ones and removes links dropped from the file, without
-//! touching references made through the reader. See ADR 0016.
+//! source and persons come from the bibliography. Each link's permanent `id` is
+//! its row's `link_key`, and the file owns the rows it lists (`link_file`), so
+//! a re-run inserts new links, updates corrected ones in place and removes
+//! links dropped from every file, without touching references made through
+//! the reader. See ADR 0016 and ADR 0017.
 
 mod bibliography;
 mod file;
 
-use std::collections::HashSet;
+use std::collections::HashMap;
 use std::path::Path;
 
 use bibliography::Bibliography;
@@ -24,11 +25,13 @@ use uuid::Uuid;
 type Error = Box<dyn std::error::Error>;
 
 #[derive(Parser)]
-#[command(about = "Apply a curated passage-link YAML file to PostgreSQL")]
+#[command(about = "Apply curated passage-link YAML files to PostgreSQL")]
 struct Cli {
-    /// Link file, e.g. assets/links/internal/hegel2--kant1.yaml.
-    #[arg(long)]
-    input_file: String,
+    /// Link file, e.g. assets/links/internal/hegel2--kant1.yaml. Repeat it to
+    /// apply several; pass every link file so ids are checked across all of
+    /// them and a link moved between files keeps its row.
+    #[arg(long = "input-file", required = true)]
+    input_files: Vec<String>,
 
     /// Persons and sources cited by external link files.
     #[arg(long, default_value = "assets/links/bibliography.yaml")]
@@ -52,6 +55,24 @@ fn main() {
     }
 }
 
+/// A link file that parsed and passed every check that needs no database.
+struct Parsed {
+    path: String,
+    /// Stored as `resources.link_file`: the file's stem, prefixed `external/`
+    /// for references to external sources.
+    owner: String,
+    file: LinkFile,
+}
+
+impl Parsed {
+    fn ids(&self) -> Vec<Uuid> {
+        match &self.file {
+            LinkFile::Internal(file) => file.links.iter().map(|link| link.id).collect(),
+            LinkFile::External(file) => file.links.iter().map(|link| link.id).collect(),
+        }
+    }
+}
+
 struct Sentence {
     id: Uuid,
     node_id: Uuid,
@@ -64,7 +85,8 @@ struct ResolvedEnd {
 
 /// One `resources` row as the file describes it.
 struct Reference<'a> {
-    key: &'a str,
+    link_key: Uuid,
+    weight: i16,
     book_id: Uuid,
     anchor: ResolvedEnd,
     kind: SentenceKind,
@@ -93,35 +115,109 @@ struct Tally {
     unchanged: usize,
 }
 
+/// Every file is parsed and checked, and ids are compared across all of them,
+/// before anything is written. Each file then applies in its own transaction:
+/// one that fails is reported and the rest still run.
 async fn run(cli: Cli) -> Result<(), Error> {
     dotenvy::dotenv().ok();
-    let path = cli.input_file.as_str();
-    let raw = std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?;
-    let file = LinkFile::parse(&raw).map_err(|e| format!("{path}: {e}"))?;
-    let stem = Path::new(path)
-        .file_stem()
-        .and_then(|s| s.to_str())
-        .ok_or_else(|| format!("{path}: no file name"))?;
+    let files = parse_all(&cli.input_files)?;
+    let listed: Vec<Uuid> = files.iter().flat_map(Parsed::ids).collect();
 
-    match file {
-        LinkFile::Internal(file) => import_internal(&cli, &file, stem).await,
-        LinkFile::External(file) => import_external(&cli, &file, &format!("external/{stem}")).await,
+    let pool = connect(&cli).await?;
+    let mut failed = Vec::new();
+    for parsed in &files {
+        let result = match &parsed.file {
+            LinkFile::Internal(file) => import_internal(&cli, &pool, parsed, file, &listed).await,
+            LinkFile::External(file) => import_external(&cli, &pool, parsed, file, &listed).await,
+        };
+        if let Err(e) = result {
+            eprintln!("{e}");
+            failed.push(parsed.path.as_str());
+        }
     }
+    if !failed.is_empty() {
+        return Err(format!(
+            "{} link file(s) not applied:\n  {}",
+            failed.len(),
+            failed.join("\n  ")
+        )
+        .into());
+    }
+    Ok(())
 }
 
-async fn import_internal(cli: &Cli, file: &InternalFile, prefix: &str) -> Result<(), Error> {
-    let path = cli.input_file.as_str();
-    let keys = checked_keys(
-        file.links
-            .iter()
-            .map(|link| (link.import_key(prefix), link.check())),
-        path,
-    )?;
+fn parse_all(paths: &[String]) -> Result<Vec<Parsed>, Error> {
+    let mut problems = Vec::new();
+    let mut files = Vec::new();
+    let mut seen: HashMap<Uuid, String> = HashMap::new();
+    for path in paths {
+        let parsed = std::fs::read_to_string(path)
+            .map_err(|e| e.to_string())
+            .and_then(|raw| LinkFile::parse(&raw).map_err(|e| e.to_string()));
+        let file = match parsed {
+            Ok(file) => file,
+            Err(e) => {
+                problems.push(format!("{path}: {e}"));
+                continue;
+            }
+        };
+        let Some(stem) = Path::new(path).file_stem().and_then(|s| s.to_str()) else {
+            problems.push(format!("{path}: no file name"));
+            continue;
+        };
+        let (owner, links) = match &file {
+            LinkFile::Internal(file) => (
+                stem.to_string(),
+                file.links
+                    .iter()
+                    .map(|link| (link.id, link.label(), link.check()))
+                    .collect::<Vec<_>>(),
+            ),
+            LinkFile::External(file) => (
+                format!("external/{stem}"),
+                file.links
+                    .iter()
+                    .map(|link| (link.id, link.label(), link.check()))
+                    .collect(),
+            ),
+        };
+        for (i, (id, label, check)) in links.into_iter().enumerate() {
+            let at = format!("{path}: link {} ({label})", i + 1);
+            if let Err(e) = check {
+                problems.push(format!("{at}: {e}"));
+            }
+            if let Some(first) = seen.insert(id, at.clone()) {
+                problems.push(format!("{at}: id {id} is also used by {first}"));
+            }
+        }
+        files.push(Parsed {
+            path: path.clone(),
+            owner,
+            file,
+        });
+    }
+    if !problems.is_empty() {
+        return Err(format!(
+            "{} problem(s), nothing applied\n  {}",
+            problems.len(),
+            problems.join("\n  ")
+        )
+        .into());
+    }
+    Ok(files)
+}
 
-    let pool = connect(cli).await?;
+async fn import_internal(
+    cli: &Cli,
+    pool: &PgPool,
+    parsed: &Parsed,
+    file: &InternalFile,
+    listed: &[Uuid],
+) -> Result<(), Error> {
+    let path = parsed.path.as_str();
     let (Some(citing_book), Some(cited_book)) = (
-        book_id(&pool, &file.citing_book).await?,
-        book_id(&pool, &file.cited_book).await?,
+        book_id(pool, &file.citing_book).await?,
+        book_id(pool, &file.cited_book).await?,
     ) else {
         println!(
             "{path}: skipped, {} and {} are not both imported",
@@ -129,19 +225,20 @@ async fn import_internal(cli: &Cli, file: &InternalFile, prefix: &str) -> Result
         );
         return Ok(());
     };
-    if same_work(&pool, citing_book, cited_book).await? {
+    if same_work(pool, citing_book, cited_book).await? {
         return Err(format!("{path}: a link must connect two different works").into());
     }
 
     let mut tx = pool.begin().await?;
     let mut rows = Vec::with_capacity(file.links.len());
     let mut problems = Vec::new();
-    for (i, (link, key)) in file.links.iter().zip(&keys).enumerate() {
+    for (i, link) in file.links.iter().enumerate() {
         let citing = resolve_end(&mut tx, citing_book, &link.citing).await;
         let cited = resolve_end(&mut tx, cited_book, &link.cited).await;
         match (citing, cited) {
             (Ok(anchor), Ok(cited)) => rows.push(Reference {
-                key,
+                link_key: link.id,
+                weight: link.weight.get(),
                 book_id: citing_book,
                 anchor,
                 kind: link.citing.kind,
@@ -150,28 +247,29 @@ async fn import_internal(cli: &Cli, file: &InternalFile, prefix: &str) -> Result
                 verbatim_kind: link.verbatim_kind,
                 note: link.note.trim(),
             }),
-            (Err(e), _) | (_, Err(e)) => problems.push(format!("link {} ({key}): {e}", i + 1)),
+            (Err(e), _) | (_, Err(e)) => {
+                problems.push(format!("link {} ({}): {e}", i + 1, link.label()))
+            }
         }
     }
     fail_on(&problems, path)?;
-    apply(cli, tx, prefix, &keys, &rows).await
+    apply(cli, tx, parsed, listed, &rows).await
 }
 
-async fn import_external(cli: &Cli, file: &ExternalFile, prefix: &str) -> Result<(), Error> {
-    let path = cli.input_file.as_str();
-    let keys = checked_keys(
-        file.links
-            .iter()
-            .map(|link| (link.import_key(prefix), link.check())),
-        path,
-    )?;
+async fn import_external(
+    cli: &Cli,
+    pool: &PgPool,
+    parsed: &Parsed,
+    file: &ExternalFile,
+    listed: &[Uuid],
+) -> Result<(), Error> {
+    let path = parsed.path.as_str();
     let raw = std::fs::read_to_string(&cli.bibliography)
         .map_err(|e| format!("{}: {e}", cli.bibliography))?;
     let bibliography =
         Bibliography::parse(&raw).map_err(|e| format!("{}: {e}", cli.bibliography))?;
 
-    let pool = connect(cli).await?;
-    let Some(book) = book_id(&pool, &file.book).await? else {
+    let Some(book) = book_id(pool, &file.book).await? else {
         println!("{path}: skipped, {} is not imported", file.book);
         return Ok(());
     };
@@ -179,10 +277,10 @@ async fn import_external(cli: &Cli, file: &ExternalFile, prefix: &str) -> Result
     let mut tx = pool.begin().await?;
     let mut anchors = Vec::with_capacity(file.links.len());
     let mut problems = Vec::new();
-    for (i, (link, key)) in file.links.iter().zip(&keys).enumerate() {
+    for (i, link) in file.links.iter().enumerate() {
         match resolve_end(&mut tx, book, &link.passage).await {
             Ok(anchor) => anchors.push(anchor),
-            Err(e) => problems.push(format!("link {} ({key}): {e}", i + 1)),
+            Err(e) => problems.push(format!("link {} ({}): {e}", i + 1, link.label())),
         }
     }
     fail_on(&problems, path)?;
@@ -194,10 +292,10 @@ async fn import_external(cli: &Cli, file: &ExternalFile, prefix: &str) -> Result
     let rows: Vec<Reference> = file
         .links
         .iter()
-        .zip(&keys)
         .zip(anchors)
-        .map(|((link, key), anchor)| Reference {
-            key,
+        .map(|(link, anchor)| Reference {
+            link_key: link.id,
+            weight: link.weight.get(),
             book_id: book,
             anchor,
             kind: link.passage.kind,
@@ -213,7 +311,7 @@ async fn import_external(cli: &Cli, file: &ExternalFile, prefix: &str) -> Result
             note: link.note.trim(),
         })
         .collect();
-    apply(cli, tx, prefix, &keys, &rows).await
+    apply(cli, tx, parsed, listed, &rows).await
 }
 
 async fn connect(cli: &Cli) -> Result<PgPool, Error> {
@@ -221,59 +319,39 @@ async fn connect(cli: &Cli) -> Result<PgPool, Error> {
     Ok(PgPool::connect_with(options).await?)
 }
 
-/// The links' import keys, once every link has passed its own checks and no
-/// two share a key.
-fn checked_keys(
-    links: impl Iterator<Item = (String, Result<(), String>)>,
-    path: &str,
-) -> Result<Vec<String>, Error> {
-    let mut problems = Vec::new();
-    let mut seen = HashSet::new();
-    let mut keys = Vec::new();
-    for (i, (key, check)) in links.enumerate() {
-        if let Err(e) = check {
-            problems.push(format!("link {} ({key}): {e}", i + 1));
-        }
-        if !seen.insert(key.clone()) {
-            problems.push(format!("link {} ({key}): duplicate", i + 1));
-        }
-        keys.push(key);
-    }
-    fail_on(&problems, path)?;
-    Ok(keys)
-}
-
-/// Writes the file's rows, removes those it no longer lists, and commits
-/// unless this is a dry run.
+/// Writes the file's rows, removes those no link file lists any more, and
+/// commits unless this is a dry run. A link that moved to another file of
+/// this run is still listed, so it is never removed: its new file updates
+/// the same row.
 async fn apply(
     cli: &Cli,
     mut tx: Transaction<'_, Postgres>,
-    prefix: &str,
-    keys: &[String],
+    parsed: &Parsed,
+    listed: &[Uuid],
     rows: &[Reference<'_>],
 ) -> Result<(), Error> {
-    let path = cli.input_file.as_str();
+    let path = parsed.path.as_str();
     let mut tally = Tally::default();
     for row in rows {
-        upsert(&mut tx, row, &mut tally).await?;
+        upsert(&mut tx, row, &parsed.owner, &mut tally).await?;
     }
 
     let removed = sqlx::query(
         "DELETE FROM resources
-         WHERE left(import_key, length($1) + 1) = $1 || ':'
-           AND NOT (import_key = ANY($2))",
+         WHERE link_file = $1 AND NOT (link_key = ANY($2))",
     )
-    .bind(prefix)
-    .bind(keys)
+    .bind(&parsed.owner)
+    .bind(listed)
     .execute(&mut *tx)
     .await?
     .rows_affected();
 
+    let ids: Vec<Uuid> = rows.iter().map(|row| row.link_key).collect();
     let archived: i64 = sqlx::query_scalar(
         "SELECT count(*) FROM resources
-         WHERE import_key = ANY($1) AND archived_at IS NOT NULL",
+         WHERE link_key = ANY($1) AND archived_at IS NOT NULL",
     )
-    .bind(keys)
+    .bind(&ids)
     .fetch_one(&mut *tx)
     .await?;
 
@@ -387,6 +465,7 @@ async fn resolve_end(
 async fn upsert(
     tx: &mut Transaction<'_, Postgres>,
     row: &Reference<'_>,
+    owner: &str,
     tally: &mut Tally,
 ) -> Result<(), Error> {
     let target = match &row.counterpart {
@@ -409,15 +488,19 @@ async fn upsert(
              book_id, resource_type, anchor_node_id,
              anchor_sentence_start_id, anchor_sentence_end_id, sentence_kind,
              verbatim_kind, editor_note, review_status, scope, direction,
-             target_sentence_start_id, target_sentence_end_id, import_key,
+             target_sentence_start_id, target_sentence_end_id, link_key,
              source_id, source_page_start, source_page_end, source_location_freeform,
-             quoted_text
+             quoted_text, weight, link_file
          ) VALUES (
              $1, $2::resource_type, $3, $4, $5, $6::sentence_kind,
              $7::verbatim_kind, $8, 'approved', 'work', $9::reference_direction,
-             $10, $11, $12, $13, $14, $15, $16, $17
+             $10, $11, $12, $13, $14, $15, $16, $17, $18, $19
          )
-         ON CONFLICT (import_key) WHERE import_key IS NOT NULL DO UPDATE SET
+         ON CONFLICT (link_key) WHERE link_key IS NOT NULL DO UPDATE SET
+             book_id = EXCLUDED.book_id,
+             sentence_kind = EXCLUDED.sentence_kind,
+             weight = EXCLUDED.weight,
+             link_file = EXCLUDED.link_file,
              resource_type = EXCLUDED.resource_type,
              anchor_node_id = EXCLUDED.anchor_node_id,
              anchor_sentence_start_id = EXCLUDED.anchor_sentence_start_id,
@@ -434,13 +517,15 @@ async fn upsert(
              quoted_text = CASE WHEN EXCLUDED.source_id IS NULL THEN resources.quoted_text
                                 ELSE EXCLUDED.quoted_text END,
              updated_at = now()
-         WHERE (resources.resource_type, resources.anchor_node_id,
+         WHERE (resources.book_id, resources.sentence_kind, resources.weight,
+                resources.link_file, resources.resource_type, resources.anchor_node_id,
                 resources.anchor_sentence_start_id, resources.anchor_sentence_end_id,
                 resources.verbatim_kind, resources.editor_note, resources.direction,
                 resources.target_sentence_start_id, resources.target_sentence_end_id,
                 resources.source_id)
                IS DISTINCT FROM
-               (EXCLUDED.resource_type, EXCLUDED.anchor_node_id,
+               (EXCLUDED.book_id, EXCLUDED.sentence_kind, EXCLUDED.weight,
+                EXCLUDED.link_file, EXCLUDED.resource_type, EXCLUDED.anchor_node_id,
                 EXCLUDED.anchor_sentence_start_id, EXCLUDED.anchor_sentence_end_id,
                 EXCLUDED.verbatim_kind, EXCLUDED.editor_note, EXCLUDED.direction,
                 EXCLUDED.target_sentence_start_id, EXCLUDED.target_sentence_end_id,
@@ -464,12 +549,14 @@ async fn upsert(
     .bind(direction.as_str())
     .bind(target.map(|t| t.start.id))
     .bind(target.and_then(|t| t.end_id))
-    .bind(row.key)
+    .bind(row.link_key)
     .bind(source_id)
     .bind(pages.map(|p| p.start))
     .bind(pages.and_then(|p| p.end))
     .bind(location)
     .bind(quoted_text)
+    .bind(row.weight)
+    .bind(owner)
     .fetch_optional(&mut **tx)
     .await?;
 

@@ -3903,6 +3903,65 @@
                 }
             }
         },
+        "/api/resources/{id}/upvote": {
+            "put": {
+                "tags": ["resources"],
+                "summary": "Mark a reference helpful. Any signed-in reader with a verified email may\nupvote each reference once; the count only orders the list (ADR 0017).",
+                "operationId": "upvote_resource",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Resource ID",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Upvote recorded"
+                    },
+                    "400": {
+                        "description": "Invalid resource ID"
+                    },
+                    "401": {
+                        "description": "Not authenticated"
+                    },
+                    "404": {
+                        "description": "Resource not found"
+                    }
+                }
+            },
+            "delete": {
+                "tags": ["resources"],
+                "summary": "Withdraw the caller's upvote; a no-op when there is none.",
+                "operationId": "remove_upvote",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Resource ID",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Upvote withdrawn"
+                    },
+                    "400": {
+                        "description": "Invalid resource ID"
+                    },
+                    "401": {
+                        "description": "Not authenticated"
+                    }
+                }
+            }
+        },
         "/api/review/articles/{article_id}/activity": {
             "get": {
                 "tags": ["article-reviews"],
@@ -6852,6 +6911,11 @@
                                 "type": "null"
                             }
                         ]
+                    },
+                    "weight": {
+                        "type": ["integer", "null"],
+                        "format": "int32",
+                        "description": "Editor only: 1 passing, 2 substantive (default), 3 central."
                     }
                 }
             },
@@ -8771,6 +8835,8 @@
                     "anchor_sentence_start_number",
                     "sentence_kind",
                     "is_featured",
+                    "weight",
+                    "viewer_upvoted",
                     "review_status",
                     "scope",
                     "is_projected",
@@ -8881,6 +8947,15 @@
                                 "type": "null"
                             }
                         ]
+                    },
+                    "viewer_upvoted": {
+                        "type": "boolean",
+                        "description": "Whether the signed-in caller has marked this reference helpful.\nUpvote counts are never exposed."
+                    },
+                    "weight": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Editorial weight: 1 passing, 2 substantive, 3 central (ADR 0017)."
                     }
                 }
             },
@@ -10227,6 +10302,11 @@
                                 "type": "null"
                             }
                         ]
+                    },
+                    "weight": {
+                        "type": ["integer", "null"],
+                        "format": "int32",
+                        "description": "1 passing, 2 substantive, 3 central."
                     }
                 }
             },

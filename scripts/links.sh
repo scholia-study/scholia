@@ -3,9 +3,11 @@
 # Apply every curated link file with link_import: passage links between two
 # books (assets/links/internal/*.yaml), then references to external sources
 # (assets/links/external/<author>/*.yaml, sources in assets/links/bibliography.yaml).
-# Run after the corpora are imported: a file whose books are not all in the
-# database is skipped, so this is safe on a partial shelf. A file that fails
-# applies nothing; the others still run, and the script then exits non-zero.
+# All files go to one link_import run, which checks link ids across them
+# before writing anything (ADR 0017). Run after the corpora are imported: a
+# file whose books are not all in the database is skipped, so this is safe on
+# a partial shelf. A file that fails applies nothing; the others still run,
+# and the script then exits non-zero.
 #
 # Usage: links.sh [importer flags...]
 #   e.g. links.sh --dry-run
@@ -25,13 +27,9 @@ else
 fi
 
 shopt -s nullglob
-failed=()
+files=()
 for file in assets/links/internal/*.yaml assets/links/external/*.yaml assets/links/external/*/*.yaml; do
-    "$BIN" --input-file "$file" "$@" || failed+=("$file")
+    files+=(--input-file "$file")
 done
 
-if [ "${#failed[@]}" -gt 0 ]; then
-    echo "error: ${#failed[@]} link file(s) not applied:" >&2
-    printf '  %s\n' "${failed[@]}" >&2
-    exit 1
-fi
+"$BIN" "${files[@]}" "$@"

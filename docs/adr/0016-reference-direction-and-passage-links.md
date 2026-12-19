@@ -1,6 +1,6 @@
 # 0016. Reference direction is the primary axis; passage links are resources
 
-**Status**: Accepted
+**Status**: Accepted; how link rows are identified is superseded by ADR 0017
 **Date**: 2026-12-15
 
 ## Context

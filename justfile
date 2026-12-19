@@ -34,6 +34,11 @@ db-reload:
 links *flags:
     bash scripts/links.sh {{ flags }}
 
+# give every curated link without an id its permanent UUIDv7 (run after drafting links; ADR 0017)
+[group("corpus")]
+links-ids *files:
+    python3 scripts/links_ids.py {{ files }}
+
 # mirror ./assets/ to the scholia-assets bucket; flags reach rclone (e.g. --dry-run)
 [group("assets")]
 assets-sync *flags:

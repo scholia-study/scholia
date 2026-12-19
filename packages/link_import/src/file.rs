@@ -1,6 +1,7 @@
 //! The curated link file: parsing and the checks that need no database.
 
 use serde::Deserialize;
+use uuid::Uuid;
 
 /// A resource range may span at most this many sentences (the API's limit).
 pub const MAX_RANGE: i32 = 15;
@@ -40,6 +41,8 @@ pub struct InternalFile {
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Link {
+    pub id: Uuid,
+    pub weight: Weight,
     pub citing: End,
     pub cited: End,
     #[serde(rename = "type")]
@@ -61,6 +64,8 @@ pub struct ExternalFile {
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ExternalLink {
+    pub id: Uuid,
+    pub weight: Weight,
     pub passage: End,
     pub pages: Option<Pages>,
     pub location: Option<String>,
@@ -69,6 +74,30 @@ pub struct ExternalLink {
     pub verbatim_kind: Option<VerbatimKind>,
     pub quoted_text: Option<String>,
     pub note: String,
+}
+
+/// How central the cited passage is to the citing author: 1 a passing
+/// mention, 2 substantive use, 3 central to the argument (ADR 0017).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(try_from = "i16")]
+pub struct Weight(i16);
+
+impl TryFrom<i16> for Weight {
+    type Error = String;
+
+    fn try_from(value: i16) -> Result<Self, Self::Error> {
+        if (1..=3).contains(&value) {
+            Ok(Self(value))
+        } else {
+            Err(format!("weight must be 1, 2 or 3, not {value}"))
+        }
+    }
+}
+
+impl Weight {
+    pub fn get(self) -> i16 {
+        self.0
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
@@ -183,13 +212,13 @@ impl End {
 }
 
 impl Link {
-    /// Names the row this link owns. It is built from both ends, so a link
-    /// whose passages change becomes a new row and the old one is removed.
-    pub fn import_key(&self, prefix: &str) -> String {
-        format!("{prefix}:{}>{}", self.citing.label(), self.cited.label())
+    /// Where the link sits in its file, for messages.
+    pub fn label(&self) -> String {
+        format!("{} > {}", self.citing.label(), self.cited.label())
     }
 
     pub fn check(&self) -> Result<(), String> {
+        check_id(self.id)?;
         self.citing.check("citing")?;
         self.cited.check("cited")?;
         check_comment(self.resource_type, self.verbatim_kind, &self.note)
@@ -197,21 +226,20 @@ impl Link {
 }
 
 impl ExternalLink {
-    /// Names the row this link owns, like [`Link::import_key`]. The place in
-    /// the source is part of it: one passage may cite a source twice.
-    pub fn import_key(&self, prefix: &str) -> String {
+    /// Where the link sits in its file, for messages.
+    pub fn label(&self) -> String {
         let place = match (self.pages, self.location()) {
-            (Some(Pages { start, end: None }), _) => format!("p:{start}"),
+            (Some(Pages { start, end: None }), _) => format!("p. {start}"),
             (
                 Some(Pages {
                     start,
                     end: Some(end),
                 }),
                 _,
-            ) => format!("p:{start}-{end}"),
-            (None, location) => format!("at:{}", location.unwrap_or_default()),
+            ) => format!("pp. {start}-{end}"),
+            (None, location) => location.unwrap_or_default().to_string(),
         };
-        format!("{prefix}:{}>{place}", self.passage.label())
+        format!("{} > {place}", self.passage.label())
     }
 
     pub fn location(&self) -> Option<&str> {
@@ -219,6 +247,7 @@ impl ExternalLink {
     }
 
     pub fn check(&self) -> Result<(), String> {
+        check_id(self.id)?;
         self.passage.check("passage")?;
         match (self.pages, self.location()) {
             (Some(pages), None) => pages.check(MAX_PAGE)?,
@@ -248,6 +277,14 @@ impl Pages {
         }
         Ok(())
     }
+}
+
+/// Ids are UUIDv7, written by the drafting tools (scripts/links_ids.py).
+fn check_id(id: Uuid) -> Result<(), String> {
+    if id.get_version_num() != 7 {
+        return Err(format!("id {id} is not a UUIDv7"));
+    }
+    Ok(())
 }
 
 fn check_comment(
@@ -307,26 +344,25 @@ book: phaenomenologie-des-geistes
 source: hyppolite-genesis
 direction: referenced_by
 links:
-  - passage: { kind: body, start: 120, fp: "Das Bewusstsein" }
+  - id: 0193f5b2-7c1e-7a00-8000-000000000001
+    weight: 2
+    passage: { kind: body, start: 120, fp: "Das Bewusstsein" }
     pages: { start: 150, end: 152 }
     type: paraphrase
     note: Hyppolite restates the passage.
 "#;
 
     #[test]
-    fn keys_an_external_link_by_its_place() {
+    fn labels_an_external_link_by_its_place() {
         let file = parse_external(ONE_EXTERNAL);
         assert_eq!(file.direction, Direction::ReferencedBy);
         assert!(file.links[0].check().is_ok());
-        assert_eq!(
-            file.links[0].import_key("external/x"),
-            "external/x:body:120>p:150-152"
-        );
+        assert_eq!(file.links[0].label(), "body:120 > pp. 150-152");
 
         let by_location = ONE_EXTERNAL.replace("pages: { start: 150, end: 152 }", "location: § 12");
         let link = &parse_external(&by_location).links[0];
         assert!(link.check().is_ok());
-        assert_eq!(link.import_key("external/x"), "external/x:body:120>at:§ 12");
+        assert_eq!(link.label(), "body:120 > § 12");
     }
 
     #[test]
@@ -343,7 +379,9 @@ links:
 citing_book: wissenschaft-der-logik
 cited_book: kritik-der-reinen-vernunft-b
 links:
-  - citing: { kind: body, start: 384, fp: "Kant hat sich" }
+  - id: 0193f5b2-7c1e-7a00-8000-000000000002
+    weight: 1
+    citing: { kind: body, start: 384, fp: "Kant hat sich" }
     cited: { kind: body, start: 802, end: 803, fp: "Das: Ich denke" }
     type: paraphrase
     note: >
@@ -351,14 +389,29 @@ links:
 "#;
 
     #[test]
-    fn parses_and_keys_a_link() {
+    fn parses_a_link() {
         let file = parse(ONE_LINK).unwrap();
         let link = &file.links[0];
         assert!(link.check().is_ok());
-        assert_eq!(
-            link.import_key("hegel2--kant1"),
-            "hegel2--kant1:body:384>body:802-803"
+        assert_eq!(link.weight.get(), 1);
+        assert_eq!(link.label(), "body:384 > body:802-803");
+    }
+
+    #[test]
+    fn needs_an_id_and_a_weight() {
+        assert!(parse(&ONE_LINK.replace("    weight: 1\n", "")).is_err());
+        assert!(parse(&ONE_LINK.replace("weight: 1", "weight: 4")).is_err());
+        let no_id = ONE_LINK.replace("id: 0193f5b2-7c1e-7a00-8000-000000000002\n    ", "");
+        assert!(parse(&no_id).is_err());
+    }
+
+    #[test]
+    fn ids_are_uuid_v7() {
+        let v4 = ONE_LINK.replace(
+            "0193f5b2-7c1e-7a00-8000-000000000002",
+            "0193f5b2-7c1e-4a00-8000-000000000002",
         );
+        assert!(parse(&v4).unwrap().links[0].check().is_err());
     }
 
     #[test]
