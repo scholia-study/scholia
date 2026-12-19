@@ -12,7 +12,7 @@ pub const TRANSLATION_OUTPUT_FILE: &str = "assets/kant0/derived/translation_outp
 pub const AUTHOR: &str = "Immanuel Kant";
 
 pub const BOOK_SLUG: &str = "kritik-der-reinen-vernunft-a";
-pub const BOOK_TITLE: &str = "Kritik der reinen Vernunft";
+pub const BOOK_TITLE: &str = "Kritik der reinen Vernunft [A]";
 pub const LANGUAGE: &str = "de";
 pub const SOURCE: &str = "Deutsches Textarchiv";
 pub const YEAR: &str = "1781";
@@ -28,7 +28,7 @@ pub const ABOUT: &str = "This German edition reproduces the text of Kant's Kriti
 pub const LICENCE: &str = "CC BY-SA 4.0";
 
 pub const BOOK_SLUG_EN: &str = "critique-of-pure-reason-a";
-pub const BOOK_TITLE_EN: &str = "Critique of Pure Reason";
+pub const BOOK_TITLE_EN: &str = "Critique of Pure Reason [A]";
 pub const LANGUAGE_EN: &str = "en";
 pub const SOURCE_EN: &str = "Scholia Sodalitas";
 pub const YEAR_EN: &str = "2026";
