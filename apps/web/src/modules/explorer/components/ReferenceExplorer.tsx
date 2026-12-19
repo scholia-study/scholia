@@ -29,6 +29,16 @@ const LEGEND: { genre: WorkGenre; label: string; color: string }[] = [
         color: GENRE_RAMPS.poetry.earlyModern,
     },
     { genre: "drama", label: "Drama", color: GENRE_RAMPS.drama.earlyModern },
+    {
+        genre: "science",
+        label: "Science",
+        color: GENRE_RAMPS.science.earlyModern,
+    },
+    {
+        genre: "mathematics",
+        label: "Mathematics",
+        color: GENRE_RAMPS.mathematics.earlyModern,
+    },
 ];
 
 export function ReferenceExplorer({
@@ -67,6 +77,12 @@ export function ReferenceExplorer({
         (chosen.type === "node" ? graph.nodes : graph.links).has(chosen.id);
     const selection = isPresent ? chosen : null;
     const layout = useMemo(() => layoutGraph(graph), [graph]);
+    const legend = useMemo(() => {
+        const present = new Set(
+            [...graph.nodes.values()].map((node) => node.genre),
+        );
+        return LEGEND.filter(({ genre }) => present.has(genre));
+    }, [graph]);
 
     const compilations = data.works.filter((work) => work.parts.length > 0);
     const hasExternal = data.works.some((work) => !work.book_slug);
@@ -204,7 +220,7 @@ export function ReferenceExplorer({
                     </div>
                     <div className="pointer-events-none absolute right-4 bottom-4 left-4 flex flex-wrap justify-between gap-x-6 gap-y-1 text-xs text-stone-500">
                         <ul className="flex flex-wrap gap-x-4">
-                            {LEGEND.map(({ genre, label, color }) => (
+                            {legend.map(({ genre, label, color }) => (
                                 <li
                                     key={label}
                                     className="flex items-center gap-1.5"
