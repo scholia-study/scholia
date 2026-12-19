@@ -2138,6 +2138,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "kant0_tei_to_md"
+version = "0.1.0"
+dependencies = [
+ "clap",
+ "common",
+ "regex",
+ "roxmltree",
+]
+
+[[package]]
 name = "kant1_elements_to_md"
 version = "0.1.0"
 dependencies = [

@@ -19,6 +19,9 @@ assets/kant1/*
 assets/shakespeare1/*
 !assets/shakespeare1/curated/
 !assets/shakespeare1/*.md
+!assets/kant0/
+assets/kant0/*
+!assets/kant0/curated/
 !assets/kant2/
 assets/kant2/*
 !assets/kant2/curated/

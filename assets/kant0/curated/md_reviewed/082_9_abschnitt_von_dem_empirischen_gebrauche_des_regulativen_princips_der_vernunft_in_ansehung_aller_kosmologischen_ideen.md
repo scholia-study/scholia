@@ -1,0 +1,12 @@
+---
+position: 82
+label: "9. Abschnitt. Von dem empirischen Gebrauche des regulativen Princips der Vernunft, in Ansehung aller kosmologischen Ideen"
+depth: 6
+aa_page: 515
+---
+
+## Der Antinomie der reinen Vernunft Neunter Abſchnitt. Von dem Empiriſchen Gebrauche des regulativen Princip’s der Vernunft, in Anſehung aller cosmologiſchen Ideen.
+
+Da es, wie wir mehrmalen gezeigt haben, keinen transſcendentalen Gebrauch, ſo wenig von reinen Verſtandes- als Vernunftbegriffen giebt, da die abſolute Totalitaͤt der Reihen der Bedingungen in der Sinnenwelt ſich lediglich auf einen transſcendentalen Gebrauch der Vernunft fuſſet, welche dieſe unbedingte Vollſtaͤndigkeit von demienigen fodert, was ſie als Ding an ſich ſelbſt {{{ 516 }}} vorausſezt, da die Sinnenwelt aber dergleichen nicht enthaͤlt: ſo kan die Rede niemals mehr von der abſoluten Groͤſſe der Reihen in derſelben ſeyn, ob ſie begraͤnzt, oder an ſich unbegraͤnzt ſeyn moͤgen, ſondern nur, wie weit wir im empiriſchen Regreſſus, bey Zuruͤckfuͤhrung der Erfahrung auf ihre Bedingungen, zuruͤckgehen ſollen, um nach der Regel der Vernunft bey keiner andern, als dem Gegenſtande angemeſſenen Beantwortung der Fragen der[ſ]elben ſtehen zu bleiben.
+
+Es iſt alſo nur die Guͤltigkeit des Vernunftprincip’s, als einer Regel der Fortſetzung und Groͤſſe einer moͤglichen Erfahrung, die uns allein uͤbrig bleibt, nachdem ſeine Unguͤltigkeit, als eines conſtitutiven Grundſatzes der Erſcheinungen an ſich ſelbſt, hinlaͤnglich dargethan worden. Auch wird, wenn wir iene ungezweifelt vor Augen legen koͤnnen, der Streit der Vernunft mit ſich ſelbſt voͤllig geendigt, indem nicht allein durch critiſche Aufloͤſung der Schein, der ſie mit ſich entzweiete, aufgehoben worden, ſondern an deſſen Statt der Sinn, in welchem ſie mit ſich ſelbſt zuſammenſtimt und deſſen Mißdeutung allein den Streit veranlaßte, aufgeſchloſſen und ein ſonſt dialectiſcher Grundſatz in einen doctrinalen verwandelt wird. In der That, wenn dieſer, ſeiner ſubiectiven Bedeutung nach, den groͤßtmoͤglichen Verſtandesgebrauch in der Erfahrung den Gegenſtaͤnden derſelben angemeſſen zu beſtimmen, bewaͤhret werden kan: ſo iſt es gerade eben ſo viel, als ob {{{ 517 }}} er wie ein Axiom (welches aus reiner Vernunft unmoͤglich iſt) die Gegenſtaͤnde an ſich ſelbſt _a priori_ beſtimmete; denn auch dieſes koͤnte in Anſehung der Obiecte der Erfahrung keinen groͤſſeren Einfluß auf die Erweiterung und Berichtigung unſerer Erkentniß haben, als daß es ſich in dem ausgebreitetſten Erfahrungsgebrauche unſeres Verſtandes thaͤtig bewieſe.

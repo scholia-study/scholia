@@ -33,6 +33,7 @@ See ADR 0006.
   ─────────────────────────────────────────────────────────────────────────
   kant1_ocr_to_lines → kant1_lines_to_elements → kant1_elements_to_md   (Kant OCR)
   ibsen1_xml_to_md                                                      (HIS TEI)
+  kant0_tei_to_md                                                       (DTA TEI, kant1-aligned)
   hobbes1_tei_to_md                                                     (EEBO-TCP TEI)
   plato1_tei_to_md · plato2_tei_to_md                                   (Perseus EpiDoc TEI)
 
@@ -40,11 +41,11 @@ See ADR 0006.
                                  │
   PARSERS (curated MD → struct JSON; one crate per GENRE, corpus = config)
   ─────────────────────────────────────────────────────────────────────────
-  md_prose_to_struct    --corpus kant1|kant2|     annotated prose: footnotes,
-                          kant3|kant4|kant5|        margin notes, figures, dual
-                          hegel1|hegel2|hegel3|     page systems. --translation
-                          hegel4|hobbes1|peirce1|   = 1:1 locked edition;
-                          plato1
+  md_prose_to_struct    --corpus kant0|kant1|     annotated prose: footnotes,
+                          kant2|kant3|kant4|        margin notes, figures, dual
+                          kant5|hegel1|hegel2|      page systems. --translation
+                          hegel3|hegel4|hobbes1|    = 1:1 locked edition;
+                          peirce1|plato1
                           [--translation|--single]  --single = one curated
                                                     layer, no orthography pair
   md_poetry_to_struct   --corpus shakespeare1|milton1  verse: line-per-sentence,
@@ -81,7 +82,7 @@ See ADR 0006.
   SHARED INFRA (both sides of the waist)
   ─────────────────────────────────────────────────────────────────────────
   common                sentence splitters (de/en/grc/structural) · per-corpus
-                        data modules (kant1..5, hegel1..4, hobbes1,
+                        data modules (kant0..5, hegel1..4, hobbes1,
                         peirce1, plato1, plato2, shakespeare1, milton1,
                         ibsen1) · drama (the shared drama node shape) ·
                         textmatch · epub tooling
@@ -97,7 +98,7 @@ flowchart TB
     subgraph pre ["pre-curation (run once per corpus)"]
         direction LR
         ocr["kant1_ocr_to_lines"] --> lines["kant1_lines_to_elements"] --> elem["kant1_elements_to_md"]
-        tei["ibsen1_xml_to_md"]
+        tei["ibsen1_xml_to_md<br/>kant0_tei_to_md"]
         greek["plato1_tei_to_md<br/>plato2_tei_to_md"]
     end
 
@@ -106,7 +107,7 @@ flowchart TB
 
     subgraph parsers ["genre parsers (corpus = config)"]
         direction LR
-        prose["md_prose_to_struct<br/>--corpus kant1|kant2|kant3|kant4|kant5|hegel1|hegel2|hegel3|hegel4|hobbes1|peirce1|plato1"]
+        prose["md_prose_to_struct<br/>--corpus kant0|kant1|kant2|kant3|kant4|kant5|hegel1|hegel2|hegel3|hegel4|hobbes1|peirce1|plato1"]
         poetry["md_poetry_to_struct<br/>--corpus shakespeare1|milton1"]
         drama["md_drama_to_struct<br/>--corpus ibsen1|plato2"]
     end
