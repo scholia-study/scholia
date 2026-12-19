@@ -2,40 +2,52 @@
 citing_book: wissenschaft-der-logik
 cited_book: enzyklopaedie-der-philosophischen-wissenschaften
 links:
-  - citing: { kind: body, start: 362, fp: "Insofern solche Betrachtung vorläufig an" }
+  - id: 01a289f8-1f06-7693-acf1-4e530bb22ac2
+    weight: 1
+    citing: { kind: body, start: 362, fp: "Insofern solche Betrachtung vorläufig an" }
     cited: { kind: body, start: 685, end: 692, fp: "In der kritischen Philosophie wird das D" }
     type: allusion
     note: >
       Hegel says the question of immediate versus mediated knowing was treated elsewhere in his
       Encyclopaedia, third edition, Preliminary Conception, section 61 ff.; the link shows the
       opening of the third attitude of thought to objectivity, immediate knowing (1830 edition).
-  - citing: { kind: body, start: 795, fp: "Gewicht und Entfernung von einem Punkt h" }
+  - id: 01a289f8-1f06-77e2-a09f-79b9acb62b27
+    weight: 1
+    citing: { kind: body, start: 795, fp: "Gewicht und Entfernung von einem Punkt h" }
     cited: { kind: body, start: 1899, end: 1901, fp: "Der Übergang der Idealität in die Realit" }
     type: paraphrase
     note: >
       Hegel cites the Encyclopaedia, third edition, section 261 remark, for the lever example where
       distance replaces mass and the ideal moment produces the same effect as the real one.
-  - citing: { kind: body, start: 3074, fp: "Die Entwicklung des Maßes, die im Folgen" }
+  - id: 01a289f8-1f06-7d1a-9662-f092e06bfd6e
+    weight: 1
+    citing: { kind: body, start: 3074, fp: "Die Entwicklung des Maßes, die im Folgen" }
     cited: { kind: body, start: 1979, end: 1983, fp: "Das Gesetz des Falles ist gegen die abst" }
     type: allusion
     note: >
       Hegel cites Encyclopaedia third edition, sections 267 and 270 remark, as examples of the connection
       of the qualitative and quantitative in natural things; this link is the section 267 remark on the
       law of fall (Galileo).
-  - citing: { kind: body, start: 3074, fp: "Die Entwicklung des Maßes, die im Folgen" }
+  - id: 01a289f8-1f06-7c0c-aa92-c8ec37c371e3
+    weight: 1
+    citing: { kind: body, start: 3074, fp: "Die Entwicklung des Maßes, die im Folgen" }
     cited: { kind: body, start: 2013, end: 2015, fp: "1) dass von den Mathematikern zugestande" }
     type: allusion
     note: >
       Second half of the same citation: the section 270 remark on Kepler's laws and Newton's gravitation;
       see the note on the section 267 link.
-  - citing: { kind: footnote, start: 5, fp: "– An die Stelle des im folgenden erwähnt" }
+  - id: 01a289f8-1f06-7bdf-b06a-53c6edf33887
+    weight: 1
+    citing: { kind: footnote, start: 5, fp: "– An die Stelle des im folgenden erwähnt" }
     cited: { kind: body, start: 310, end: 313, fp: "Als Enzyklopädie wird die Wissenschaft n" }
     type: allusion
     note: >
       Hegel's added note says the Encyclopaedia of the Philosophical Sciences (third edition,
       1830) replaced the planned second part of the system; the link shows the Encyclopaedia's
       own account of what a philosophical encyclopaedia is. This is the 1830 edition on Scholia.
-  - citing: { kind: footnote, start: 42, fp: "S. Encyklop. der philos. Wissensch. Anm." }
+  - id: 01a289f8-1f06-7c18-ae7e-c0c660758a6b
+    weight: 1
+    citing: { kind: footnote, start: 42, fp: "S. Encyklop. der philos. Wissensch. Anm." }
     cited: { kind: body, start: 2013, end: 2015, fp: "1) dass von den Mathematikern zugestande" }
     type: paraphrase
     note: >

@@ -2,82 +2,114 @@
 citing_book: enzyklopaedie-der-philosophischen-wissenschaften
 cited_book: kritik-der-reinen-vernunft-b
 links:
-  - citing: { kind: body, start: 256, end: 260, fp: "Ein Hauptgesichtspunkt der kritischen Philosophie ist, dass," }
+  - id: 01a289f8-1f68-7ae8-8410-c55cda1daa0f
+    weight: 1
+    citing: { kind: body, start: 256, end: 260, fp: "Ein Hauptgesichtspunkt der kritischen Philosophie ist, dass," }
     cited: { kind: body, start: 148, end: 150, fp: "Diese unvermeidlichen Aufgaben der reinen Vernunft" }
     type: allusion
     note: >
       Hegel's §10 objection to examining the faculty of cognition before cognizing ("learning to swim before going into the water") targets Kant's charge that dogmatic metaphysics takes up God, freedom and immortality without a preliminary test of whether reason is equal to the task (Introduction III, B 7).
-  - citing: { kind: body, start: 384, fp: "– Kant hat sich des ungeschickten Ausdru" }
+  - id: 01a289f8-1f68-71f1-9c52-e7b19a674de1
+    weight: 1
+    citing: { kind: body, start: 384, fp: "– Kant hat sich des ungeschickten Ausdru" }
     cited: { kind: body, start: 802, fp: "Das: Ich denke, muss alle meine Vorstell" }
     type: paraphrase
     note: >
       Hegel remarks that Kant used the awkward expression that the I accompanies all my representations, and adds sensations, desires and actions. This is the principle of the original apperception, the I think that must be able to accompany all my representations, in the Transcendental Deduction (B 131-132, section 16).
-  - citing: { kind: body, start: 493, end: 495, fp: "Als den bestimmten Grund der Verstandesb" }
+  - id: 01a289f8-1f68-7f49-b105-38e24b2a6ad2
+    weight: 1
+    citing: { kind: body, start: 493, end: 495, fp: "Als den bestimmten Grund der Verstandesb" }
     cited: { kind: body, start: 806, end: 810, fp: "Ich nenne sie die reine Apperzeption, um" }
     type: paraphrase
     note: >
       Hegel states that the concepts of the understanding are grounded in the original identity of the I in thinking, the transcendental unity of self-consciousness, which gathers the manifold of intuition as pure apperception into one consciousness. Kant introduces pure or original apperception and its transcendental unity in the Transcendental Deduction (B 132-133, section 16).
-  - citing: { kind: body, start: 496, fp: "Die bestimmten Weisen dieses Beziehens s" }
+  - id: 01a289f8-1f68-732f-89c5-b584b168450e
+    weight: 1
+    citing: { kind: body, start: 496, fp: "Die bestimmten Weisen dieses Beziehens s" }
     cited: { kind: body, start: 852, end: 856, fp: "Das mannigfaltige in einer sinnlichen An" }
     type: paraphrase
     note: >
       Hegel says the determinate ways in which the I refers the manifold to itself are the categories. Kant concludes that the manifold of a given intuition stands necessarily under the categories because these are the logical functions of judgment in relation to apperception (B 143, section 20).
-  - citing: { kind: body, start: 497, end: 501, fp: "Bekanntlich hat es die Kantische Philoso" }
+  - id: 01a289f8-1f68-7a6c-8973-127f6646e78d
+    weight: 1
+    citing: { kind: body, start: 497, end: 501, fp: "Bekanntlich hat es die Kantische Philoso" }
     cited: { kind: body, start: 679, end: 681, fp: "Dieselbe Funktion, welche den verschiede" }
     type: paraphrase
     note: >
       Hegel mocks how easily Kant found the categories, taking over the ordinary logic's tally of kinds of judgment and treating judging as thinking a determinate object. Kant derives the categories from the same functions that give unity to judgments (Metaphysical Deduction, B 104-105, section 10).
-  - citing: { kind: body, start: 505, end: 506, fp: "Einerseits ist es durch die Kategorien, " }
+  - id: 01a289f8-1f68-7649-b575-707ef962194b
+    weight: 1
+    citing: { kind: body, start: 505, end: 506, fp: "Einerseits ist es durch die Kategorien, " }
     cited: { kind: body, start: 865, end: 868, fp: "Sich einen Gegenstand denken und einen G" }
     type: paraphrase
     note: >
       Hegel states that the categories raise perception to experience but are empty without given material, so that the understanding cannot cognize things in themselves. Kant argues that thinking an object is not yet cognizing it and that the categories yield cognition only when applied to sensible intuition (B 146-147, section 22).
-  - citing: { kind: body, start: 507, end: 508, fp: "Das Ding an sich (– und unter dem Ding w" }
+  - id: 01a289f8-1f68-784a-8656-5851f434c6f7
+    weight: 1
+    citing: { kind: body, start: 507, end: 508, fp: "Das Ding an sich (– und unter dem Ding w" }
     cited: { kind: body, start: 1651, end: 1653, fp: "Wenn wir unter Noumenon ein Ding versteh" }
     type: allusion
     note: >
       Hegel describes the thing in itself as the object with all that it is for consciousness abstracted away, a wholly empty beyond. This echoes Kant's noumenon in the negative sense, a thing considered with abstraction from our manner of intuiting it (Phenomena and Noumena, B 307).
-  - citing: { kind: body, start: 512, fp: "Es ist nun die Vernunft, das Vermögen de" }
+  - id: 01a289f8-1f68-7be1-b883-293eeacd9065
+    weight: 1
+    citing: { kind: body, start: 512, fp: "Es ist nun die Vernunft, das Vermögen de" }
     cited: { kind: body, start: 1935, end: 1936, fp: "Da nun diese Regel wiederum ebendemselbe" }
     type: paraphrase
     note: >
       Hegel calls reason the faculty of the unconditioned, which sees through the conditioned character of cognitions of experience. Kant defines the logical principle of reason as seeking the unconditioned for every conditioned cognition (Transcendental Dialectic, Introduction, B 364).
-  - citing: { kind: body, start: 527, end: 530, fp: "α) Das erste Unbedingte, welches betrach" }
+  - id: 01a289f8-1f68-7d03-bade-06709e47f20b
+    weight: 1
+    citing: { kind: body, start: 527, end: 530, fp: "α) Das erste Unbedingte, welches betrach" }
     cited: { kind: body, start: 2139, end: 2146, fp: "1) In allen Urteilen bin ich nun immer d" }
     type: paraphrase
     note: >
       Hegel reports the four empirical determinations of the I (determining subject, simple, identical through time, distinct from outer things) that the older metaphysics turned into categories, and calls the mixing of the two kinds a paralogism. Kant lists the same four theses and shows that they are logical functions of thinking, not cognition of the soul (Paralogisms of Pure Reason, B 407-409).
-  - citing: { kind: body, start: 540, fp: "β) Bei dem Versuche der Vernunft, das Un" }
+  - id: 01a289f8-1f68-78fa-9b41-cf9e9264c029
+    weight: 1
+    citing: { kind: body, start: 540, fp: "β) Bei dem Versuche der Vernunft, das Un" }
     cited: { kind: body, start: 2223, end: 2224, fp: "Ganz anders fällt es aus, wenn wir die V" }
     type: paraphrase
     note: >
       Hegel says reason, trying to cognize the world as the unconditioned, falls into antinomies, two opposed propositions each asserted with equal necessity. Kant introduces the natural antithetic of reason in applying its principle to the world (Antinomy of Pure Reason, B 433-434).
-  - citing: { kind: body, start: 541, end: 542, fp: "Hieraus ergibt sich, dass der weltliche " }
+  - id: 01a289f8-1f68-7ad0-ba9e-deacd475c6bb
+    weight: 1
+    citing: { kind: body, start: 541, end: 542, fp: "Hieraus ergibt sich, dass der weltliche " }
     cited: { kind: body, start: 2625, end: 2626, fp: "Wir haben in der transzendentalen Ästhet" }
     type: allusion
     note: >
       Hegel summarises Kant's resolution that the worldly content can be appearance only and that the contradiction belongs to cognizing reason and not to the object in itself. Kant states this resolution through transcendental idealism (Antinomy, Section 6, B 518-519).
-  - citing: { kind: body, start: 553, end: 554, fp: "Es kann ferner bemerkt werden, dass die " }
+  - id: 01a289f8-1f68-768e-9f89-735bac85c53c
+    weight: 1
+    citing: { kind: body, start: 553, end: 554, fp: "Es kann ferner bemerkt werden, dass die " }
     cited: { kind: body, start: 2263, end: 2265, fp: "Es bleibt also nur die Kategorie der Kau" }
     type: paraphrase
     note: >
       Hegel complains that Kant gets exactly four antinomies by taking over the table of categories, as in the paralogisms. Kant derives the four cosmological ideas from the four titles of the categories, keeping only those that yield a series of conditions (System of Cosmological Ideas, B 442-443).
-  - citing: { kind: body, start: 563, fp: "Diese kann näher bestimmt werden als ein" }
+  - id: 01a289f8-1f68-7123-a10a-e7c67b7d3eec
+    weight: 1
+    citing: { kind: body, start: 563, fp: "Diese kann näher bestimmt werden als ein" }
     cited: { kind: body, start: 3165, end: 3168, fp: "Der kosmologische Beweis, den wir jetzt " }
     type: allusion
     note: >
       Hegel names the cosmological proof as the path that begins from the aggregate of contingencies in the world. Kant gives the cosmological proof as an inference from the existence of anything to an absolutely necessary being (Ideal of Pure Reason, section 5, B 632-633).
-  - citing: { kind: body, start: 563, fp: "Diese kann näher bestimmt werden als ein" }
+  - id: 01a289f8-1f68-7fae-bdc9-d6872d6d7e96
+    weight: 1
+    citing: { kind: body, start: 563, fp: "Diese kann näher bestimmt werden als ein" }
     cited: { kind: body, start: 3242, end: 3244, fp: "Wenn denn weder der Begriff von Dingen ü" }
     type: allusion
     note: >
       Hegel names the physico-theological proof as the path that begins from purposes and purposive relations in the world. Kant introduces this proof as the one remaining attempt, starting from the determinate experience of the present world (Ideal of Pure Reason, section 6, B 648-649).
-  - citing: { kind: body, start: 610, end: 611, fp: "Die Kantische Kritik des ontologischen B" }
+  - id: 01a289f8-1f68-7c9e-8f54-fd25ec55450c
+    weight: 1
+    citing: { kind: body, start: 610, end: 611, fp: "Die Kantische Kritik des ontologischen B" }
     cited: { kind: body, start: 3141, end: 3144, fp: "Hundert wirkliche Taler enthalten nicht " }
     type: paraphrase
     note: >
       Hegel takes up Kant's example that a hundred actual thalers contain no more than a hundred possible ones yet make a difference to one's finances, as the point of Kant's critique of the ontological proof. This is in Kant's section on the impossibility of an ontological proof (B 627).
-  - citing: { kind: body, start: 626, fp: "Diese, ist hiermit das Resultat, liefert" }
+  - id: 01a289f8-1f68-7d12-8b8b-a9a43745b9e1
+    weight: 1
+    citing: { kind: body, start: 626, fp: "Diese, ist hiermit das Resultat, liefert" }
     cited: { kind: body, start: 3435, end: 3438, fp: "Der Verstand macht für die Vernunft eben" }
     type: allusion
     note: >
@@ -85,51 +117,67 @@ links:
       systematizing experience, a canon and not an organon. This resembles Kant's account of
       reason as systematizing the understanding's unity by a regulative idea (Appendix to the
       Transcendental Dialectic, B 692-693). The canon-versus-organon wording is Hegel's own.
-  - citing: { kind: body, start: 629, end: 630, fp: "Sie soll imperative, objektive Gesetze d" }
+  - id: 01a289f8-1f68-77c5-85f4-7be74504d0e4
+    weight: 1
+    citing: { kind: body, start: 629, end: 630, fp: "Sie soll imperative, objektive Gesetze d" }
     cited: { kind: body, start: 4091, end: 4093, fp: "Die praktische Freiheit kann durch Erfah" }
     type: paraphrase
     note: >
       Hegel states that practical reason gives imperative, objective laws of freedom saying what ought to happen, and that its claim rests on practical freedom being provable in experience. Kant says exactly this in the Canon of Pure Reason (B 830).
-  - citing: { kind: body, start: 1218, fp: "Die Bestimmung der Möglichkeit ist es wo" }
+  - id: 01a289f8-1f68-7cbf-8d3d-c7d2e6712d1f
+    weight: 2
+    citing: { kind: body, start: 1218, fp: "Die Bestimmung der Möglichkeit ist es wo" }
     cited: { kind: body, start: 1465, fp: "Die Kategorien der Modalität haben das B" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Hegel quotes Kant's remark that the modal categories add nothing to the concept as a determination of the object but only express its relation to the faculty of cognition, and then argues that actuality and necessity are more than mere modalities.
       In Kant it is the opening sentence of the Postulates of Empirical Thought in General (B 266).
-  - citing: { kind: body, start: 1384, fp: "Außerdem, dass die gewöhnliche Aufzählung" }
+  - id: 01a289f8-1f68-7f49-8d46-67bc5a05f5db
+    weight: 1
+    citing: { kind: body, start: 1384, fp: "Außerdem, dass die gewöhnliche Aufzählung" }
     cited: { kind: body, start: 641, end: 652, fp: "3. Alle Verhältnisse des Denkens in Urteil" }
     type: allusion
     note: >
       Hegel calls the usual list of kinds of judgment (categorical, assertoric and so on) contingent and plucked from the air, which can be read as aimed at Kant's table of judgments.
       The relation and modality moments of that table are in the Clue to the Discovery of the Pure Concepts of the Understanding, section 9 (A70-76/B95-101).
-  - citing: { kind: body, start: 1518, end: 1520, fp: "Alles Vornehmtun gegen den sogenannten on" }
+  - id: 01a289f8-1f68-76d0-bc49-d3baea938e95
+    weight: 1
+    citing: { kind: body, start: 1518, end: 1520, fp: "Alles Vornehmtun gegen den sogenannten on" }
     cited: { kind: body, start: 3140, end: 3149, fp: "Und so enthält das Wirkliche nichts mehr" }
     type: allusion
     note: >
       Hegel dismisses the objections to the ontological proof, which hold the difference of representation and existence against the identity of concept and being, without naming Kant.
       The matching objection is Kant's hundred-thaler argument that being is not a real predicate (Ideal of Pure Reason, impossibility of an ontological proof, about B626-628).
-  - citing: { kind: body, start: 1705, fp: "Durch Kant war die Vorstellung in Umlauf" }
+  - id: 01a289f8-1f68-726a-841a-467c2f7068eb
+    weight: 1
+    citing: { kind: body, start: 1705, fp: "Durch Kant war die Vorstellung in Umlauf" }
     cited: { kind: body, start: 3618, end: 3620, fp: "Die philosophische Erkenntnis ist die Vern" }
     type: paraphrase
     note: >
       Hegel recalls Kant's thesis that mathematics constructs its concepts and reads it as dealing only with abstract determinations of sensible intuition.
       In Kant it is the opening of the Discipline of Pure Reason in Dogmatic Use (A713/B741), where philosophical cognition from concepts is set against mathematical cognition from construction.
-  - citing: { kind: body, start: 1818, end: 1820, fp: "Ich erwähne nur der Kantischen Bestimmung, da" }
+  - id: 01a289f8-1f68-7a5c-8158-d5270746aed1
+    weight: 1
+    citing: { kind: body, start: 1818, end: 1820, fp: "Ich erwähne nur der Kantischen Bestimmung, da" }
     cited: { kind: body, start: 337, end: 338, fp: "b) Der Raum ist nichts anderes als nur die Fo" }
     type: paraphrase
     note: >
       Hegel recalls Kant's determination that space, like time, is a form of sensuous intuition, and keeps only its
       core (space as the abstraction of externality) while setting aside the subjective idealism. In Kant this is the
       conclusion b) of the Metaphysical Exposition of space (Transcendental Aesthetic, section 1, B 42).
-  - citing: { kind: body, start: 1842, end: 1845, fp: "Im Vorbeigehen kann bemerkt werden, dass es e" }
+  - id: 01a289f8-1f68-7a5e-85f0-e9b01978092c
+    weight: 1
+    citing: { kind: body, start: 1842, end: 1845, fp: "Im Vorbeigehen kann bemerkt werden, dass es e" }
     cited: { kind: body, start: 209, end: 212, fp: "Dass die gerade Linie zwischen zwei Punkten d" }
     type: paraphrase
     note: >
       Hegel calls it strange that Kant treats "the straight line is the shortest way between two points" as a
       synthetic proposition because the concept of the straight contains only quality, and argues the definition is
       analytic. Kant's example is in the Introduction, section V (B 16).
-  - citing: { kind: body, start: 1850, end: 1851, fp: "Die Zeit ist wie der Raum, eine reine Form de" }
+  - id: 01a289f8-1f68-78d7-9091-54e683be2537
+    weight: 1
+    citing: { kind: body, start: 1850, end: 1851, fp: "Die Zeit ist wie der Raum, eine reine Form de" }
     cited: { kind: body, start: 386, end: 392, fp: "b) Die Zeit ist nichts anderes als die Form d" }
     type: allusion
     note: >

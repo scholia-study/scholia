@@ -2,7 +2,9 @@
 citing_book: phaenomenologie-des-geistes
 cited_book: kritik-der-urteilskraft
 links:
-  - citing: { kind: body, start: 1531, end: 1532, fp: "So an dem realen Wesen selbst sich nicht" }
+  - id: 01a289f8-1ee8-7f35-9e14-8271007aaaf7
+    weight: 1
+    citing: { kind: body, start: 1531, end: 1532, fp: "So an dem realen Wesen selbst sich nicht" }
     cited: { kind: body, start: 1389, end: 1390, fp: "Man sieht hieraus leicht ein, dass die ä" }
     type: allusion
     note: >

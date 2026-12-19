@@ -2,117 +2,163 @@
 citing_book: kritik-der-praktischen-vernunft
 cited_book: kritik-der-reinen-vernunft-b
 links:
-  - citing: { kind: body, start: 5, fp: "Mit diesem Vermögen steht auch die trans" }
+  - id: 01a289f8-24a6-7b34-9e95-f5aa471e24f3
+    weight: 1
+    citing: { kind: body, start: 5, fp: "Mit diesem Vermögen steht auch die trans" }
     cited: { kind: body, start: 2951, fp: "Die Freiheit wird hier nur als transzend" }
     type: paraphrase
     note: >
       Transcendental freedom as the escape from the antinomy of the unconditioned in causality refers to the freedom idea of the Critique third antinomy.
-  - citing: { kind: body, start: 24, fp: "Hiebei erhält nun zugleich die befremdli" }
+  - id: 01a289f8-24a6-751d-9807-4c1a46fe2f03
+    weight: 1
+    citing: { kind: body, start: 24, fp: "Hiebei erhält nun zugleich die befremdli" }
     cited: { kind: body, start: 909, end: 910, fp: "Da nun zur Erkenntnis unserer selbst auß" }
     type: paraphrase
     note: >
       The thesis that the thinking subject is to itself only appearance in inner intuition is the Critique doctrine of self-knowledge through inner sense.
-  - citing: { kind: body, start: 71, fp: "Nun tritt hier ein durch die Kritik der " }
+  - id: 01a289f8-24a6-718d-83b3-8b49a24aa324
+    weight: 1
+    citing: { kind: body, start: 71, fp: "Nun tritt hier ein durch die Kritik der " }
     cited: { kind: body, start: 2829, end: 2831, fp: "Dagegen verstehe ich unter Freiheit im k" }
     type: paraphrase
     note: >
       The concept of causality through freedom that the Critique justified (as a problematic idea) is the transcendental idea of freedom.
-  - citing: { kind: body, start: 181, fp: "Eine solche Unabhängigkeit aber heißt Fr" }
+  - id: 01a289f8-24a6-7b80-884b-b2630d4b2ddc
+    weight: 1
+    citing: { kind: body, start: 181, fp: "Eine solche Unabhängigkeit aber heißt Fr" }
     cited: { kind: body, start: 2829, end: 2830, fp: "Dagegen verstehe ich unter Freiheit im k" }
     type: paraphrase
     note: >
       Freedom in the strictest, transcendental sense is the cosmological concept of a power to begin a state of itself.
-  - citing: { kind: body, start: 195, fp: "Dass dieses die wahre Unterordnung unser" }
+  - id: 01a289f8-24a6-7edf-9584-5a726fcc6c14
+    weight: 1
+    citing: { kind: body, start: 195, fp: "Dass dieses die wahre Unterordnung unser" }
     cited: { kind: body, start: 2427, end: 2428, fp: "Die transzendentale Idee der Freiheit ma" }
     type: allusion
     note: >
       Practical reason posing speculative reason its most insoluble problem through freedom recalls the Critique account of freedom as the stumbling block of speculation.
-  - citing: { kind: body, start: 334, end: 335, fp: "Mit der Deduktion, d. i. der Rechtfertig" }
+  - id: 01a289f8-24a6-74ac-a57b-259325a75e7c
+    weight: 1
+    citing: { kind: body, start: 334, end: 335, fp: "Mit der Deduktion, d. i. der Rechtfertig" }
     cited: { kind: body, start: 939, end: 942, fp: "Wir können uns keinen Gegenstand denken," }
     type: paraphrase
     note: >
       The deduction of the theoretical principles by subsumption of appearances under the categories is the Critique transcendental deduction.
-  - citing: { kind: body, start: 344, end: 347, fp: "Etwas anderes aber und ganz Widersinnisc" }
+  - id: 01a289f8-24a6-7a43-a4f4-bdd20ab1a5f1
+    weight: 1
+    citing: { kind: body, start: 344, end: 347, fp: "Etwas anderes aber und ganz Widersinnisc" }
     cited: { kind: body, start: 2948, end: 2951, fp: "Man muss wohl bemerken: dass wir hiedurc" }
     type: paraphrase
     note: >
       The moral law adding a positive determination to the causality only negatively conceived by speculative critique refers to the Critique treatment of freedom as mere idea.
-  - citing: { kind: body, start: 348, end: 351, fp: "Die Bestimmung der Kausalität der Wesen " }
+  - id: 01a289f8-24a6-7bba-8fe7-bb8a1c2c9c70
+    weight: 1
+    citing: { kind: body, start: 348, end: 351, fp: "Die Bestimmung der Kausalität der Wesen " }
     cited: { kind: body, start: 2848, end: 2851, fp: "Wenn dagegen Erscheinungen für nichts me" }
     type: paraphrase
     note: >
       The unconditioned causality that the series requires yet cannot realize is the intelligible cause outside the series of the Critique resolution.
-  - citing: { kind: body, start: 375, end: 379, fp: "Was nun meine Bearbeitung in der Kritik " }
+  - id: 01a289f8-24a6-7474-babf-0f2881fd81c9
+    weight: 1
+    citing: { kind: body, start: 375, end: 379, fp: "Was nun meine Bearbeitung in der Kritik " }
     cited: { kind: body, start: 782, end: 786, fp: "David Hume erkannte, um das letztere tun" }
     type: paraphrase
     note: >
       Kant recounts how the Critique answered Hume on the concept of cause by deducing it a priori from pure understanding.
-  - citing: { kind: body, start: 464, fp: "Es ist bei der Subsumtion einer mir in d" }
+  - id: 01a289f8-24a6-768d-9eb2-e7240d285d10
+    weight: 1
+    citing: { kind: body, start: 464, fp: "Es ist bei der Subsumtion einer mir in d" }
     cited: { kind: body, start: 1021, end: 1022, fp: "Das Schema der Ursache und der Kausalitä" }
     type: paraphrase
     note: >
       The schema of the concept of cause as a pure concept of understanding is the Critique schema of causality.
-  - citing: { kind: body, start: 467, fp: "Dem Naturgesetze als Gesetze, welchem di" }
+  - id: 01a289f8-24a6-781c-a4a4-cfd6c6d6bcc5
+    weight: 1
+    citing: { kind: body, start: 467, fp: "Dem Naturgesetze als Gesetze, welchem di" }
     cited: { kind: body, start: 999, fp: "Diese Vorstellung nun von einem allgemei" }
     type: paraphrase
     note: >
       The schema as a general procedure of the imagination presenting a pure concept in sense is the Critique doctrine of the schematism.
-  - citing: { kind: body, start: 660, end: 668, fp: "Der Begriff der Kausalität als Naturnotwend" }
+  - id: 01a289f8-24a6-71c4-8322-b366e4d9ea3c
+    weight: 1
+    citing: { kind: body, start: 660, end: 668, fp: "Der Begriff der Kausalität als Naturnotwend" }
     cited: { kind: body, start: 2845, end: 2853, fp: "Und hier zeigt die zwar gemeine, aber betrü" }
     type: paraphrase
     note: >
       The KpV restates the distinction between causality as natural necessity and freedom, resting on appearances versus things in themselves. The cited passage is the Third Antinomy's resolution about the common but deceptive presupposition of the reality of appearances (B564-566).
-  - citing: { kind: body, start: 675, end: 677, fp: "Um nun den scheinbaren Widerspruch zwischen" }
+  - id: 01a289f8-24a6-7699-ad53-7a24089a1c67
+    weight: 1
+    citing: { kind: body, start: 675, end: 677, fp: "Um nun den scheinbaren Widerspruch zwischen" }
     cited: { kind: body, start: 2859, end: 2871, fp: "Es muss aber eine jede wirkende Ursache ei" }
     type: paraphrase
     note: >
       The KpV invokes what the Critique of Pure Reason says to reconcile natural mechanism with freedom, by taking the same acting being as appearance and as thing in itself. The cited passage is the Third Antinomy's resolution on intelligible and empirical character (B566-569).
-  - citing: { kind: body, start: 677, fp: "In diesem Betracht nun kann das vernünftige" }
+  - id: 01a289f8-24a6-7b52-8427-c5ce1cb1dc30
+    weight: 1
+    citing: { kind: body, start: 677, fp: "In diesem Betracht nun kann das vernünftige" }
     cited: { kind: body, start: 2937, end: 2944, fp: "Ob man nun gleich die Handlung dadurch bes" }
     type: paraphrase
     note: >
       The KpV says the rational being may judge of any unlawful act that he could have left it undone, although as appearance it was determined. This repeats the Critique's treatment of imputation in the case of the malicious lie (Third Antinomy, Erläuterung, B582-585).
-  - citing: { kind: body, start: 686, end: 687, fp: "Es gibt Fälle, wo Menschen von Kindheit auf" }
+  - id: 01a289f8-24a6-734c-a1f7-aaa7ef3e235a
+    weight: 1
+    citing: { kind: body, start: 686, end: 687, fp: "Es gibt Fälle, wo Menschen von Kindheit auf" }
     cited: { kind: body, start: 2935, end: 2939, fp: "In der ersten Absicht geht man seinen empir" }
     type: paraphrase
     note: >
       Imputation of deeds by apparently born villains is explained by a free intelligible ground behind the empirical character. This revisits the malicious-lie discussion in the Third Antinomy (B583-584).
-  - citing: { kind: body, start: 701, fp: "Von so großer Wichtigkeit ist die in der Kri" }
+  - id: 01a289f8-24a6-7c5d-a6b5-7d298eab2319
+    weight: 1
+    citing: { kind: body, start: 701, fp: "Von so großer Wichtigkeit ist die in der Kri" }
     cited: { kind: body, start: 400, end: 404, fp: "Unsere Behauptungen lehren demnach empirisc" }
     type: paraphrase
     note: >
       The KpV names the Critique's separation of time and space from the existence of things in themselves. The cited passage is the Transcendental Aesthetic's conclusion on the empirical reality and transcendental ideality of time (B52-53).
-  - citing: { kind: body, start: 708, end: 711, fp: "Ich begreife bald, dass, da ich nichts ohne" }
+  - id: 01a289f8-24a6-72af-be66-f859925574c8
+    weight: 1
+    citing: { kind: body, start: 708, end: 711, fp: "Ich begreife bald, dass, da ich nichts ohne" }
     cited: { kind: body, start: 2813, end: 2825, fp: "Als wir die Antinomie der reinen Vernunft d" }
     type: paraphrase
     note: >
       The KpV reuses the Critique's point that categories of nature are mathematical or dynamical and that the antinomies are resolved differently for each. The cited passage is the Concluding Remark on the antinomy of pure reason (B557-562).
-  - citing: { kind: body, start: 778, end: 779, fp: "In der Antinomie der reinen spekulativen Ve" }
+  - id: 01a289f8-24a6-7e3e-a99a-c4fc6fa06b46
+    weight: 1
+    citing: { kind: body, start: 778, end: 779, fp: "In der Antinomie der reinen spekulativen Ve" }
     cited: { kind: body, start: 2859, end: 2871, fp: "Es muss aber eine jede wirkende Ursache ei" }
     type: paraphrase
     note: >
       The KpV compares the practical antinomy with the speculative one and its resolution by distinguishing appearance and thing in itself. The cited passage is the Third Antinomy's resolution (B566-569).
-  - citing: { kind: body, start: 925, fp: "Vollends aber die Existenz dieses Wesens aus bloße" }
+  - id: 01a289f8-24a6-7bd3-8970-1c48588c17a9
+    weight: 1
+    citing: { kind: body, start: 925, fp: "Vollends aber die Existenz dieses Wesens aus bloße" }
     cited: { kind: body, start: 3125, end: 3129, fp: "Ich frage euch, ist der Satz: dieses oder j" }
     type: paraphrase
     note: >
       The KpV repeats that every existential proposition is synthetic, so existence cannot be derived from mere concepts. This is the Critique's refutation of the ontological proof in the Ideal of Pure Reason (B625-626).
-  - citing: { kind: body, start: 928, end: 930, fp: "Da wir diese Welt nur zu einem kleinen Teil" }
+  - id: 01a289f8-24a6-70fc-b681-72162abf2b6a
+    weight: 1
+    citing: { kind: body, start: 928, end: 930, fp: "Da wir diese Welt nur zu einem kleinen Teil" }
     cited: { kind: body, start: 3269, end: 3276, fp: "Der Beweis könnte also höchstens einen Welt" }
     type: paraphrase
     note: >
       From the world's order and purposiveness one can infer a wise and mighty author but not omniscience or omnipotence. This is the Critique's criticism of the physico-theological proof (B655-656).
-  - citing: { kind: body, start: 939, end: 941, fp: "Aus diesen Erinnerungen wird der Leser der K" }
+  - id: 01a289f8-24a6-707d-9453-51afa841e07a
+    weight: 1
+    citing: { kind: body, start: 939, end: 941, fp: "Aus diesen Erinnerungen wird der Leser der K" }
     cited: { kind: body, start: 944, end: 948, fp: "Nun sind nur zwei Wege, auf welchen eine no" }
     type: paraphrase
     note: >
       The KpV recalls that the Deduction of the categories showed them to be neither innate (Plato) nor acquired (Epicurus). The cited passage is the Deduction's argument for the epigenesis of pure reason and against preformation (B167-168).
-  - citing: { kind: body, start: 944, fp: "So sehe ich Ordnung und Zweckmäßigkeit in de" }
+  - id: 01a289f8-24a6-7051-82f3-9a1be856fcdb
+    weight: 1
+    citing: { kind: body, start: 944, fp: "So sehe ich Ordnung und Zweckmäßigkeit in de" }
     cited: { kind: body, start: 4225, end: 4228, fp: "Denn ob ich gleich in Ansehung der theoreti" }
     type: allusion
     note: >
       Supposing a deity to explain order and purposiveness in nature yields only the most reasonable opinion. This resembles the Canon's account of doctrinal belief in God on the ground of purposive unity (B854-855).
-  - citing: { kind: footnote, start: 4, fp: "Die Vereinigung der Kausalität als Freih" }
+  - id: 01a289f8-24a6-733c-b790-4903b44f0201
+    weight: 1
+    citing: { kind: footnote, start: 4, fp: "Die Vereinigung der Kausalität als Freih" }
     cited: { kind: body, start: 2871, fp: "So würde denn Freiheit und Natur, jedes " }
     type: allusion
     note: >

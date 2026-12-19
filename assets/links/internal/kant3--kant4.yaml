@@ -2,17 +2,23 @@
 citing_book: kritik-der-urteilskraft
 cited_book: grundlegung-zur-metaphysik-der-sitten
 links:
-  - citing: { kind: body, start: 1621, fp: "Weil nun aber hier die objektive Notwend" }
+  - id: 01a289f8-24ec-7a2a-a695-3a2abadb4d70
+    weight: 1
+    citing: { kind: body, start: 1621, fp: "Weil nun aber hier die objektive Notwend" }
     cited: { kind: body, start: 475, end: 476, fp: "Weil aber die Verstandeswelt den Grund d" }
     type: paraphrase
     note: >
       The moral law appears as a command only because of our sensibly affected will, whereas an intelligible will would always accord with it, as the Groundwork explains the categorical ought (AA 4:454-455).
-  - citing: { kind: body, start: 1790, end: 1791, fp: "Von dem Menschen nun (und so jedem vernü" }
+  - id: 01a289f8-24ec-7bcc-94bf-6744eb6c9b43
+    weight: 1
+    citing: { kind: body, start: 1790, end: 1791, fp: "Von dem Menschen nun (und so jedem vernü" }
     cited: { kind: body, start: 285, end: 286, fp: "Gesetzt aber, es gäbe etwas, dessen Dase" }
     type: allusion
     note: >
       The human being as a moral being is an end in itself and cannot be asked for the end for which he exists, as in the Groundwork's formula of humanity (AA 4:428).
-  - citing: { kind: body, start: 1829, fp: "— Also ist es nur das Begehrungsvermögen" }
+  - id: 01a289f8-24ec-7385-801b-61939e26eb59
+    weight: 1
+    citing: { kind: body, start: 1829, fp: "— Also ist es nur das Begehrungsvermögen" }
     cited: { kind: body, start: 40, end: 48, fp: "Es ist überall nichts in der Welt, ja üb" }
     type: paraphrase
     note: >

@@ -2,12 +2,16 @@
 citing_book: enzyklopaedie-der-philosophischen-wissenschaften
 cited_book: das-seyn-1812
 links:
-  - citing: { kind: body, start: 555, fp: "Das weitere Bedürftige in der Ausführung" }
+  - id: 01a289f8-1f5e-7079-8fdb-d9f1c60bf09d
+    weight: 1
+    citing: { kind: body, start: 555, fp: "Das weitere Bedürftige in der Ausführung" }
     cited: { kind: body, start: 1426, end: 1434, fp: "Die Kantische Kritik der reinen Vernunft" }
     type: allusion
     note: >
       Hegel says he has shown the further needs of the antinomies in his Science of Logic; the Remark on the Kantian antinomies in the chapter on Quantity (the second cosmological antinomy, the four-fold schema of the categories) is the matching passage in the 1812 first edition of the Doctrine of Being, the only edition Hegel can mean in 1830 (the revised 1832 text is in hegel2).
-  - citing: { kind: body, start: 1911, fp: "Ausführlicher habe ich die in dieser Kan" }
+  - id: 01a289f8-1f5e-7985-ba18-2dcfd0a63fac
+    weight: 1
+    citing: { kind: body, start: 1911, fp: "Ausführlicher habe ich die in dieser Kan" }
     cited: { kind: body, start: 1283, end: 1292, fp: "Kant hat bekanntlich die Materie aus der" }
     type: allusion
     note: >

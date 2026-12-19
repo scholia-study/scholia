@@ -2,371 +2,499 @@
 citing_book: die-religion-innerhalb-der-grenzen-der-blossen-vernunft
 cited_book: kjv-bible
 links:
-  - citing: { kind: body, start: 118, fp: "Erstlich, die Gebrechlichkeit (fragilitas) d" }
+  - id: 01a289f8-253d-76ed-9a9c-ab1615dfc5a8
+    weight: 2
+    citing: { kind: body, start: 118, fp: "Erstlich, die Gebrechlichkeit (fragilitas) d" }
     cited: { kind: body, start: 30413, fp: "For I know that in me (that is, in my f" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant cites an apostle's complaint, 'to will I have, but to bring it about is lacking', as the expression of human frailty; this is Romans 7:18 (second half), quoted in Luther's wording, with the link showing the KJV.
-  - citing: { kind: body, start: 125, fp: "Was nicht aus diesem Glauben geschieht, d" }
+  - id: 01a289f8-253d-7a0f-99ea-f25898bcb9af
+    weight: 2
+    citing: { kind: body, start: 125, fp: "Was nicht aus diesem Glauben geschieht, d" }
     cited: { kind: body, start: 30648, fp: "And he that doubteth is damned if he eat" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant quotes Paul's sentence 'whatever is not of faith is sin' (Romans 14:23, last clause), reading 'faith' as the moral disposition; quotation in Luther's wording, KJV shown.
-  - citing: { kind: body, start: 173, fp: "Wenn dieses wahr ist (welches dann ein je" }
+  - id: 01a289f8-253d-7939-8332-ad3418279752
+    weight: 2
+    citing: { kind: body, start: 173, fp: "Wenn dieses wahr ist (welches dann ein je" }
     cited: { kind: body, start: 30289, fp: "They are all gone out of the way, they a" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       The second half of the same apostolic quotation, 'there is none who does good, not even one', is Romans 3:12 (itself citing Psalm 14:3), in Luther's wording.
-  - citing: { kind: body, start: 173, fp: "Wenn dieses wahr ist (welches dann ein je" }
+  - id: 01a289f8-253d-7926-821b-1c0901c764a2
+    weight: 2
+    citing: { kind: body, start: 173, fp: "Wenn dieses wahr ist (welches dann ein je" }
     cited: { kind: body, start: 30299, end: 30300, fp: "Even the righteousness of God which is b" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       The apostle's words 'there is no difference here, they are all sinners' are Romans 3:22-23 in Luther's wording; the KJV link shows the verses.
-  - citing: { kind: body, start: 189, fp: "Das moralische Gesetz ging, wie es auch b" }
+  - id: 01a289f8-253d-73a9-8be1-969548f787bd
+    weight: 1
+    citing: { kind: body, start: 189, fp: "Das moralische Gesetz ging, wie es auch b" }
     cited: { kind: body, start: 52, end: 53, fp: "And the LORD God commanded the man, say" }
     type: paraphrase
     note: >
       Kant explicitly cites Genesis 2:16-17 (Luther numbering 1. Mose II, 16. 17) for the moral law first appearing as a prohibition, the command not to eat of the tree of knowledge.
-  - citing: { kind: body, start: 190, fp: "Anstatt nun diesem Gesetze, als hinreiche" }
+  - id: 01a289f8-253d-7b71-9711-8e454936f1bb
+    weight: 1
+    citing: { kind: body, start: 190, fp: "Anstatt nun diesem Gesetze, als hinreiche" }
     cited: { kind: body, start: 68, fp: "And when the woman saw that the tree was" }
     type: allusion
     note: >
       Kant reads the human being's looking about for other incentives than the law as the taking of the fruit; the Genesis passage is Genesis 3:6 (Kant's own 'III, 6' is the same verse in Luther's numbering).
-  - citing: { kind: body, start: 191, fp: "Mithin fing er damit an, die Strenge des" }
+  - id: 01a289f8-253d-7798-a6c4-bd787ea5af5b
+    weight: 1
+    citing: { kind: body, start: 191, fp: "Mithin fing er damit an, die Strenge des" }
     cited: { kind: body, start: 62, end: 68, fp: "Now the serpent was more subtil than any" }
     type: paraphrase
     note: >
       Kant retells the fall as doubting the strictness of the command, then rationalizing obedience into a conditional means, until sensible impulses prevailed and sin was done; this follows the serpent's questioning and the eating in Genesis 3:1-6.
-  - citing: { kind: body, start: 193, fp: "Dass wir es täglich ebenso machen, mithin" }
+  - id: 01a289f8-253d-788d-88ef-acded622cda5
+    weight: 2
+    citing: { kind: body, start: 193, fp: "Dass wir es täglich ebenso machen, mithin" }
     cited: { kind: body, start: 30352, fp: "Wherefore, as by one man sin entered int" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant's quoted words "in Adam all have sinned" echo Paul on Adam's sin, closest to Romans
       5:12 ("for that all have sinned"); compare 1 Corinthians 15:22 ("in Adam all die").
-  - citing: { kind: body, start: 198, fp: "— Diese Unbegreiflichkeit zusammt der nä" }
+  - id: 01a289f8-253d-7a26-8ca9-26bfd3a27896
+    weight: 1
+    citing: { kind: body, start: 198, fp: "— Diese Unbegreiflichkeit zusammt der nä" }
     cited: { kind: body, start: 62, end: 67, fp: "Now the serpent was more subtil than any" }
     type: allusion
     note: >
       Kant has in view Scripture's placing the origin of evil in a seducing spirit and the human being falling only by seduction, which is the serpent's temptation of the woman in Genesis 3:1-5 (cf. 3:13, 'the serpent beguiled me').
-  - citing: { kind: body, start: 203, fp: "Wie es nun möglich sei, dass ein natürlic" }
+  - id: 01a289f8-253d-7917-9be1-c563eab41eef
+    weight: 1
+    citing: { kind: body, start: 203, fp: "Wie es nun möglich sei, dass ein natürlic" }
     cited: { kind: body, start: 25172, fp: "A good tree cannot bring forth evil frui" }
     type: paraphrase
     note: >
       Kant's rhetorical question 'how can a bad tree bring forth good fruit?' reworks the saying in Matthew 7:18 (cf. Luke 6:43).
-  - citing: { kind: body, start: 215, fp: "Dass aber jemand nicht bloß ein gesetzlic" }
+  - id: 01a289f8-253d-775c-ba69-717690f24d88
+    weight: 1
+    citing: { kind: body, start: 215, fp: "Dass aber jemand nicht bloß ein gesetzlic" }
     cited: { kind: body, start: 2, end: 3, fp: "And the earth was without form, and void" }
     type: allusion
     note: >
       Kant cites 1. Mose 1, 2 (Genesis 1:2, the Spirit of God moving on the waters) alongside John 3:5 as the model of a new creation.
-  - citing: { kind: body, start: 215, fp: "Dass aber jemand nicht bloß ein gesetzlic" }
+  - id: 01a289f8-253d-7a67-9d33-c5f7be534f79
+    weight: 1
+    citing: { kind: body, start: 215, fp: "Dass aber jemand nicht bloß ein gesetzlic" }
     cited: { kind: body, start: 28225, fp: "Jesus answered, Verily, verily, I say un" }
     type: allusion
     note: >
       Kant explicitly cites the Gospel of John 3:5 (born of water and of the Spirit) for the rebirth that the revolution of disposition requires.
-  - citing: { kind: body, start: 219, fp: "Das ist: wenn er den obersten Grund seine" }
+  - id: 01a289f8-253d-71e3-9d29-ecb200a04fc4
+    weight: 1
+    citing: { kind: body, start: 219, fp: "Das ist: wenn er den obersten Grund seine" }
     cited: { kind: body, start: 31718, end: 31720, fp: "That ye put off concerning the former co" }
     type: allusion
     note: >
       'Putting on a new man' (einen neuen Menschen anziehen) is the Pauline phrase of Ephesians 4:22-24 (also Colossians 3:9-10), here used for the change of the supreme ground of maxims.
-  - citing: { kind: body, start: 241, fp: "Nach der moralischen Religion aber (dergl" }
+  - id: 01a289f8-253d-718f-8881-867e169120bf
+    weight: 1
+    citing: { kind: body, start: 241, fp: "Nach der moralischen Religion aber (dergl" }
     cited: { kind: body, start: 27807, end: 27815, fp: "He said therefore, A certain nobleman we" }
     type: allusion
     note: >
       Kant cites Luke 19:12-16, the parable of the pounds, for the inborn talent that must not
       be buried. The link runs on to 19:20, where the servant has kept his pound hidden; the
       parallel is Matthew 25:14-30.
-  - citing: { kind: body, start: 263, fp: "Es darf also nicht befremden, wenn ein A" }
+  - id: 01a289f8-253d-7b3e-8b07-8c8e653e1573
+    weight: 2
+    citing: { kind: body, start: 263, fp: "Es darf also nicht befremden, wenn ein A" }
     cited: { kind: body, start: 31774, fp: "For we wrestle not against flesh and blo" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       The apostle's words about the invisible enemy are quoted in Luther's wording; the link shows the KJV (Ephesians 6:12), where the struggle is against principalities and powers, not flesh and blood.
-  - citing: { kind: body, start: 267, fp: "— Dieser allein Gott wohlgefällige Mensc" }
+  - id: 01a289f8-253d-72c1-bca4-2070a0e0b669
+    weight: 2
+    citing: { kind: body, start: 267, fp: "— Dieser allein Gott wohlgefällige Mensc" }
     cited: { kind: body, start: 28133, end: 28135, fp: "In the beginning was the Word, and the W" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant quotes the Word through which all things were made, in Luther's wording; the link shows the KJV (John 1:1-3, especially 1:3).
-  - citing: { kind: body, start: 268, fp: "— „Er ist der Abglanz seiner Herrlichkei" }
+  - id: 01a289f8-253d-75f4-8631-3b1474e70334
+    weight: 2
+    citing: { kind: body, start: 268, fp: "— „Er ist der Abglanz seiner Herrlichkei" }
     cited: { kind: body, start: 32427, fp: "Who being the brightness of his glory, a" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes the Son as the radiance (brightness) of God's glory, in Luther's wording; the link shows the KJV (Hebrews 1:3).
-  - citing: { kind: body, start: 269, fp: "— „In ihm hat Gott die Welt geliebt“, un" }
+  - id: 01a289f8-253d-7f22-8e8d-9a08ee8190b4
+    weight: 2
+    citing: { kind: body, start: 269, fp: "— „In ihm hat Gott die Welt geliebt“, un" }
     cited: { kind: body, start: 28144, fp: "But as many as received him, to them gav" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes the power given to become children of God, in Luther's wording; the link shows the KJV (John 1:12).
-  - citing: { kind: body, start: 269, fp: "— „In ihm hat Gott die Welt geliebt“, un" }
+  - id: 01a289f8-253d-7c93-927f-5b75b0555ecd
+    weight: 1
+    citing: { kind: body, start: 269, fp: "— „In ihm hat Gott die Welt geliebt“, un" }
     cited: { kind: body, start: 28236, fp: "For God so loved the world, that he gave" }
     type: allusion
     note: >
       God's love for the world manifested in the Son, which Kant restates as God loving the world in the ideal human being (John 3:16).
-  - citing: { kind: body, start: 272, fp: "Diese Vereinigung mit uns kann also als " }
+  - id: 01a289f8-253d-7c72-825b-f53fe4a7ec1c
+    weight: 1
+    citing: { kind: body, start: 272, fp: "Diese Vereinigung mit uns kann also als " }
     cited: { kind: body, start: 31823, end: 31825, fp: "Who, being in the form of God, thought i" }
     type: allusion
     note: >
       Calls the descent of the prototype to humanity a state of humiliation of the Son of God, evoking the self-emptying of Christ (Philippians 2:6-8).
-  - citing: { kind: body, start: 290, fp: "Denn er würde alsdann nur von der Gesinn" }
+  - id: 01a289f8-253d-7510-810f-789dcf0c3025
+    weight: 2
+    citing: { kind: body, start: 290, fp: "Denn er würde alsdann nur von der Gesinn" }
     cited: { kind: body, start: 28552, fp: "Which of you convinceth me of sin?" }
     type: verbatim
     verbatim_kind: entirety
     note: >
       Quotes Christ's challenge about convicting him of sin, in Luther's wording; the link shows the KJV (John 8:46).
-  - citing: { kind: body, start: 296, fp: "Das Gesetz sagt: „Seid heilig (in eurem " }
+  - id: 01a289f8-253d-72db-89f4-c2574a5abff6
+    weight: 1
+    citing: { kind: body, start: 296, fp: "Das Gesetz sagt: „Seid heilig (in eurem " }
     cited: { kind: body, start: 25108, fp: "Be ye therefore perfect, even as your Fa" }
     type: paraphrase
     note: >
       Kant has the law demand holiness after the model of the Father in heaven, the shape of
       Matthew 5:48. Luther and the KJV say "perfect" there; "holy" recalls 1 Peter 1:16 ("Be ye
       holy; for I am holy").
-  - citing: { kind: body, start: 302, fp: "Die zweite Schwierigkeit, welche sich he" }
+  - id: 01a289f8-253d-7970-9ee1-90dacb2fe96d
+    weight: 2
+    citing: { kind: body, start: 302, fp: "Die zweite Schwierigkeit, welche sich he" }
     cited: { kind: body, start: 25151, fp: "But seek ye first the kingdom of God, an" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes the striving for the kingdom of God and the promise that all the rest will be added, in Luther's wording; the link shows the KJV (Matthew 6:33).
-  - citing: { kind: body, start: 303, fp: "Nun könnte man zwar den hierüber besorgt" }
+  - id: 01a289f8-253d-7417-84c3-70666820aa4b
+    weight: 2
+    citing: { kind: body, start: 303, fp: "Nun könnte man zwar den hierüber besorgt" }
     cited: { kind: body, start: 30438, fp: "The Spirit itself beareth witness with o" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes the Spirit bearing witness with our spirit, in Luther's wording; the link shows the KJV (Romans 8:16).
-  - citing: { kind: body, start: 304, fp: "Auch scheint es nicht einmal ratsam zu s" }
+  - id: 01a289f8-253d-76e1-9a26-5d66f3c7eea9
+    weight: 2
+    citing: { kind: body, start: 304, fp: "Auch scheint es nicht einmal ratsam zu s" }
     cited: { kind: body, start: 31829, fp: "Wherefore, my beloved, as ye have always" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes working out one's salvation with fear and trembling, in Luther's wording; the link shows the KJV (Philippians 2:12).
-  - citing: { kind: body, start: 309, fp: "Die gute und lautere Gesinnung (die man " }
+  - id: 01a289f8-253d-7c08-8489-7c38ff36ab52
+    weight: 1
+    citing: { kind: body, start: 309, fp: "Die gute und lautere Gesinnung (die man " }
     cited: { kind: body, start: 28842, fp: "And I will pray the Father, and he shall" }
     type: allusion
     note: >
       Calls the good disposition the comforter (Paraclete), recalling Christ's promise of another Comforter (John 14:16; also 14:26).
-  - citing: { kind: body, start: 324, fp: "— Die Sinnesänderung ist nämlich ein Aus" }
+  - id: 01a289f8-253d-753e-9b8d-be7666137b05
+    weight: 1
+    citing: { kind: body, start: 324, fp: "— Die Sinnesänderung ist nämlich ein Aus" }
     cited: { kind: body, start: 31718, end: 31720, fp: "That ye put off concerning the former co" }
     type: paraphrase
     note: >
       The change of heart as laying aside the old man and putting on the new (Ephesians 4:22-24; cf. Colossians 3:9-10).
-  - citing: { kind: body, start: 324, fp: "— Die Sinnesänderung ist nämlich ein Aus" }
+  - id: 01a289f8-253d-708b-b171-369e1ab827bd
+    weight: 1
+    citing: { kind: body, start: 324, fp: "— Die Sinnesänderung ist nämlich ein Aus" }
     cited: { kind: body, start: 32918, fp: "Who his own self bare our sins in his ow" }
     type: allusion
     note: >
       Dying to sin in order to live for righteousness, close to 1 Peter 2:24 (dead to sins, live unto righteousness); Romans 6 is also in the background.
-  - citing: { kind: body, start: 327, fp: "Der Ausgang aus der verderbten Gesinnung" }
+  - id: 01a289f8-253d-72b5-94f0-716482b7144d
+    weight: 2
+    citing: { kind: body, start: 327, fp: "Der Ausgang aus der verderbten Gesinnung" }
     cited: { kind: body, start: 30371, fp: "Knowing this, that our old man is crucif" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes the dying of the old man, in Luther's wording; the link shows the KJV (Romans 6:6, our old man is crucified with him).
-  - citing: { kind: body, start: 327, fp: "Der Ausgang aus der verderbten Gesinnung" }
+  - id: 01a289f8-253d-7b02-99a0-adb8b3a1cc6b
+    weight: 2
+    citing: { kind: body, start: 327, fp: "Der Ausgang aus der verderbten Gesinnung" }
     cited: { kind: body, start: 31608, fp: "And they that are Christ’s have crucifie" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes the crucifixion of the flesh, in Luther's wording; the link shows the KJV (Galatians 5:24).
-  - citing: { kind: body, start: 343, fp: "Die heilige Schrift (christlichen Anteil" }
+  - id: 01a289f8-253d-7a5c-919b-54eea84da493
+    weight: 1
+    citing: { kind: body, start: 343, fp: "Die heilige Schrift (christlichen Anteil" }
     cited: { kind: body, start: 33056, fp: "And if any man sin, we have an advocate " }
     type: allusion
     note: >
       Of the two principles pleading before a supreme judge, one appears as the human being's
       advocate, evoking the advocate with the Father in 1 John 2:1.
-  - citing: { kind: body, start: 343, fp: "Die heilige Schrift (christlichen Anteil" }
+  - id: 01a289f8-253d-7081-86b6-cc1b121c272d
+    weight: 1
+    citing: { kind: body, start: 343, fp: "Die heilige Schrift (christlichen Anteil" }
     cited: { kind: body, start: 33457, fp: "And I heard a loud voice saying in heave" }
     type: allusion
     note: >
       Of the two principles pleading before a supreme judge, one appears as the human being's
       accuser, evoking the accuser cast down in Revelation 12:10.
-  - citing: { kind: body, start: 344, fp: "Der Mensch war ursprünglich zum Eigentüm" }
+  - id: 01a289f8-253d-7ff0-abfc-a29438e2c985
+    weight: 1
+    citing: { kind: body, start: 344, fp: "Der Mensch war ursprünglich zum Eigentüm" }
     cited: { kind: body, start: 31, fp: "And God blessed them, and God said unto " }
     type: paraphrase
     note: >
       Retells the human being's installation as owner of the earth's goods, which the text itself cites as Genesis 1:28 (Mos. 1, 28 in Luther's usage).
-  - citing: { kind: body, start: 350, fp: "— Nun erschien in eben demselben Volke z" }
+  - id: 01a289f8-253d-7046-8818-335f203885cd
+    weight: 2
+    citing: { kind: body, start: 350, fp: "— Nun erschien in eben demselben Volke z" }
     cited: { kind: body, start: 28858, fp: "Hereafter I will not talk much with you:" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes that the prince of this world had no share in him, in Luther's wording; the link shows the KJV (John 14:30, the prince of this world hath nothing in me).
-  - citing: { kind: body, start: 353, fp: "Dieser bot ihm also an, ihn zum Lehnsträ" }
+  - id: 01a289f8-253d-7528-8078-82cf680f0d77
+    weight: 1
+    citing: { kind: body, start: 353, fp: "Dieser bot ihm also an, ihn zum Lehnsträ" }
     cited: { kind: body, start: 25042, end: 25043, fp: "Again, the devil taketh him up into an e" }
     type: paraphrase
     note: >
       Retells the evil principle's offer to make him lord of its whole realm if he would do homage, the temptation of Christ (Matthew 4:8-9; cf. Luke 4:5-7).
-  - citing: { kind: body, start: 361, fp: "Da es also in einem wirklichen Menschen " }
+  - id: 01a289f8-253d-750b-8159-069a2b5d693e
+    weight: 2
+    citing: { kind: body, start: 361, fp: "Da es also in einem wirklichen Menschen " }
     cited: { kind: body, start: 28143, end: 28144, fp: "He came unto his own, and his own receiv" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes He came to his own and his own received him not, and the power to become God's children, in Luther's wording; the link shows the KJV (John 1:11-12).
-  - citing: { kind: body, start: 361, fp: "Da es also in einem wirklichen Menschen " }
+  - id: 01a289f8-253d-72dd-8240-6b5fcfbb7642
+    weight: 2
+    citing: { kind: body, start: 361, fp: "Da es also in einem wirklichen Menschen " }
     cited: { kind: body, start: 32377, fp: "Who gave himself for us, that he might r" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes the people diligent (zealous) in good works, in Luther's wording; the link shows the KJV (Titus 2:14).
-  - citing: { kind: body, start: 365, fp: "Dieser Sinn besteht darin, dass es schle" }
+  - id: 01a289f8-253d-7207-99c5-f94b736f1232
+    weight: 2
+    citing: { kind: body, start: 365, fp: "Dieser Sinn besteht darin, dass es schle" }
     cited: { kind: body, start: 25560, fp: "And I say also unto thee, That thou art " }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes that the gates of hell cannot overpower it, in Luther's wording; the link shows the KJV (Matthew 16:18).
-  - citing: { kind: body, start: 366, fp: "— Übrigens kann eine Bemühung wie die ge" }
+  - id: 01a289f8-253d-7eec-9f37-1aee80f6c5d7
+    weight: 2
+    citing: { kind: body, start: 366, fp: "— Übrigens kann eine Bemühung wie die ge" }
     cited: { kind: body, start: 27387, fp: "And Jesus said unto him, Forbid him not:" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes the saying about someone who is not against us, in Luther's wording; the link shows the KJV (Luke 9:50, also Mark 9:39-40).
-  - citing: { kind: body, start: 367, fp: "Wenn eine moralische Religion (die nicht" }
+  - id: 01a289f8-253d-71a8-b3c5-207ffb7109b7
+    weight: 2
+    citing: { kind: body, start: 367, fp: "Wenn eine moralische Religion (die nicht" }
     cited: { kind: body, start: 28307, fp: "Then said Jesus unto him, Except ye see " }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes the demand for signs and wonders before belief, in Luther's wording; the link shows the KJV (John 4:48).
-  - citing: { kind: body, start: 368, fp: "Nun ist es doch der gemeinen Denkungsart" }
+  - id: 01a289f8-253d-7bb7-bac2-3b90647c9ebd
+    weight: 1
+    citing: { kind: body, start: 368, fp: "Nun ist es doch der gemeinen Denkungsart" }
     cited: { kind: body, start: 28281, end: 28282, fp: "But the hour cometh, and now is, when th" }
     type: allusion
     note: >
       A religion founded in spirit and in truth, recalling Christ's words on worshipping the Father in spirit and in truth (John 4:23-24).
-  - citing: { kind: body, start: 379, fp: "Denn in Ansehung der theistischen würde " }
+  - id: 01a289f8-253d-77cc-91d4-dc6f7d8212ea
+    weight: 1
+    citing: { kind: body, start: 379, fp: "Denn in Ansehung der theistischen würde " }
     cited: { kind: body, start: 587, fp: "And he said, Take now thy son, thine onl" }
     type: allusion
     note: >
       The example of a father commanded to kill an innocent son alludes to Abraham and Isaac (Genesis 22:2).
-  - citing: { kind: body, start: 379, fp: "Denn in Ansehung der theistischen würde " }
+  - id: 01a289f8-253d-7cd8-8dc5-e6c8ffe42ee7
+    weight: 1
+    citing: { kind: body, start: 379, fp: "Denn in Ansehung der theistischen würde " }
     cited: { kind: body, start: 31408, fp: "And no marvel; for Satan himself is tran" }
     type: paraphrase
     note: >
       The evil spirit disguising itself as an angel of light, nearly verbatim (2 Corinthians 11:14).
-  - citing: { kind: body, start: 389, fp: "Dass er frei, dass er „der Knechtschaft " }
+  - id: 01a289f8-253d-74ea-a393-92e20ac54b88
+    weight: 1
+    citing: { kind: body, start: 389, fp: "Dass er frei, dass er „der Knechtschaft " }
     cited: { kind: body, start: 30384, fp: "Being then made free from sin, ye became" }
     type: allusion
     note: >
       Being freed from the servitude of sin in order to live for righteousness, combining Romans 6:18 with 1 Peter 2:24 (cf. 6:22); Luther's wording.
-  - citing: { kind: body, start: 436, fp: "Aber eine solche Verfassung, deren Exist" }
+  - id: 01a289f8-253d-7777-bc1b-cf9dbd5a6060
+    weight: 2
+    citing: { kind: body, start: 436, fp: "Aber eine solche Verfassung, deren Exist" }
     cited: { kind: body, start: 32377, fp: "Who gave himself for us, that he might r" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes the people of God zealous for good works, in Luther's wording; the link shows the KJV (Titus 2:14).
-  - citing: { kind: body, start: 443, fp: "Der Wunsch aller Wohlgesinnten ist also:" }
+  - id: 01a289f8-253d-740e-ac60-72495051c32e
+    weight: 2
+    citing: { kind: body, start: 443, fp: "Der Wunsch aller Wohlgesinnten ist also:" }
     cited: { kind: body, start: 25120, end: 25121, fp: "Thy kingdom come." }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes the petition that God's kingdom come and his will be done on earth, in Luther's wording; the link shows the KJV (Matthew 6:10, the Lord's Prayer).
-  - citing: { kind: body, start: 469, fp: "Also: „nicht, die da sagen: Herr, Herr! " }
+  - id: 01a289f8-253d-7f01-b0c1-948f1107c841
+    weight: 2
+    citing: { kind: body, start: 469, fp: "Also: „nicht, die da sagen: Herr, Herr! " }
     cited: { kind: body, start: 25175, fp: "Not every one that saith unto me, Lord, " }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes not those who say Lord, Lord but those who do the will, in Luther's wording; the link shows the KJV (Matthew 7:21).
-  - citing: { kind: body, start: 506, fp: "— (Der Geschichtsglaube ist „tot an ihm " }
+  - id: 01a289f8-253d-7e86-b660-0ecec63841dd
+    weight: 2
+    citing: { kind: body, start: 506, fp: "— (Der Geschichtsglaube ist „tot an ihm " }
     cited: { kind: body, start: 32786, fp: "Even so faith, if it hath not works, is " }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes faith as dead in itself, in Luther's wording; the link shows the KJV (James 2:17, faith without works is dead, being alone).
-  - citing: { kind: body, start: 507, fp: "Wenn also gleich eine Schrift als göttli" }
+  - id: 01a289f8-253d-7c6e-9d52-a32d7432c06c
+    weight: 2
+    citing: { kind: body, start: 507, fp: "Wenn also gleich eine Schrift als göttli" }
     cited: { kind: body, start: 32318, fp: "All scripture is given by inspiration of" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes that all scripture inspired by God is useful for teaching, reproof and improvement, in Luther's wording; the link shows the KJV (2 Timothy 3:16).
-  - citing: { kind: body, start: 508, fp: "Diese Religion ist „der Geist Gottes, de" }
+  - id: 01a289f8-253d-7b36-9062-6051d598ae66
+    weight: 2
+    citing: { kind: body, start: 508, fp: "Diese Religion ist „der Geist Gottes, de" }
     cited: { kind: body, start: 28903, fp: "Howbeit when he, the Spirit of truth, is" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes the Spirit of God who guides into all truth, in Luther's wording; the link shows the KJV (John 16:13).
-  - citing: { kind: body, start: 510, fp: "Alles Forschen und Auslegen der Schrift " }
+  - id: 01a289f8-253d-7f99-8dea-a5eae06808e9
+    weight: 1
+    citing: { kind: body, start: 510, fp: "Alles Forschen und Auslegen der Schrift " }
     cited: { kind: body, start: 28356, fp: "Search the scriptures; for in them ye th" }
     type: paraphrase
     note: >
       Adapts the scriptures in which people think they have eternal life and which testify; Kant says only so far as scripture bears witness to this principle (John 5:39). Luther's wording.
-  - citing: { kind: body, start: 521, fp: "Nun kann man freilich nicht in Abrede zi" }
+  - id: 01a289f8-253d-73bb-87d5-368c70a89316
+    weight: 2
+    citing: { kind: body, start: 521, fp: "Nun kann man freilich nicht in Abrede zi" }
     cited: { kind: body, start: 28458, fp: "If any man will do his will, he shall kn" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes that whoever follows the teaching will find it is from God, in Luther's wording; the link shows the KJV (John 7:17).
-  - citing: { kind: body, start: 573, fp: "— Würde aber sogar dieser Glaube selbst " }
+  - id: 01a289f8-253d-7aa1-a3a5-f5537599cb5f
+    weight: 2
+    citing: { kind: body, start: 573, fp: "— Würde aber sogar dieser Glaube selbst " }
     cited: { kind: body, start: 30486, fp: "Therefore hath he mercy on whom he will " }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant quotes Paul on God's unconditional decree in Luther's wording ("Er erbarmet sich, welches er will, und verstocket, welchen er will"); the link shows the KJV of Romans 9:18.
-  - citing: { kind: body, start: 574, fp: "Es ist also eine notwendige Folge der ph" }
+  - id: 01a289f8-253d-7145-8987-f38c19a5fbef
+    weight: 2
+    citing: { kind: body, start: 574, fp: "Es ist also eine notwendige Folge der ph" }
     cited: { kind: body, start: 31141, fp: "And when all things shall be subdued unt" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant closes the sentence with Paul's "damit Gott sei alles in allem" in Luther's wording; the link shows the KJV of 1 Corinthians 15:28 ("that God may be all in all").
-  - citing: { kind: body, start: 577, fp: "So lange er (die Menschengattung) „ein K" }
+  - id: 01a289f8-253d-7dcf-8b49-53fd4f75eb5a
+    weight: 2
+    citing: { kind: body, start: 577, fp: "So lange er (die Menschengattung) „ein K" }
     cited: { kind: body, start: 31068, fp: "When I was a child, I spake as a child, " }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant applies Paul's contrast of childhood and manhood to the human race, quoting in Luther's wording; the link shows the KJV of 1 Corinthians 13:11.
-  - citing: { kind: body, start: 581, fp: "Man kann aber mit Grunde sagen: „dass da" }
+  - id: 01a289f8-253d-7420-8e07-3c82c1c12040
+    weight: 2
+    citing: { kind: body, start: 581, fp: "Man kann aber mit Grunde sagen: „dass da" }
     cited: { kind: body, start: 25372, fp: "But if I cast out devils by the Spirit o" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant says one may rightly say "dass das Reich Gottes zu uns gekommen sei", echoing Jesus'
       words in Luther's wording; the link shows the KJV of Matthew 12:28 (cf. Luke 11:20).
-  - citing: { kind: body, start: 599, fp: "Erstlich sind alle Gebote von der Art, d" }
+  - id: 01a289f8-253d-7405-b0b0-3a4a9d98ded3
+    weight: 1
+    citing: { kind: body, start: 599, fp: "Erstlich sind alle Gebote von der Art, d" }
     cited: { kind: body, start: 2223, end: 2237, fp: "Thou shalt have no other gods before me." }
     type: allusion
     note: >
       Kant discusses the Ten Commandments as laws of outward compulsion whose rewards and
       punishments also fall on posterity. KJV Exodus 20:3-17; the visiting of iniquity on the
       children is verse 5.
-  - citing: { kind: body, start: 614, fp: "Der Lehrer des Evangeliums kündigte sich" }
+  - id: 01a289f8-253d-72fb-b47f-8a96ce08281e
+    weight: 1
+    citing: { kind: body, start: 614, fp: "Der Lehrer des Evangeliums kündigte sich" }
     cited: { kind: body, start: 25108, fp: "Be ye therefore perfect, even as your Fa" }
     type: allusion
     note: >
       Kant has the teacher of the Gospel call for a faith that sanctifies human beings "as their
       Father in heaven is holy", recalling Matthew 5:48, where Luther and the KJV say "perfect".
-  - citing: { kind: body, start: 614, fp: "Der Lehrer des Evangeliums kündigte sich" }
+  - id: 01a289f8-253d-719d-a975-41c7d5c8c780
+    weight: 2
+    citing: { kind: body, start: 614, fp: "Der Lehrer des Evangeliums kündigte sich" }
     cited: { kind: body, start: 26134, fp: "Teaching them to observe all things what" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant quotes Jesus' promise that he remains with his disciples "bis an der Welt Ende" in Luther's wording; the link shows the KJV of Matthew 28:20.
-  - citing: { kind: body, start: 629, fp: "Man kann es nun als eine bloß zur größer" }
+  - id: 01a289f8-253d-7c1d-b93e-672f28687973
+    weight: 1
+    citing: { kind: body, start: 629, fp: "Man kann es nun als eine bloß zur größer" }
     cited: { kind: body, start: 33611, end: 33618, fp: "And I saw thrones, and they sat upon the" }
     type: allusion
     note: >
       Kant names the Apocalypse for the visible kingdom of God on earth and the destruction of
       the rebels together with their leader. KJV Revelation 20:4-10, the thousand years and the
       final defeat of Satan.
-  - citing: { kind: body, start: 632, fp: "Er bereitete sie vielmehr vor, auf die g" }
+  - id: 01a289f8-253d-739e-a272-b80dc1351fa6
+    weight: 2
+    citing: { kind: body, start: 632, fp: "Er bereitete sie vielmehr vor, auf die g" }
     cited: { kind: body, start: 25071, fp: "Rejoice, and be exceeding glad: for grea" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant quotes Jesus' consolation "Seid fröhlich und getrost, es wird euch im Himmel wohl vergolten werden" in Luther's wording; the link shows the KJV of Matthew 5:12 ("Rejoice, and be exceeding glad: for great is your reward in heaven").
-  - citing: { kind: body, start: 634, fp: "— Die Scheidung der Guten von den Bösen," }
+  - id: 01a289f8-253d-7de3-956f-d2a131d5a75a
+    weight: 2
+    citing: { kind: body, start: 634, fp: "— Die Scheidung der Guten von den Bösen," }
     cited: { kind: body, start: 31138, fp: "The last enemy that shall be destroyed i" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant quotes "der letzte Feind (der guten Menschen), der Tod, aufgehoben wird" in Luther's wording; the link shows the KJV of 1 Corinthians 15:26.
-  - citing: { kind: body, start: 634, fp: "— Die Scheidung der Guten von den Bösen," }
+  - id: 01a289f8-253d-798b-900c-53441baabe92
+    weight: 2
+    citing: { kind: body, start: 634, fp: "— Die Scheidung der Guten von den Bösen," }
     cited: { kind: body, start: 31141, fp: "And when all things shall be subdued unt" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       The same sentence ends with "und so Gott alles in allem ist", in Luther's wording; the link shows the KJV of 1 Corinthians 15:28.
-  - citing: { kind: body, start: 637, end: 641, fp: "„Wenn kommt nun also das Reich Gottes?“" }
+  - id: 01a289f8-253d-790f-b55d-13e7fb0abcf2
+    weight: 2
+    citing: { kind: body, start: 637, end: 641, fp: "„Wenn kommt nun also das Reich Gottes?“" }
     cited: { kind: body, start: 27732, end: 27733, fp: "And when he was demanded of the Pharisee" }
     type: verbatim
     verbatim_kind: fragmentary
@@ -374,353 +502,481 @@ links:
       Kant quotes Jesus' answer about when the kingdom of God comes, in Luther's wording. He
       cites it as "Luc. 17, 21 bis 22", but the quoted words are Luke 17:20-21, which the link
       shows in the KJV.
-  - citing: { kind: body, start: 688, fp: "Dieser Idee gemäß würde es in der Religi" }
+  - id: 01a289f8-253d-7581-8e5b-d11fef050f52
+    weight: 2
+    citing: { kind: body, start: 688, fp: "Dieser Idee gemäß würde es in der Religi" }
     cited: { kind: body, start: 33139, fp: "God is love; and he that dwelleth in lov" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant takes "Gott ist die Liebe" as the principle of faith, in Luther's wording; the link shows the KJV of 1 John 4:16 (also 4:8).
-  - citing: { kind: body, start: 690, fp: "Es ist schon ein Anfang der Herrschaft d" }
+  - id: 01a289f8-253d-7e1d-a869-5d87c1eca44b
+    weight: 2
+    citing: { kind: body, start: 690, fp: "Es ist schon ein Anfang der Herrschaft d" }
     cited: { kind: body, start: 25120, fp: "Thy kingdom come." }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant quotes the petition of the Lord's Prayer, in Luther's wording, as a sign of the coming of God's kingdom. KJV Matthew 6:10.
-  - citing: { kind: body, start: 731, fp: "Zuerst will er, dass nicht die Beobachtu" }
+  - id: 01a289f8-253d-7839-8318-0dfa82c5796e
+    weight: 1
+    citing: { kind: body, start: 731, fp: "Zuerst will er, dass nicht die Beobachtu" }
     cited: { kind: body, start: 25082, fp: "But I say unto you, That whosoever is an" }
     type: paraphrase
     note: >
       Kant restates that hating in the heart is as much as killing (his V. 22). KJV Matthew 5:22.
-  - citing: { kind: body, start: 731, fp: "Zuerst will er, dass nicht die Beobachtu" }
+  - id: 01a289f8-253d-7d3b-90fd-259b23abb0c5
+    weight: 1
+    citing: { kind: body, start: 731, fp: "Zuerst will er, dass nicht die Beobachtu" }
     cited: { kind: body, start: 25083, end: 25084, fp: "Therefore if thou bring thy gift to the " }
     type: paraphrase
     note: >
       Kant restates that wrong done to a neighbour is made good by satisfaction to him, not by acts of worship (his V. 24). KJV Matthew 5:23-24.
-  - citing: { kind: body, start: 731, fp: "Zuerst will er, dass nicht die Beobachtu" }
+  - id: 01a289f8-253d-7fc2-a95a-50a9387ca527
+    weight: 1
+    citing: { kind: body, start: 731, fp: "Zuerst will er, dass nicht die Beobachtu" }
     cited: { kind: body, start: 25088, fp: "But I say unto you, That whosoever looke" }
     type: paraphrase
     note: >
       Kant restates that sin in thought counts as the deed before God (his V. 28). KJV Matthew 5:28.
-  - citing: { kind: body, start: 731, fp: "Zuerst will er, dass nicht die Beobachtu" }
+  - id: 01a289f8-253d-7b8c-99ce-e7ed0e5bb88f
+    weight: 1
+    citing: { kind: body, start: 731, fp: "Zuerst will er, dass nicht die Beobachtu" }
     cited: { kind: body, start: 25094, end: 25097, fp: "But I say unto you, Swear not at all; ne" }
     type: paraphrase
     note: >
       Kant restates the prohibition of oaths as harming respect for truth (his V. 34-37). KJV Matthew 5:34-37.
-  - citing: { kind: body, start: 731, fp: "Zuerst will er, dass nicht die Beobachtu" }
+  - id: 01a289f8-253d-7b3f-a882-98793c031d0b
+    weight: 1
+    citing: { kind: body, start: 731, fp: "Zuerst will er, dass nicht die Beobachtu" }
     cited: { kind: body, start: 25099, end: 25100, fp: "But I say unto you, That ye resist not e" }
     type: paraphrase
     note: >
       Kant restates the turning of vengefulness into forbearance (his V. 39-40). KJV Matthew 5:39-40.
-  - citing: { kind: body, start: 731, fp: "Zuerst will er, dass nicht die Beobachtu" }
+  - id: 01a289f8-253d-7506-87a2-9a8ae6dd4509
+    weight: 1
+    citing: { kind: body, start: 731, fp: "Zuerst will er, dass nicht die Beobachtu" }
     cited: { kind: body, start: 25104, fp: "But I say unto you, Love your enemies, b" }
     type: paraphrase
     note: >
       Kant restates the turning of hatred of enemies into beneficence (his V. 44). KJV Matthew 5:44.
-  - citing: { kind: body, start: 731, fp: "Zuerst will er, dass nicht die Beobachtu" }
+  - id: 01a289f8-253d-7f64-8407-6f305054b653
+    weight: 1
+    citing: { kind: body, start: 731, fp: "Zuerst will er, dass nicht die Beobachtu" }
     cited: { kind: body, start: 25108, fp: "Be ye therefore perfect, even as your Fa" }
     type: paraphrase
     note: >
       Kant cites Matt. 5:20-48 and here restates the demand for holiness as the goal (his V. 48). KJV Matthew 5:48.
-  - citing: { kind: body, start: 732, fp: "So, sagt er, sei er gemeint, dem jüdisch" }
+  - id: 01a289f8-253d-7190-bc81-8bcb059dcedb
+    weight: 1
+    citing: { kind: body, start: 732, fp: "So, sagt er, sei er gemeint, dem jüdisch" }
     cited: { kind: body, start: 25077, fp: "Think not that I am come to destroy the " }
     type: paraphrase
     note: >
       Kant paraphrases the claim to fulfil the Jewish law (his V. 17). KJV Matthew 5:17.
-  - citing: { kind: body, start: 733, fp: "— Er lässt überdem doch auch unter den B" }
+  - id: 01a289f8-253d-7f43-bb2a-38edec8245f9
+    weight: 1
+    citing: { kind: body, start: 733, fp: "— Er lässt überdem doch auch unter den B" }
     cited: { kind: body, start: 25166, end: 25167, fp: "Enter ye in at the strait gate: for wide" }
     type: paraphrase
     note: >
       Kant retells the narrow gate and narrow way as a warning against evading moral duty through church duty (his VII, 13). KJV Matthew 7:13-14.
-  - citing: { kind: body, start: 734, fp: "Von diesen reinen Gesinnungen fordert er" }
+  - id: 01a289f8-253d-7c27-be47-a7867122c175
+    weight: 1
+    citing: { kind: body, start: 734, fp: "Von diesen reinen Gesinnungen fordert er" }
     cited: { kind: body, start: 25076, fp: "Let your light so shine before men, that" }
     type: paraphrase
     note: >
       Kant says Christ demands that pure dispositions prove themselves in deeds (his V. 16). KJV Matthew 5:16.
-  - citing: { kind: body, start: 734, fp: "Von diesen reinen Gesinnungen fordert er" }
+  - id: 01a289f8-253d-7b68-8ad9-869e23c4de09
+    weight: 1
+    citing: { kind: body, start: 734, fp: "Von diesen reinen Gesinnungen fordert er" }
     cited: { kind: body, start: 25175, fp: "Not every one that saith unto me, Lord, " }
     type: paraphrase
     note: >
       Kant says Christ denies hope to those who think invocation of the lawgiver can replace deeds (his V. 21). KJV Matthew 7:21.
-  - citing: { kind: body, start: 735, fp: "Von diesen Werken will er, dass sie um d" }
+  - id: 01a289f8-253d-7e51-8de7-254a7e754cd5
+    weight: 1
+    citing: { kind: body, start: 735, fp: "Von diesen Werken will er, dass sie um d" }
     cited: { kind: body, start: 25076, fp: "Let your light so shine before men, that" }
     type: paraphrase
     note: >
       Kant says the good works are to be done publicly, as an example (his V, 16). KJV Matthew 5:16.
-  - citing: { kind: body, start: 735, fp: "Von diesen Werken will er, dass sie um d" }
+  - id: 01a289f8-253d-70f6-9ef9-5034a541b6e3
+    weight: 1
+    citing: { kind: body, start: 735, fp: "Von diesen Werken will er, dass sie um d" }
     cited: { kind: body, start: 25128, end: 25131, fp: "Moreover when ye fast, be not, as the hy" }
     type: paraphrase
     note: >
       Kant says the works are to be done cheerfully, not as servile compulsion (his VI, 16). KJV Matthew 6:16-18, the passage on fasting without a sad countenance.
-  - citing: { kind: body, start: 735, fp: "Von diesen Werken will er, dass sie um d" }
+  - id: 01a289f8-253d-7c7e-bdd7-083b715c59f5
+    weight: 1
+    citing: { kind: body, start: 735, fp: "Von diesen Werken will er, dass sie um d" }
     cited: { kind: body, start: 25428, end: 25430, fp: "Another parable put he forth unto them, " }
     type: paraphrase
     note: >
       Kant restates the seed and ferment images of the kingdom growing from a small beginning (his XIII, 31-33). KJV Matthew 13:31-33.
-  - citing: { kind: body, start: 736, fp: "— Endlich fasst er alle Pflichten 1) in " }
+  - id: 01a289f8-253d-7a9c-b6b9-808bc9dfb113
+    weight: 1
+    citing: { kind: body, start: 736, fp: "— Endlich fasst er alle Pflichten 1) in " }
     cited: { kind: body, start: 25805, end: 25808, fp: "Jesus said unto him, Thou shalt love the" }
     type: paraphrase
     note: >
       Kant gathers all duties into the two rules of love of God above all and love of the neighbour as oneself, the two great commandments. KJV Matthew 22:37-40; Kant gives no citation.
-  - citing: { kind: body, start: 738, fp: "Wer die natürliche Anlage zum Guten, die" }
+  - id: 01a289f8-253d-7d01-9422-916bab844b76
+    weight: 1
+    citing: { kind: body, start: 738, fp: "Wer die natürliche Anlage zum Guten, die" }
     cited: { kind: body, start: 25930, end: 25934, fp: "And I was afraid, and went and hid thy t" }
     type: paraphrase
     note: >
       Kant retells the entrusted talent left unused and the threat that even the good done will not avail (his XXV, 29). KJV Matthew 25:25-29.
-  - citing: { kind: body, start: 739, fp: "Was nun die dem Menschen sehr natürliche" }
+  - id: 01a289f8-253d-7248-9018-c94ba0be9231
+    weight: 1
+    citing: { kind: body, start: 739, fp: "Was nun die dem Menschen sehr natürliche" }
     cited: { kind: body, start: 25070, end: 25071, fp: "Blessed are ye, when men shall revile yo" }
     type: paraphrase
     note: >
       Kant says Christ promises reward in a future world for sacrifices made for moral conduct (his V, 11-12). KJV Matthew 5:11-12.
-  - citing: { kind: body, start: 740, fp: "Der, welchen der Eigennutz, der Gott die" }
+  - id: 01a289f8-253d-7eec-9432-a938216fbaf5
+    weight: 1
+    citing: { kind: body, start: 740, fp: "Der, welchen der Eigennutz, der Gott die" }
     cited: { kind: body, start: 27678, end: 27687, fp: "Then the steward said within himself, Wh" }
     type: paraphrase
     note: >
       Kant retells the self-interested man who makes provision for the next world as the shrewd steward (his Luc. XVI, 3-9). KJV Luke 16:3-9.
-  - citing: { kind: body, start: 740, fp: "Der, welchen der Eigennutz, der Gott die" }
+  - id: 01a289f8-253d-77b6-b6a6-7ce87e64c42f
+    weight: 2
+    citing: { kind: body, start: 740, fp: "Der, welchen der Eigennutz, der Gott die" }
     cited: { kind: body, start: 31265, fp: "In whom the god of this world hath blind" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant calls self-interest the god of this world, in Luther's wording of the phrase. KJV 2 Corinthians 4:4.
-  - citing: { kind: body, start: 742, fp: "Wenn man hiermit vergleicht, was von der" }
+  - id: 01a289f8-253d-7a5f-8078-ef84a5f61fda
+    weight: 1
+    citing: { kind: body, start: 742, fp: "Wenn man hiermit vergleicht, was von der" }
     cited: { kind: body, start: 25940, end: 25945, fp: "For I was an hungred, and ye gave me mea" }
     type: paraphrase
     note: >
       Kant retells the world judge's words to those who helped the needy without thinking of reward (his Matth. XXV, 35-40). KJV Matthew 25:35-40.
-  - citing: { kind: body, start: 807, fp: "Die Überredung, Wirkungen der Gnade von " }
+  - id: 01a289f8-253d-71f7-afdf-f11cf6a5a9d3
+    weight: 2
+    citing: { kind: body, start: 807, fp: "Die Überredung, Wirkungen der Gnade von " }
     cited: { kind: body, start: 28228, fp: "The wind bloweth where it listeth, and t" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant quotes the saying about the wind, breaking off with u. s. w., to illustrate inexplicable stirrings. Quotation is in Luther's wording; KJV John 3:8.
-  - citing: { kind: body, start: 834, fp: "Wenn man aber davon abgeht, so wird stat" }
+  - id: 01a289f8-253d-77cc-bb32-c27cf04c8340
+    weight: 1
+    citing: { kind: body, start: 834, fp: "Wenn man aber davon abgeht, so wird stat" }
     cited: { kind: body, start: 30443, fp: "Because the creature itself also shall b" }
     type: allusion
     note: >
       Kant's phrase the freedom of the children of God echoes the glorious liberty of the children of God. KJV Romans 8:21.
-  - citing: { kind: body, start: 842, fp: "Es ist billig, es ist vernünftig, anzune" }
+  - id: 01a289f8-253d-7efa-883f-0d436a93517f
+    weight: 2
+    citing: { kind: body, start: 842, fp: "Es ist billig, es ist vernünftig, anzune" }
     cited: { kind: body, start: 30747, end: 30748, fp: "For ye see your calling, brethren, how t" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant quotes the wise after the flesh and what is foolish before the world, in Luther's wording. KJV 1 Corinthians 1:26-27.
-  - citing: { kind: body, start: 846, fp: "— Nun gibt es aber ein praktisches Erken" }
+  - id: 01a289f8-253d-7d65-8245-d9109d8c23ae
+    weight: 1
+    citing: { kind: body, start: 846, fp: "— Nun gibt es aber ein praktisches Erken" }
     cited: { kind: body, start: 30261, fp: "Which shew the work of the law written i" }
     type: allusion
     note: >
       Kant says the moral law lies so near that it is as if literally written in the heart, echoing the law written in the heart. KJV Romans 2:15.
-  - citing: { kind: body, start: 876, fp: "Er war zwar vermutlich des festen Glaube" }
+  - id: 01a289f8-253d-7a22-9c9d-2678c0391eb0
+    weight: 2
+    citing: { kind: body, start: 876, fp: "Er war zwar vermutlich des festen Glaube" }
     cited: { kind: body, start: 27627, fp: "And the lord said unto the servant, Go o" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant gives the Latin compellite intrare (Vulgate wording) as the text an inquisitor might rely on. KJV Luke 14:23, compel them to come in.
-  - citing: { kind: body, start: 880, fp: "Die Offenbarung ist ihm doch nur durch M" }
+  - id: 01a289f8-253d-7031-833f-a1070ddabfb4
+    weight: 1
+    citing: { kind: body, start: 880, fp: "Die Offenbarung ist ihm doch nur durch M" }
     cited: { kind: body, start: 587, end: 588, fp: "And he said, Take now thy son, thine onl" }
     type: allusion
     note: >
       Kant alludes to the command to Abraham to slay his son. KJV Genesis 22:2-3.
-  - citing: { kind: body, start: 895, fp: "Wenn das aber so ist, wie reimt es sich " }
+  - id: 01a289f8-253d-7018-b3b4-a613797ed457
+    weight: 2
+    citing: { kind: body, start: 895, fp: "Wenn das aber so ist, wie reimt es sich " }
     cited: { kind: body, start: 26510, fp: "And straightway the father of the child " }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant quotes the cry of the father of the possessed child, in Luther's wording. KJV Mark 9:24.
-  - citing: { kind: body, start: 906, fp: "Der wahre (moralische) Dienst Gottes, de" }
+  - id: 01a289f8-253d-79f2-96fc-e401823deb5e
+    weight: 2
+    citing: { kind: body, start: 906, fp: "Der wahre (moralische) Dienst Gottes, de" }
     cited: { kind: body, start: 28282, fp: "God is a Spirit: and they that worship h" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant says the true service of God is a service of the heart in spirit and in truth, in Luther's wording. KJV John 4:24.
-  - citing: { kind: body, start: 920, fp: "Ein herzlicher Wunsch, Gott in allem uns" }
+  - id: 01a289f8-253d-797d-bd1f-e72dda305ef7
+    weight: 2
+    citing: { kind: body, start: 920, fp: "Ein herzlicher Wunsch, Gott in allem uns" }
     cited: { kind: body, start: 32077, fp: "Pray without ceasing." }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant says the spirit of prayer can be present without ceasing, in Luther's wording. KJV 1 Thessalonians 5:17.
-  - citing: { kind: body, start: 925, fp: "2. Das Kirchengehen, als feierlicher äuß" }
+  - id: 01a289f8-253d-73ff-a294-5b4a86eb9269
+    weight: 2
+    citing: { kind: body, start: 925, fp: "2. Das Kirchengehen, als feierlicher äuß" }
     cited: { kind: body, start: 2224, fp: "Thou shalt not make unto thee any graven" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant quotes the prohibition of images, in Luther's wording, against representing God in a human name. KJV Exodus 20:4.
-  - citing: { kind: body, start: 936, end: 937, fp: "Zu diesem Ende befleißigt er sich aller " }
+  - id: 01a289f8-253d-761c-8f0d-6346a07feaad
+    weight: 2
+    citing: { kind: body, start: 936, end: 937, fp: "Zu diesem Ende befleißigt er sich aller " }
     cited: { kind: body, start: 25175, fp: "Not every one that saith unto me, Lord, " }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant has the pseudo-servant cry Lord, Lord, so as not to have to do the will of the heavenly Father, in Luther's wording. KJV Matthew 7:21.
-  - citing: { kind: body, start: 938, fp: "— Wenn der Wahn dieses vermeinten Himmel" }
+  - id: 01a289f8-253d-7ac8-9dd0-e5c0887b9c72
+    weight: 1
+    citing: { kind: body, start: 938, fp: "— Wenn der Wahn dieses vermeinten Himmel" }
     cited: { kind: body, start: 25075, end: 25076, fp: "Neither do men light a candle, and put i" }
     type: allusion
     note: >
       Kant's inner light under the bushel that should shine through good works alludes to the candle under a bushel and the light shining before men. KJV Matthew 5:15-16.
-  - citing: { kind: body, start: 939, fp: "Der Lehrer des Evangeliums hat gleichwoh" }
+  - id: 01a289f8-253d-7c83-8374-60c79aa4f26e
+    weight: 1
+    citing: { kind: body, start: 939, fp: "Der Lehrer des Evangeliums hat gleichwoh" }
     cited: { kind: body, start: 25169, end: 25174, fp: "Ye shall know them by their fruits." }
     type: paraphrase
     note: >
       Kant says the Teacher of the Gospel gave outward fruits as the touchstone by which each can be known. KJV Matthew 7:16-20.
-  - citing: { kind: footnote, start: 36, fp: "Die Majestät des Gesetzes (gleich dem auf" }
+  - id: 01a289f8-253d-7614-9991-6a3758fbcabb
+    weight: 1
+    citing: { kind: footnote, start: 36, fp: "Die Majestät des Gesetzes (gleich dem auf" }
     cited: { kind: body, start: 2211, end: 2214, fp: "And it came to pass on the third day in " }
     type: allusion
     note: >
       Kant likens the awe aroused by the majesty of the law to Sinai, evoking the giving of the
       law with thunder, smoke and trumpet. KJV Exodus 19:16-19.
-  - citing: { kind: footnote, start: 70, fp: "Wie recht ist von Rechts wegen! 3) Die th" }
+  - id: 01a289f8-253d-732a-b3cb-9bd4f6ff1c7a
+    weight: 1
+    citing: { kind: footnote, start: 70, fp: "Wie recht ist von Rechts wegen! 3) Die th" }
     cited: { kind: body, start: 28759, fp: "Now is the judgment of this world: now s" }
     type: allusion
     note: >
       Kant's cast-out insurgent who rules as "prince of this world" takes his title from John's
       gospel. KJV John 12:31, where that prince is cast out; the title recurs at 14:30 and
       16:11.
-  - citing: { kind: footnote, start: 71, fp: "Alle bezeugte Ehrerbietung gegen das mora" }
+  - id: 01a289f8-253d-7fa6-8681-e67413563c43
+    weight: 1
+    citing: { kind: footnote, start: 71, fp: "Alle bezeugte Ehrerbietung gegen das mora" }
     cited: { kind: body, start: 28548, end: 28550, fp: "Ye are of your father the devil, and the" }
     type: paraphrase
     note: >
       Kant says the Bible calls the author of evil 'the liar from the beginning', which is Jesus on the devil in John 8:44 (KJV 'a murderer from the beginning ... a liar').
-  - citing: { kind: footnote, start: 76, fp: "Der der Anlage nach gute Baum ist es noch" }
+  - id: 01a289f8-253d-7a01-a0d6-761c7c8eccd6
+    weight: 1
+    citing: { kind: footnote, start: 76, fp: "Der der Anlage nach gute Baum ist es noch" }
     cited: { kind: body, start: 25171, end: 25172, fp: "Even so every good tree bringeth forth g" }
     type: allusion
     note: >
       The tree good in predisposition that cannot bear bad fruit recalls the saying of the good and corrupt tree in Matthew 7:17-18.
-  - citing: { kind: footnote, start: 113, fp: "— Zu dieser Vorstellungsart bequemt sich" }
+  - id: 01a289f8-253d-7bd6-aae5-12c4e06fd206
+    weight: 2
+    citing: { kind: footnote, start: 113, fp: "— Zu dieser Vorstellungsart bequemt sich" }
     cited: { kind: body, start: 28236, fp: "For God so loved the world, that he gave" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes God so loving the world, in Luther's wording; the link shows the KJV (John 3:16).
-  - citing: { kind: footnote, start: 139, fp: "— Darum wird der erste Mensch (in der he" }
+  - id: 01a289f8-253d-74c1-9f27-546a94613ed6
+    weight: 1
+    citing: { kind: footnote, start: 139, fp: "— Darum wird der erste Mensch (in der he" }
     cited: { kind: body, start: 80, end: 83, fp: "Unto the woman he said, I will greatly m" }
     type: paraphrase
     note: >
       Recalls the sentence of toil, painful childbirth and death on the first human beings (Genesis 3:16-19).
-  - citing: { kind: footnote, start: 144, fp: "Allein nun fragt's sich: kann wohl derje" }
+  - id: 01a289f8-253d-7ba2-b30c-50985903c250
+    weight: 2
+    citing: { kind: footnote, start: 144, fp: "Allein nun fragt's sich: kann wohl derje" }
     cited: { kind: body, start: 30422, fp: "There is therefore now no condemnation t" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes the one in whom there is nothing worthy of damnation, in Luther's wording; the link shows the KJV (Romans 8:1, no condemnation).
-  - citing: { kind: footnote, start: 149, fp: "Hier sollte nun dieses eher aufgeregt un" }
+  - id: 01a289f8-253d-7a50-b3df-982184735169
+    weight: 2
+    citing: { kind: footnote, start: 149, fp: "Hier sollte nun dieses eher aufgeregt un" }
     cited: { kind: body, start: 25085, fp: "Agree with thine adversary quickly, whil" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes the warning to be agreeable to your adversary while on the way, lest he deliver you to the judge, in Luther's wording; the link shows the KJV (Matthew 5:25).
-  - citing: { kind: footnote, start: 158, fp: "— Aber auch nicht dass er (wie der Wolfe" }
+  - id: 01a289f8-253d-757d-91ae-28281a53baaf
+    weight: 1
+    citing: { kind: footnote, start: 158, fp: "— Aber auch nicht dass er (wie der Wolfe" }
     cited: { kind: body, start: 27954, fp: "And he took bread, and gave thanks, and " }
     type: allusion
     note: >
       The Last Supper exhortation to do this in remembrance of him (Luke 22:19; also 1 Corinthians 11:24).
-  - citing: { kind: footnote, start: 184, fp: "Der Satz „man muss Gott mehr gehorchen, " }
+  - id: 01a289f8-253d-7510-9ae6-0c2caeca5733
+    weight: 2
+    citing: { kind: footnote, start: 184, fp: "Der Satz „man muss Gott mehr gehorchen, " }
     cited: { kind: body, start: 29303, fp: "Then Peter and the other apostles answer" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes that one must obey God more than human beings, in Luther's wording; the link shows the KJV (Acts 5:29, we ought to obey God rather than men).
-  - citing: { kind: footnote, start: 189, fp: "(†) Um dieses an einem Beispiel zu zeige" }
+  - id: 01a289f8-253d-7405-8db3-134618d77d5a
+    weight: 1
+    citing: { kind: footnote, start: 189, fp: "(†) Um dieses an einem Beispiel zu zeige" }
     cited: { kind: body, start: 16238, end: 16244, fp: "The God of my mercy shall prevent me" }
     type: paraphrase
     note: >
       Kant cites Psalm 59:11-16 as a prayer for revenge. Luther's Bible counts the psalm's
       heading as verse 1, so its verses 11-16 are 59:10-15 in the KJV.
-  - citing: { kind: footnote, start: 192, fp: "— Ohne nun einmal auf die Stelle des N. " }
+  - id: 01a289f8-253d-787d-a4b7-c819abd07f07
+    weight: 2
+    citing: { kind: footnote, start: 192, fp: "— Ohne nun einmal auf die Stelle des N. " }
     cited: { kind: body, start: 25103, end: 25104, fp: "Ye have heard that it hath been said, Th" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes To those of old it was said ... Love your enemies, bless those who curse you, in Luther's wording; the link shows the KJV (Matthew 5:43-44).
-  - citing: { kind: footnote, start: 192, fp: "— Ohne nun einmal auf die Stelle des N. " }
+  - id: 01a289f8-253d-7321-a25f-cd76ae6cdcc4
+    weight: 2
+    citing: { kind: footnote, start: 192, fp: "— Ohne nun einmal auf die Stelle des N. " }
     cited: { kind: body, start: 30600, fp: "Dearly beloved, avenge not yourselves, b" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Quotes Vengeance is mine; I will repay, saith the Lord, in Luther's wording; the link shows the KJV (Romans 12:19, citing Deuteronomy 32:35).
-  - citing: { kind: footnote, start: 195, fp: "Hierüber müssen wir also das Urteil dem " }
+  - id: 01a289f8-253d-7f55-b65d-de795b5dfc30
+    weight: 1
+    citing: { kind: footnote, start: 195, fp: "Hierüber müssen wir also das Urteil dem " }
     cited: { kind: body, start: 30477, end: 30479, fp: "(For the children being not yet born, ne" }
     type: allusion
     note: >
       Kant describes a divine decree, pronounced before human beings were born, that assigned
       each a role, recalling Paul on Jacob and Esau. KJV Romans 9:11-13.
-  - citing: { kind: footnote, start: 237, fp: "In der heiligen Weissagungsgeschichte de" }
+  - id: 01a289f8-253d-7cc5-b566-fb20ab3f9abe
+    weight: 1
+    citing: { kind: footnote, start: 237, fp: "In der heiligen Weissagungsgeschichte de" }
     cited: { kind: body, start: 25936, end: 25938, fp: "When the Son of man shall come in his gl" }
     type: allusion
     note: >
       Kant observes that in the prophetic history of the last things the world judge is called the Son of man; this is the judgment scene of Matthew 25:31-33.
-  - citing: { kind: footnote, start: 245, fp: "Denn in der Anklage der Pharisäer, dass " }
+  - id: 01a289f8-253d-750d-bdd3-06ad85da98f6
+    weight: 1
+    citing: { kind: footnote, start: 245, fp: "Denn in der Anklage der Pharisäer, dass " }
     cited: { kind: body, start: 29016, fp: "The Jews answered him, We have a law, an" }
     type: allusion
     note: >
       Kant discusses the charge that Christ called himself the Son of God, recalling John 19:7;
       compare Matthew 26:63-65 and John 10:33-36.
-  - citing: { kind: footnote, start: 251, fp: "Dieser Geist, durch welchen die Liebe Go" }
+  - id: 01a289f8-253d-77c1-960d-fb7a9587ad1d
+    weight: 2
+    citing: { kind: footnote, start: 251, fp: "Dieser Geist, durch welchen die Liebe Go" }
     cited: { kind: body, start: 28903, fp: "Howbeit when he, the Spirit of truth, is" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant quotes that the Spirit "in alle Wahrheit leitet", in Luther's wording; the link shows the KJV of John 16:13 ("will guide you into all truth").
-  - citing: { kind: footnote, start: 262, fp: "— Auf solche Weise können meiner Meinung" }
+  - id: 01a289f8-253d-7b4e-9451-1cd74cc1c2f4
+    weight: 2
+    citing: { kind: footnote, start: 262, fp: "— Auf solche Weise können meiner Meinung" }
     cited: { kind: body, start: 28237, end: 28238, fp: "For God sent not his Son into the world " }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant quotes John 3:17 and 18 in Luther's wording and cites them as "Ev. Joh. III, 17" and "V. 18"; the link shows the KJV.
-  - citing: { kind: footnote, start: 262, fp: "— Auf solche Weise können meiner Meinung" }
+  - id: 01a289f8-253d-7519-be28-08425788ea60
+    weight: 2
+    citing: { kind: footnote, start: 262, fp: "— Auf solche Weise können meiner Meinung" }
     cited: { kind: body, start: 28898, fp: "And when he is come, he will reprove the" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant also quotes of the Spirit "Er wird die Welt richten um der Sünde und um der Gerechtigkeit willen" in Luther's wording; the link shows the KJV of John 16:8 ("reprove the world of sin, and of righteousness, and of judgment").
-  - citing: { kind: footnote, start: 271, fp: "Wenn es auch heißt: „Man soll Gott mehr " }
+  - id: 01a289f8-253d-761f-8001-90ae8e583cec
+    weight: 2
+    citing: { kind: footnote, start: 271, fp: "Wenn es auch heißt: „Man soll Gott mehr " }
     cited: { kind: body, start: 29303, fp: "Then Peter and the other apostles answer" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant quotes that one must obey God rather than men and then restricts its meaning, in Luther's wording. KJV Acts 5:29.
-  - citing: { kind: footnote, start: 276, fp: "— In der angeführten Schriftstelle wird " }
+  - id: 01a289f8-253d-7c9f-ad26-1250edae29f7
+    weight: 1
+    citing: { kind: footnote, start: 276, fp: "— In der angeführten Schriftstelle wird " }
     cited: { kind: body, start: 25094, end: 25096, fp: "But I say unto you, Swear not at all; ne" }
     type: paraphrase
     note: >
       Kant says the cited passage presents oath-taking as an absurd presumption of making things real by magic words. KJV Matthew 5:34-36; the passage is cited in the body at his V. 34-37.
-  - citing: { kind: footnote, start: 277, end: 278, fp: "— Aber man sieht wohl, dass der weise Le" }
+  - id: 01a289f8-253d-78da-aac8-67512f10471e
+    weight: 2
+    citing: { kind: footnote, start: 277, end: 278, fp: "— Aber man sieht wohl, dass der weise Le" }
     cited: { kind: body, start: 25097, fp: "But let your communication be, Yea, yea;" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant quotes that what goes beyond Yea, yea and Nay, nay is of evil, in Luther's wording. KJV Matthew 5:37.
-  - citing: { kind: footnote, start: 279, fp: "Die enge Pforte und der schmale Weg, der" }
+  - id: 01a289f8-253d-7de0-9d6a-4a0159d0facc
+    weight: 1
+    citing: { kind: footnote, start: 279, fp: "Die enge Pforte und der schmale Weg, der" }
     cited: { kind: body, start: 25166, end: 25167, fp: "Enter ye in at the strait gate: for wide" }
     type: paraphrase
     note: >
       Kant explains the narrow gate and narrow way as the good way of life and the wide gate and broad way as the church. KJV Matthew 7:13-14.
-  - citing: { kind: footnote, start: 306, fp: "„Dasjenige Joch ist sanft, und die Last " }
+  - id: 01a289f8-253d-71e3-a0ea-d1feff0840e8
+    weight: 2
+    citing: { kind: footnote, start: 306, fp: "„Dasjenige Joch ist sanft, und die Last " }
     cited: { kind: body, start: 25341, fp: "For my yoke is easy, and my burden is li" }
     type: verbatim
     verbatim_kind: entirety
     note: >
       Kant quotes that the yoke is easy and the burden light, in Luther's wording. KJV Matthew 11:30.
-  - citing: { kind: footnote, start: 307, fp: "Von dieser Art sind aber nur die moralis" }
+  - id: 01a289f8-253d-7fdf-a3d4-a73f9ec7db2c
+    weight: 2
+    citing: { kind: footnote, start: 307, fp: "Von dieser Art sind aber nur die moralis" }
     cited: { kind: body, start: 33148, fp: "For this is the love of God, that we kee" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant quotes My commandments are not heavy as the founder's saying, in Luther's wording; the words are closest to 1 John 5:3, his commandments are not grievous, and not to a saying of Jesus in the gospels.
-  - citing: { kind: footnote, start: 338, end: 342, fp: "— Der Lehrer des Evangeliums hat aber de" }
+  - id: 01a289f8-253d-74a5-9e07-04c75933674b
+    weight: 1
+    citing: { kind: footnote, start: 338, end: 342, fp: "— Der Lehrer des Evangeliums hat aber de" }
     cited: { kind: body, start: 25119, end: 25124, fp: "After this manner therefore pray ye: Our" }
     type: paraphrase
     note: >
       Kant says the Teacher of the Gospel expressed the spirit of prayer in one formula and discusses the wish for the kingdom and the petition for daily bread. KJV Matthew 6:9-13 (the Lord's Prayer).
-  - citing: { kind: footnote, start: 345, fp: "Ja sogar: ob der Gegenstand gleich moral" }
+  - id: 01a289f8-253d-7485-b83d-8eb612980eda
+    weight: 1
+    citing: { kind: footnote, start: 345, fp: "Ja sogar: ob der Gegenstand gleich moral" }
     cited: { kind: body, start: 31718, end: 31720, fp: "That ye put off concerning the former co" }
     type: allusion
     note: >
       Kant's putting on the new man, rebirth, echoes the call to put off the old man and put on the new. KJV Ephesians 4:22-24.
-  - citing: { kind: footnote, start: 348, fp: "Da Gott dem Menschen keine Kraft verleih" }
+  - id: 01a289f8-253d-7575-8ad2-81988d2305af
+    weight: 2
+    citing: { kind: footnote, start: 348, fp: "Da Gott dem Menschen keine Kraft verleih" }
     cited: { kind: body, start: 25591, fp: "And Jesus said unto them, Because of you" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant quotes the saying about faith like a mustard seed, in Luther's wording, to discuss the gift of miracles. KJV Matthew 17:20; Luke 17:6 is a parallel.
-  - citing: { kind: footnote, start: 354, fp: "Diese aber gelingt nicht anders, als das" }
+  - id: 01a289f8-253d-7cf4-979a-530f5fa1a582
+    weight: 1
+    citing: { kind: footnote, start: 354, fp: "Diese aber gelingt nicht anders, als das" }
     cited: { kind: body, start: 30786, end: 30787, fp: "Know ye not that ye are the temple of Go" }
     type: allusion
     note: >

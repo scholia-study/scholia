@@ -2,7 +2,9 @@
 citing_book: phaenomenologie-des-geistes
 cited_book: kritik-der-reinen-vernunft-b
 links:
-  - citing: { kind: body, start: 329, fp: "Ehensowenig ist, nachdem die kantische, " }
+  - id: 01a289f8-1edd-70b9-ae7b-98ae8d609b7a
+    weight: 1
+    citing: { kind: body, start: 329, fp: "Ehensowenig ist, nachdem die kantische, " }
     cited: { kind: body, start: 709, end: 715, fp: "Dass allerwärts eine gleiche Zahl der Ka" }
     type: allusion
     note: >
@@ -10,12 +12,16 @@ links:
       unconceived) and objects to its being turned into a lifeless schema. It points to Kant's second
       remark on the table of categories (Section 11, B 110-111), that each class has three categories
       and the third arises from combining the first two.
-  - citing: { kind: body, start: 1410, fp: "Die Vielheit der Kategorien aber auf irg" }
+  - id: 01a289f8-1edd-743a-b2f9-5efe78598f3f
+    weight: 1
+    citing: { kind: body, start: 1410, fp: "Die Vielheit der Kategorien aber auf irg" }
     cited: { kind: body, start: 679, end: 684, fp: "Dieselbe Funktion, welche den verschiede" }
     type: allusion
     note: >
       Hegel calls it a disgrace for science to pick up the multiplicity of categories again from the judgments and simply accept them, demanding that the understanding show their necessity. This is the target of Kant's derivation of the categories from the logical functions of judgment in the Clue section (B 105-107), where Kant insists the division is systematic and not rhapsodic, unlike Aristotle's.
-  - citing: { kind: body, start: 3620, fp: "Die moralische Weltanschauung ist daher " }
+  - id: 01a289f8-1edd-7f58-a737-440ecd17d04d
+    weight: 1
+    citing: { kind: body, start: 3620, fp: "Die moralische Weltanschauung ist daher " }
     cited: { kind: body, start: 3194, fp: "Ich habe kurz vorher gesagt, dass in die" }
     type: allusion
     note: >

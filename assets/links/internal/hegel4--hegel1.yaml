@@ -2,12 +2,16 @@
 citing_book: enzyklopaedie-der-philosophischen-wissenschaften
 cited_book: phaenomenologie-des-geistes
 links:
-  - citing: { kind: body, start: 412, fp: "In meiner Phänomenologie des Geistes, we" }
+  - id: 01a289f8-1f5b-7434-b772-f1a07b7b3ed8
+    weight: 1
+    citing: { kind: body, start: 412, fp: "In meiner Phänomenologie des Geistes, we" }
     cited: { kind: body, start: 512, end: 514, fp: "Aus diesem Grunde soll hier die Darstell" }
     type: paraphrase
     note: >
       Hegel recalls that his Phenomenology of Spirit takes the path from immediate consciousness through its dialectic to the standpoint of philosophical science, which is the programme stated in the Introduction (the presentation of appearing knowled— the way of natural consciousness to true knowing).
-  - citing: { kind: body, start: 3040, fp: "– Die räumliche und zeitliche Einzelnhei" }
+  - id: 01a289f8-1f5b-77c3-9b98-d2b178eb9f31
+    weight: 1
+    citing: { kind: body, start: 3040, fp: "– Die räumliche und zeitliche Einzelnhei" }
     cited: { kind: body, start: 605, end: 619, fp: "Sie ist also selbst zu fragen: Was ist d" }
     type: paraphrase
     note: >

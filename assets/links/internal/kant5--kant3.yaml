@@ -2,22 +2,30 @@
 citing_book: die-religion-innerhalb-der-grenzen-der-blossen-vernunft
 cited_book: kritik-der-urteilskraft
 links:
-  - citing: { kind: body, start: 12, end: 13, fp: "Es kann also der Moral nicht gleichgülti" }
+  - id: 01a289f8-250e-79fd-8a65-4eba4dd51f8e
+    weight: 1
+    citing: { kind: body, start: 12, end: 13, fp: "Es kann also der Moral nicht gleichgülti" }
     cited: { kind: body, start: 1883, end: 1889, fp: "Wir können also einen rechtschaffenen Ma" }
     type: paraphrase
     note: >
       The upright person who honors the moral law and imagines a world with a final end recalls the Critique of Judgment's Spinoza-type upright man.
-  - citing: { kind: body, start: 266, fp: "Das, was allein eine Welt zum Gegenstand" }
+  - id: 01a289f8-250e-7a7b-b319-24fd393404f0
+    weight: 1
+    citing: { kind: body, start: 266, fp: "Das, was allein eine Welt zum Gegenstand" }
     cited: { kind: footnote, start: 93, end: 95, fp: "Wenn ich aber nach dem Endzwecke der Sch" }
     type: paraphrase
     note: >
       Man in moral perfection as the end of creation, with happiness only its consequence, restates the Critique of Judgment's note on the final end.
-  - citing: { kind: body, start: 464, fp: "In Ansehung der letzteren kann ein jeder" }
+  - id: 01a289f8-250e-7c4a-9f82-a0ed4f124c12
+    weight: 1
+    citing: { kind: body, start: 464, fp: "In Ansehung der letzteren kann ein jeder" }
     cited: { kind: body, start: 2051, end: 2052, fp: "Die moralische Teleologie hingegen, welc" }
     type: paraphrase
     note: >
       Kant says the concept of the deity springs only from awareness of the moral laws and reason's need for a power fulfilling the moral final end. The Critique of the Power of Judgment states that moral teleology alone gives the determinate concept of a world-author and leads to religion (Methodology, on moral theology).
-  - citing: { kind: body, start: 923, end: 924, fp: "So hat die Betrachtung der tiefen Weishe" }
+  - id: 01a289f8-250e-7710-a0c3-4d869bfbcbe0
+    weight: 1
+    citing: { kind: body, start: 923, end: 924, fp: "So hat die Betrachtung der tiefen Weishe" }
     cited: { kind: body, start: 657, end: 663, fp: "Hier scheint kein Gefühl der Erhabenheit" }
     type: allusion
     note: >

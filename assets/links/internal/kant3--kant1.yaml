@@ -2,31 +2,41 @@
 citing_book: kritik-der-urteilskraft
 cited_book: kritik-der-reinen-vernunft-b
 links:
-  - citing: { kind: body, start: 51, fp: "— Die Möglichkeit, das Zusammenbestehen " }
+  - id: 01a289f8-24d1-775a-8113-4b08892d9660
+    weight: 1
+    citing: { kind: body, start: 51, fp: "— Die Möglichkeit, das Zusammenbestehen " }
     cited: { kind: body, start: 2846, end: 2851, fp: "Denn sind Erscheinungen Dinge an sich se" }
     type: paraphrase
     note: >
       Kant says the Critique of Pure Reason proved that the two legislations can coexist in one subject without contradiction, by exposing the dialectical illusion in the objections. This is the resolution of the third antinomy, where freedom is saved only if appearances are not things in themselves.
-  - citing: { kind: body, start: 94, fp: "»Die Natur nimmt den kürzesten Weg (lex " }
+  - id: 01a289f8-24d1-7e48-8eca-4eca35fc9a59
+    weight: 1
+    citing: { kind: body, start: 94, fp: "»Die Natur nimmt den kürzesten Weg (lex " }
     cited: { kind: body, start: 3417, end: 3419, fp: "Das erste Gesetz also verhütet die Aussc" }
     type: allusion
     note: >
       The maxims of nature taking the shortest way, making no leap, and not multiplying
       principles beyond necessity restate the logical laws of the Appendix to the Transcendental
       Dialectic (parsimony, continuity of forms). Kant gives no reference.
-  - citing: { kind: body, start: 100, fp: "Z. B. der Verstand sagt: Alle Veränderun" }
+  - id: 01a289f8-24d1-7ff2-8721-75248bab18b2
+    weight: 1
+    citing: { kind: body, start: 100, fp: "Z. B. der Verstand sagt: Alle Veränderun" }
     cited: { kind: body, start: 1278, end: 1280, fp: "Alle Veränderungen geschehen nach dem Ge" }
     type: paraphrase
     note: >
       The example "All change has its cause" is the principle of the Second Analogy, and the condition of subsumption (succession of determinations of one and the same thing) restates its definition of change.
-  - citing: { kind: body, start: 110, fp: "Ob er also gleich in Ansehung derselben " }
+  - id: 01a289f8-24d1-7452-b52e-493946f548dc
+    weight: 1
+    citing: { kind: body, start: 110, fp: "Ob er also gleich in Ansehung derselben " }
     cited: { kind: body, start: 3408, end: 3410, fp: "Die Vernunft bereitet also dem Verstande" }
     type: allusion
     note: >
       The a priori principle of a comprehensible subordination of genera and species and of
       continuity corresponds to the principles of homogeneity, specification and continuity of
       forms in the regulative use of reason. Kant gives no reference.
-  - citing: { kind: body, start: 164, fp: "— Allein wenn die Bestimmungsgründe der " }
+  - id: 01a289f8-24d1-7f68-ae2f-d679df46e71b
+    weight: 1
+    citing: { kind: body, start: 164, fp: "— Allein wenn die Bestimmungsgründe der " }
     cited: { kind: body, start: 2854, end: 2855, fp: "Ich nenne dasjenige an einem Gegenstande" }
     type: allusion
     note: >
@@ -34,133 +44,185 @@ links:
       concept of a causality through freedom whose supersensible ground is not appearance. The
       first Critique introduces the intelligible cause in the section on the possibility of
       causality through freedom. Kant does not name the earlier passage.
-  - citing: { kind: body, start: 319, fp: "Wäre die gegebene Vorstellung, welche da" }
+  - id: 01a289f8-24d1-7b5e-8ade-e62594962967
+    weight: 1
+    citing: { kind: body, start: 319, fp: "Wäre die gegebene Vorstellung, welche da" }
     cited: { kind: body, start: 995, end: 998, fp: "Wir wollen diese formale und reine Bedin" }
     type: allusion
     note: >
       The parenthesis points to the objective schematism of the power of judgment, "of which the Critique treats", i.e. the chapter on the Schematism of the pure concepts of the understanding. The cited range introduces the schema as a product of imagination mediating understanding and intuition.
-  - citing: { kind: body, start: 599, fp: "Da aber dieses Grundmaß ein sich selbst wi" }
+  - id: 01a289f8-24d1-7ad3-87b3-7b716d3a72c8
+    weight: 1
+    citing: { kind: body, start: 599, fp: "Da aber dieses Grundmaß ein sich selbst wi" }
     cited: { kind: body, start: 2316, end: 2320, fp: "Nun besteht aber eben darin die Unendlichk" }
     type: allusion
     note: >
       Kant calls nature's absolute foundational measure self-contradictory because an absolute totality of an endless progression is impossible, pointing the concept of nature to a supersensible substrate. This evokes the First Antinomy's proofs that an infinite series cannot be completed by successive synthesis (Transcendental Dialectic, Antinomy of Pure Reason, First Conflict).
-  - citing: { kind: body, start: 839, end: 840, fp: "Diesem liegen nun Begriffe a priori von de" }
+  - id: 01a289f8-24d1-7141-993b-4bb3591ed562
+    weight: 1
+    citing: { kind: body, start: 839, end: 840, fp: "Diesem liegen nun Begriffe a priori von de" }
     cited: { kind: body, start: 767, end: 777, fp: "Es sind nur zwei Fälle möglich, unter dene" }
     type: paraphrase
     note: >
       Kant recalls that the categories need a deduction, furnished in the Critique of Pure Reason, which answered how synthetic cognitive judgments a priori are possible. The cited passage is the transition to the transcendental deduction (§ 14), where the categories' objective validity is grounded in their being conditions of the possibility of experience.
-  - citing: { kind: body, start: 847, fp: "Dass sie aber, obgleich das Prädikat (der " }
+  - id: 01a289f8-24d1-78d8-b6f7-def38d679b7a
+    weight: 2
+    citing: { kind: body, start: 847, fp: "Dass sie aber, obgleich das Prädikat (der " }
     cited: { kind: body, start: 227, end: 229, fp: "Die eigentliche Aufgabe der reinen Vernunf" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Kant places the critique of the power of judgment under the general problem of transcendental philosophy, quoting the question "How are synthetic judgments a priori possible?". It is the formulation of the proper task of pure reason in the Introduction (B 19, section VI), on whose solution metaphysics stands or falls.
-  - citing: { kind: body, start: 1040, fp: "— Man sieht leicht, dass sie das Gegenstüc" }
+  - id: 01a289f8-24d1-76f2-bb7b-4df15b0f7fb3
+    weight: 1
+    citing: { kind: body, start: 1040, fp: "— Man sieht leicht, dass sie das Gegenstüc" }
     cited: { kind: body, start: 2026, fp: "Ich verstehe unter der Idee einen notwendi" }
     type: paraphrase
     note: >
       Kant defines the aesthetic idea as the counterpart of a rational idea, which is a concept to which no intuition can be adequate. This restates the Critique's definition of a transcendental idea as a necessary concept of reason to which no congruent object can be given in the senses (Transcendental Dialectic, Book I, section 2, "Von den transzendentalen Ideen").
-  - citing: { kind: body, start: 1232, fp: "Man sieht also, dass die Hebung der Anti" }
+  - id: 01a289f8-24d1-7d57-b24d-5f6336dd8271
+    weight: 1
+    citing: { kind: body, start: 1232, fp: "Man sieht also, dass die Hebung der Anti" }
     cited: { kind: body, start: 2656, end: 2668, fp: "Die ganze Antinomie der reinen Vernunft " }
     type: allusion
     note: >
       Kant says the removal of the antinomy of taste follows the course the Critique took with the antinomies of pure theoretical reason, forcing us to look to the supersensible. The model is the Critical Decision of the cosmological dispute (Antinomy chapter, section 7), where the major premise of the dialectical argument is shown to use the conditioned in two senses.
-  - citing: { kind: body, start: 1237, end: 1239, fp: "Sie sind entweder nach einem bloß subjek" }
+  - id: 01a289f8-24d1-723c-81ea-56c2db51aa2f
+    weight: 1
+    citing: { kind: body, start: 1237, end: 1239, fp: "Sie sind entweder nach einem bloß subjek" }
     cited: { kind: body, start: 2025, end: 2026, fp: "Daher ist der objektive Gebrauch der rei" }
     type: paraphrase
     note: >
       Kant restates the contrast between ideas of reason, concepts to which no adequate intuition can be given and whose use is transcendent, and understanding concepts, which are immanent and can be supported by experience. The source is the Transcendental Dialectic section 'Von den transzendentalen Ideen', where the Idea is defined as a necessary concept of reason with no congruent object in the senses.
-  - citing: { kind: body, start: 1256, end: 1260, fp: "Folgende wichtige Bemerkung bietet sich " }
+  - id: 01a289f8-24d1-7edc-8612-afa26cf8ff11
+    weight: 1
+    citing: { kind: body, start: 1256, end: 1260, fp: "Folgende wichtige Bemerkung bietet sich " }
     cited: { kind: body, start: 2625, end: 2632, fp: "Wir haben in der transzendentalen Ästhet" }
     type: paraphrase
     note: >
       Kant remarks that there are three antinomies (theoretical, aesthetic, practical), all forcing reason to treat objects of sense as mere appearances with an intelligible substrate, and notes the first two were shown unavoidable and solvable elsewhere. The theoretical case is the transcendental idealism that Section 6 of the Antinomy chapter makes the key to resolving the cosmological dialectic.
-  - citing: { kind: body, start: 1292, fp: "So wie die Idealität der Gegenstände der" }
+  - id: 01a289f8-24d1-7cf9-8b4f-85a2cfb8b74c
+    weight: 1
+    citing: { kind: body, start: 1292, fp: "So wie die Idealität der Gegenstände der" }
     cited: { kind: body, start: 331, end: 333, fp: "Wie kann nun eine äußere Anschauung dem " }
     type: allusion
     note: >
       Kant compares the ideality of purposiveness in the judgment of beauty to the ideality of objects of sense as appearances, the only way to explain how their forms can be determined a priori. This points to the Transcendental Aesthetic, section on space (transcendental exposition), where space as a mere form of our sensibility alone explains geometry as synthetic a priori cognition.
-  - citing: { kind: body, start: 1293, end: 1296, fp: "Die Realität unserer Begriffe darzutun, " }
+  - id: 01a289f8-24d1-7093-8287-8c3f0b015c1c
+    weight: 1
+    citing: { kind: body, start: 1293, end: 1296, fp: "Die Realität unserer Begriffe darzutun, " }
     cited: { kind: body, start: 985, end: 987, fp: "Nun ist klar, dass es ein Drittes geben " }
     type: allusion
     note: >
       Kant states that proving the reality of concepts requires intuitions, called examples for empirical concepts and schemata for pure concepts of the understanding. This relies on the transcendental schema as the third, mediating representation between category and appearance (Analytic of Principles, Schematism).
-  - citing: { kind: body, start: 1363, fp: "Nun sollte uns zwar eben diese Harmonie," }
+  - id: 01a289f8-24d1-709c-9043-ab864da42994
+    weight: 1
+    citing: { kind: body, start: 1363, fp: "Nun sollte uns zwar eben diese Harmonie," }
     cited: { kind: body, start: 335, end: 338, fp: "a) Der Raum stellt gar keine Eigenschaft" }
     type: allusion
     note: >
       Kant argues that the harmony of geometrical figures with many purposes should lead us to see that space is only a way of representing in us, so that we bring the purposiveness into the figure ourselves. This is the Transcendental Aesthetic doctrine of space as the subjective form of outer sense (section 1, conclusions from the concept of space).
-  - citing: { kind: body, start: 1494, fp: "So war die transzendentale Urteilskraft," }
+  - id: 01a289f8-24d1-74b4-a6bc-99430b81e6b8
+    weight: 1
+    citing: { kind: body, start: 1494, fp: "So war die transzendentale Urteilskraft," }
     cited: { kind: body, start: 976, end: 978, fp: "Es hat aber die Transzendentalphilosophi" }
     type: paraphrase
     note: >
       Kant recalls that transcendental judgment, subsuming under the categories, supplied only the sensible conditions under which a given concept gains reality and so was not itself legislative. This recalls the Introduction to the Analytic of Principles (transcendental doctrine of judgment), which says that transcendental philosophy specifies a priori the case to which the rule applies, leading into the Schematism.
-  - citing: { kind: body, start: 1604, end: 1611, fp: "Es ist dem menschlichen Verstande unumgä" }
+  - id: 01a289f8-24d1-7231-971a-0f0751f4d460
+    weight: 1
+    citing: { kind: body, start: 1604, end: 1611, fp: "Es ist dem menschlichen Verstande unumgä" }
     cited: { kind: body, start: 1465, end: 1467, fp: "Die Kategorien der Modalität haben das B" }
     type: paraphrase
     note: >
       Kant explains the possible/actual distinction as holding only for a discursive human understanding; the first Critique's Postulates of empirical thought say that the modal categories add nothing to the object but only express its relation to the faculty of cognition (B 266-267).
-  - citing: { kind: body, start: 1629, fp: "Wenn das aber ist, so muss hier die Idee" }
+  - id: 01a289f8-24d1-7f85-9f99-795d375f11ed
+    weight: 1
+    citing: { kind: body, start: 1629, fp: "Wenn das aber ist, so muss hier die Idee" }
     cited: { kind: body, start: 495, end: 498, fp: "IV. In der natürlichen Theologie, da man" }
     type: allusion
     note: >
       Kant expressly recalls that the first Critique obliged us to hold in mind another possible intuition (one for which objects are mere appearances); this is the remark on original and derivative intuition in the Transcendental Aesthetic (B 71-72).
-  - citing: { kind: body, start: 1633, fp: "Weil aber zum Erkenntnis doch auch Ansch" }
+  - id: 01a289f8-24d1-71ed-9c28-7750f70d8c33
+    weight: 1
+    citing: { kind: body, start: 1633, fp: "Weil aber zum Erkenntnis doch auch Ansch" }
     cited: { kind: body, start: 861, end: 864, fp: "Allein von einem Stücke konnte ich im ob" }
     type: allusion
     note: >
       The intuitive understanding conceived negatively, as not discursive, is the divine understanding the first Critique mentions in the Transcendental Deduction (B 145-146), where a being with intellectual intuition is thought.
-  - citing: { kind: body, start: 1835, end: 1836, fp: "Aus diesem so bestimmten Prinzip der Kau" }
+  - id: 01a289f8-24d1-70c8-ae9a-2d66fcc2d7c4
+    weight: 1
+    citing: { kind: body, start: 1835, end: 1836, fp: "Aus diesem so bestimmten Prinzip der Kau" }
     cited: { kind: body, start: 4160, end: 4162, fp: "Dagegen wenn wir aus dem Gesichtspunkte " }
     type: paraphrase
     note: >
       Kant derives the divine attributes (omniscient, omnipotent, omnipresent, eternal) from the moral final end, as the Canon of Pure Reason does when it determines the concept of God from the moral unity of ends (B 842-843).
-  - citing: { kind: body, start: 1921, end: 1924, fp: "Sobald die Menschen über Recht und Unrec" }
+  - id: 01a289f8-24d1-7b38-89bb-04d1c5e11d3b
+    weight: 1
+    citing: { kind: body, start: 1921, end: 1924, fp: "Sobald die Menschen über Recht und Unrec" }
     cited: { kind: body, start: 4171, end: 4173, fp: "Wir finden daher auch in der Geschichte " }
     type: allusion
     note: >
       The moral proof is said to be old, arising from human reflection on right and wrong before any attention to nature's purposiveness; the Canon makes the same historical point about moral concepts preceding the theology of nature (B 846-847).
-  - citing: { kind: body, start: 1930, fp: "— Was aber Religion betrifft, d. i. die " }
+  - id: 01a289f8-24d1-7c31-9e6f-6f5dad96f784
+    weight: 1
+    citing: { kind: body, start: 1930, fp: "— Was aber Religion betrifft, d. i. die " }
     cited: { kind: body, start: 4174, end: 4177, fp: "Wenn aber praktische Vernunft nun diesen" }
     type: paraphrase
     note: >
       Religion must not be founded on theoretical knowledge of God but morality must come first, as the Canon says of moral theology (B 847-848).
-  - citing: { kind: body, start: 1931, end: 1932, fp: "In Ansehung der Hoffnung eines künftigen" }
+  - id: 01a289f8-24d1-7803-8bce-426fd0441ab1
+    weight: 1
+    citing: { kind: body, start: 1931, end: 1932, fp: "In Ansehung der Hoffnung eines künftigen" }
     cited: { kind: body, start: 2180, end: 2182, fp: "Also wenn der Materialismus zur Erklärun" }
     type: paraphrase
     note: >
       The doctrine of the soul gives only a negative concept and guards against materialism without becoming pneumatology, as the first Critique's Paralogisms conclude (B 420-421).
-  - citing: { kind: body, start: 1945, fp: "1) Was den logisch-gerechten, vom Allgem" }
+  - id: 01a289f8-24d1-7792-94c2-c3328d88df1f
+    weight: 1
+    citing: { kind: body, start: 1945, fp: "1) Was den logisch-gerechten, vom Allgem" }
     cited: { kind: body, start: 1662, end: 1666, fp: "Ich nenne einen Begriff problematisch, d" }
     type: paraphrase
     note: >
       Kant says the Critique established that the concept of a supersensible being has no corresponding intuition and stays problematic; this is the Phaenomena and Noumena chapter on the problematic concept of a noumenon (B 310-311).
-  - citing: { kind: body, start: 1960, fp: "Erkennbare Dinge sind nun von dreifacher" }
+  - id: 01a289f8-24d1-727f-b6c0-a9640d99363f
+    weight: 1
+    citing: { kind: body, start: 1960, fp: "Erkennbare Dinge sind nun von dreifacher" }
     cited: { kind: body, start: 4190, end: 4194, fp: "Das Fürwahrhalten oder die subjektive Gü" }
     type: paraphrase
     note: >
       The three kinds of cognizable things (opinion, fact, faith) correspond to the Canon's grades of holding-to-be-true, opining, knowing and believing (B 850).
-  - citing: { kind: body, start: 1998, fp: "Gott, Freiheit und Seelenunsterblichkeit" }
+  - id: 01a289f8-24d1-773c-a815-86cd48a256e3
+    weight: 1
+    citing: { kind: body, start: 1998, fp: "Gott, Freiheit und Seelenunsterblichkeit" }
     cited: { kind: body, start: 148, end: 149, fp: "Diese unvermeidlichen Aufgaben der reine" }
     type: paraphrase
     note: >
       God, freedom and immortality as the aim of all metaphysics restates the Introduction's statement of the unavoidable problems of pure reason (B 7).
-  - citing: { kind: body, start: 2016, fp: "Der einen bloß metaphysischen Naturbegri" }
+  - id: 01a289f8-24d1-7e3d-a056-1dfa4d562933
+    weight: 1
+    citing: { kind: body, start: 2016, fp: "Der einen bloß metaphysischen Naturbegri" }
     cited: { kind: body, start: 3119, end: 3123, fp: "Wider alle diese allgemeine Schlüsse (de" }
     type: paraphrase
     note: >
       The Allgemeine Anmerkung restates the ontological proof from the concept of the most real being, which the first Critique dissects in its chapter on the impossibility of an ontological proof (B 620-625).
-  - citing: { kind: body, start: 2017, fp: "— Der andere (den man auch den metaphysi" }
+  - id: 01a289f8-24d1-762d-8b19-cf6fe8f33d86
+    weight: 1
+    citing: { kind: body, start: 2017, fp: "— Der andere (den man auch den metaphysi" }
     cited: { kind: body, start: 3167, end: 3174, fp: "Er lautet also: Wenn etwas existiert, so" }
     type: paraphrase
     note: >
       Restates the cosmological proof from necessary existence to the most real being, as the first Critique presents and criticizes it in the chapter on the impossibility of a cosmological proof (B 632-634).
-  - citing: { kind: body, start: 2057, fp: "Auch wird die Befremdung, oder der vorge" }
+  - id: 01a289f8-24d1-76ca-91ad-e550266013d2
+    weight: 1
+    citing: { kind: body, start: 2057, fp: "Auch wird die Befremdung, oder der vorge" }
     cited: { kind: body, start: 873, end: 875, fp: "Folglich liefern uns die Kategorien verm" }
     type: paraphrase
     note: >
       Kant refers to the critique's teaching that the categories yield cognition only when applied to objects of sense, as stated in the Transcendental Deduction (B 146-148).
-  - citing: { kind: footnote, start: 18, end: 19, fp: "Soll eine Einteilung a priori geschehen," }
+  - id: 01a289f8-24d1-764f-9e1d-4e8659ae495d
+    weight: 1
+    citing: { kind: footnote, start: 18, end: 19, fp: "Soll eine Einteilung a priori geschehen," }
     cited: { kind: body, start: 709, end: 711, fp: "Dass allerwärts eine gleiche Zahl der Ka" }
     type: allusion
     note: >

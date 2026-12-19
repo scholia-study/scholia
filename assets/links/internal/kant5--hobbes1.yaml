@@ -2,7 +2,9 @@
 citing_book: die-religion-innerhalb-der-grenzen-der-blossen-vernunft
 cited_book: leviathan
 links:
-  - citing: { kind: footnote, start: 178, end: 179, fp: "Hobbes' Satz: status hominum naturalis e" }
+  - id: 01a289f8-24f7-7844-aec2-98aa61fca692
+    weight: 1
+    citing: { kind: footnote, start: 178, end: 179, fp: "Hobbes' Satz: status hominum naturalis e" }
     cited: { kind: body, start: 961, end: 964, fp: "Hereby it is manifest, that during the t" }
     type: paraphrase
     note: >

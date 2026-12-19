@@ -2,7 +2,9 @@
 citing_book: kritik-der-reinen-vernunft-b
 cited_book: leviathan
 links:
-  - citing: { kind: body, start: 3835, fp: "Auch nötigen die endlosen Streitigkeiten" }
+  - id: 01a289f8-249e-7cac-958e-0914f4fb430d
+    weight: 1
+    citing: { kind: body, start: 3835, fp: "Auch nötigen die endlosen Streitigkeiten" }
     cited: { kind: body, start: 1304, fp: "The final Cause, End, or Design of men," }
     type: allusion
     note: >

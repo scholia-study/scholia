@@ -2,42 +2,54 @@
 citing_book: wissenschaft-der-logik
 cited_book: phaenomenologie-des-geistes
 links:
-  - citing: { kind: body, start: 31, fp: "Die Philosophie, indem sie Wissenschaft " }
+  - id: 01a289f8-1efe-70aa-802e-286875e81aa8
+    weight: 1
+    citing: { kind: body, start: 31, fp: "Die Philosophie, indem sie Wissenschaft " }
     cited: { kind: body, start: 316, end: 323, fp: "Denn die Methode ist nichts anderes als " }
     type: paraphrase
     note: >
       Hegel recalls that philosophy cannot borrow its method from a subordinate science like mathematics;
       the Phenomenology's Preface makes this case where it says the demonstrative method is external to
       its subject and belongs to mathematics alone.
-  - citing: { kind: body, start: 40, end: 45, fp: "– In dieser Weise habe ich das Bewusstse" }
+  - id: 01a289f8-1efe-76fa-9760-100f1eb7a71e
+    weight: 1
+    citing: { kind: body, start: 40, end: 45, fp: "– In dieser Weise habe ich das Bewusstse" }
     cited: { kind: body, start: 512, end: 515, fp: "Aus diesem Grunde soll hier die Darstell" }
     type: allusion
     note: >
       Hegel says he tried to present consciousness in this way in the Phenomenology and defines the
       relation of that science to the Logic; the Phenomenology's Introduction announces the presentation
       of appearing knowledge as the path of natural consciousness toward science.
-  - citing: { kind: body, start: 64, fp: "Aber indem so die logischen Gegenstände " }
+  - id: 01a289f8-1efe-7a84-9d38-3538a530c6df
+    weight: 2
+    citing: { kind: body, start: 64, fp: "Aber indem so die logischen Gegenstände " }
     cited: { kind: body, start: 188, fp: "Das Bekannte überhaupt ist darum, weil e" }
     type: verbatim
     verbatim_kind: fragmentary
     note: >
       Hegel recalls his own earlier saying that what is familiar is not thereby understood; this is the
       Phenomenology's Preface sentence, here reworded slightly.
-  - citing: { kind: body, start: 193, end: 195, fp: "In der Phänomenologie des Geistes habe i" }
+  - id: 01a289f8-1efe-7114-b190-435d5cdd1e3a
+    weight: 1
+    citing: { kind: body, start: 193, end: 195, fp: "In der Phänomenologie des Geistes habe i" }
     cited: { kind: body, start: 530, end: 532, fp: "Indem dagegen das Resultat, wie es in Wa" }
     type: paraphrase
     note: >
       Hegel summarizes the Phenomenology as the progress of consciousness through all forms of its
       relation to the object up to absolute knowing; the Introduction states this path as determinate
       negation leading to the point where concept and object correspond.
-  - citing: { kind: body, start: 202, end: 204, fp: "Der Begriff der reinen Wissenschaft und " }
+  - id: 01a289f8-1efe-7102-92dd-83b96310da18
+    weight: 1
+    citing: { kind: body, start: 202, end: 204, fp: "Der Begriff der reinen Wissenschaft und " }
     cited: { kind: body, start: 4763, end: 4766, fp: "Indem also der Geist den Begriff gewonne" }
     type: paraphrase
     note: >
       The Phenomenology is said to be the deduction of the concept of pure science, absolute knowing being
       the truth of all modes of consciousness; the last chapter shows spirit gaining the concept and
       becoming science, which no longer contains the difference between knowing and truth.
-  - citing: { kind: body, start: 246, fp: "Ich habe über diese Methode und überhaup" }
+  - id: 01a289f8-1efe-7954-bb38-e236e642872c
+    weight: 1
+    citing: { kind: body, start: 246, fp: "Ich habe über diese Methode und überhaup" }
     cited: { kind: body, start: 281, end: 290, fp: "Die eigentliche Mangelhaftigkeit dieses " }
     type: allusion
     note: >
@@ -45,14 +57,18 @@ links:
       subordinate scientificity possible in mathematics; the link shows its critique of
       mathematical knowing (external construction and proof, poverty of its purpose and
       material).
-  - citing: { kind: body, start: 250, end: 251, fp: "Ich habe in der Phänomenologie des Geist" }
+  - id: 01a289f8-1efe-72ff-ae67-52840ba20677
+    weight: 1
+    citing: { kind: body, start: 250, end: 251, fp: "Ich habe in der Phänomenologie des Geist" }
     cited: { kind: body, start: 527, end: 530, fp: "Sie ist nämlich der Skeptizismus, der in" }
     type: paraphrase
     note: >
       Hegel cites the Phenomenology as an example of the method applied to consciousness, where each shape
       dissolves and has its own negation as result, passing into a higher shape; this is the
       Introduction's account of determinate negation.
-  - citing: { kind: body, start: 369, end: 370, fp: "Es ist in der Einleitung bemerkt, dass d" }
+  - id: 01a289f8-1efe-7851-86ca-aa3be625386f
+    weight: 1
+    citing: { kind: body, start: 369, end: 370, fp: "Es ist in der Einleitung bemerkt, dass d" }
     cited: { kind: body, start: 584, end: 585, fp: "Die Erfahrung, welche das Bewusstsein üb" }
     type: allusion
     note: >
@@ -60,28 +76,36 @@ links:
       science, pure knowing, as its result, so that the Logic presupposes it; the link shows the
       end of the Phenomenology's Introduction, where the presentation of appearing spirit
       coincides with science itself.
-  - citing: { kind: body, start: 371, fp: "In dieser Wissenschaft des erscheinenden" }
+  - id: 01a289f8-1efe-7d32-b6cc-ba3d05e4df66
+    weight: 1
+    citing: { kind: body, start: 371, fp: "In dieser Wissenschaft des erscheinenden" }
     cited: { kind: body, start: 586, end: 590, fp: "Das Wissen, welches zuerst oder unmittel" }
     type: allusion
     note: >
       Hegel says the science of appearing spirit starts from empirical, sensuous consciousness as
       immediate knowing and examines what is in it; this is the opening of the chapter on sensuous
       certainty.
-  - citing: { kind: body, start: 6008, fp: "In der Phänomenologie des Geistes, als d" }
+  - id: 01a289f8-1efe-7aa8-82fd-460cdde85c28
+    weight: 1
+    citing: { kind: body, start: 6008, fp: "In der Phänomenologie des Geistes, als d" }
     cited: { kind: body, start: 802, end: 806, fp: "Dem Bewusstsein ist in der Dialektik der" }
     type: allusion
     note: >
       Hegel notes that the Phenomenology ascends from sensuous consciousness through perception
       to the understanding; the link shows the opening of the chapter on force and
       understanding, which follows sensuous certainty and perception.
-  - citing: { kind: body, start: 8103, fp: "Diese Stufe ist der Gegenstand der Phäno" }
+  - id: 01a289f8-1efe-7a81-84eb-265ebccbe669
+    weight: 1
+    citing: { kind: body, start: 8103, fp: "Diese Stufe ist der Gegenstand der Phäno" }
     cited: { kind: body, start: 512, end: 515, fp: "Aus diesem Grunde soll hier die Darstell" }
     type: allusion
     note: >
       Hegel names the Phenomenology as the science of spirit as appearing, consciousness against
       its object; the link shows the Introduction's statement of the presentation of appearing
       knowing.
-  - citing: { kind: body, start: 8488, fp: "Die vollständige Ausbildung des unaufgel" }
+  - id: 01a289f8-1efe-7811-bf11-a6a54cbf0faf
+    weight: 1
+    citing: { kind: body, start: 8488, fp: "Die vollständige Ausbildung des unaufgel" }
     cited: { kind: body, start: 2222, end: 2236, fp: "Denn dasjenige, was er gegen den Feind k" }
     type: allusion
     note: >
@@ -89,14 +113,18 @@ links:
       the unresolved contradiction of an absolute purpose against the barrier of actuality; the
       link shows the page cited, the struggle of virtue with the way of the world. The moral
       worldview later in the chapter on spirit treats the same contradiction.
-  - citing: { kind: footnote, start: 1, fp: "Phänomenologie des Geistes, Vorr. zur er" }
+  - id: 01a289f8-1efe-7c13-8402-38ef2bb0b5a2
+    weight: 1
+    citing: { kind: footnote, start: 1, fp: "Phänomenologie des Geistes, Vorr. zur er" }
     cited: { kind: body, start: 316, end: 323, fp: "Denn die Methode ist nichts anderes als " }
     type: allusion
     note: >
       Footnote naming the Preface to the first edition of the Phenomenology as the place where
       the point about mathematical method is made; the link shows the Preface passage on the
       unsuitability of the mathematical manner for philosophy.
-  - citing: { kind: footnote, start: 43, fp: "(Vergl. Phänomenologie des Geistes. S. 9" }
+  - id: 01a289f8-1efe-7400-9dcb-5c63353bd057
+    weight: 1
+    citing: { kind: footnote, start: 43, fp: "(Vergl. Phänomenologie des Geistes. S. 9" }
     cited: { kind: body, start: 1010, end: 1016, fp: "Aber indem sie die Abstraktion, nur das" }
     type: allusion
     note: >

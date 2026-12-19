@@ -2,17 +2,23 @@
 citing_book: enzyklopaedie-der-philosophischen-wissenschaften
 cited_book: kritik-der-praktischen-vernunft
 links:
-  - citing: { kind: body, start: 640, fp: "– Das Kunstprodukt, wie die lebendige In" }
+  - id: 01a289f8-1f73-7a2b-a01f-88ad53875c37
+    weight: 1
+    citing: { kind: body, start: 640, fp: "– Das Kunstprodukt, wie die lebendige In" }
     cited: { kind: body, start: 843, end: 846, fp: "Also ist in dem moralischen Gesetze nich" }
     type: allusion
     note: >
       Hegel speaks of the postulated harmony of nature or necessity with the purpose of freedom, the world's final purpose thought as realized. Kant derives this harmony of nature with morality as the postulate of the existence of God (Dialectic of Practical Reason, V, A 224-226).
-  - citing: { kind: body, start: 658, fp: "– Wenn dieser Widerspruch dadurch verdec" }
+  - id: 01a289f8-1f73-7216-91e8-dec0a5cf7ede
+    weight: 1
+    citing: { kind: body, start: 658, fp: "– Wenn dieser Widerspruch dadurch verdec" }
     cited: { kind: body, start: 830, end: 832, fp: "Da sie indessen gleichwohl als praktisch" }
     type: paraphrase
     note: >
       Hegel says that moving the realization of the idea into a future, as an infinite progress, merely perpetuates the contradiction. Kant requires an infinite progress toward conformity with the moral law and so postulates immortality (Dialectic of Practical Reason, IV, A 219-221).
-  - citing: { kind: body, start: 3782, end: 3785, fp: "– In Ansehung der Ausgangspunkte dieser Erhebung" }
+  - id: 01a289f8-1f73-7c2d-9ce8-be2ee3bea09b
+    weight: 1
+    citing: { kind: body, start: 3782, end: 3785, fp: "– In Ansehung der Ausgangspunkte dieser Erhebung" }
     cited: { kind: body, start: 838, end: 851, fp: "Das moralische Gesetz führte in der vorhergehenden Zergl" }
     type: allusion
     note: >

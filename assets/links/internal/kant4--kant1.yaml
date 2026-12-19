@@ -2,7 +2,9 @@
 citing_book: grundlegung-zur-metaphysik-der-sitten
 cited_book: kritik-der-reinen-vernunft-b
 links:
-  - citing: { kind: body, start: 7, fp: "Die Logik kann keinen empirischen Teil h" }
+  - id: 01a289f8-24f2-75c6-8e4f-7e34b4d06645
+    weight: 1
+    citing: { kind: body, start: 7, fp: "Die Logik kann keinen empirischen Teil h" }
     cited: { kind: body, start: 534, end: 536, fp: "1) Als allgemeine Logik abstrahiert sie " }
     type: paraphrase
     note: >
@@ -10,7 +12,9 @@ links:
       reason; this restates the first Critique's account of pure general logic. Kant here could only mean
       the A edition (A 54); linked to the corresponding B passage (B 78, Introduction to
       Transcendental Logic, I), which is essentially unchanged from A.
-  - citing: { kind: body, start: 23, fp: "Eben darum, weil sie eine allgemeine pra" }
+  - id: 01a289f8-24f2-75f7-a7e3-72fa56c34d97
+    weight: 1
+    citing: { kind: body, start: 23, fp: "Eben darum, weil sie eine allgemeine pra" }
     cited: { kind: body, start: 547, end: 548, fp: "In der Erwartung also, dass es vielleich" }
     type: allusion
     note: >
@@ -21,7 +25,9 @@ links:
       57-58); linked to the corresponding B passage (B 81-82, Introduction to Transcendental
       Logic, I), which is lightly reworded in B. The Groundwork speaks of
       Transzendentalphilosophie and does not point at one sentence.
-  - citing: { kind: body, start: 439, end: 440, fp: "Solche synthetische Sätze sind aber nur " }
+  - id: 01a289f8-24f2-7145-9eaa-12d7e8230e77
+    weight: 1
+    citing: { kind: body, start: 439, end: 440, fp: "Solche synthetische Sätze sind aber nur " }
     cited: { kind: body, start: 1074, end: 1076, fp: "Also zugegeben, dass man aus einem gegeb" }
     type: paraphrase
     note: >
@@ -30,7 +36,9 @@ links:
       The Critique states this requirement for synthetic judgments and finds the third in inner sense and
       the unity of apperception. Kant could only mean the A edition (A 155); linked to the corresponding B passage (B 194, Analytic of Principles, supreme principle of synthetic
       judgments), essentially unchanged except for wording.
-  - citing: { kind: body, start: 493, end: 494, fp: "Es ist aber unmöglich, diesem Widerspruc" }
+  - id: 01a289f8-24f2-7388-b025-6c89d7b2397b
+    weight: 1
+    citing: { kind: body, start: 493, end: 494, fp: "Es ist aber unmöglich, diesem Widerspruc" }
     cited: { kind: body, start: 2842, end: 2844, fp: "Die dynamischen Vernunftbegriffe aber, m" }
     type: paraphrase
     note: >
@@ -39,7 +47,9 @@ links:
       The Critique poses just this question in the third antinomy: whether both can hold in different
       relations of one and the same event. Kant could only mean the A edition (A 536); linked to the corresponding B passage (B 564, Antinomy, third conflict, Possibility of causality through
       freedom), essentially the same.
-  - citing: { kind: body, start: 502, fp: "Denn dass ein Ding in der Erscheinung (d" }
+  - id: 01a289f8-24f2-77c0-b857-7eda51220b56
+    weight: 1
+    citing: { kind: body, start: 502, fp: "Denn dass ein Ding in der Erscheinung (d" }
     cited: { kind: body, start: 2855, end: 2862, fp: "Wenn demnach dasjenige, was in der Sinne" }
     type: paraphrase
     note: >
@@ -48,14 +58,18 @@ links:
       manner. The Critique develops the double side of one causality, sensible and intelligible, with
       empirical and intelligible character. Kant here could only mean the A edition (A 537-539); linked to the corresponding B passage (B 565-567, Antinomy, third conflict, Possibility of causality through
       freedom).
-  - citing: { kind: body, start: 512, end: 514, fp: "Freiheit aber ist eine bloße Idee, deren" }
+  - id: 01a289f8-24f2-79a5-9e0f-5830be1f880f
+    weight: 1
+    citing: { kind: body, start: 512, end: 514, fp: "Freiheit aber ist eine bloße Idee, deren" }
     cited: { kind: body, start: 2948, end: 2950, fp: "Man muss wohl bemerken: dass wir hiedurc" }
     type: paraphrase
     note: >
       Kant says freedom is a bare idea whose objective reality cannot be shown through natural laws and
       cannot be grasped. The Critique says it has not meant to prove either the actuality or the
       possibility of freedom. Kant could only mean the A edition (A 558); linked to the corresponding B passage (B 586, end of the third antinomy solution), essentially the same.
-  - citing: { kind: body, start: 523, fp: "Diese Freiheit des Willens vorauszusetze" }
+  - id: 01a289f8-24f2-7b20-9f5e-8c34997df326
+    weight: 1
+    citing: { kind: body, start: 523, fp: "Diese Freiheit des Willens vorauszusetze" }
     cited: { kind: body, start: 2951, end: 2952, fp: "Die Freiheit wird hier nur als transzend" }
     type: paraphrase
     note: >
@@ -64,7 +78,9 @@ links:
       semblance and that nature does not conflict with causality from freedom. Kant could only mean the A
       edition (A 558); linked to the corresponding B passage (B 586, end of the third antinomy solution),
       essentially the same.
-  - citing: { kind: body, start: 528, fp: "Sie bedeutet nur ein Etwas, das da übrig" }
+  - id: 01a289f8-24f2-7444-81ea-13be27e21011
+    weight: 1
+    citing: { kind: body, start: 528, fp: "Sie bedeutet nur ein Etwas, das da übrig" }
     cited: { kind: body, start: 1664, end: 1667, fp: "Ferner ist dieser Begriff notwendig, um " }
     type: paraphrase
     note: >
@@ -73,7 +89,9 @@ links:
       a limiting concept (Grenzbegriff) that serves to restrict the pretension of sensibility. Kant could
       only mean the A edition (A 254-256); linked to the corresponding B passage (B 310-311, Phenomena and
       Noumena), which was largely rewritten for B, so the correspondence is not exact.
-  - citing: { kind: body, start: 533, end: 536, fp: "Nun ist es ein wesentliches Prinzip alle" }
+  - id: 01a289f8-24f2-77fe-8443-95e28ea1ae57
+    weight: 1
+    citing: { kind: body, start: 533, end: 536, fp: "Nun ist es ein wesentliches Prinzip alle" }
     cited: { kind: body, start: 2003, end: 2007, fp: "Also ist der transzendentale Vernunftbeg" }
     type: allusion
     note: >
@@ -83,7 +101,9 @@ links:
       unconditioned. Kant could only mean the A edition (A 322-323); linked to the corresponding
       B passage (B 379-380, Transcendental Dialectic, Introduction, III), essentially unchanged.
       It is a commonplace of the Dialectic that Kant restates in several places.
-  - citing: { kind: footnote, start: 13, fp: "Man kann, wenn man will, (so wie die rei" }
+  - id: 01a289f8-24f2-77be-9f73-9f4964e726ad
+    weight: 1
+    citing: { kind: footnote, start: 13, fp: "Man kann, wenn man will, (so wie die rei" }
     cited: { kind: body, start: 525, end: 538, fp: "Die allgemeine Logik ist nun entweder di" }
     type: allusion
     note: >
