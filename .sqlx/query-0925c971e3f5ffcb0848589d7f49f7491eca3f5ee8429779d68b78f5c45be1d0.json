@@ -1,0 +1,37 @@
+{
+    "db_name": "PostgreSQL",
+    "query": "WITH target AS (\n               SELECT COALESCE(src.translation_of_id, src.id) AS work_root\n               FROM books b\n               JOIN sources src ON src.id = b.source_id\n               WHERE b.id = $1\n           ),\n           editions AS MATERIALIZED (\n               SELECT b.id\n               FROM books b\n               JOIN sources src ON src.id = b.source_id\n               WHERE COALESCE(src.translation_of_id, src.id) = (SELECT work_root FROM target)\n           ),\n           scope AS MATERIALIZED (\n               SELECT n.id\n               FROM toc_nodes n\n               WHERE n.book_id = $1\n                 AND ($2::text IS NULL\n                      OR n.path <@ (SELECT p.path FROM toc_nodes p\n                                    WHERE p.book_id = $1 AND p.slug = $2))\n           ),\n           visible_resources AS MATERIALIZED (\n               SELECT id, direction, review_status,\n                      anchor_sentence_start_id, anchor_sentence_end_id,\n                      target_sentence_start_id, target_sentence_end_id\n               FROM resources\n               WHERE archived_at IS NULL\n                 AND (review_status = 'approved'\n                      OR (submitted_by = $3 AND review_status = 'pending'))\n           ),\n           ends AS MATERIALIZED (\n               SELECT id AS ref_id, direction,\n                      anchor_sentence_start_id AS start_id,\n                      anchor_sentence_end_id AS end_id,\n                      review_status = 'approved' AS projects\n               FROM visible_resources\n               UNION ALL\n               SELECT id, 'referenced_by'::reference_direction,\n                      target_sentence_start_id, target_sentence_end_id,\n                      review_status = 'approved'\n               FROM visible_resources\n               WHERE target_sentence_start_id IS NOT NULL\n               UNION ALL\n               SELECT apr.article_id, 'referenced_by'::reference_direction,\n                      apr.anchor_sentence_start_id, apr.anchor_sentence_end_id, true\n               FROM article_passage_references apr\n               JOIN articles a ON a.id = apr.article_id\n               WHERE a.status IN ('published', 'archived')\n           ),\n           located AS MATERIALIZED (\n               SELECT e.ref_id, e.direction, e.projects, ss.book_id,\n                      ss.footnote_id IS NOT NULL AS in_footnote,\n                      ss.margin_note_id IS NOT NULL AS in_margin,\n                      ss.sentence_number AS first_number,\n                      COALESCE(se.sentence_number, ss.sentence_number) AS last_number,\n                      ss.canonical_passage_id AS first_passage,\n                      se.canonical_passage_id AS last_passage\n               FROM editions\n               JOIN sentences ss ON ss.book_id = editions.id\n               JOIN ends e ON e.start_id = ss.id\n               LEFT JOIN sentences se ON se.id = e.end_id\n           ),\n           own AS MATERIALIZED (\n               SELECT DISTINCT ref_id, direction, in_footnote,\n                      generate_series(first_number, last_number) AS number\n               FROM located\n               WHERE book_id = $1\n                 AND NOT in_margin\n           ),\n           projected AS MATERIALIZED (\n               SELECT DISTINCT l.ref_id, l.direction, cps.work_root, cps.sentence_kind,\n                      generate_series(cps.ordinal,\n                                      COALESCE(cpe.ordinal, cps.ordinal)) AS ordinal\n               FROM located l\n               JOIN canonical_passages cps ON cps.id = l.first_passage\n               LEFT JOIN canonical_passages cpe ON cpe.id = l.last_passage\n               WHERE l.projects\n                 AND l.book_id <> $1\n                 AND cps.work_root = (SELECT work_root FROM target)\n           ),\n           shown AS MATERIALIZED (\n               SELECT s.sentence_number, s.canonical_passage_id,\n                      s.footnote_id IS NOT NULL AS in_footnote\n               FROM sentences s\n               WHERE s.book_id = $1\n                 AND s.sentence_number IS NOT NULL\n                 AND s.margin_note_id IS NULL\n                 AND s.node_id IN (SELECT id FROM scope)\n           ),\n           hits AS (\n               SELECT s.in_footnote, s.sentence_number AS number,\n                      own.ref_id, own.direction\n               FROM own\n               JOIN shown s ON s.sentence_number = own.number\n                           AND s.in_footnote = own.in_footnote\n               UNION\n               SELECT s.in_footnote, s.sentence_number, p.ref_id, p.direction\n               FROM projected p\n               JOIN canonical_passages cp ON cp.work_root = p.work_root\n                                         AND cp.sentence_kind = p.sentence_kind\n                                         AND cp.ordinal = p.ordinal\n               JOIN shown s ON s.canonical_passage_id = cp.id\n           )\n           SELECT in_footnote AS \"in_footnote!\",\n                  number AS \"number!\",\n                  (COUNT(*) FILTER (WHERE direction = 'referenced_by'))::int\n                      AS \"referenced_by!\",\n                  (COUNT(*) FILTER (WHERE direction = 'refers_to'))::int\n                      AS \"refers_to!\"\n           FROM hits\n           GROUP BY in_footnote, number\n           ORDER BY in_footnote, number",
+    "describe": {
+        "columns": [
+            {
+                "ordinal": 0,
+                "name": "in_footnote!",
+                "type_info": "Bool",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 1,
+                "name": "number!",
+                "type_info": "Int4",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 2,
+                "name": "referenced_by!",
+                "type_info": "Int4",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 3,
+                "name": "refers_to!",
+                "type_info": "Int4",
+                "origin": "Expression"
+            }
+        ],
+        "parameters": {
+            "Left": ["Uuid", "Text", "Uuid"]
+        },
+        "nullable": [null, null, null, null]
+    },
+    "hash": "0925c971e3f5ffcb0848589d7f49f7491eca3f5ee8429779d68b78f5c45be1d0"
+}

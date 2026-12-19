@@ -13,6 +13,10 @@ use crate::system::error::AppError;
 /// this book count on their own sentence range; those on a sibling edition reach
 /// it through canonical passages (ADR 0008). Pending rows stay on the edition
 /// they were submitted to.
+///
+/// `located` starts from the work's sentences, not from `ends`, so references to
+/// other works cost no sentence lookup. It relies on
+/// `idx_sentences_book_reading` to leave the wide table rows unread.
 pub async fn list_reference_marks(
     pool: &PgPool,
     book_id: Uuid,
@@ -37,6 +41,12 @@ pub async fn list_reference_marks(
                JOIN sources src ON src.id = b.source_id
                WHERE b.id = $1
            ),
+           editions AS MATERIALIZED (
+               SELECT b.id
+               FROM books b
+               JOIN sources src ON src.id = b.source_id
+               WHERE COALESCE(src.translation_of_id, src.id) = (SELECT work_root FROM target)
+           ),
            scope AS MATERIALIZED (
                SELECT n.id
                FROM toc_nodes n
@@ -46,7 +56,9 @@ pub async fn list_reference_marks(
                                     WHERE p.book_id = $1 AND p.slug = $2))
            ),
            visible_resources AS MATERIALIZED (
-               SELECT *
+               SELECT id, direction, review_status,
+                      anchor_sentence_start_id, anchor_sentence_end_id,
+                      target_sentence_start_id, target_sentence_end_id
                FROM resources
                WHERE archived_at IS NULL
                  AND (review_status = 'approved'
@@ -71,52 +83,59 @@ pub async fn list_reference_marks(
                JOIN articles a ON a.id = apr.article_id
                WHERE a.status IN ('published', 'archived')
            ),
-           own AS MATERIALIZED (
-               SELECT DISTINCT e.ref_id, e.direction,
+           located AS MATERIALIZED (
+               SELECT e.ref_id, e.direction, e.projects, ss.book_id,
                       ss.footnote_id IS NOT NULL AS in_footnote,
-                      generate_series(ss.sentence_number,
-                                      COALESCE(se.sentence_number, ss.sentence_number)) AS number
-               FROM ends e
-               JOIN sentences ss ON ss.id = e.start_id
+                      ss.margin_note_id IS NOT NULL AS in_margin,
+                      ss.sentence_number AS first_number,
+                      COALESCE(se.sentence_number, ss.sentence_number) AS last_number,
+                      ss.canonical_passage_id AS first_passage,
+                      se.canonical_passage_id AS last_passage
+               FROM editions
+               JOIN sentences ss ON ss.book_id = editions.id
+               JOIN ends e ON e.start_id = ss.id
                LEFT JOIN sentences se ON se.id = e.end_id
-               WHERE ss.book_id = $1
-                 AND ss.margin_note_id IS NULL
+           ),
+           own AS MATERIALIZED (
+               SELECT DISTINCT ref_id, direction, in_footnote,
+                      generate_series(first_number, last_number) AS number
+               FROM located
+               WHERE book_id = $1
+                 AND NOT in_margin
            ),
            projected AS MATERIALIZED (
-               SELECT DISTINCT e.ref_id, e.direction, cps.work_root, cps.sentence_kind,
+               SELECT DISTINCT l.ref_id, l.direction, cps.work_root, cps.sentence_kind,
                       generate_series(cps.ordinal,
                                       COALESCE(cpe.ordinal, cps.ordinal)) AS ordinal
-               FROM ends e
-               JOIN sentences ss ON ss.id = e.start_id
-               JOIN canonical_passages cps ON cps.id = ss.canonical_passage_id
-               LEFT JOIN sentences se ON se.id = e.end_id
-               LEFT JOIN canonical_passages cpe ON cpe.id = se.canonical_passage_id
-               WHERE e.projects
-                 AND ss.book_id <> $1
+               FROM located l
+               JOIN canonical_passages cps ON cps.id = l.first_passage
+               LEFT JOIN canonical_passages cpe ON cpe.id = l.last_passage
+               WHERE l.projects
+                 AND l.book_id <> $1
                  AND cps.work_root = (SELECT work_root FROM target)
            ),
+           shown AS MATERIALIZED (
+               SELECT s.sentence_number, s.canonical_passage_id,
+                      s.footnote_id IS NOT NULL AS in_footnote
+               FROM sentences s
+               WHERE s.book_id = $1
+                 AND s.sentence_number IS NOT NULL
+                 AND s.margin_note_id IS NULL
+                 AND s.node_id IN (SELECT id FROM scope)
+           ),
            hits AS (
-               SELECT s.footnote_id IS NOT NULL AS in_footnote,
-                      s.sentence_number AS number,
+               SELECT s.in_footnote, s.sentence_number AS number,
                       own.ref_id, own.direction
                FROM own
-               JOIN sentences s ON s.book_id = $1
-                               AND s.sentence_number = own.number
-                               AND (s.footnote_id IS NOT NULL) = own.in_footnote
-                               AND s.margin_note_id IS NULL
-               WHERE s.node_id IN (SELECT id FROM scope)
+               JOIN shown s ON s.sentence_number = own.number
+                           AND s.in_footnote = own.in_footnote
                UNION
-               SELECT s.footnote_id IS NOT NULL, s.sentence_number,
-                      p.ref_id, p.direction
+               SELECT s.in_footnote, s.sentence_number, p.ref_id, p.direction
                FROM projected p
                JOIN canonical_passages cp ON cp.work_root = p.work_root
                                          AND cp.sentence_kind = p.sentence_kind
                                          AND cp.ordinal = p.ordinal
-               JOIN sentences s ON s.canonical_passage_id = cp.id
-                               AND s.book_id = $1
-                               AND s.sentence_number IS NOT NULL
-                               AND s.margin_note_id IS NULL
-               WHERE s.node_id IN (SELECT id FROM scope)
+               JOIN shown s ON s.canonical_passage_id = cp.id
            )
            SELECT in_footnote AS "in_footnote!",
                   number AS "number!",
