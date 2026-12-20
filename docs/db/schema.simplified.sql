@@ -546,6 +546,7 @@ CREATE TABLE series (
   sort_order integer NOT NULL,
   created_at timestamp with time zone NOT NULL,
   updated_at timestamp with time zone NOT NULL,
+  kind series_kind NOT NULL,
   PRIMARY KEY (id)
 );
 
@@ -712,6 +713,7 @@ CREATE TABLE users (
   created_at timestamp with time zone NOT NULL,
   updated_at timestamp with time zone NOT NULL,
   account_notice_last_sent_at timestamp with time zone,
+  avatar_custom boolean NOT NULL,
   PRIMARY KEY (id)
 );
 

@@ -17,6 +17,7 @@ import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LicenceRouteImport } from './routes/licence'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ReferencesRouteImport } from './routes/references'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -92,6 +93,11 @@ const LoginRoute = LoginRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReferencesRoute = ReferencesRouteImport.update({
+  id: '/references',
+  path: '/references',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegisterRoute = RegisterRouteImport.update({
@@ -297,6 +303,7 @@ export interface FileRoutesByFullPath {
   '/licence': typeof LicenceRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
+  '/references': typeof ReferencesRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terms': typeof TermsRoute
@@ -342,6 +349,7 @@ export interface FileRoutesByTo {
   '/licence': typeof LicenceRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
+  '/references': typeof ReferencesRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terms': typeof TermsRoute
@@ -389,6 +397,7 @@ export interface FileRoutesById {
   '/licence': typeof LicenceRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
+  '/references': typeof ReferencesRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terms': typeof TermsRoute
@@ -437,6 +446,7 @@ export interface FileRouteTypes {
     | '/licence'
     | '/login'
     | '/privacy'
+    | '/references'
     | '/register'
     | '/reset-password'
     | '/terms'
@@ -482,6 +492,7 @@ export interface FileRouteTypes {
     | '/licence'
     | '/login'
     | '/privacy'
+    | '/references'
     | '/register'
     | '/reset-password'
     | '/terms'
@@ -528,6 +539,7 @@ export interface FileRouteTypes {
     | '/licence'
     | '/login'
     | '/privacy'
+    | '/references'
     | '/register'
     | '/reset-password'
     | '/terms'
@@ -576,6 +588,7 @@ export interface RootRouteChildren {
   LicenceRoute: typeof LicenceRoute
   LoginRoute: typeof LoginRoute
   PrivacyRoute: typeof PrivacyRoute
+  ReferencesRoute: typeof ReferencesRoute
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   TermsRoute: typeof TermsRoute
@@ -651,6 +664,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/references': {
+      id: '/references'
+      path: '/references'
+      fullPath: '/references'
+      preLoaderRoute: typeof ReferencesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/register': {
@@ -984,6 +1004,7 @@ const rootRouteChildren: RootRouteChildren = {
   LicenceRoute: LicenceRoute,
   LoginRoute: LoginRoute,
   PrivacyRoute: PrivacyRoute,
+  ReferencesRoute: ReferencesRoute,
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   TermsRoute: TermsRoute,

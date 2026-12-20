@@ -18,6 +18,7 @@ import type {
 } from "../../../api/model";
 import { useIsCompanionSentence } from "../context/companion";
 import { useQuotationContext } from "../context/Quotations";
+import { useReferenceMarks } from "../context/ReferenceMarks";
 import {
     useFootnoteActions,
     useFootnoteAnchor,
@@ -25,6 +26,7 @@ import {
 } from "../context/selection";
 import { sentenceKey, sentenceMatchesKey } from "../keys";
 import { markerCitation } from "../markerCitation";
+import { referenceMarkClass, underlineText } from "../markText";
 import { FootnotePopover } from "./FootnotePopover";
 
 export interface MarginSettings {
@@ -292,6 +294,7 @@ function FootnoteSup({
     onSelectSentence: (sentence: SentenceResponse, shiftKey: boolean) => void;
 }) {
     const { clear: clearFootnoteSelection } = useFootnoteActions();
+    const { footnote: referenceCounts } = useReferenceMarks(sentence.id);
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const supRef = useRef<HTMLElement>(null);
     // Suppresses the auto-open effect during the render cycle where local
@@ -301,6 +304,15 @@ function FootnoteSup({
 
     const footnote = sentence.footnotes?.find(
         (fn) => fn.number === footnoteNumber,
+    );
+
+    const markClass = referenceMarkClass(
+        Math.max(
+            0,
+            ...(footnote?.sentences ?? []).map(
+                (s) => referenceCounts.get(s.sentence_number ?? -1) ?? 0,
+            ),
+        ),
     );
 
     // Auto-open popover if a footnote sentence from this footnote is selected
@@ -359,7 +371,7 @@ function FootnoteSup({
             <sup
                 ref={supRef}
                 onClick={handleClick}
-                className="cursor-pointer hover:bg-stone-200 rounded-sm transition-colors"
+                className={`cursor-pointer hover:bg-stone-200 rounded-sm transition-colors ${markClass}`}
             >
                 {footnoteNumber}
             </sup>
@@ -370,6 +382,7 @@ function FootnoteSup({
                     open={Boolean(anchorEl)}
                     onClose={handleClose}
                     showOriginal={showOriginal}
+                    referenceCounts={referenceCounts}
                 />
             )}
         </>
@@ -419,6 +432,10 @@ export function Sentence({
     const { showBookmarks, showHighlights, sentenceSavedState } =
         useQuotationContext();
     const isCompanion = useIsCompanionSentence(sentence.id);
+    const { body: referenceCounts } = useReferenceMarks(sentence.id);
+    const markClass = referenceMarkClass(
+        referenceCounts.get(sentence.sentence_number ?? -1),
+    );
 
     let leftMarkers: PageMarkerResponse[] | undefined;
     let rightMarkers: PageMarkerResponse[] | undefined;
@@ -513,9 +530,10 @@ export function Sentence({
                         );
                     }
                 }
+                if (markClass) return underlineText(markClass)(domNode);
             },
         });
-    }, [showOriginal, sentence, onSelect]);
+    }, [showOriginal, sentence, onSelect, markClass]);
 
     return (
         <>

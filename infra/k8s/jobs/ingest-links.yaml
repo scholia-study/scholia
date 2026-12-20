@@ -1,0 +1,63 @@
+# MANUAL escape hatch for the links Job. No LINKS_HASH env, so the entrypoint
+# pulls assets/links/ from the manually mirrored scholia-assets bucket
+# (`just assets-sync` first). The normal path is the Argo-managed Job
+# (infra/k8s/overlays/dev/ingest-jobs/ingest-links.yaml). Also the way to apply
+# the links after a manual Bible ingest:
+#   kubectl create -f infra/k8s/jobs/ingest-links.yaml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: ingest-links-
+  namespace: scholia
+  labels:
+    ingest: links
+spec:
+  ttlSecondsAfterFinished: 86400 # 1 day
+  backoffLimit: 0 # Fail fast
+  template:
+    metadata:
+      labels:
+        ingest: links
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: ingest-links
+          image: ghcr.io/scholia-study/scholia-ingest:main
+          imagePullPolicy: Always
+          command: ["/app/links_entrypoint.sh"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 1Gi
+          env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: user
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: password
+            - name: POSTGRES_DB
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: database
+            - name: POSTGRES_HOST
+              value: postgres
+            - name: POSTGRES_PORT
+              value: "5432"
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: assets-bucket
+                  key: AWS_ACCESS_KEY_ID
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: assets-bucket
+                  key: AWS_SECRET_ACCESS_KEY

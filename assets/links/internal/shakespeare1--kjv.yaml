@@ -1,0 +1,164 @@
+# Passage links: Shakespeare, Sonnets → the King James Bible.
+citing_book: shakespeares-sonnets
+cited_book: kjv-bible
+links:
+  - id: 01a28dad-9d6e-7c8a-9074-d54316d3dc28
+    weight: 1
+    citing: { kind: body, start: 49, end: 54, fp: "Profitless usurer, why dost thou use" }
+    cited: { kind: body, start: 25929, end: 25932, fp: "Then he which had received the one" }
+    type: allusion
+    note: >
+      "Profitless usurer, why dost thou use so great a sum of sums" echoes the talent hidden in the earth,
+      which "I should have received mine own with usury" (Matthew 25:24-27). Beauty unused is a talent buried,
+      and the audit is the lord's reckoning.
+  - id: 01a28dad-9d6e-777f-b554-656515a19716
+    weight: 1
+    citing: { kind: body, start: 768, end: 770, fp: "That wear this world out to the ending" }
+    cited: { kind: body, start: 33620, end: 33621, fp: "And I saw the dead, small and great," }
+    type: allusion
+    note: >
+      "Till the judgment that yourself arise": the poem keeps the friend alive until the Last Judgment, when
+      "the dead, small and great, stand before God" (Revelation 20:12-13) and the friend rises in person.
+  - id: 01a28dad-9d6e-7b28-9746-092aa875cbf8
+    weight: 2
+    citing: { kind: body, start: 813, end: 816, fp: "If there be nothing new, but that which" }
+    cited: { kind: body, start: 18833, end: 18834, fp: "The thing that hath been, it is that" }
+    type: allusion
+    note: >
+      "If there be nothing new, but that which is hath been before" echoes the Preacher: "there is no new
+      thing under the sun… it hath been already of old time" (Ecclesiastes 1:9-10). The poet fears his
+      invention only bears a former child.
+  - id: 01a28dad-9d6e-7fd8-91b1-58d7c58c139b
+    weight: 1
+    citing: { kind: body, start: 1029, end: 1030, fp: "The earth can have but earth, which is" }
+    cited: { kind: body, start: 19050, fp: "Then shall the dust return to the earth" }
+    type: allusion
+    note: >
+      "The earth can have but earth… My spirit is thine": the division of the dead follows "the dust return to
+      the earth as it was: and the spirit shall return unto God who gave it" (Ecclesiastes 12:7), with the
+      friend in the place of God.
+  - id: 01a28dad-9d6e-779e-a498-d98243ea80cb
+    weight: 2
+    citing: { kind: body, start: 1181, end: 1183, fp: "I think good thoughts, whilst others" }
+    cited: { kind: body, start: 31087, fp: "Else when thou shalt bless with the" }
+    type: allusion
+    note: >
+      "Like unlettered clerk still cry 'Amen'" echoes Paul's "he that occupieth the room of the unlearned say
+      Amen at thy giving of thanks" (1 Corinthians 14:16). The silent poet assents to rival hymns he could not
+      have written.
+  - id: 01a28dad-9d6e-792e-9255-f18595d256fb
+    weight: 1
+    citing: { kind: body, start: 1301, end: 1302, fp: "How like Eve's apple doth thy beauty" }
+    cited: { kind: body, start: 68, fp: "And when the woman saw that the tree" }
+    type: allusion
+    note: >
+      "How like Eve's apple doth thy beauty grow": the fruit that was "pleasant to the eyes" (Genesis 3:6) is
+      the type of a fair show hiding what the eater cannot see.
+  - id: 01a28dad-9d6e-78af-a2a5-c1dd6ac2bade
+    weight: 1
+    citing: { kind: body, start: 1339, end: 1340, fp: "How many lambs might the stern wolf" }
+    cited: { kind: body, start: 25168, fp: "Beware of false prophets, which come to" }
+    type: allusion
+    note: >
+      "How many lambs might the stern wolf betray, if like a lamb he could his looks translate" echoes the
+      false prophets "in sheep's clothing, but inwardly they are ravening wolves" (Matthew 7:15).
+  - id: 01a28dad-9d6e-7042-8181-c4a47e39885c
+    weight: 1
+    citing: { kind: body, start: 1458, end: 1461, fp: "Let not my love be call'd idolatry," }
+    cited: { kind: body, start: 2223, end: 2225, fp: "Thou shalt have no other gods before me." }
+    type: allusion
+    note: >
+      "Let not my love be call'd idolatry, nor my beloved as an idol show": the poet answers the charge of the
+      second commandment, "Thou shalt not make unto thee any graven image" (Exodus 20:3-5), by pleading that
+      his praise is to one alone.
+  - id: 01a28dad-9d6e-7657-a509-2f330f2a1a8b
+    weight: 1
+    citing: { kind: body, start: 1469, end: 1471, fp: "Three themes in one, which wondrous" }
+    cited: { kind: body, start: 33153, fp: "For there are three that bear record in" }
+    type: allusion
+    note: >
+      "Three themes in one" and "Which three till now, never kept seat in one" borrow the Trinitarian formula
+      "these three are one" (1 John 5:7), continuing the sonnet's play on idolatry with fair, kind and true.
+  - id: 01a28dad-9d6e-7cbc-94ed-3eb335d5fc5f
+    weight: 2
+    citing: { kind: body, start: 1504, end: 1507, fp: "Nothing, sweet boy; but yet, like" }
+    cited: { kind: body, start: 25119, fp: "After this manner therefore pray ye:" }
+    type: allusion
+    note: >
+      Love-poems said "like prayers divine… each day" and the line "I hallow'd thy fair name" echo the Lord's
+      Prayer, "Hallowed be thy name" (Matthew 6:9), the prayer repeated daily without growing old.
+  - id: 01a28dad-9d6e-7657-84cd-8945e9d9a79c
+    weight: 1
+    citing: { kind: body, start: 1564, end: 1566, fp: "In so profound abysm I throw all care" }
+    cited: { kind: body, start: 16220, end: 16221, fp: "Their poison is like the poison of a" }
+    type: allusion
+    note: >
+      "My adder's sense to critic and to flatterer stopped are" draws on "the deaf adder that stoppeth her
+      ear; which will not hearken to the voice of charmers" (Psalms 58:4-5), here turned to the poet's credit.
+  - id: 01a28dad-9d6e-7bcf-ba1b-7e2f41fdb15e
+    weight: 2
+    citing: { kind: body, start: 1690, fp: "No, I am that I am, and they that level" }
+    cited: { kind: body, start: 1736, fp: "And God said unto Moses, I AM THAT I" }
+    type: allusion
+    note: >
+      "I am that I am" takes the divine name, "I AM THAT I AM" (Exodus 3:14), as the poet's defiant claim to
+      be judged by what he is and not by others' report.
+  - id: 01a28dad-9d6e-7d7a-91d0-bccabac5411c
+    weight: 1
+    citing: { kind: body, start: 1690, end: 1691, fp: "No, I am that I am, and they that level" }
+    cited: { kind: body, start: 25156, end: 25158, fp: "And why beholdest thou the mote that is" }
+    type: allusion
+    note: >
+      Those that "level at my abuses reckon up their own" are the critics of the mote with a beam in their own
+      eye (Matthew 7:3-5): their censure measures only their own faults.
+  - id: 01a28dad-9d6e-77e3-9b6b-4caf14adff31
+    weight: 1
+    citing: { kind: body, start: 1710, end: 1713, fp: "No, Time, thou shalt not boast that I" }
+    cited: { kind: body, start: 18833, end: 18834, fp: "The thing that hath been, it is that" }
+    type: allusion
+    note: >
+      Time's pyramids are "nothing novel, nothing strange… but dressings of a former sight": the Preacher's
+      "no new thing under the sun" (Ecclesiastes 1:9-10) here becomes a defence of constancy against Time.
+  - id: 01a28dad-9d6e-759b-b938-f1fb0918c2e0
+    weight: 1
+    citing: { kind: body, start: 1798, end: 1805, fp: "Past reason hated, as a swallow'd bait," }
+    cited: { kind: body, start: 18102, end: 18107, fp: "He goeth after her straightway, as an" }
+    type: allusion
+    note: >
+      Lust as "a swallow'd bait, on purpose laid" and "the heaven that leads men to this hell" echo the young
+      man who goes after the strange woman "as a bird hasteth to the snare"; "Her house is the way to hell"
+      (Proverbs 7:22-27).
+  - id: 01a28dad-9d6e-78c8-83f7-c86d2b438b20
+    weight: 1
+    citing: { kind: body, start: 1904, end: 1905, fp: "Thou blind fool, Love, what dost thou" }
+    cited: { kind: body, start: 25408, fp: "Therefore speak I to them in parables:" }
+    type: allusion
+    note: >
+      Love's blind eyes "behold, and see not what they see", the words of the parable chapter: "they seeing
+      see not; and hearing they hear not" (Matthew 13:13).
+  - id: 01a28dad-9d6e-77be-88c0-e69085fadb58
+    weight: 2
+    citing: { kind: body, start: 2002, end: 2009, fp: "Two loves I have of comfort and despair," }
+    cited: { kind: body, start: 31408, fp: "And no marvel; for Satan himself is" }
+    type: allusion
+    note: >
+      The better angel and the worser spirit that would "corrupt my saint to be a devil" turn on the deceit of
+      appearances that Paul warns of, for "Satan himself is transformed into an angel of light" (2 Corinthians
+      11:14).
+  - id: 01a28dad-9d6e-7a09-a6b7-71b6d11ad3f6
+    weight: 1
+    citing: { kind: body, start: 2036, end: 2041, fp: "Shall worms, inheritors of this excess," }
+    cited: { kind: body, start: 25132, end: 25133, fp: "Lay not up for yourselves treasures" }
+    type: allusion
+    note: >
+      "Shall worms, inheritors of this excess, eat up thy charge?" and "Buy terms divine in selling hours of
+      dross" restate "Lay not up for yourselves treasures upon earth, where moth and rust doth corrupt"
+      (Matthew 6:19-20) as the soul's bargain with the body.
+  - id: 01a28dad-9d6e-7ece-b2c5-8e3bca0ab62a
+    weight: 2
+    citing: { kind: body, start: 2042, end: 2043, fp: "So shall thou feed on Death, that feeds" }
+    cited: { kind: body, start: 31169, end: 31171, fp: "So when this corruptible shall have put" }
+    type: allusion
+    note: >
+      "So shall thou feed on Death, that feeds on men, and Death once dead, there's no more dying then" closes
+      on Paul's "Death is swallowed up in victory. O death, where is thy sting?" (1 Corinthians 15:54-55).

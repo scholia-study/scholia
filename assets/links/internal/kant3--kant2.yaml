@@ -1,0 +1,123 @@
+# Passage links: Kant, Kritik der Urteilskraft → Kant, Kritik der praktischen Vernunft.
+citing_book: kritik-der-urteilskraft
+cited_book: kritik-der-praktischen-vernunft
+links:
+  - id: 01a289f8-24e4-72b9-adaa-cf337bf56997
+    weight: 1
+    citing: { kind: body, start: 343, end: 345, fp: "Zwar haben wir in der Kritik der praktis" }
+    cited: { kind: body, start: 502, end: 503, fp: "Da dieses Gesetz aber doch etwas an sich" }
+    type: paraphrase
+    note: >
+      Kant says the second Critique derived the feeling of respect a priori from moral concepts, and that only the determination of the will was derived from the idea of the moral. The cited range gives respect as the one feeling known wholly a priori, effected by an intellectual ground.
+  - id: 01a289f8-24e4-7e79-943d-6fc086fd15fb
+    weight: 1
+    citing: { kind: body, start: 715, end: 716, fp: "Der Gegenstand eines reinen und unbedingte" }
+    cited: { kind: body, start: 549, end: 552, fp: "Zuerst bestimmt das moralische Gesetz obje" }
+    type: paraphrase
+    note: >
+      Kant describes the moral law's might over incentives as aesthetically negative (a sacrifice) yet intellectually positive, and says the morally good is therefore represented as sublime, awakening respect rather than love. This restates the second Critique's account of respect as a feeling that is humiliation on the sensible side and elevation on the intellectual side (Analytic, "Von den Triebfedern der reinen praktischen Vernunft").
+  - id: 01a289f8-24e4-7003-86ba-80b466e68082
+    weight: 1
+    citing: { kind: body, start: 745, fp: "Diese reine, seelenerhebende, bloß negativ" }
+    cited: { kind: body, start: 605, fp: "Wenn Schwärmerei in der allgemeinsten Bede" }
+    type: allusion
+    note: >
+      Kant says the purely negative presentation of morality carries no danger of fanaticism, defined as a delusion of wanting to see beyond every bound of sensibility. This evokes the second Critique's discussion of moral Schwärmerei as a transgression of the bounds practical reason sets (end of the chapter on the incentives of pure practical reason).
+  - id: 01a289f8-24e4-700f-80ba-fe81b99a9a44
+    weight: 1
+    citing: { kind: body, start: 746, fp: "Denn die Unerforschlichkeit der Idee der F" }
+    cited: { kind: body, start: 213, end: 214, fp: "Man kann das Bewusstsein dieses Grundgeset" }
+    type: allusion
+    note: >
+      Kant says the idea of freedom is inscrutable, while the moral law is of itself sufficient and determining in us without seeking a ground outside it. This evokes the second Critique's doctrine of the fact of reason, in which consciousness of the fundamental law cannot be derived from earlier data of reason (Analytic, § 7 Remark).
+  - id: 01a289f8-24e4-75d8-be80-f4ea3d62df5f
+    weight: 1
+    citing: { kind: body, start: 750, fp: "Einfalt (kunstlose Zweckmäßigkeit) ist gle" }
+    cited: { kind: body, start: 303, end: 309, fp: "Dieses Gesetz soll der Sinnenwelt, als ein" }
+    type: allusion
+    note: >
+      Kant calls morality a second, supersensible nature whose laws alone are known to us. This evokes the second Critique's Typic, where the moral law gives the sensible world the form of an intelligible, supersensible nature under the autonomy of pure practical reason (Analytic, "Von der Typik der reinen praktischen Urteilskraft").
+  - id: 01a289f8-24e4-7f8f-918d-1dd924626693
+    weight: 1
+    citing: { kind: body, start: 1232, fp: "Man sieht also, dass die Hebung der Anti" }
+    cited: { kind: body, start: 778, end: 783, fp: "In der Antinomie der reinen spekulativen" }
+    type: allusion
+    note: >
+      The same sentence names the Critique of Practical Reason as a second antinomy resolved by looking beyond the sensible. The cited passage is the Critical Resolution of the antinomy of practical reason (Dialectic, ch. 2, section II), which reconciles virtue and happiness through the noumenal view of the acting subject.
+  - id: 01a289f8-24e4-75d4-8649-d566f4158810
+    weight: 1
+    citing: { kind: body, start: 1256, end: 1260, fp: "Folgende wichtige Bemerkung bietet sich " }
+    cited: { kind: body, start: 770, end: 783, fp: "In dem höchsten für uns praktischen, d. " }
+    type: paraphrase
+    note: >
+      The same remark points to the antinomy of practical reason as already shown unavoidable and resolvable once the supersensible substrate is admitted. This is the Antinomy of Practical Reason and its Critical Resolution in the Dialectic (chapter on the concept of the highest good, sections I and II).
+  - id: 01a289f8-24e4-7233-bb3f-f97d9ed99e08
+    weight: 1
+    citing: { kind: body, start: 1871, end: 1873, fp: "Diese zwei Erfordernisse des uns durch d" }
+    cited: { kind: body, start: 843, end: 847, fp: "Also ist in dem moralischen Gesetze nich" }
+    type: paraphrase
+    note: >
+      The moral proof of God from the impossibility of linking duty and happiness through nature restates the Dialectic's postulate of God's existence (V. Existence of God as a postulate of pure practical reason, AA 5:124-126).
+  - id: 01a289f8-24e4-78cb-81ee-478f1f4fd2ec
+    weight: 1
+    citing: { kind: body, start: 1874, end: 1876, fp: "Dieser Beweis, dem man leicht die Form d" }
+    cited: { kind: body, start: 852, end: 854, fp: "Hier ist nun wohl zu merken, dass diese " }
+    type: paraphrase
+    note: >
+      The assumption of God is a subjective need and no objective duty: without it the moral law still binds; the same qualification is made at AA 5:125-126.
+  - id: 01a289f8-24e4-7742-a874-48de50508587
+    weight: 1
+    citing: { kind: body, start: 1972, end: 1973, fp: "— Was aber sehr merkwürdig ist, so finde" }
+    cited: { kind: body, start: 6, end: 7, fp: "Der Begriff der Freiheit, sofern dessen " }
+    type: paraphrase
+    note: >
+      Freedom as the sole idea of reason whose possibility and reality are known, through the moral law, is the second Critique's Preface thesis (AA 5:4).
+  - id: 01a289f8-24e4-76c1-a4c0-0a436bdf4ae3
+    weight: 1
+    citing: { kind: body, start: 1974, end: 1976, fp: "3) Gegenstände, die in Beziehung auf den" }
+    cited: { kind: body, start: 886, end: 888, fp: "Diese Postulate sind nicht theoretische " }
+    type: paraphrase
+    note: >
+      God and immortality as the only matters of faith, being conditions of the highest good, restate the postulates of pure practical reason (VI, AA 5:132).
+  - id: 01a289f8-24e4-7e03-a167-ff409e610d0c
+    weight: 1
+    citing: { kind: body, start: 1983, end: 1984, fp: "Wenn das oberste Prinzip aller Sittenges" }
+    cited: { kind: body, start: 885, end: 889, fp: "Sie gehen alle vom Grundsatze der Morali" }
+    type: paraphrase
+    note: >
+      A postulate following from the supreme moral principle gives only practical acceptance, not knowledge, as in the second Critique's account of postulates (VI, AA 5:132).
+  - id: 01a289f8-24e4-7716-b810-2278dae1fd14
+    weight: 1
+    citing: { kind: body, start: 1987, fp: "Nun führt jene Teleologie keineswegs auf" }
+    cited: { kind: body, start: 926, end: 934, fp: "Also bleibt nur ein einziges Verfahren f" }
+    type: paraphrase
+    note: >
+      A determinate concept of God comes only from the moral author of the world, not from natural teleology, as the second Critique argues (VII, AA 5:139-140).
+  - id: 01a289f8-24e4-7ef3-a30e-ec7a3cc0532e
+    weight: 1
+    citing: { kind: body, start: 2008, fp: "Es bleibt hierbei immer sehr merkwürdig:" }
+    cited: { kind: body, start: 6, fp: "Der Begriff der Freiheit, sofern dessen " }
+    type: paraphrase
+    note: >
+      Freedom as the concept that gives objective reality to the other ideas and joins them to nature restates the second Critique's keystone image (Preface, AA 5:3-4).
+  - id: 01a289f8-24e4-7566-a216-548459026111
+    weight: 1
+    citing: { kind: body, start: 2044, end: 2049, fp: "Ihr schließt aus der großen Zweckmäßigke" }
+    cited: { kind: body, start: 928, end: 930, fp: "Da wir diese Welt nur zu einem kleinen T" }
+    type: paraphrase
+    note: >
+      From purposiveness one can infer only a wise and mighty author, not omniscience or omnipotence; filling the gap by an assumed concept is allowed for better use of reason, as in the second Critique (VII, AA 5:138-139).
+  - id: 01a289f8-24e4-7081-9ab8-7e5c7274c8a2
+    weight: 1
+    citing: { kind: body, start: 2069, end: 2071, fp: "Will ich nun aber ein übersinnliches Wes" }
+    cited: { kind: body, start: 917, end: 921, fp: "Wenn nächstdem diese Ideen von Gott, ein" }
+    type: allusion
+    note: >
+      Thinking God as an intelligence by analogy, only practically, with categories freed of sensible conditions, matches the second Critique's section on applying categories to ideas in the practical (VII, AA 5:134-136).
+  - id: 01a289f8-24e4-76b1-a4bb-fb5b899f8b0b
+    weight: 1
+    citing: { kind: footnote, start: 3, end: 6, fp: "— Man hat mir aus einem ähnlichen Verfah" }
+    cited: { kind: footnote, start: 12, end: 14, fp: "— Leben ist das Vermögen eines Wesens, n" }
+    type: paraphrase
+    note: >
+      Kant answers an objection to his definition of the faculty of desire, citing the Preface of the Critique of Practical Reason by page. The cited note gives the definitions of life, desire and pleasure.

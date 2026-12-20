@@ -1,0 +1,162 @@
+ord	page	text	action
+0	VII	Vorrede.	node
+1	1	Einleitung.	node
+2	1	I. Idee der Transſcendental-Philoſophie.	node
+3	6	Von dem Unterſchiede analytiſcher und ſy	sub
+4	13	II. Eintheilung der Transſcendental-Phil	node
+5	17	Critik der reinen Vernunft. I. Transſcen	node
+6	19	Der Transſcendentalen Elementarlehre Erſ	node
+7	22	Der Transſcendentalen Aeſthetik Erſter A	node
+8	26	Schluͤſſe aus obigen Begriffen.	sub
+9	30	Der Transſcendentalen Aeſthetik Zweiter 	node
+10	30	I.	sub
+11	32	Schluͤſſe aus dieſen Begriffen.	sub
+12	36	Erlaͤuterung.	sub
+13	41	Allgemeine Anmerkungen zur Transſcendent	node
+14	50	Der Transſcendentalen Elementarlehre Zwe	node
+15	50	Einleitung. Idee einer transſcendentalen	node
+16	50	I. Von der Logik uͤberhaupt.	node
+17	55	II. Von der Transſcendentalen Logik.	node
+18	57	III. Von der Eintheilung der allgemeinen	node
+19	62	IV. Von der Eintheilung der transſc. Log	node
+20	64	Der Tranſcendentalen Logik Erſte Abtheil	node
+21	65	Der Transſcendentalen Analytik Erſtes Bu	node
+22	66	Der Analytik der Begriffe Erſtes Hauptſt	node
+23	67	Des Transſcendentalen Leitfadens der Ent	node
+24	70	Des Leitfadens der Entdeckung aller rein	node
+25	76	Des Leitfadens der Entdeckung aller rein	node
+26	84	Der Transſcendentalen Analytik Zweites H	node
+27	84	Erſter Abſchnitt. Von den Principien ein	node
+28	92	Uebergang zur Transſc. Deduction der Cat	node
+29	95	Der Deduction der reinen Verſtandesbegri	node
+30	98	Vorlaͤufige Erinnerung.	node
+31	98	1. Von der Syntheſis der Apprehenſion in	node
+32	100	2. Von der Syntheſis der Reproduction in	node
+33	103	3. Von der Syntheſis der Recognition im 	node
+34	110	4. Vorlaͤufige Erklaͤrung der Moͤglichke	node
+35	115	Der Deduction der reinen Verſtandesbegri	node
+36	128	Summariſche Vorſtellung der Richtigkeit 	node
+37	130	Der Transſcendentalen Analytik Zweytes B	node
+38	132	Einleitung. Von der Transſcendentalen Ur	node
+39	137	Der Transſcendentalen Doctrin der Urthei	node
+40	148	Der Transſcendentalen Doctrin der Urthei	node
+41	150	Das Syſtem der Grundſaͤtze des reinen Ve	node
+42	154	Des Syſtems der Grundſaͤtze des reinen V	node
+43	158	Des Syſtems der Grundſaͤtze des reinen V	node
+44	162	1. Von den Axiomen der Anſchauung.	node
+45	166	2. Die Anticipationen der Wahrnehmung.	node
+46	176	3. Die Analogien der Erfahrung.	node
+47	182	A. Erſte Analogie. Grundſatz der Beharrl	node
+48	182	Beweis dieſer erſten Analogie.	sub
+49	189	B. Zweyte Analogie. Grundſatz der Erzeug	node
+50	189	Beweis.	sub
+51	211	C. Dritte Analogie. Grundſatz der Gemein	node
+52	211	Beweis.	sub
+53	218	4. Die Poſtulate des empiriſchen Denkens	node
+54	219	Erlaͤuterung.	sub
+55	235	Der Transſcendent. Doctrin der Urtheilsk	node
+56	260	Anhang. Von der Amphibolie der Reflexion	node
+57	268	Anmerkung zur Amphibolie der Reflexionsb	sub
+58	293	Der Transſcendentalen Logik Zweite Abthe	node
+59	293	Einleitung. I. Vom transſcendentalen Sch	split:node,node
+60	298	II. Von der reinen Vernunft als dem Sitz	node
+61	298	A. Von der Vernunft uͤberhaupt.	node
+62	303	B. Vom logiſchen Gebrauche der Vernunft.	node
+63	305	C. Von dem reinen Gebrauche der Vernunft	node
+64	310	Der Transſcendentalen Dialectik Erſtes B	node
+65	312	Des Erſten Buchs der transſcendentalen D	node
+66	321	Des Erſten Buchs der transſcendentalen D	node
+67	333	Des Erſten Buchs der transſcendentalen D	node
+68	338	Der Transſcendentalen Dialectik Zweites 	node
+69	341	Des Zweiten Buchs der transſcendentalen 	node
+70	348	Erſter Paralogism der Subſtantialitaͤt.	node
+71	348	Critik des erſten Paralogism der reinen 	sub
+72	351	Zweiter Paralogism der Simplicitaͤt.	node
+73	351	Critik des zweiten Paralogisms der trans	sub
+74	361	Dritter Paralogism der Perſonalitaͤt.	node
+75	361	Critik des dritten Paralogisms der trans	sub
+76	366	Der vierte Paralogism der Idealitaͤt. (d	node
+77	367	Critik des vierten Paralogisms der trans	sub
+78	381	Betrachtung uͤber die Summe der reinen S	node
+79	405	Der Transſcendentalen Dialectik Zweites 	node
+80	408	Der Antinomie der reinen Vernunft Erſter	node
+81	420	Der Antinomie der reinen Vernunft Zweite	node
+82	426	Die Antinomie der reinen Vernunft.	node
+83	426	Erſter Widerſtreit der transſcendentalen	sub
+84	426	Theſis.	sub
+85	426	Beweis.	sub
+86	427	der reinen Vernunft.	cont
+87	427	der transſcendentalen Ideen.	cont
+88	427	Antitheſis.	sub
+89	427	Beweis.	sub
+90	430	Anmerkung zur erſten Antinomie. I. zur T	sub!left
+91	431	II. Anmerkung zur Antitheſis.	sub!right
+92	434	Der Antinomie der reinen Vernunft	node
+93	434	zweiter Widerſtreit der transſcendentale	sub
+94	434	Theſis.	sub
+95	434	Beweis.	sub
+96	435	der reinen Vernunft	cont
+97	435	der transſcendentalen Ideen.	cont
+98	435	Antitheſis.	sub
+99	435	Beweis.	sub
+100	438	Anmerkung zur zweiten Antinomie. I. zur 	sub!left
+101	439	II. Anmerkung zur Antitheſis.	sub!right
+102	444	Der Antinomie der reinen Vernunft	node
+103	444	Dritter Widerſtreit der transſcendentale	sub
+104	444	Theſis.	sub
+105	444	Beweis.	sub
+106	445	der reinen Vernunft	cont
+107	445	der transſcendentalen Ideen.	cont
+108	445	Antitheſis.	sub
+109	445	Beweis.	sub
+110	448	Anmerkung zur dritten Antinomie I. zur T	sub!left
+111	449	II. Anmerkung zur Antitheſis.	sub!right
+112	452	Der Antinomie der reinen Vernunft	node
+113	452	vierter Widerſtreit der transſcendentale	sub
+114	452	Theſis.	sub
+115	452	Beweis.	sub
+116	453	der reinen Vernunft	cont
+117	453	der transſcendentalen Ideen.	cont
+118	453	Antitheſis.	sub
+119	453	Beweis.	sub
+120	456	Anmerkung zur vierten Antinomie I. zur T	sub!left
+121	457	II. Anmerkung zur Antitheſis.	sub!right
+122	462	Der Antinomie der reinen Vernunft Dritte	node
+123	476	Der Antinomie der reinen Vernunft Vierte	node
+124	485	Der Antinomie der reinen Vernunft Fuͤnft	node
+125	490	Der Antinomie der reinen Vernunft Sechſt	node
+126	497	Der Antinomie der reinen Vernunft Sieben	node
+127	508	Der Antinomie der reinen Vernunft Achter	node
+128	515	Der Antinomie der reinen Vernunft Neunte	node
+129	517	I. Aufloͤſung der cosmologiſchen Idee, v	node
+130	523	II. Aufloͤſung der cosmologiſchen Idee, 	node
+131	528	Schlußanmerkung zur Aufloͤſung der Mathe	node
+132	532	III. Aufloͤſung der cosmologiſchen Ideen	node
+133	538	Moͤglichkeit der Cauſſalitaͤt durch Frei	node
+134	542	Erlaͤuterung der cosmologiſchen Idee ein	node
+135	559	IV. Aufloͤſung der cosmologiſchen Idee, 	node
+136	565	Schlußanmerkung zur ganzen Antinomie der	node
+137	567	Des Zweiten Buchs der transſcendentalen 	node
+138	567	Erſter Abſchnitt. Von dem Ideal uͤberhau	node
+139	571	Des dritten Hauptſtuͤcks Zweiter Abſchni	node
+140	583	Des dritten Hauptſtuͤcks Dritter Abſchni	node
+141	592	Des dritten Hauptſtuͤcks Vierter Abſchni	node
+142	603	Des dritten Hauptſtuͤcks Fuͤnfter Abſchn	node
+143	614	Entdeckung und Erklaͤrung des dialectiſc	node
+144	620	Des dritten Hauptſtuͤcks Sechſter Abſchn	node
+145	631	Des dritten Hauptſtuͤcks Siebenter Abſch	node
+146	642	Anhang zur transſcendentalen Dialectik. 	split:node,node
+147	669	Von der Endabſicht der natuͤrlichen Dial	node
+148	705	II. Transſcendentale Methodenlehre.	node
+149	708	Der Transſcendentalen Methodenlehre Erſt	node
+150	712	Des erſten Hauptſtuͤcks Erſter Abſchnitt	node
+151	738	Des erſten Hauptſtuͤcks Zweiter Abſchnit	node
+152	758	Von der Unmoͤglichkeit einer ſceptiſchen	node
+153	769	Des erſten Hauptſtuͤcks Dritter Abſchnit	node
+154	782	Des erſten Hauptſtuͤcks Vierter Abſchnit	node
+155	795	Der Transſcendentalen Methodenlehre Zwei	node
+156	797	Des Canons der reinen Vernunft Erſter Ab	node
+157	804	Des Canons der reinen Vernunft Zweiter A	node
+158	820	Des Canons der reinen Vernunft Dritter A	node
+159	832	Der Transſcendentalen Methodenlehre Drit	node
+160	852	Der Transſcendentalen Methodenlehre Vier	node

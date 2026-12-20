@@ -1,0 +1,221 @@
+# Passage links: Kant, Kritik der praktischen Vernunft → Kant, Grundlegung zur Metaphysik der Sitten.
+citing_book: kritik-der-praktischen-vernunft
+cited_book: grundlegung-zur-metaphysik-der-sitten
+links:
+  - id: 01a289f8-24ba-7ad0-ac14-f0dfd976c4d2
+    weight: 1
+    citing: { kind: body, start: 35, fp: "Es setzt zwar die Grundlegung zur Metaph" }
+    cited: { kind: body, start: 228, fp: "Der kategorische Imperativ ist also nur " }
+    type: allusion
+    note: >
+      The Preface says this work presupposes the Groundwork for its principle of duty and its determinate formula; the formula is the categorical imperative.
+  - id: 01a289f8-24ba-73ce-a8b1-bfb9554c92e6
+    weight: 1
+    citing: { kind: body, start: 92, end: 93, fp: "Diese Regel ist aber für ein Wesen, bei " }
+    cited: { kind: body, start: 157, end: 159, fp: "Bestimmt aber die Vernunft für sich alle" }
+    type: paraphrase
+    note: >
+      Kant restates the Groundwork account of the imperative as the ought expressing objective necessitation for a will not wholly determined by reason.
+  - id: 01a289f8-24ba-7467-83ad-0ae7fed7e5f2
+    weight: 1
+    citing: { kind: body, start: 94, end: 98, fp: "Jene bestimmen aber entweder die Bedingu" }
+    cited: { kind: body, start: 166, end: 174, fp: "Alle Imperativen nun gebieten entweder h" }
+    type: paraphrase
+    note: >
+      The division of imperatives into those conditional on an effect and those determining the will as such restates the hypothetical and categorical imperatives.
+  - id: 01a289f8-24ba-7c96-aca3-96e40fce3824
+    weight: 1
+    citing: { kind: body, start: 188, end: 189, fp: "Freiheit und unbedingtes praktisches Ges" }
+    cited: { kind: body, start: 435, end: 437, fp: "Der Satz aber: der Wille ist in allen Ha" }
+    type: paraphrase
+    note: >
+      Freedom and unconditional law implying each other restates the Groundwork move from the positive concept of freedom as autonomy to the moral law.
+  - id: 01a289f8-24ba-73d2-9691-ac7a7dfa631d
+    weight: 1
+    citing: { kind: body, start: 202, fp: "Handle so, dass die Maxime deines Willen" }
+    cited: { kind: body, start: 228, fp: "Der kategorische Imperativ ist also nur " }
+    type: paraphrase
+    note: >
+      The fundamental law of pure practical reason restates the Groundwork formula of the categorical imperative.
+  - id: 01a289f8-24ba-7b9c-924b-228f9d4f1a19
+    weight: 1
+    citing: { kind: body, start: 222, fp: "Im ersteren Falle aber hat das Gesetz di" }
+    cited: { kind: body, start: 163, end: 165, fp: "Ein vollkommen guter Wille würde also eb" }
+    type: paraphrase
+    note: >
+      The imperative form of the law for a non-holy will repeats the Groundwork point that a perfectly good will stands under no imperatives.
+  - id: 01a289f8-24ba-7b47-896e-d6d654610a99
+    weight: 1
+    citing: { kind: body, start: 226, fp: "Die Autonomie des Willens ist das allein" }
+    cited: { kind: body, start: 399, end: 402, fp: "Autonomie des Willens ist die Beschaffen" }
+    type: paraphrase
+    note: >
+      Autonomy as the sole principle of moral laws, and heteronomy as opposed to it, repeats the Groundwork doctrine of autonomy.
+  - id: 01a289f8-24ba-7587-a8fe-0fc1a3af4b23
+    weight: 1
+    citing: { kind: body, start: 228, fp: "Jene Unabhängigkeit aber ist Freiheit im" }
+    cited: { kind: body, start: 432, end: 433, fp: "Die angeführte Erklärung der Freiheit is" }
+    type: paraphrase
+    note: >
+      Freedom taken negatively as independence and positively as own lawgiving repeats the Groundwork distinction.
+  - id: 01a289f8-24ba-72b6-a0b6-da06f41d503d
+    weight: 1
+    citing: { kind: body, start: 230, fp: "Wenn daher die Materie des Wollens, welc" }
+    cited: { kind: body, start: 422, end: 424, fp: "Allenthalben, wo ein Objekt des Willens " }
+    type: paraphrase
+    note: >
+      A material ground of willing yields heteronomy, as argued in the Groundwork.
+  - id: 01a289f8-24ba-7c02-90b7-146ae8abe8be
+    weight: 1
+    citing: { kind: body, start: 286, end: 294, fp: "Wenn wir nun unseren formalen obersten G" }
+    cited: { kind: body, start: 412, end: 418, fp: "Alle Prinzipien, die man aus diesem Gesi" }
+    type: paraphrase
+    note: >
+      The table of material practical principles (including perfection and moral feeling) follows the Groundwork classification of heteronomous principles.
+  - id: 01a289f8-24ba-7992-9566-5b3d1fb5dd09
+    weight: 1
+    citing: { kind: body, start: 296, fp: "— Sie zeigt zugleich, dass dieses Faktum" }
+    cited: { kind: body, start: 466, end: 470, fp: "Um deswillen muss ein vernünftiges Wesen" }
+    type: allusion
+    note: >
+      Kant says the double standpoint of the will as sensible and as intelligible was shown elsewhere; the Groundwork third section does so.
+  - id: 01a289f8-24ba-714b-9b64-ce32d0e8fc59
+    weight: 1
+    citing: { kind: body, start: 304, fp: "Nun ist Natur im allgemeinsten Verstande" }
+    cited: { kind: body, start: 230, fp: "Weil die Allgemeinheit des Gesetzes, won" }
+    type: paraphrase
+    note: >
+      The definition of nature as the existence of things under laws is the one the Groundwork gives for the law-of-nature formula.
+  - id: 01a289f8-24ba-7cb1-874d-34ea47eb081e
+    weight: 1
+    citing: { kind: body, start: 312, end: 316, fp: "Wenn die Maxime, nach der ich ein Zeugni" }
+    cited: { kind: body, start: 230, end: 236, fp: "Weil die Allgemeinheit des Gesetzes, won" }
+    type: paraphrase
+    note: >
+      The test of a maxim as a universal law of nature, with the suicide case, is the Groundwork law-of-nature formula and its example.
+  - id: 01a289f8-24ba-7759-8a44-c0f7a1ce1323
+    weight: 1
+    citing: { kind: body, start: 470, end: 475, fp: "Die Regel der Urteilskraft unter Gesetze" }
+    cited: { kind: body, start: 232, end: 244, fp: "1) Einer, der durch eine Reihe von Übeln" }
+    type: paraphrase
+    note: >
+      The typic of the law of nature applies the Groundwork examples of suicide and false promising.
+  - id: 01a289f8-24ba-765c-9520-6d85f207261a
+    weight: 1
+    citing: { kind: body, start: 487, fp: "Wenn nun unter Triebfeder (elater animi)" }
+    cited: { kind: body, start: 281, fp: "Der subjektive Grund des Begehrens ist d" }
+    type: paraphrase
+    note: >
+      The definition of incentive as the subjective determining ground repeats the Groundwork distinction of Triebfeder and Bewegungsgrund.
+  - id: 01a289f8-24ba-76a6-8a13-1c6568005fa2
+    weight: 1
+    citing: { kind: body, start: 489, fp: "Denn wie ein Gesetz für sich und unmitte" }
+    cited: { kind: body, start: 524, end: 526, fp: "Wie nun aber reine Vernunft ohne andere " }
+    type: paraphrase
+    note: >
+      That how a law alone can determine the will cannot be explained, and equals the question of freedom, is the Groundwork conclusion.
+  - id: 01a289f8-24ba-7589-897f-860a5cb18c68
+    weight: 1
+    citing: { kind: body, start: 522, end: 523, fp: "Dieses Gefühl (unter dem Namen des moral" }
+    cited: { kind: footnote, start: 2, end: 5, fp: "Man könnte mir vorwerfen, als suchte ich" }
+    type: paraphrase
+    note: >
+      Moral feeling produced by reason alone repeats the Groundwork note on respect as a self-wrought feeling.
+  - id: 01a289f8-24ba-7c1b-8c91-a9e3da3fdaf6
+    weight: 1
+    citing: { kind: body, start: 545, end: 547, fp: "Zwar können große Talente und eine ihnen" }
+    cited: { kind: footnote, start: 10, end: 11, fp: "Alle Achtung für eine Person ist eigentl" }
+    type: paraphrase
+    note: >
+      Respect for a person as respect for the law behind the example restates the Groundwork note on respect.
+  - id: 01a289f8-24ba-76fc-9c1e-93e737f1a612
+    weight: 1
+    citing: { kind: body, start: 556, end: 559, fp: "Aus dem Begriffe einer Triebfeder entspring" }
+    cited: { kind: footnote, start: 56, end: 59, fp: "Interesse ist das, wodurch Vernunft prakti" }
+    type: paraphrase
+    note: >
+      The KpV derives interest from incentive and ties it to finite rational beings, with pure moral interest from reason alone. This follows the Groundwork's footnote on interest in Section III (Ak 459-460).
+  - id: 01a289f8-24ba-7f7a-88b6-4e20e3299d43
+    weight: 1
+    citing: { kind: body, start: 560, end: 562, fp: "Alle drei Begriffe aber, der einer Triebfed" }
+    cited: { kind: footnote, start: 20, end: 22, fp: "Die Abhängigkeit des Begehrungsvermögens vo" }
+    type: paraphrase
+    note: >
+      Incentive, interest and maxim apply only to finite beings and not to the divine will. The Groundwork's footnote on dependent desire says that no interest is conceivable in the divine will (Section II, Ak 413).
+  - id: 01a289f8-24ba-73e4-9c0f-f9d973411652
+    weight: 1
+    citing: { kind: body, start: 577, fp: "Das moralische Gesetz ist nämlich für den W" }
+    cited: { kind: body, start: 391, end: 394, fp: "Der Wille, dessen Maximen notwendig mit den" }
+    type: paraphrase
+    note: >
+      For a most perfect will the moral law is a law of holiness, not of duty. This repeats the Groundwork's holy will and autonomy in Section II (Ak 439).
+  - id: 01a289f8-24ba-718d-97a8-cc31cd241749
+    weight: 1
+    citing: { kind: body, start: 579, fp: "Es ist sehr schön, aus Liebe zu Menschen un" }
+    cited: { kind: body, start: 72, end: 73, fp: "Wohltätig sein, wo man kann, ist Pflicht, u" }
+    type: paraphrase
+    note: >
+      Beneficence from sympathy is fine but is not the genuine moral maxim. This is the Groundwork's example of the sympathetic philanthropist in Section I (Ak 398).
+  - id: 01a289f8-24ba-75a4-962d-970a65154981
+    weight: 1
+    citing: { kind: body, start: 582, fp: "Wir sind zwar gesetzgebende Glieder eines d" }
+    cited: { kind: body, start: 334, end: 336, fp: "Es gehört aber ein vernünftiges Wesen als G" }
+    type: paraphrase
+    note: >
+      Human beings are lawgiving members of a kingdom of freedom, yet also subjects, not sovereigns. This is the Groundwork's member and head of the kingdom of ends (Section II, Ak 433-434).
+  - id: 01a289f8-24ba-7d41-9338-489021d1e943
+    weight: 1
+    citing: { kind: body, start: 583, end: 585, fp: "Hiermit stimmt aber die Möglichkeit eines s" }
+    cited: { kind: body, start: 81, end: 82, fp: "So sind ohne Zweifel auch die Schriftstelle" }
+    type: paraphrase
+    note: >
+      The KpV reads the commandment to love God and neighbour as demanding practical, not pathological, love. The Groundwork gives the same reading in Section I (Ak 399).
+  - id: 01a289f8-24ba-7a9b-bfe3-2645a84389b1
+    weight: 1
+    citing: { kind: body, start: 612, end: 615, fp: "Der Mensch ist zwar unheilig genug, aber di" }
+    cited: { kind: body, start: 290, end: 296, fp: "Die Wesen, deren Dasein zwar nicht auf unse" }
+    type: paraphrase
+    note: >
+      Humanity in each person is holy and must never be used merely as a means. This restates the Groundwork's formula of humanity as end in itself (Section II, Ak 428-429).
+  - id: 01a289f8-24ba-74fe-bc05-b4bb961e229f
+    weight: 1
+    citing: { kind: body, start: 619, end: 622, fp: "Hält nicht einen rechtschaffenen Mann im gr" }
+    cited: { kind: body, start: 71, fp: "Dagegen wenn Widerwärtigkeiten und hoffnung" }
+    type: allusion
+    note: >
+      The upright man in the greatest misfortune who still lives on from duty alone recalls the Groundwork's example of the wretched man who has lost the taste for life (Section I, Ak 398).
+  - id: 01a289f8-24ba-77c3-9031-5ebf158bae90
+    weight: 1
+    citing: { kind: body, start: 654, end: 655, fp: "Es kann sogar in gewissem Betracht Pflicht " }
+    cited: { kind: body, start: 77, fp: "Seine eigene Glückseligkeit sichern, ist Pf" }
+    type: paraphrase
+    note: >
+      Securing one's own happiness can be an indirect duty. This repeats the Groundwork's remark in Section I (Ak 399).
+  - id: 01a289f8-24ba-7ad9-8dd1-102e69c9e3f1
+    weight: 1
+    citing: { kind: body, start: 657, fp: "Statt der Deduktion des obersten Prinzips d" }
+    cited: { kind: body, start: 434, end: 437, fp: "Die Naturnotwendigkeit war eine Heteronomie" }
+    type: paraphrase
+    note: >
+      Freedom is defined as independence from natural determination and tied to the moral law in place of a deduction. This follows the Groundwork's argument that freedom of will is autonomy (Section III, Ak 446-447).
+  - id: 01a289f8-24ba-72f3-ab7a-73b344d81579
+    weight: 1
+    citing: { kind: body, start: 801, end: 802, fp: "Denn die Neigungen wechseln, wachsen mit de" }
+    cited: { kind: body, start: 287, end: 288, fp: "Alle Gegenstände der Neigungen haben nur ei" }
+    type: paraphrase
+    note: >
+      Inclinations are a burden from which every rational being must wish to be free. This repeats the Groundwork's remark on inclinations (Section II, Ak 428).
+  - id: 01a289f8-24ba-78fe-9384-15bd095c0bd5
+    weight: 1
+    citing: { kind: body, start: 883, end: 884, fp: "Dass in der Ordnung der Zwecke der Mensch (" }
+    cited: { kind: body, start: 399, end: 400, fp: "Autonomie des Willens ist die Beschaffenhei" }
+    type: paraphrase
+    note: >
+      The human being is an end in itself, and the moral law rests on the autonomy of his will. The Groundwork defines autonomy of the will as the supreme principle of morality (Section II, Ak 440).
+  - id: 01a289f8-24ba-7bfa-a4fa-2705762a6dfe
+    weight: 1
+    citing: { kind: footnote, start: 39, fp: "Wenn man den Begriff der Achtung für Per" }
+    cited: { kind: footnote, start: 10, end: 11, fp: "Alle Achtung für eine Person ist eigentl" }
+    type: paraphrase
+    note: >
+      Respect for persons as really respect for the law is the point of the Groundwork note on respect.

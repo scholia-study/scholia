@@ -1,0 +1,66 @@
+# Passage links: Hegel, Wissenschaft der Logik → Kant, Kritik der Urteilskraft.
+citing_book: wissenschaft-der-logik
+cited_book: kritik-der-urteilskraft
+links:
+  - id: 01a289f8-1f52-7d8c-90c4-0af994846ea2
+    weight: 2
+    citing: { kind: body, start: 3753, end: 3756, fp: "Kant setzt die reflektierende Urteilskraft" }
+    cited: { kind: body, start: 71, end: 73, fp: "Urteilskraft überhaupt ist das Vermögen, " }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel, introducing reflection, cites Kant's Introduction and restates almost word for word the
+      definition of the power of judgment and the split into determining and reflecting judgment.
+      Kant: Introduction IV.
+
+  - id: 01a289f8-1f52-79ec-a37d-107e1a2fce09
+    weight: 1
+    citing: { kind: body, start: 6066, fp: "– Es wird immer als etwas verwundernswür" }
+    cited: { kind: body, start: 1633, end: 1637, fp: "Weil aber zum Erkenntnis doch auch Anschauung" }
+    type: allusion
+    note: >
+      Hegel praises Kant for naming a higher unity of thought and sensuous existence in the idea of an
+      intuitive understanding, yet faults him for leaving concept and reality cut off. Kant: Critique of
+      Teleological Judgment, section 77 (the intuitive understanding).
+
+  - id: 01a289f8-1f52-7f8b-91ec-0964483c670b
+    weight: 1
+    citing: { kind: body, start: 6076, fp: "Wenn Kant die Idee eines anschauenden Ve" }
+    cited: { kind: body, start: 1642, fp: "Es ist hierbei auch gar nicht nötig zu bew" }
+    type: allusion
+    note: >
+      Hegel says that Kant, had he measured the idea of an intuitive understanding against his definition
+      of truth, would have taken it as truth and not as a mere thing of thought. Kant calls the
+      intellectus archetypus only a problematic idea that contains no contradiction, section 77.
+
+  - id: 01a289f8-1f52-741e-9baa-1f9070ae3240
+    weight: 1
+    citing: { kind: body, start: 7673, end: 7674, fp: "Dem Wesen nach kehrt dieselbe Antinomie i" }
+    cited: { kind: body, start: 1504, end: 1513, fp: "Die erste Maxime derselben ist der Satz: " }
+    type: paraphrase
+    note: >
+      Hegel restates the antinomy of the teleological power of judgment (all generation is mechanical /
+      some is not) and Kant's resolution of it as two subjective maxims of reflection. Kant: section 70
+      (statement) and section 71 (resolution).
+
+  - id: 01a289f8-1f52-7f12-ba67-ab78981a2b36
+    weight: 2
+    citing: { kind: body, start: 7681, fp: "Aber die Zweckbeziehung ist darum nicht " }
+    cited: { kind: body, start: 78, end: 79, fp: "Nun kann dieses Prinzip kein anderes sein" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes Kant's formula that reflection regards nature as if an understanding had provided it
+      for our cognitive faculties, in order to deny that the purpose-relation is only such a reflecting
+      judging. Kant: Introduction IV.
+
+  - id: 01a289f8-1f52-7b67-8952-9540c04161e9
+    weight: 1
+    citing: { kind: body, start: 7958, end: 7960, fp: "Da ihm der Begriff immanent ist, so ist d" }
+    cited: { kind: body, start: 1439, end: 1441, fp: "Organisierte Wesen sind also die einzigen" }
+    type: allusion
+    note: >
+      Hegel's account of the living being as inner purposiveness, with the organism as means and tool
+      that is also the realized purpose and its members as more than parts, evokes Kant's definition
+      of an organized product of nature as that in which everything is end and reciprocally means.
+      Kant: section 65. Hegel does not name Kant here.

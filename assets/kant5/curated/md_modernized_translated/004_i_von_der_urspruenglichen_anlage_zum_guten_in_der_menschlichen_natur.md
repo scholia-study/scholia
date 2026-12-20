@@ -9,17 +9,11 @@ aa_page: 26
 
 We may fittingly sort them, with a view to their purpose, into three classes, as elements of the human being's vocation:
 
-1. The predisposition to the human being's ***animality***, as of a ***liv-***—
+1. The predisposition to the human being's ***animality***, as of a ***living*** being;
 
-***ing*** being;
+2. The one to his ***humanity***, as of a being that is alive and at the same time ***rational***;
 
-2. The one to his ***humanity***, as of a being that is alive and at the same time
-
-***rational***;
-
-3. The one to his ***personality***, as of a being that is rational and, at the same time, one
-
-***capable of imputation***.[^*]
+3. The one to his ***personality***, as of a being that is rational and, at the same time, one ***capable of imputation***.[^*]
 
 1. The predisposition to animality that human beings have comes under the general title of a merely physical and ***mechanical*** self-love, that is, one that does not call for reason. It has three forms: ***first***, aimed at self-preservation; ***second***, at the propagation of the species through the sexual drive, along with the care of what is begotten by union; ***third***, at community with other human beings, that is, the social drive. — All sorts of vices can be grafted onto it (though they do not of themselves sprout from this predisposition as their root). They may be called vices of nature's {{{ 27 }}} ***crudeness*** and, at their furthest remove from nature's purpose, are named ***bestial vices***: ***gluttony***, ***lust*** and ***wild lawlessness*** (where other human beings are concerned).
 

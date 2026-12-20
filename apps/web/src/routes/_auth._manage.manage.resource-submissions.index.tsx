@@ -16,12 +16,12 @@ import {
     type GridPaginationModel,
 } from "@mui/x-data-grid";
 import { keepPreviousData, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import toast from "react-hot-toast";
 import { getMeQueryOptions } from "../api/auth/auth";
 import { FetchError } from "../api/fetcher";
-import type { ResourceSubmissionResponse } from "../api/model";
+import type { LinkedPassage, ResourceSubmissionResponse } from "../api/model";
 import {
     getListResourceSubmissionsQueryKey,
     useListResourceSubmissions,
@@ -50,7 +50,16 @@ const STATUS_COLORS: Record<string, "warning" | "success" | "default"> = {
     rejected: "default",
 };
 
+function span(start: number, end?: number | null): string {
+    return end != null && end !== start ? `${start}–${end}` : String(start);
+}
+
+function linkedLabel(p: LinkedPassage): string {
+    return `${p.book_title}, ${p.sentence_kind === "footnote" ? "fn. s." : "s."} ${span(p.sentence_start_number, p.sentence_end_number)}`;
+}
+
 function locationOf(r: ResourceSubmissionResponse["resource"]): string {
+    if (r.linked_passage) return linkedLabel(r.linked_passage);
     if (r.source_page_start != null) {
         return r.source_page_end && r.source_page_end !== r.source_page_start
             ? `pp. ${r.source_page_start}–${r.source_page_end}`
@@ -165,6 +174,18 @@ function SubmissionsQueue() {
                     bySubmissionId.get(row.id)?.book_title ?? "—",
             },
             {
+                field: "kind",
+                headerName: "Kind",
+                width: 130,
+                sortable: false,
+                valueGetter: (_value, row) =>
+                    row.linked_passage
+                        ? "Passage link"
+                        : row.direction === "refers_to"
+                          ? "Refers to"
+                          : "Referenced by",
+            },
+            {
                 field: "resource_type",
                 headerName: "Type",
                 width: 110,
@@ -172,11 +193,12 @@ function SubmissionsQueue() {
             },
             {
                 field: "source",
-                headerName: "Source",
+                headerName: "Other end",
                 flex: 1.4,
                 minWidth: 180,
                 sortable: false,
-                valueGetter: (_value, row) => row.source?.title ?? "—",
+                valueGetter: (_value, row) =>
+                    row.linked_passage?.book_title ?? row.source?.title ?? "—",
             },
             {
                 field: "location",
@@ -209,8 +231,8 @@ function SubmissionsQueue() {
                 Resource submissions
             </h1>
             <p className="text-sm text-stone-500 mb-6">
-                Community-suggested sources awaiting review. Click a row to
-                review, edit, and approve or reject.
+                Community-suggested references and passage links awaiting
+                review. Click a row to review, edit, and approve or reject.
             </p>
 
             <Tabs
@@ -320,23 +342,45 @@ function ReviewDialog({
 }: ReviewDialogProps) {
     const r = submission.resource;
     const persons = r.source?.persons?.map((p) => p.name).join(", ");
-    const anchor =
-        r.anchor_sentence_end_number &&
-        r.anchor_sentence_end_number !== r.anchor_sentence_start_number
-            ? `${r.anchor_sentence_start_number}–${r.anchor_sentence_end_number}`
-            : String(r.anchor_sentence_start_number);
+    const link = r.linked_passage;
     const isPending = r.review_status === "pending";
 
     return (
         <Dialog open onClose={onClose} maxWidth="sm" fullWidth>
-            <DialogTitle sx={{ fontSize: 16 }}>Review submission</DialogTitle>
+            <DialogTitle sx={{ fontSize: 16 }}>
+                {link ? "Review passage link" : "Review submission"}
+            </DialogTitle>
             <DialogContent
                 sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}
             >
-                <Field label="Text">{submission.book_title}</Field>
-                <Field label="Anchor">
-                    {r.sentence_kind} sentence {anchor}
-                </Field>
+                <PassageCard
+                    label={link ? "Citing passage" : "Passage"}
+                    title={`${submission.book_title}, ${r.sentence_kind === "footnote" ? "fn. s." : "s."} ${span(r.anchor_sentence_start_number, r.anchor_sentence_end_number)}`}
+                    excerpt={submission.anchor_excerpt}
+                    bookSlug={submission.book_slug}
+                    nodeSlug={submission.anchor_node_slug}
+                    sentenceKind={r.sentence_kind}
+                    start={r.anchor_sentence_start_number}
+                    end={r.anchor_sentence_end_number}
+                />
+                {link ? (
+                    <PassageCard
+                        label="Refers to"
+                        title={`${link.book_title} · ${link.node_label}, ${link.sentence_kind === "footnote" ? "fn. s." : "s."} ${span(link.sentence_start_number, link.sentence_end_number)}`}
+                        excerpt={link.excerpt}
+                        bookSlug={link.book_slug}
+                        nodeSlug={link.node_slug}
+                        sentenceKind={link.sentence_kind}
+                        start={link.sentence_start_number}
+                        end={link.sentence_end_number}
+                    />
+                ) : (
+                    <Field label="Direction">
+                        {r.direction === "refers_to"
+                            ? "This passage refers to the source"
+                            : "The source refers to this passage"}
+                    </Field>
+                )}
                 <Field label="Type">
                     {r.resource_type}
                     {r.verbatim_kind ? ` (${r.verbatim_kind})` : ""}
@@ -348,20 +392,22 @@ function ReviewDialog({
                           ? "This language's editions"
                           : "This edition only"}
                 </Field>
-                <Field label="Source">
-                    {r.source ? (
-                        <>
-                            {r.source.title}
-                            {r.source.publication_year
-                                ? ` (${r.source.publication_year})`
-                                : ""}
-                            {persons ? ` — ${persons}` : ""}
-                        </>
-                    ) : (
-                        "—"
-                    )}
-                </Field>
-                <Field label="Location">{locationOf(r)}</Field>
+                {!link && (
+                    <Field label="Source">
+                        {r.source ? (
+                            <>
+                                {r.source.title}
+                                {r.source.publication_year
+                                    ? ` (${r.source.publication_year})`
+                                    : ""}
+                                {persons ? ` — ${persons}` : ""}
+                            </>
+                        ) : (
+                            "—"
+                        )}
+                    </Field>
+                )}
+                {!link && <Field label="Location">{locationOf(r)}</Field>}
                 {r.quoted_text && (
                     <Field label="Quoted text">{r.quoted_text}</Field>
                 )}
@@ -434,6 +480,51 @@ function Field({
             <div className="text-sm text-stone-800 whitespace-pre-wrap">
                 {children}
             </div>
+        </div>
+    );
+}
+
+function PassageCard({
+    label,
+    title,
+    excerpt,
+    bookSlug,
+    nodeSlug,
+    sentenceKind,
+    start,
+    end,
+}: {
+    label: string;
+    title: string;
+    excerpt: string;
+    bookSlug: string;
+    nodeSlug: string;
+    sentenceKind: string;
+    start: number;
+    end?: number | null;
+}) {
+    const key = end != null && end !== start ? `${start}-${end}` : `${start}`;
+    return (
+        <div className="rounded border border-stone-200 px-3 py-2">
+            <div className="flex items-baseline justify-between gap-2">
+                <div className="text-xs uppercase tracking-wide text-stone-400">
+                    {label}
+                </div>
+                <Link
+                    to="/books/$bookSlug/$nodeSlug"
+                    params={{ bookSlug, nodeSlug }}
+                    search={sentenceKind === "body" ? { s: key, r: "1" } : {}}
+                    target="_blank"
+                    rel="noopener"
+                    className="text-xs !text-stone-500 hover:!text-stone-800"
+                >
+                    Open in reader
+                </Link>
+            </div>
+            <div className="text-sm text-stone-800">{title}</div>
+            <p className="mt-1 max-h-32 overflow-y-auto whitespace-pre-wrap font-serif text-sm text-stone-600">
+                {excerpt}
+            </p>
         </div>
     );
 }

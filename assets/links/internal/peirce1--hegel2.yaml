@@ -1,0 +1,48 @@
+# Passage links: Peirce, Essays in Pragmaticism → Hegel, Wissenschaft der Logik.
+citing_book: essays-in-pragmaticism
+cited_book: wissenschaft-der-logik
+links:
+  - id: 01a289f8-27ae-77c3-98f6-7c819605d04c
+    weight: 1
+    citing: { kind: body, start: 1010, end: 1011, fp: "Hegel taught that ordinary reasoning is" }
+    cited: { kind: body, start: 6985, end: 6987, fp: "– Diese Unzureichenheit und Zufälligkeit" }
+    type: allusion
+    note: >
+      Peirce reports Hegel's charge that ordinary reasoning is "one-sided", reading it as the claim that a
+      syllogism yields only part of what is true of its object. Hegel argues in the first figure of the
+      syllogism of existence that the formal syllogism, by its very form, takes the concrete subject under a
+      single abstract quality, "eine so einseitige Qualität".
+  - id: 01a289f8-27ae-797b-b1e5-3d0fecb8ee7c
+    weight: 2
+    citing: { kind: body, start: 1040, end: 1044, fp: "Another objection, for which I am quite" }
+    cited: { kind: body, start: 6977, end: 6980, fp: "Indem nun nach der qualitativen Natur der" }
+    type: verbatim
+    verbatim_kind: entirety
+    note: >
+      Peirce credits "a great German philosopher" with the objection that a correct syllogism can have a
+      false conclusion, and translates Hegel's three examples (the wall painted blue and then yellow, man
+      neither good nor bad by the middle term of sensuousness, the planets that do not fall into the sun),
+      before arguing that none of them is a valid syllogism. Hegel gives them in the first figure of the
+      syllogism of existence, in the Subjective Logic; Peirce cites the 1834 Werke (vol. v, p. 124), and the
+      link targets the same passage in Scholia's Gesammelte Werke text.
+  - id: 01a289f8-27ae-74d3-9308-5353666f4dfa
+    weight: 2
+    citing: { kind: footnote, start: 153, fp: "\"So zeigt sich jener Schlusssatz dadurch" }
+    cited: { kind: body, start: 6977, fp: "Indem nun nach der qualitativen Natur der" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Peirce's footnote quotes Hegel's German, that the conclusion of a formal syllogism proves false although
+      its premises and its consequence are each correct, citing the 1834 Werke (vol. v, p. 124). The quoted
+      clause closes this sentence of the first figure of the syllogism of existence.
+  - id: 01a289f8-27ae-7538-807e-079cfc0d4a02
+    weight: 1
+    citing: { kind: body, start: 1065, end: 1075, fp: "I wonder that this eminent logician did not" }
+    cited: { kind: body, start: 912, end: 926, fp: "1. Etwas und Anderes sind beide erstens" }
+    type: allusion
+    note: >
+      Peirce parodies Hegel with a mock-dialectical proof that a pleasant day is rainy: both days are "in the
+      first place" day, "secondly" each is the negation of the other, it is "indifferent which be regarded as
+      the positive", and each is "Other for itself". The steps follow Hegel's Something and Other in the
+      Doctrine of Being, where both are first something, second each is an other, it is indifferent which is
+      named first, and the other is finally the other in itself.

@@ -1,0 +1,18 @@
+# Passage links: Kant, Die Religion innerhalb der Grenzen der bloßen Vernunft → Kant, Kritik der reinen Vernunft (B).
+citing_book: die-religion-innerhalb-der-grenzen-der-blossen-vernunft
+cited_book: kritik-der-reinen-vernunft-b
+links:
+  - id: 01a289f8-24f8-788e-bf98-2c3b75585d95
+    weight: 1
+    citing: { kind: body, start: 703, fp: "Diejenige, in welcher ich vorher wissen" }
+    cited: { kind: body, start: 4175, end: 4176, fp: "Denn diese waren es eben, deren innere p" }
+    type: paraphrase
+    note: >
+      Kant defines natural religion as the case where one must first know something to be a duty before taking it for a divine command. The Critique of Pure Reason says we regard actions as divine commands because we are inwardly bound to them, not as bound because God commands them (Canon of Pure Reason, on moral theology).
+  - id: 01a289f8-24f8-70d7-8787-67be196f67fe
+    weight: 1
+    citing: { kind: footnote, start: 298, end: 300, fp: "Für diejenigen, welche allenthalben, wo" }
+    cited: { kind: body, start: 2860, end: 2870, fp: "Und da würden wir an einem Subjekte der" }
+    type: allusion
+    note: >
+      Kant names the Critique of Pure Reason and its distinction of the sensible from the intellectual to explain how free deeds appear in the sensible world while their moral ground stays supersensible. This points to the Critique's account of empirical and intelligible character (Antinomy of Pure Reason, Resolution of the third antinomy).

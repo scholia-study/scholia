@@ -1,0 +1,182 @@
+{
+    "db_name": "PostgreSQL",
+    "query": "WITH RECURSIVE citing AS (\n               SELECT $1::uuid AS source_id\n               UNION ALL\n               SELECT s.id FROM sources s JOIN citing c ON s.translation_of_id = c.source_id\n           ),\n           cited AS (\n               SELECT $2::uuid AS source_id\n               UNION ALL\n               SELECT s.id FROM sources s JOIN cited c ON s.translation_of_id = c.source_id\n           ),\n           ends AS (\n               SELECT r.id, r.direction, r.book_id, r.anchor_node_id, t.node_id AS other_node_id,\n                      an.sort_order AS node_order,\n                      anchor.sentence_number,\n                      ab.source_id AS anchor_source,\n                      COALESCE(tb.source_id, r.source_id) AS other_source\n               FROM resources r\n               JOIN books ab ON ab.id = r.book_id\n               JOIN toc_nodes an ON an.id = r.anchor_node_id\n               LEFT JOIN sentences anchor ON anchor.id = r.anchor_sentence_start_id\n               LEFT JOIN sentences t ON t.id = r.target_sentence_start_id\n               LEFT JOIN books tb ON tb.id = t.book_id\n               WHERE r.review_status = 'approved' AND r.archived_at IS NULL\n                 AND ($5::resource_type IS NULL OR r.resource_type = $5)\n           ),\n           directed AS (\n               SELECT e.*,\n                      CASE WHEN e.direction = 'refers_to'\n                           THEN e.anchor_source ELSE e.other_source END AS citing_source,\n                      CASE WHEN e.direction = 'refers_to'\n                           THEN e.other_source ELSE e.anchor_source END AS cited_source,\n                      CASE WHEN e.direction = 'refers_to'\n                           THEN e.anchor_node_id ELSE e.other_node_id END AS citing_node,\n                      CASE WHEN e.direction = 'refers_to'\n                           THEN e.other_node_id ELSE e.anchor_node_id END AS cited_node\n               FROM ends e\n           )\n           SELECT r.id,\n                  r.direction AS \"direction: ReferenceDirection\",\n                  r.resource_type AS \"resource_type: ResourceType\",\n                  r.anchor_sentence_start_id AS anchor_start_id,\n                  r.anchor_sentence_end_id AS anchor_end_id,\n                  r.target_sentence_start_id AS target_start_id,\n                  r.target_sentence_end_id AS target_end_id,\n                  r.source_page_start,\n                  r.source_page_end,\n                  r.source_location_freeform,\n                  r.editor_note,\n                  COUNT(*) OVER () AS \"total!\"\n           FROM directed e\n           JOIN resources r ON r.id = e.id\n           WHERE e.citing_source IN (SELECT source_id FROM citing)\n             AND e.cited_source IN (SELECT source_id FROM cited)\n             AND ($3::text IS NULL OR EXISTS (\n                     SELECT 1 FROM toc_nodes n\n                     JOIN toc_nodes part ON part.book_id = n.book_id AND part.slug = $3\n                     WHERE n.id = e.citing_node AND n.path <@ part.path))\n             AND ($4::text IS NULL OR EXISTS (\n                     SELECT 1 FROM toc_nodes n\n                     JOIN toc_nodes part ON part.book_id = n.book_id AND part.slug = $4\n                     WHERE n.id = e.cited_node AND n.path <@ part.path))\n           ORDER BY e.book_id, e.node_order, r.sentence_kind, e.sentence_number, r.id\n           LIMIT $6 OFFSET $7",
+    "describe": {
+        "columns": [
+            {
+                "ordinal": 0,
+                "name": "id",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "id"
+                    }
+                }
+            },
+            {
+                "ordinal": 1,
+                "name": "direction: ReferenceDirection",
+                "type_info": {
+                    "Custom": {
+                        "name": "reference_direction",
+                        "kind": {
+                            "Enum": ["refers_to", "referenced_by"]
+                        }
+                    }
+                },
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "direction"
+                    }
+                }
+            },
+            {
+                "ordinal": 2,
+                "name": "resource_type: ResourceType",
+                "type_info": {
+                    "Custom": {
+                        "name": "resource_type",
+                        "kind": {
+                            "Enum": ["verbatim", "paraphrase", "allusion"]
+                        }
+                    }
+                },
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "resource_type"
+                    }
+                }
+            },
+            {
+                "ordinal": 3,
+                "name": "anchor_start_id",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "anchor_sentence_start_id"
+                    }
+                }
+            },
+            {
+                "ordinal": 4,
+                "name": "anchor_end_id",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "anchor_sentence_end_id"
+                    }
+                }
+            },
+            {
+                "ordinal": 5,
+                "name": "target_start_id",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "target_sentence_start_id"
+                    }
+                }
+            },
+            {
+                "ordinal": 6,
+                "name": "target_end_id",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "target_sentence_end_id"
+                    }
+                }
+            },
+            {
+                "ordinal": 7,
+                "name": "source_page_start",
+                "type_info": "Int4",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "source_page_start"
+                    }
+                }
+            },
+            {
+                "ordinal": 8,
+                "name": "source_page_end",
+                "type_info": "Int4",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "source_page_end"
+                    }
+                }
+            },
+            {
+                "ordinal": 9,
+                "name": "source_location_freeform",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "source_location_freeform"
+                    }
+                }
+            },
+            {
+                "ordinal": 10,
+                "name": "editor_note",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "editor_note"
+                    }
+                }
+            },
+            {
+                "ordinal": 11,
+                "name": "total!",
+                "type_info": "Int8",
+                "origin": "Expression"
+            }
+        ],
+        "parameters": {
+            "Left": [
+                "Uuid",
+                "Uuid",
+                "Text",
+                "Text",
+                {
+                    "Custom": {
+                        "name": "resource_type",
+                        "kind": {
+                            "Enum": ["verbatim", "paraphrase", "allusion"]
+                        }
+                    }
+                },
+                "Int8",
+                "Int8"
+            ]
+        },
+        "nullable": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            null
+        ]
+    },
+    "hash": "298785ee16b226a0ccc87184f3768830fff4e6c6dfc3bcee1f2bdfeca37165ee"
+}

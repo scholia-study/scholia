@@ -1,0 +1,12 @@
+{
+    "db_name": "PostgreSQL",
+    "query": "UPDATE resources\n               SET target_sentence_start_id = $2,\n                   target_sentence_end_id = $3,\n                   updated_at = now()\n               WHERE id = $1",
+    "describe": {
+        "columns": [],
+        "parameters": {
+            "Left": ["Uuid", "Uuid", "Uuid"]
+        },
+        "nullable": []
+    },
+    "hash": "25c78919460366e9c42dbcd9355ed3457f9b3c19cc22b7580b9d91857a8e4432"
+}

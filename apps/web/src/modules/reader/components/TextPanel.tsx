@@ -55,6 +55,7 @@ import type { MarginSettings } from "./BlockRenderer";
 import { MARGIN_NOTES_SLUG } from "./BlockRenderer";
 import type { PanelScrollViewHandle } from "./PanelScrollView";
 import { PanelScrollView } from "./PanelScrollView";
+import { ReferenceOverlayToggle } from "./ReferenceOverlayToggle";
 import { ResourcesPanel } from "./ResourcesPanel";
 
 const getSentenceNumber = (s: { sentence_number?: number | null }) =>
@@ -120,6 +121,16 @@ function findBookPrefixedLabel(
     return null;
 }
 
+function topLevelSections(toc: TocNodeResponse[]): Map<string, string> {
+    const sections = new Map<string, string>();
+    const visit = (node: TocNodeResponse, section: string) => {
+        sections.set(node.slug, section);
+        for (const child of node.children) visit(child, section);
+    };
+    for (const node of toc) visit(node, node.slug);
+    return sections;
+}
+
 interface TextPanelProps {
     panel: Panel;
     panelIndex: number;
@@ -136,7 +147,11 @@ interface TextPanelProps {
     onViewLayoutChange: (layout: string) => void;
     onClose: () => void;
     onScrollNavigate: (nodeSlug: string) => void;
-    onAddComparisonPanel: (bookSlug: string, nodeSlug: string) => void;
+    onAddComparisonPanel: (
+        bookSlug: string,
+        nodeSlug: string,
+        focus?: { sentenceKey?: string; resourceView?: string },
+    ) => void;
     canAddPanel: boolean;
 }
 
@@ -194,6 +209,10 @@ export function TextPanel({
             return result;
         }, [footnoteSentenceId, selectedSentence]);
 
+    const [selectedNode, setSelectedNode] = useState<{
+        bookSlug: string;
+        slug: string | undefined;
+    }>();
     const scrollViewRef = useRef<PanelScrollViewHandle>(null);
 
     // Width of this panel column, used to decide whether the open resources
@@ -302,6 +321,11 @@ export function TextPanel({
     // instead of the Kant-style Source/Translation/Both menu.
     const siblingTranslations = bookDetail?.sibling_translations ?? [];
     const isBibleShape = !hasRelationship && siblingTranslations.length > 0;
+
+    const markSections = useMemo(
+        () => (isBibleShape && toc ? topLevelSections(toc) : undefined),
+        [isBibleShape, toc],
+    );
 
     const queryClient = useQueryClient();
 
@@ -415,6 +439,10 @@ export function TextPanel({
     const onMainSelect = useCallback(
         (key: string, sentence: SentenceResponse, mode: SelectionMode) => {
             setSelectedSentence(sentence);
+            setSelectedNode({
+                bookSlug: panel.bookSlug,
+                slug: scrollViewRef.current?.getNodeSlug(sentence.id),
+            });
             // Anchor branch (regular click) guards against re-emit on initial
             // scroll-to-sentence — re-selecting the same key would otherwise
             // round-trip to ReaderLayout and deselect. Range branch is
@@ -423,7 +451,7 @@ export function TextPanel({
                 onSelectSentence(key);
             }
         },
-        [onSelectSentence, selectedSentenceId],
+        [onSelectSentence, selectedSentenceId, panel.bookSlug],
     );
     const { select: selectSentence } = useRangeSelection<SentenceResponse>({
         keyOf: sentenceKey,
@@ -582,6 +610,16 @@ export function TextPanel({
         showSentenceDetail,
         selectedSentence,
     ]);
+
+    // A footnote can be opened without selecting its sentence, so its section
+    // isn't known. Nor is it after the panel has moved to another book.
+    const selectedNodeSlug =
+        !footnoteSentenceId && selectedNode?.bookSlug === panel.bookSlug
+            ? selectedNode.slug
+            : undefined;
+    const selectedMarkSection = markSections
+        ? (markSections.get(selectedNodeSlug ?? "") ?? null)
+        : undefined;
 
     // Float the resources aside into the margin (no text shift) only when the
     // column is wide enough to fit it beside the centered reading width;
@@ -1348,6 +1386,8 @@ export function TextPanel({
                                             </MenuItem>
                                         )),
                                     ]}
+                                    <Divider />
+                                    <ReferenceOverlayToggle variant="menu" />
                                     {user && [
                                         <Divider key="bookmarks-divider" />,
                                         <Typography
@@ -1446,6 +1486,7 @@ export function TextPanel({
                             onSystemsDiscovered={handleSystemsDiscovered}
                             marginSettings={effectiveMarginSettings}
                             language={bookDetail!.language}
+                            markSections={markSections}
                         />
                     </QuotationProvider>
                 </div>
@@ -1461,6 +1502,7 @@ export function TextPanel({
                         canAddPanel={canAddPanel}
                         selectedSentence={resourcePanelSentence}
                         selectedSentenceId={selectedSentenceId}
+                        markSection={selectedMarkSection}
                         onClose={onToggleResources}
                         activeView={resourceView}
                         onViewChange={onResourceViewChange}

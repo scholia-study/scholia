@@ -21,6 +21,7 @@ const STATIC_PAGES: &[&str] = &[
     "/",
     "/articles",
     "/blogs",
+    "/references",
     "/about",
     "/contribute",
     "/membership",

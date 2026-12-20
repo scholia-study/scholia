@@ -1,0 +1,86 @@
+{
+    "db_name": "PostgreSQL",
+    "query": "WITH work_of AS (\n               SELECT id AS source_id, COALESCE(translation_of_id, id) AS work_id\n               FROM sources\n           ),\n           edition AS (\n               SELECT DISTINCT ON (w.work_id)\n                      w.work_id, b.id AS book_id, b.slug, b.source_id\n               FROM books b\n               JOIN work_of w ON w.source_id = b.source_id\n               JOIN sources s ON s.id = b.source_id\n               ORDER BY w.work_id, (b.language = 'en') DESC,\n                        s.publication_year NULLS LAST, b.slug\n           )\n           SELECT root.id AS \"work_id!\",\n                  CASE WHEN compilation.is_compilation\n                       THEN COALESCE(root.title_display, root.title)\n                       ELSE COALESCE(shown.title_display, shown.title)\n                  END AS \"title!\",\n                  shown.title_short AS \"short_title?\",\n                  (SELECT p.name FROM source_persons sp\n                   JOIN persons p ON p.id = sp.person_id\n                   WHERE sp.source_id = root.id AND sp.role = 'author'\n                   ORDER BY sp.position LIMIT 1) AS \"author?\",\n                  COALESCE(root.original_year, root.publication_year) AS \"year?\",\n                  root.original_year_circa AS \"year_circa!\",\n                  edition.book_id AS \"book_id?\",\n                  edition.slug AS \"book_slug?\"\n           FROM sources root\n           LEFT JOIN edition ON edition.work_id = root.id\n           JOIN sources shown ON shown.id = COALESCE(edition.source_id, root.id)\n           CROSS JOIN LATERAL (\n               SELECT EXISTS (\n                   SELECT 1 FROM toc_nodes n\n                   WHERE n.book_id = edition.book_id\n                     AND n.depth = 0 AND n.source_id IS NOT NULL\n               ) AS is_compilation\n           ) compilation\n           WHERE edition.book_id IS NOT NULL OR root.id = ANY($1)\n           ORDER BY 5 NULLS FIRST, 2",
+    "describe": {
+        "columns": [
+            {
+                "ordinal": 0,
+                "name": "work_id!",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "id"
+                    }
+                }
+            },
+            {
+                "ordinal": 1,
+                "name": "title!",
+                "type_info": "Text",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 2,
+                "name": "short_title?",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "title_short"
+                    }
+                }
+            },
+            {
+                "ordinal": 3,
+                "name": "author?",
+                "type_info": "Text",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 4,
+                "name": "year?",
+                "type_info": "Int2",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 5,
+                "name": "year_circa!",
+                "type_info": "Bool",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "original_year_circa"
+                    }
+                }
+            },
+            {
+                "ordinal": 6,
+                "name": "book_id?",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "books",
+                        "name": "id"
+                    }
+                }
+            },
+            {
+                "ordinal": 7,
+                "name": "book_slug?",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "books",
+                        "name": "slug"
+                    }
+                }
+            }
+        ],
+        "parameters": {
+            "Left": ["UuidArray"]
+        },
+        "nullable": [false, null, true, null, null, false, false, false]
+    },
+    "hash": "15ecd4e523caefc61ceee9ebcab103f03d71f05f1b3937e37090765740000aea"
+}

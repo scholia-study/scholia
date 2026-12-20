@@ -112,6 +112,14 @@ kubectl -n argocd get secret argocd-initial-admin-secret \
   api/migrations) → `struct_to_db` reconciles. A failed reconcile (e.g.
   the aligner's sim < 0.90 bail) shows as a red Job / Degraded app —
   land the edit as two passes, per the reconcile design.
+- **Link file change** (`assets/links/`) → merge to `main` → CI uploads
+  `links/files@<hash>` and bumps `ingest-links.yaml` → the links Job runs in
+  wave 2, after every corpus Job. It also re-runs when any corpus hash
+  changes. A link whose passage no longer matches its fingerprint turns the
+  Job red; the other files are still applied.
+- **Manual Bible ingest** → run the links again afterwards:
+  `kubectl create -f infra/k8s/jobs/ingest-links.yaml`, after
+  `just assets-sync`.
 - **Re-run an ingest** → delete the finished Job
   (`kubectl delete job ingest-<corpus>-<hash>`); selfHeal recreates and
   re-runs it. For a `derived@<hash>` that hit the auto-ingest bucket's

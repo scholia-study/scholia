@@ -573,7 +573,7 @@ What looses the covenant?
 This.
 
 @ {{{ 231 }}} Caesar Julian.
-What does the water wash off?
+What washes the water off?
 
 @ Maximus the mystic.
 The blood of the beast.

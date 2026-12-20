@@ -1,0 +1,89 @@
+{
+    "db_name": "PostgreSQL",
+    "query": "INSERT INTO resources (\n               book_id, resource_type, anchor_node_id,\n               anchor_sentence_start_id, anchor_sentence_end_id,\n               sentence_kind, source_id,\n               source_page_start, source_page_end, source_location_freeform,\n               verbatim_kind, quoted_text, editor_note, is_featured, admin_notes,\n               review_status, submitted_by, scope,\n               direction, target_sentence_start_id, target_sentence_end_id, weight\n           ) VALUES (\n               $1, $2::resource_type, $3, $4, $5,\n               $6::sentence_kind, $7, $8, $9, $10,\n               $11::verbatim_kind, $12, $13, $14, $15,\n               $16::resource_review_status, $17, $18::resource_scope,\n               $19::reference_direction, $20, $21, $22\n           )\n           RETURNING id",
+    "describe": {
+        "columns": [
+            {
+                "ordinal": 0,
+                "name": "id",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "id"
+                    }
+                }
+            }
+        ],
+        "parameters": {
+            "Left": [
+                "Uuid",
+                {
+                    "Custom": {
+                        "name": "resource_type",
+                        "kind": {
+                            "Enum": ["verbatim", "paraphrase", "allusion"]
+                        }
+                    }
+                },
+                "Uuid",
+                "Uuid",
+                "Uuid",
+                {
+                    "Custom": {
+                        "name": "sentence_kind",
+                        "kind": {
+                            "Enum": ["body", "footnote", "figure", "margin"]
+                        }
+                    }
+                },
+                "Uuid",
+                "Int4",
+                "Int4",
+                "Text",
+                {
+                    "Custom": {
+                        "name": "verbatim_kind",
+                        "kind": {
+                            "Enum": ["entirety", "fragmentary"]
+                        }
+                    }
+                },
+                "Text",
+                "Text",
+                "Bool",
+                "Text",
+                {
+                    "Custom": {
+                        "name": "resource_review_status",
+                        "kind": {
+                            "Enum": ["pending", "approved", "rejected"]
+                        }
+                    }
+                },
+                "Uuid",
+                {
+                    "Custom": {
+                        "name": "resource_scope",
+                        "kind": {
+                            "Enum": ["work", "language", "edition"]
+                        }
+                    }
+                },
+                {
+                    "Custom": {
+                        "name": "reference_direction",
+                        "kind": {
+                            "Enum": ["refers_to", "referenced_by"]
+                        }
+                    }
+                },
+                "Uuid",
+                "Uuid",
+                "Int2"
+            ]
+        },
+        "nullable": [false]
+    },
+    "hash": "6c10b0088ff6f50ae18b29ae6fe3a0418579a2843dd0594fe7375f9e5ed9193c"
+}

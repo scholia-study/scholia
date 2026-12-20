@@ -9,17 +9,11 @@ aa_page: 26
 
 Wir können sie in Beziehung auf ihren Zweck füglich auf drei Klassen, als Elemente der Bestimmung des Menschen, bringen:
 
-1. Die Anlage für die ***Thierheit*** des Menschen, als eines ***leben-***—
+1. Die Anlage für die ***Thierheit*** des Menschen, als eines ***lebenden***;
 
-***den***;
+2. Für die ***Menschheit*** desselben, als eines lebenden und zugleich ***vernünftigen***;
 
-2. Für die ***Menschheit*** desselben, als eines lebenden und zugleich
-
-***vernünftigen***;
-
-3. Für seine ***Persönlichkeit***, als eines vernünftigen und zugleich
-
-der ***Zurechnung fähigen*** Wesens.[^*]
+3. Für seine ***Persönlichkeit***, als eines vernünftigen und zugleich der ***Zurechnung fähigen*** Wesens.[^*]
 
 1. Die Anlage für die Thierheit im Menschen kann man unter den allgemeinen Titel der physischen und bloß ***mechanischen*** Selbstliebe, d. i. einer solchen bringen, wozu nicht Vernunft erfordert wird. Sie ist dreifach: ***erstlich*** zur Erhaltung seiner selbst; ***zweitens*** zur Fortpflanzung seiner Art durch den Trieb zum Geschlecht und zur Erhaltung dessen, was durch Vermischung mit demselben erzeugt wird; ***drittens*** zur Gemeinschaft mit andern Menschen, d. i. der Trieb zur Gesellschaft. — Auf sie können allerlei Laster gepfropft werden (die aber nicht aus jener Anlage als Wurzel von selbst entsprießen). Sie können Laster der {{{ 27 }}} ***Rohigkeit*** der Natur heißen und werden in ihrer höchsten Abweichung vom Naturzwecke ***viehische Laster*** der ***Völlerei***, der ***Wollust*** und der ***wilden Gesetzlosigkeit*** (im Verhältnisse zu andern Menschen) genannt.
 

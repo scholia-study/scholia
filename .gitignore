@@ -11,6 +11,7 @@
 #                 from curated/ in seconds, kept out of git
 assets/*
 !assets/LICENSE
+!assets/links/
 !assets/kant1/
 assets/kant1/*
 !assets/kant1/curated/
@@ -18,6 +19,9 @@ assets/kant1/*
 assets/shakespeare1/*
 !assets/shakespeare1/curated/
 !assets/shakespeare1/*.md
+!assets/kant0/
+assets/kant0/*
+!assets/kant0/curated/
 !assets/kant2/
 assets/kant2/*
 !assets/kant2/curated/
@@ -99,3 +103,7 @@ docs/db/schema.sql
 
 # Local working files, scoped to a branch — never committed.
 .localdev/
+
+/assets/links/external
+/.agents/skills/commentary-links
+/.claude/skills/commentary-links

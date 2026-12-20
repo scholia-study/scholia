@@ -66,13 +66,15 @@ server {
     #   /api/books/<slug>/toc             — table of contents
     #   /api/books/<slug>/nodes           — paginated page query
     #   /api/books/<slug>/nodes/<n>/meta  — SEO excerpt (reader head())
+    #   /api/references/graph             — reference explorer; never purged,
+    #                                       so new links show within the hour
     #
     # Be extremely conservative about widening this regex — anything matched
     # here is cached across users, so a handler that ever embeds per-user
     # data (subscription badges, reading position, "next up", etc.) would
     # leak between users. If you evolve any of these handlers, remove it
     # from this block first.
-    location ~ ^/api/(library|books(/[^/]+(/(toc|nodes(/[^/]+/meta)?))?)?)$ {
+    location ~ ^/api/(library|references/graph|books(/[^/]+(/(toc|nodes(/[^/]+/meta)?))?)?)$ {
         proxy_pass http://rust_api;
         proxy_cache api_cache;
         proxy_cache_valid 200 1h;

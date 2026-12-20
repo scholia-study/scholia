@@ -7,6 +7,7 @@ import {
     useLayoutEffect,
     useMemo,
     useState,
+    useSyncExternalStore,
 } from "react";
 import {
     getLocalStorage,
@@ -77,6 +78,8 @@ export const READER_DISPLAY_INIT_SCRIPT = `(function () {
   } catch (e) {}
 })();`;
 
+const subscribeNever = () => () => {};
+
 function clampToRange(px: number): number {
     return Math.min(MAX, Math.max(MIN, px));
 }
@@ -127,6 +130,9 @@ interface ReaderPreferences {
     /** Mark passages the reader has written notes on in the margin. */
     showNoteIcons: boolean;
     setShowNoteIcons: (value: boolean) => void;
+    /** Underline passages that have references. */
+    showReferences: boolean;
+    setShowReferences: (value: boolean) => void;
     /** Clear all stored display prefs to their defaults. */
     resetDisplayPreferences: () => void;
     /** True when any display pref differs from its default. */
@@ -187,6 +193,21 @@ export function ReaderPreferencesProvider({
     const setShowNoteIcons = useCallback(
         (value: boolean) => setShowNoteIconsRaw(String(value)),
         [setShowNoteIconsRaw],
+    );
+
+    const [showReferencesRaw, setShowReferencesRaw, resetShowReferences] =
+        useLocalStorageState(LOC_STORAGE_KEYS.readerShowReferences, "false");
+    // The resource panel's switch is in the SSR markup, so the stored value
+    // must wait for hydration or React keeps the server's "off" attributes.
+    const hydrated = useSyncExternalStore(
+        subscribeNever,
+        () => true,
+        () => false,
+    );
+    const showReferences = hydrated && showReferencesRaw === "true";
+    const setShowReferences = useCallback(
+        (value: boolean) => setShowReferencesRaw(String(value)),
+        [setShowReferencesRaw],
     );
 
     const responsiveDefault = isDesktop ? DEFAULT_DESKTOP : DEFAULT_MOBILE;
@@ -254,6 +275,7 @@ export function ReaderPreferencesProvider({
         resetLineNumberInterval();
         resetShowHighlights();
         resetShowNoteIcons();
+        resetShowReferences();
     }, [
         resetFontSize,
         resetLineHeight,
@@ -261,6 +283,7 @@ export function ReaderPreferencesProvider({
         resetLineNumberInterval,
         resetShowHighlights,
         resetShowNoteIcons,
+        resetShowReferences,
     ]);
 
     const hasDisplayOverrides =
@@ -269,7 +292,8 @@ export function ReaderPreferencesProvider({
         readingWidth !== DEFAULT_READING_WIDTH ||
         lineNumberInterval !== DEFAULT_LINE_NUMBER_INTERVAL ||
         !showHighlights ||
-        !showNoteIcons;
+        !showNoteIcons ||
+        showReferences;
 
     const value = useMemo<ReaderPreferences>(
         () => ({
@@ -290,6 +314,8 @@ export function ReaderPreferencesProvider({
             setShowHighlights,
             showNoteIcons,
             setShowNoteIcons,
+            showReferences,
+            setShowReferences,
             resetDisplayPreferences,
             hasDisplayOverrides,
         }),
@@ -309,6 +335,8 @@ export function ReaderPreferencesProvider({
             setShowHighlights,
             showNoteIcons,
             setShowNoteIcons,
+            showReferences,
+            setShowReferences,
             resetDisplayPreferences,
             hasDisplayOverrides,
         ],

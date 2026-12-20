@@ -1,0 +1,36 @@
+{
+    "db_name": "PostgreSQL",
+    "query": "SELECT resource_id,\n                  count(*) AS \"upvotes!\",\n                  bool_or(user_id = $2) AS \"viewer_upvoted!\"\n           FROM resource_upvotes\n           WHERE resource_id = ANY($1)\n           GROUP BY resource_id",
+    "describe": {
+        "columns": [
+            {
+                "ordinal": 0,
+                "name": "resource_id",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "resource_upvotes",
+                        "name": "resource_id"
+                    }
+                }
+            },
+            {
+                "ordinal": 1,
+                "name": "upvotes!",
+                "type_info": "Int8",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 2,
+                "name": "viewer_upvoted!",
+                "type_info": "Bool",
+                "origin": "Expression"
+            }
+        ],
+        "parameters": {
+            "Left": ["UuidArray", "Uuid"]
+        },
+        "nullable": [false, null, null]
+    },
+    "hash": "549a3e217117536b22a020f2a1f113e58d2bf60c5c96d6042bccea2fc7435d6e"
+}

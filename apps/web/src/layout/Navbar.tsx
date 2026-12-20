@@ -69,6 +69,16 @@ export function Navbar() {
                     >
                         Articles
                     </Link>
+                    <Link
+                        to="/references"
+                        className="text-sm px-3 py-1 rounded transition-colors text-stone-500 no-underline hover:text-stone-900 hover:underline"
+                        activeProps={{
+                            className:
+                                "text-sm px-3 py-1 rounded transition-colors text-stone-900 font-medium",
+                        }}
+                    >
+                        References
+                    </Link>
                 </div>
             </div>
 

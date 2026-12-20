@@ -1,0 +1,32 @@
+# Passage links: Kant, Die Religion innerhalb der Grenzen der bloßen Vernunft → Kant, Grundlegung zur Metaphysik der Sitten.
+citing_book: die-religion-innerhalb-der-grenzen-der-blossen-vernunft
+cited_book: grundlegung-zur-metaphysik-der-sitten
+links:
+  - id: 01a289f8-2512-7ed8-b56e-2a451526518a
+    weight: 1
+    citing: { kind: body, start: 61, fp: "Nun kann man zwar gesetzwidrige Handlung" }
+    cited: { kind: body, start: 128, end: 129, fp: "In der Tat ist es schlechterdings unmögl" }
+    type: allusion
+    note: >
+      That the maxim of another or even of oneself cannot be observed echoes the Groundwork's remark that no experience proves a purely dutiful maxim.
+  - id: 01a289f8-2512-760f-8449-efda2e5bb968
+    weight: 1
+    citing: { kind: body, start: 123, end: 127, fp: "Es ist aber zwischen einem Menschen von " }
+    cited: { kind: body, start: 68, end: 73, fp: "Dagegen sein Leben zu erhalten, ist Pfli" }
+    type: paraphrase
+    note: >
+      The distinction between dutiful conduct from love of honor or sympathy and moral goodness repeats the Groundwork's dutiful-but-inclined cases.
+  - id: 01a289f8-2511-763a-934f-7ca6a9fb4c14
+    weight: 1
+    citing: { kind: body, start: 280, end: 282, fp: "Es bedarf also keines Beispiels der Erfa" }
+    cited: { kind: body, start: 138, end: 141, fp: "Selbst der Heilige des Evangelii muss zu" }
+    type: paraphrase
+    note: >
+      No example from experience is needed or adequate for the ideal of moral perfection, which must lie in reason, as the Groundwork argues.
+  - id: 01a289f8-2511-7988-bb60-605e53643fbf
+    weight: 1
+    citing: { kind: footnote, start: 296, end: 297, fp: "Denn auf welcherlei Art auch ein Wesen a" }
+    cited: { kind: body, start: 138, fp: "Selbst der Heilige des Evangelii muss zu" }
+    type: paraphrase
+    note: >
+      Kant says any putative God must first be compared with one's own ideal before it can be venerated, or revelation yields only idolatry. The Groundwork says the same of the Holy One of the Gospel, who must be measured against our ideal of moral perfection (Section II).

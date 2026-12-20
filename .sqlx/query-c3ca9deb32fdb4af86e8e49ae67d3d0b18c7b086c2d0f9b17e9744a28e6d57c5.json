@@ -1,0 +1,652 @@
+{
+    "db_name": "PostgreSQL",
+    "query": "SELECT\n    r.id AS \"id!\",\n    r.direction AS \"direction!: ReferenceDirection\",\n                  r.resource_type AS \"resource_type!: ResourceType\",\n    r.verbatim_kind AS \"verbatim_kind?: VerbatimKind\",\n    ss.sentence_number AS \"start_number?\",\n    se.sentence_number AS \"end_number?\",\n    r.sentence_kind AS \"sentence_kind!: SentenceKind\",\n    r.quoted_text, r.editor_note,\n    r.source_page_start, r.source_page_end, r.source_location_freeform,\n    r.is_featured AS \"is_featured!\", r.weight AS \"weight!\", r.admin_notes,\n    r.review_status AS \"review_status!: ResourceReviewStatus\",\n    r.scope AS \"scope!: ResourceScope\",\n    r.created_at AS \"created_at!\",\n    s.id AS \"src_id?\",\n    s.source_type AS \"src_type?: SourceType\",\n    s.title AS \"src_title?\",\n    s.title_display AS \"src_title_display?\",\n    s.publication_year AS \"src_year?\",\n    s.original_year AS \"src_original_year?\",\n                  s.original_year_circa AS \"src_original_year_circa?\",\n    s.publisher AS \"src_publisher?\",\n    s.publication_place AS \"src_publication_place?\",\n    s.isbn AS \"src_isbn?\",\n    s.doi AS \"src_doi?\",\n    s.edition AS \"src_edition?\",\n    s.volume AS \"src_volume?\",\n    s.journal_name AS \"src_journal_name?\",\n    s.url AS \"src_url?\",\n    s.page_start AS \"src_page_start?\",\n    s.page_end AS \"src_page_end?\",\n    s.parent_source_id AS \"src_parent_id?\",\n    s.translation_of_id AS \"src_translation_of_id?\",\n    s.created_by AS \"src_created_by?\",\n    s.protected AS \"src_protected?\",\n    r.target_sentence_start_id AS counterpart_start_id,\n    r.target_sentence_end_id AS counterpart_end_id,\n    b.slug AS \"book_slug!\",\n    bs.title AS \"book_title!\",\n    an.slug AS \"anchor_node_slug!\",\n    (SELECT string_agg(x.text, ' ' ORDER BY x.sentence_number)\n     FROM (\n         SELECT body.text, body.sentence_number\n         FROM sentences body\n         WHERE r.sentence_kind <> 'footnote'\n           AND body.block_id IS NOT NULL\n           AND body.book_id = r.book_id\n           AND body.sentence_number BETWEEN ss.sentence_number\n                                     AND COALESCE(se.sentence_number, ss.sentence_number)\n         UNION ALL\n         SELECT note.text, note.sentence_number\n         FROM sentences note\n         WHERE r.sentence_kind = 'footnote'\n           AND note.footnote_id IS NOT NULL\n           AND note.book_id = r.book_id\n           AND note.sentence_number BETWEEN ss.sentence_number\n                                     AND COALESCE(se.sentence_number, ss.sentence_number)\n     ) x\n    ) AS anchor_excerpt,\n    su.id AS \"submitter_id?\",\n    su.display_name AS \"submitter_display_name?\",\n    r.review_note,\n    r.reviewed_at\n           FROM resources r\n           JOIN books b ON b.id = r.book_id\n           JOIN sources bs ON bs.id = b.source_id\n           JOIN sentences ss ON ss.id = r.anchor_sentence_start_id\n           JOIN toc_nodes an ON an.id = ss.node_id\n           LEFT JOIN sentences se ON se.id = r.anchor_sentence_end_id\n           LEFT JOIN sentences lts ON lts.id = r.target_sentence_start_id\n           LEFT JOIN books lbk ON lbk.id = lts.book_id\n           LEFT JOIN sources s ON s.id = COALESCE(r.source_id, lbk.source_id)\n           LEFT JOIN users su ON su.id = r.submitted_by\n           WHERE r.id = $1 AND r.submitted_by IS NOT NULL",
+    "describe": {
+        "columns": [
+            {
+                "ordinal": 0,
+                "name": "id!",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "id"
+                    }
+                }
+            },
+            {
+                "ordinal": 1,
+                "name": "direction!: ReferenceDirection",
+                "type_info": {
+                    "Custom": {
+                        "name": "reference_direction",
+                        "kind": {
+                            "Enum": ["refers_to", "referenced_by"]
+                        }
+                    }
+                },
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "direction"
+                    }
+                }
+            },
+            {
+                "ordinal": 2,
+                "name": "resource_type!: ResourceType",
+                "type_info": {
+                    "Custom": {
+                        "name": "resource_type",
+                        "kind": {
+                            "Enum": ["verbatim", "paraphrase", "allusion"]
+                        }
+                    }
+                },
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "resource_type"
+                    }
+                }
+            },
+            {
+                "ordinal": 3,
+                "name": "verbatim_kind?: VerbatimKind",
+                "type_info": {
+                    "Custom": {
+                        "name": "verbatim_kind",
+                        "kind": {
+                            "Enum": ["entirety", "fragmentary"]
+                        }
+                    }
+                },
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "verbatim_kind"
+                    }
+                }
+            },
+            {
+                "ordinal": 4,
+                "name": "start_number?",
+                "type_info": "Int4",
+                "origin": {
+                    "Table": {
+                        "table": "sentences",
+                        "name": "sentence_number"
+                    }
+                }
+            },
+            {
+                "ordinal": 5,
+                "name": "end_number?",
+                "type_info": "Int4",
+                "origin": {
+                    "Table": {
+                        "table": "sentences",
+                        "name": "sentence_number"
+                    }
+                }
+            },
+            {
+                "ordinal": 6,
+                "name": "sentence_kind!: SentenceKind",
+                "type_info": {
+                    "Custom": {
+                        "name": "sentence_kind",
+                        "kind": {
+                            "Enum": ["body", "footnote", "figure", "margin"]
+                        }
+                    }
+                },
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "sentence_kind"
+                    }
+                }
+            },
+            {
+                "ordinal": 7,
+                "name": "quoted_text",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "quoted_text"
+                    }
+                }
+            },
+            {
+                "ordinal": 8,
+                "name": "editor_note",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "editor_note"
+                    }
+                }
+            },
+            {
+                "ordinal": 9,
+                "name": "source_page_start",
+                "type_info": "Int4",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "source_page_start"
+                    }
+                }
+            },
+            {
+                "ordinal": 10,
+                "name": "source_page_end",
+                "type_info": "Int4",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "source_page_end"
+                    }
+                }
+            },
+            {
+                "ordinal": 11,
+                "name": "source_location_freeform",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "source_location_freeform"
+                    }
+                }
+            },
+            {
+                "ordinal": 12,
+                "name": "is_featured!",
+                "type_info": "Bool",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "is_featured"
+                    }
+                }
+            },
+            {
+                "ordinal": 13,
+                "name": "weight!",
+                "type_info": "Int2",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "weight"
+                    }
+                }
+            },
+            {
+                "ordinal": 14,
+                "name": "admin_notes",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "admin_notes"
+                    }
+                }
+            },
+            {
+                "ordinal": 15,
+                "name": "review_status!: ResourceReviewStatus",
+                "type_info": {
+                    "Custom": {
+                        "name": "resource_review_status",
+                        "kind": {
+                            "Enum": ["pending", "approved", "rejected"]
+                        }
+                    }
+                },
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "review_status"
+                    }
+                }
+            },
+            {
+                "ordinal": 16,
+                "name": "scope!: ResourceScope",
+                "type_info": {
+                    "Custom": {
+                        "name": "resource_scope",
+                        "kind": {
+                            "Enum": ["work", "language", "edition"]
+                        }
+                    }
+                },
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "scope"
+                    }
+                }
+            },
+            {
+                "ordinal": 17,
+                "name": "created_at!",
+                "type_info": "Timestamptz",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "created_at"
+                    }
+                }
+            },
+            {
+                "ordinal": 18,
+                "name": "src_id?",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "id"
+                    }
+                }
+            },
+            {
+                "ordinal": 19,
+                "name": "src_type?: SourceType",
+                "type_info": {
+                    "Custom": {
+                        "name": "source_type",
+                        "kind": {
+                            "Enum": [
+                                "book",
+                                "article",
+                                "chapter",
+                                "journal",
+                                "web"
+                            ]
+                        }
+                    }
+                },
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "source_type"
+                    }
+                }
+            },
+            {
+                "ordinal": 20,
+                "name": "src_title?",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "title"
+                    }
+                }
+            },
+            {
+                "ordinal": 21,
+                "name": "src_title_display?",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "title_display"
+                    }
+                }
+            },
+            {
+                "ordinal": 22,
+                "name": "src_year?",
+                "type_info": "Int2",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "publication_year"
+                    }
+                }
+            },
+            {
+                "ordinal": 23,
+                "name": "src_original_year?",
+                "type_info": "Int2",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "original_year"
+                    }
+                }
+            },
+            {
+                "ordinal": 24,
+                "name": "src_original_year_circa?",
+                "type_info": "Bool",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "original_year_circa"
+                    }
+                }
+            },
+            {
+                "ordinal": 25,
+                "name": "src_publisher?",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "publisher"
+                    }
+                }
+            },
+            {
+                "ordinal": 26,
+                "name": "src_publication_place?",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "publication_place"
+                    }
+                }
+            },
+            {
+                "ordinal": 27,
+                "name": "src_isbn?",
+                "type_info": "TextArray",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "isbn"
+                    }
+                }
+            },
+            {
+                "ordinal": 28,
+                "name": "src_doi?",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "doi"
+                    }
+                }
+            },
+            {
+                "ordinal": 29,
+                "name": "src_edition?",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "edition"
+                    }
+                }
+            },
+            {
+                "ordinal": 30,
+                "name": "src_volume?",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "volume"
+                    }
+                }
+            },
+            {
+                "ordinal": 31,
+                "name": "src_journal_name?",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "journal_name"
+                    }
+                }
+            },
+            {
+                "ordinal": 32,
+                "name": "src_url?",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "url"
+                    }
+                }
+            },
+            {
+                "ordinal": 33,
+                "name": "src_page_start?",
+                "type_info": "Int4",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "page_start"
+                    }
+                }
+            },
+            {
+                "ordinal": 34,
+                "name": "src_page_end?",
+                "type_info": "Int4",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "page_end"
+                    }
+                }
+            },
+            {
+                "ordinal": 35,
+                "name": "src_parent_id?",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "parent_source_id"
+                    }
+                }
+            },
+            {
+                "ordinal": 36,
+                "name": "src_translation_of_id?",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "translation_of_id"
+                    }
+                }
+            },
+            {
+                "ordinal": 37,
+                "name": "src_created_by?",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "created_by"
+                    }
+                }
+            },
+            {
+                "ordinal": 38,
+                "name": "src_protected?",
+                "type_info": "Bool",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "protected"
+                    }
+                }
+            },
+            {
+                "ordinal": 39,
+                "name": "counterpart_start_id",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "target_sentence_start_id"
+                    }
+                }
+            },
+            {
+                "ordinal": 40,
+                "name": "counterpart_end_id",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "target_sentence_end_id"
+                    }
+                }
+            },
+            {
+                "ordinal": 41,
+                "name": "book_slug!",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "books",
+                        "name": "slug"
+                    }
+                }
+            },
+            {
+                "ordinal": 42,
+                "name": "book_title!",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "sources",
+                        "name": "title"
+                    }
+                }
+            },
+            {
+                "ordinal": 43,
+                "name": "anchor_node_slug!",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "toc_nodes",
+                        "name": "slug"
+                    }
+                }
+            },
+            {
+                "ordinal": 44,
+                "name": "anchor_excerpt",
+                "type_info": "Text",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 45,
+                "name": "submitter_id?",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "users",
+                        "name": "id"
+                    }
+                }
+            },
+            {
+                "ordinal": 46,
+                "name": "submitter_display_name?",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "users",
+                        "name": "display_name"
+                    }
+                }
+            },
+            {
+                "ordinal": 47,
+                "name": "review_note",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "review_note"
+                    }
+                }
+            },
+            {
+                "ordinal": 48,
+                "name": "reviewed_at",
+                "type_info": "Timestamptz",
+                "origin": {
+                    "Table": {
+                        "table": "resources",
+                        "name": "reviewed_at"
+                    }
+                }
+            }
+        ],
+        "parameters": {
+            "Left": ["Uuid"]
+        },
+        "nullable": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            null,
+            false,
+            false,
+            true,
+            true
+        ]
+    },
+    "hash": "c3ca9deb32fdb4af86e8e49ae67d3d0b18c7b086c2d0f9b17e9744a28e6d57c5"
+}

@@ -19,6 +19,7 @@ pub mod hegel3;
 pub mod hegel4;
 pub mod hobbes1;
 pub mod ibsen1;
+pub mod kant0;
 pub mod kant1;
 pub mod kant2;
 pub mod kant3;

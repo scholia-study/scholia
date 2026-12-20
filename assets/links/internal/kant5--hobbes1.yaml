@@ -1,0 +1,15 @@
+# Passage links: Kant, Die Religion innerhalb der Grenzen der bloßen Vernunft → Hobbes, Leviathan.
+citing_book: die-religion-innerhalb-der-grenzen-der-blossen-vernunft
+cited_book: leviathan
+links:
+  - id: 01a289f8-24f7-7844-aec2-98aa61fca692
+    weight: 1
+    citing: { kind: footnote, start: 178, end: 179, fp: "Hobbes' Satz: status hominum naturalis e" }
+    cited: { kind: body, start: 961, end: 964, fp: "Hereby it is manifest, that during the t" }
+    type: paraphrase
+    note: >
+      Kant quotes Hobbes's thesis that the natural state of men is a war of all against all, and corrects it
+      to a state of war: not constant actual hostilities, but a condition in which each is judge in his own
+      cause and everyone must stand armed against everyone. Kant cites the Latin formula of De Cive, which is
+      not on Scholia; Leviathan states the thesis in chapter 13, and there Hobbes already defines war as the
+      known disposition to fight rather than actual fighting.

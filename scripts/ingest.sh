@@ -48,6 +48,11 @@ else
 fi
 
 case "$corpus" in
+    kant0)
+        "$BIN" --input-file assets/kant0/derived/output.json "$@"
+        "$BIN" --input-file assets/kant0/derived/translation_output.json \
+               --source-book-slug kritik-der-reinen-vernunft-a "$@"
+        ;;
     kant1)
         "$BIN" --input-file assets/kant1/derived/output.json "$@"
         "$BIN" --input-file assets/kant1/derived/translation_output.json \

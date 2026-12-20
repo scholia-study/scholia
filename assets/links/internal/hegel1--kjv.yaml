@@ -1,0 +1,138 @@
+# Passage links: Hegel, Phänomenologie des Geistes → King James Bible.
+citing_book: phaenomenologie-des-geistes
+cited_book: kjv-bible
+links:
+  - id: 01a289f8-1ef1-7aa6-984f-440bcdba8942
+    weight: 1
+    citing: { kind: body, start: 54, fp: "— Indem sie sich dem ungebändigten Gären" }
+    cited: { kind: body, start: 17611, fp: "It is vain for you to rise up early, to s" }
+    type: allusion
+    note: >
+      Hegel's Preface mocks enthusiasts who think they are "the Seinen... denen Gott die Weisheit im Schlafe gibt" and in fact only receive dreams; the phrase echoes Luther's Psalm 127:2 ("Seinen Freunden gibt er's schlafend"). KJV Psalm 127:2, "he giveth his beloved sleep"; Hegel's wording is a free adaptation, not a quotation.
+  - id: 01a289f8-1ef1-78c4-b461-68dda8242b9e
+    weight: 2
+    citing: { kind: body, start: 483, fp: "Die Wirkung ist in jenem stiller als das" }
+    cited: { kind: body, start: 25207, fp: "But Jesus said unto him, Follow me; and l" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel applies Jesus' saying that the dead bury their dead to the noisy reviewers who
+      dismiss a philosophical work. The wording is Luther's; the link shows the KJV of Matthew
+      8:22, and the parallel is Luke 9:60.
+  - id: 01a289f8-1ef1-76b0-898c-92ceb1b4274a
+    weight: 2
+    citing: { kind: body, start: 484, fp: "Wenn itzt die allgemeine Einsicht überhau" }
+    cited: { kind: body, start: 29282, fp: "Then Peter said unto her, How is it that " }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes Peter's words to Sapphira, "die Füße derer, die dich hinaustragen werden, stehen vor der Türe" (Luther's wording), to say that hasty judgment already has the work's burial at the door. KJV Acts 5:9, "the feet of them which have buried thy husband are at the door, and shall carry thee out".
+  - id: 01a289f8-1ef1-71bc-899b-98d63e379a7a
+    weight: 2
+    citing: { kind: body, start: 1183, fp: "Das Gefühl der absoluten Macht aber überha" }
+    cited: { kind: body, start: 17285, fp: "The fear of the LORD is the beginning of w" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel grants that the fear of the Lord is the beginning of wisdom, then adds that
+      consciousness in that fear is not yet being-for-itself. The saying is unattributed; KJV
+      Psalm 111:10, with parallels at Proverbs 1:7 and 9:10.
+  - id: 01a289f8-1ef1-7391-8960-8b13a137dd05
+    weight: 1
+    citing: { kind: body, start: 1947, fp: "Wenn von den Kindern Israels aus dem Sand" }
+    cited: { kind: body, start: 23850, fp: "Yet the number of the children of Israel s" }
+    type: allusion
+    note: >
+      Hegel compares the arbitrary pairing of skull bumps with mental faculties to the children of Israel each taking a grain of sand from the sea, to which they are likened. The closest verse joining Israel's children with the sand of the sea is Hosea 1:10; the image also occurs at Genesis 22:17 and 32:12.
+  - id: 01a289f8-1ef1-7a8a-b91e-a450927ff9b3
+    weight: 2
+    citing: { kind: body, start: 2440, fp: "Ein anderes berühmtes Gebot ist: Liebe d" }
+    cited: { kind: body, start: 25807, fp: "And the second is like unto it, Thou sha" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Hegel quotes the famous commandment to love one's neighbour as oneself and tests it as a supposed
+      law of sound reason; the quotation is in Luther's wording, and the link shows the KJV of Matthew
+      22:39. The same words stand in Leviticus 19:18 and Mark 12:31.
+  - id: 01a289f8-1ef1-7b5b-ad76-2ad676504f11
+    weight: 1
+    citing: { kind: body, start: 3256, fp: "Sie sagt hiernach über den Glauben, dass" }
+    cited: { kind: body, start: 17319, end: 17320, fp: "Their idols are silver and gold, the work of" }
+    type: allusion
+    note: >
+      Hegel has the Enlightenment charge that faith worships a block of stone or wood that has eyes and
+      does not see, which echoes the polemic against idols in Psalm 115:4-5 (KJV; the same words recur in
+      Psalm 135:16).
+  - id: 01a289f8-1ef1-7bd0-972c-44c66b9535a1
+    weight: 1
+    citing: { kind: body, start: 3307, end: 3308, fp: "Er ist, wie er unmittelbar ist, als natü" }
+    cited: { kind: body, start: 43, end: 44, fp: "And the LORD God planted a garden eastwa" }
+    type: allusion
+    note: >
+      Hegel's Enlightenment picture of man coming from God's hand into a garden planted for him, and
+      having plucked from the tree of knowledge of good and evil, retells Genesis 2:8-9 (garden and tree);
+      the plucking itself is Genesis 3:6.
+  - id: 01a289f8-1ef1-7abd-80f4-1f8a642453b0
+    weight: 1
+    citing: { kind: body, start: 3881, fp: "— Insofern dies Gewissen sein abstraktes" }
+    cited: { kind: body, start: 31952, fp: "For ye are dead, and your life is hid wi" }
+    type: allusion
+    note: >
+      Conscience is said to have its life only hidden in God, echoing Paul's wording that the believer's life is hid with Christ in God (Col 3:3); Hegel uses the phrase for the abstract, still undisclosed side of conscience.
+  - id: 01a289f8-1ef1-7816-a66f-d2cb4934689f
+    weight: 1
+    citing: { kind: body, start: 3984, fp: "Das versöhnende Ja, worin beide Ich von " }
+    cited: { kind: body, start: 25621, fp: "For where two or three are gathered toge" }
+    type: allusion
+    note: >
+      The reconciling Yes of forgiveness is called God appearing in the midst of those who know themselves as pure knowledge, recalling Christ's promise of presence among two or three gathered (Matt 18:20, KJV wording 'in the midst of them').
+  - id: 01a289f8-1ef1-73f3-b182-dfc8b1ac9bc9
+    weight: 1
+    citing: { kind: body, start: 4152, fp: "Diese Form ist die Nacht, worin die Subs" }
+    cited: { kind: body, start: 31013, fp: "For I have received of the Lord that whi" }
+    type: allusion
+    note: >
+      Ethical substance is said to be betrayed in the night out of which spirit rises as subject, echoing the eucharistic 'the same night in which he was betrayed' (1 Cor 11:23, Luther: in der Nacht, da er verraten ward); the echo is verbal and the application to Greek ethical life is Hegel's own.
+  - id: 01a289f8-1ef1-707e-9ca1-6a954624ab63
+    weight: 1
+    citing: { kind: body, start: 4263, fp: "Noch hat sich ihm also der Geist als sel" }
+    cited: { kind: body, start: 25979, end: 25981, fp: "And as they were eating, Jesus took brea" }
+    type: allusion
+    note: >
+      The Greek mystery of bread and wine is said not yet to be the mystery of flesh and blood, pointing ahead to the Eucharist and its words of institution (Matt 26:26-28); the parallels Mark 14:22-24, Luke 22:19-20 and 1 Cor 11:23-25 fit equally well.
+  - id: 01a289f8-1ef1-75dd-9fdb-e0839fb1fcd9
+    weight: 1
+    citing: { kind: body, start: 4551, fp: "Der Mensch wird so vorgestellt, dass es " }
+    cited: { kind: body, start: 67, end: 68, fp: "For God doth know that in the day ye eat" }
+    type: paraphrase
+    note: >
+      Hegel retells the Fall as plucking from the tree of the knowledge of good and evil and so
+      losing innocence. KJV Genesis 3:5-6, the eating itself.
+  - id: 01a289f8-1ef1-72a3-9801-1243d13579cf
+    weight: 1
+    citing: { kind: body, start: 4551, fp: "Der Mensch wird so vorgestellt, dass es " }
+    cited: { kind: body, start: 86, end: 88, fp: "And the LORD God said, Behold, the man i" }
+    type: paraphrase
+    note: >
+      Man is said to have been expelled from the state of innocence and from paradise, the garden, after eating of the tree of knowledge; the KJV passage is the driving out of the man from the garden of Eden (Gen 3:22-24).
+  - id: 01a289f8-1ef1-74bb-beb9-98b131fa9a86
+    weight: 1
+    citing: { kind: body, start: 4565, fp: "— Was im rein gedachten Geiste als das A" }
+    cited: { kind: body, start: 31823, end: 31825, fp: "Who, being in the form of God, thought i" }
+    type: allusion
+    note: >
+      The self-abasement (Selbsterniedrigung) of the divine essence that gives up its abstraction recalls Christ's kenosis, that he made himself of no reputation, took the form of a servant and humbled himself (Phil 2:6-8).
+  - id: 01a289f8-1ef1-71a0-bc03-e46072f56f15
+    weight: 1
+    citing: { kind: body, start: 4581, fp: "Der Gedanke aber, dass jene sich zu flie" }
+    cited: { kind: body, start: 28146, fp: "And the Word was made flesh, and dwelt a" }
+    type: paraphrase
+    note: >
+      The externalization of the divine essence is said to be that which 'becomes flesh' (das Fleisch wird), which is the Johannine incarnation (John 1:14, 'the Word was made flesh'); Hegel uses the phrase as representation's name for the incarnation.
+  - id: 01a289f8-1ef1-76ed-b6ba-cbfd181de00a
+    weight: 1
+    citing: { kind: body, start: 4786, fp: "Das Ziel, das absolute Wissen, oder der " }
+    cited: { kind: body, start: 26076, fp: "And when they were come unto a place cal" }
+    type: allusion
+    note: >
+      Comprehended history is called absolute spirit's recollection and 'Schaedelstaette', the place of the skull, i.e. Golgotha, where Christ was crucified (Matt 27:33); Mark 15:22 and John 19:17 have the same name, Luke 23:33 gives 'Calvary'.

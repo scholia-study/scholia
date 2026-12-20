@@ -1,0 +1,84 @@
+# Passage links: Hegel, Phänomenologie des Geistes → Kant, Kritik der praktischen Vernunft.
+citing_book: phaenomenologie-des-geistes
+cited_book: kritik-der-praktischen-vernunft
+links:
+  - id: 01a289f8-1ee2-7642-9f89-ffc92b43e9f4
+    weight: 1
+    citing: { kind: body, start: 2453, end: 2456, fp: "Indem hiermit auf einen absoluten Inhalt" }
+    cited: { kind: body, start: 160, end: 161, fp: "Nun bleibt von einem Gesetze, wenn man alle" }
+    type: allusion
+    note: >
+      Hegel says that once content is renounced only formal universality remains, so that law-giving reason
+      shrinks to a mere testing of whether a content contradicts itself. This evokes Kant's argument in section
+      4 of the Analytic that, with all matter removed from a law, only the form of universal lawgiving is left,
+      which is what a maxim is tested against.
+  - id: 01a289f8-1ee2-7caf-a1a9-2445d03d4ab0
+    weight: 1
+    citing: { kind: body, start: 2486, fp: "— Es müsste auch sonderbar zugehen, wenn die Tautologie" }
+    cited: { kind: body, start: 170, fp: "Ein praktisches Gesetz, was ich dafür erkenne" }
+    type: allusion
+    note: >
+      Hegel remarks that the principle of contradiction, a merely formal criterion in
+      theoretical cognition, is supposed to be more than that for practical cognition. This
+      targets Kant's claim in the Remark to section 4 that a practical law must qualify for
+      universal lawgiving, "an identical proposition and therefore clear of itself". Kant is not
+      named, and the remark bears on his formal test of maxims more widely.
+  - id: 01a289f8-1ee2-73cb-96ed-9059099e108b
+    weight: 1
+    citing: { kind: body, start: 2516, end: 2520, fp: "— Es wird ein Depositum bei mir gemacht;" }
+    cited: { kind: body, start: 164, end: 170, fp: "Ich habe z. B. es mir zur Maxime gemacht" }
+    type: paraphrase
+    note: >
+      Hegel takes up Kant's deposit example, a deposit whose owner has died and left no record, and turns the
+      test against him, arguing that keeping the deposit involves no contradiction of the tautological
+      principle. In Kant it is the Remark to section 4 of the Analytic of Pure Practical Reason, where the maxim
+      of keeping the deposit "would cancel itself" as a universal law.
+  - id: 01a289f8-1ee2-7c8f-9927-7ff810445ef9
+    weight: 1
+    citing: { kind: body, start: 3530, end: 3534, fp: "Von dieser Bestimmung an bildet sich ein" }
+    cited: { kind: body, start: 841, end: 843, fp: "Gl\xFCckseligkeit ist der Zustand eines ver" }
+    type: paraphrase
+    note: >
+      Hegel states the setting of the first postulate: nature is indifferent to moral purposes and leaves the moral agent to be happy or not. This restates Kant's Critique of Practical Reason, Dialectic, ch. II, section V (Postulate of God's existence; Ak. 5:124-125): the moral law gives no ground for a necessary connection of morality with happiness, since the rational agent is not the cause of nature.
+  - id: 01a289f8-1ee2-7158-a874-f6504252174c
+    weight: 1
+    citing: { kind: body, start: 3537, end: 3541, fp: "Das moralische Bewusstsein kann nicht au" }
+    cited: { kind: body, start: 750, end: 752, fp: "Darum ist sie aber noch nicht das ganze " }
+    type: paraphrase
+    note: >
+      Hegel argues that happiness cannot be dropped from the moral purpose and that duty fulfilled should coincide with realized individuality and nature. This restates Kant's concept of the highest good as virtue plus happiness distributed in exact proportion to morality (Critique of Practical Reason, Dialectic, ch. II, opening; Ak. 5:110-111).
+  - id: 01a289f8-1ee2-7e7d-80f6-d53bb5bd9500
+    weight: 1
+    citing: { kind: body, start: 3545, end: 3549, fp: "Die Harmonie der Moralit\xE4t und der Natur" }
+    cited: { kind: body, start: 844, end: 847, fp: "Gleichwohl wird in der praktischen Aufga" }
+    type: paraphrase
+    note: >
+      Hegel's first postulate: the harmony of morality and happiness is demanded as necessarily being, as reason's own demand and not a wish. This follows Kant's Postulate of God's existence (Critique of Practical Reason, Dialectic, ch. II, section V; Ak. 5:125), where the required connection of happiness with morality is postulated because we ought to promote the highest good.
+  - id: 01a289f8-1ee2-7fc5-ad22-c4c9370598b6
+    weight: 1
+    citing: { kind: body, start: 3553, end: 3566, fp: "Diese Natur, die ihm die seinige ist, is" }
+    cited: { kind: body, start: 826, end: 832, fp: "Die Bewirkung des h\xF6chsten Guts in der W" }
+    type: paraphrase
+    note: >
+      Hegel's second postulate: the opposition of sensibility and pure will can be resolved only in an infinite approach to completion, which would sublate morality itself. This restates Kant's Postulate of the immortality of the soul (Critique of Practical Reason, Dialectic, ch. II, section IV; Ak. 5:122): full fitness of the will to the law is holiness, attainable only in an endless progress.
+  - id: 01a289f8-1ee2-74e4-adb9-ab72a4744edb
+    weight: 1
+    citing: { kind: body, start: 3567, end: 3568, fp: "Es wird eigentlich gesagt werden m\xFCssen," }
+    cited: { kind: body, start: 833, end: 834, fp: "Der Satz von der moralischen Bestimmung " }
+    type: allusion
+    note: >
+      Hegel remarks that a completed morality would contradict itself and the holiness of the moral essence would suffer. This echoes Kant's argument that without the endless progress the moral law is either degraded from its holiness or strained to an unreachable goal (Critique of Practical Reason, Dialectic, ch. II, section IV; Ak. 5:122-123); the match rests on the term holiness and the same dilemma.
+  - id: 01a289f8-1ee2-7d3c-ad61-5411c5599a6e
+    weight: 1
+    citing: { kind: body, start: 3586, end: 3589, fp: "Dieses ist also nunmehr ein Herr und Beh" }
+    cited: { kind: body, start: 863, end: 866, fp: "Die christliche Sittenlehre erg\xE4nzt nun " }
+    type: paraphrase
+    note: >
+      Hegel's third postulate: a consciousness that is master and ruler of the world produces the harmony of morality and happiness and is the holy legislator of pure duty. This restates Kant's holy author of nature who makes the highest good possible and to whom duties are viewed as divine commands (Critique of Practical Reason, Dialectic, ch. II, section V; Ak. 5:128-129).
+  - id: 01a289f8-1ee2-7289-9351-c178ed7293e4
+    weight: 1
+    citing: { kind: body, start: 3594, end: 3595, fp: "Ob aber schon seine Wirklichkeit unvollk" }
+    cited: { kind: body, start: 836, end: 837, fp: "Der Unendliche, dem die Zeitbedingung Ni" }
+    type: paraphrase
+    note: >
+      Hegel says the absolute essence counts the morally imperfect as perfect and dispenses happiness according to worthiness. This follows Kant's passage that the Infinite, for whom time is nothing, sees the whole fitness in our endless series and apportions the share of the highest good justly (Critique of Practical Reason, Dialectic, ch. II, section IV; Ak. 5:123-124).

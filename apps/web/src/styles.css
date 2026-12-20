@@ -146,6 +146,20 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Opacity for many elements that fade at once. A transition on `opacity`
+   itself gives each its own GPU layer, and hundreds of them flicker; one on
+   `--fade` is painted in place. */
+@property --fade {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@utility fade-* {
+  --fade: calc(--value(integer) / 100);
+  opacity: var(--fade);
+}
+
 @theme {
   --font-sans: "Libre Baskerville", serif;
   --font-serif: "Libre Baskerville", serif;
@@ -153,6 +167,18 @@
      (book cloth, accent buttons) needs a white that doesn't. */
   --color-fixed-white: #fff;
   --color-fixed-gilt: oklch(96.2% 0.059 95.617); /* light amber-100 */
+  /* Underline beneath passages with references; `soft` is the strength of
+     the faintest one. */
+  --color-reference-mark: #6b4c9a;
+  --reference-mark-soft: 60%;
+  /* Reference direction in the resources panel. */
+  --color-referenced-by: #8a5a2b;
+  --color-refers-to: #5c6b8b;
+  /* Closeness of a reference, plus articles. */
+  --color-kind-verbatim: #722f37;
+  --color-kind-paraphrase: #5c6b8b;
+  --color-kind-allusion: #5c7a5c;
+  --color-kind-article: #8a6d3b;
   --animate-gilt-shine: gilt-shine 6s ease-in-out infinite;
   --animate-soft-shine: gilt-shine 9s ease-in-out 2s infinite both;
 
@@ -227,6 +253,13 @@
   --banner-cloth-edge: rgba(0, 0, 0, 0.25);
   --note-bg: oklch(25% 0.015 250);
   --note-border: oklch(33% 0.02 250);
+  --color-reference-mark: #b39ddb;
+  --color-referenced-by: #c39152;
+  --color-refers-to: #93a3c4;
+  --color-kind-verbatim: #c98a92;
+  --color-kind-paraphrase: #93a3c4;
+  --color-kind-allusion: #9bb89b;
+  --color-kind-article: #c9a66b;
   --color-sky-50: oklch(25% 0.03 237);
   --color-sky-100: oklch(29% 0.045 237);
   --color-sky-200: oklch(34% 0.06 237);
@@ -260,6 +293,37 @@ html .mdxeditor-popup-container {
   --baseSolidHover: var(--color-stone-600);
   --baseText: var(--color-stone-600);
   --baseTextContrast: var(--color-stone-900);
+}
+
+/* Passages with references (the reader overlay). An animation rather than a
+   transition: the spans appear together with the data they depend on. */
+.reference-mark {
+  text-decoration: underline solid 1px
+    color-mix(
+      in srgb,
+      var(--color-reference-mark) var(--reference-mark-soft),
+      transparent
+    );
+  text-underline-offset: 0.28em;
+  animation: reference-mark-in 500ms ease-out;
+}
+.reference-mark-full,
+.reference-mark-heavy {
+  text-decoration-color: var(--color-reference-mark);
+  text-decoration-thickness: 2px;
+}
+.reference-mark-heavy {
+  text-decoration-thickness: 3px;
+}
+@keyframes reference-mark-in {
+  from {
+    text-decoration-color: transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reference-mark {
+    animation: none;
+  }
 }
 
 /* The article editor's zen mode sets data-zen on <html>. Chrome fades out

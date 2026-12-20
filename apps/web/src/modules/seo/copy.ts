@@ -49,6 +49,12 @@ export const SEO_COPY = {
             "Essays and commentary written on Scholia, grounded in " +
             "sentence-level quotations from primary sources.",
     },
+    references: {
+        title: siteTitle("Reference Explorer"),
+        description:
+            "See how the texts on Scholia refer to one another, from the " +
+            "Bible and Plato to Kant, Hegel and Ibsen.",
+    },
     article: {
         title: (articleTitle: string) => siteTitle(articleTitle),
     },

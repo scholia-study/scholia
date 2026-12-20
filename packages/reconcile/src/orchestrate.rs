@@ -1,6 +1,6 @@
 //! Book-agnostic reconciling re-import: update an already-imported book in place
 //! from a freshly parsed struct, preserving the UUIDs of unchanged sentences
-//! (and the quotations / resources / cross-references anchored to them).
+//! (and the quotations / resources anchored to or targeting them).
 //!
 //! Identity is anchored to the block: a split/merge only reshuffles ordinals
 //! inside the one affected paragraph, so we reconcile per block, aligning old
@@ -954,8 +954,8 @@ pub async fn reconcile_book(
     for (retired_id, survivor) in &all_retired {
         if survivor.is_none() && !force && sentence_has_dependents(tx, *retired_id).await? {
             return Err(format!(
-                "sentence {retired_id} would be deleted but has quotations/resources/cross-references \
-                 anchored to it; aborting (pass --force to delete anyway, or `just db-reload`)"
+                "sentence {retired_id} would be deleted but has quotations/resources \
+                 anchored to or targeting it; aborting (pass --force to delete anyway, or `just db-reload`)"
             )
             .into());
         }

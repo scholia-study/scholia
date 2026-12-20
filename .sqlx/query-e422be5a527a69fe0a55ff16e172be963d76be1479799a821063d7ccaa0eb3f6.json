@@ -1,0 +1,46 @@
+{
+    "db_name": "PostgreSQL",
+    "query": "SELECT book_id, slug, label\n           FROM toc_nodes\n           WHERE depth = 0 AND source_id IS NOT NULL\n           ORDER BY book_id, sort_order",
+    "describe": {
+        "columns": [
+            {
+                "ordinal": 0,
+                "name": "book_id",
+                "type_info": "Uuid",
+                "origin": {
+                    "Table": {
+                        "table": "toc_nodes",
+                        "name": "book_id"
+                    }
+                }
+            },
+            {
+                "ordinal": 1,
+                "name": "slug",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "toc_nodes",
+                        "name": "slug"
+                    }
+                }
+            },
+            {
+                "ordinal": 2,
+                "name": "label",
+                "type_info": "Text",
+                "origin": {
+                    "Table": {
+                        "table": "toc_nodes",
+                        "name": "label"
+                    }
+                }
+            }
+        ],
+        "parameters": {
+            "Left": []
+        },
+        "nullable": [false, false, false]
+    },
+    "hash": "e422be5a527a69fe0a55ff16e172be963d76be1479799a821063d7ccaa0eb3f6"
+}

@@ -24,8 +24,8 @@ WORKDIR /tmp/build
 # made the module version depend on when the layer was last rebuilt.
 # v4 changed the PURGE response contract (misses are `200 no_match`, not
 # 412) — check docs/HTTP_RESPONSES.md upstream before bumping.
-ARG NGX_CACHE_PURGE_VERSION=4.0.2
-ARG NGX_CACHE_PURGE_COMMIT=ccb36098b0570b7c30d9be2d22c26ee3440ca304
+ARG NGX_CACHE_PURGE_VERSION=4.0.4
+ARG NGX_CACHE_PURGE_COMMIT=e4b4e09724946e267e124ff3bdb55f19238f3867
 
 # `nginx -V` reports both the version and the full configure args used to
 # build the binary in this image. We re-use both: the source must match

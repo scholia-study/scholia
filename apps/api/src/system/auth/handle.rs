@@ -29,6 +29,7 @@ const RESERVED_HANDLES: &[&str] = &[
     "licence",
     "login",
     "privacy",
+    "references",
     "register",
     "reset-password",
     "static",

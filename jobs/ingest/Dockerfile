@@ -7,11 +7,11 @@ RUN cargo chef prepare --recipe-path recipe.json
 
 FROM chef AS builder
 COPY --from=planner /build/recipe.json recipe.json
-RUN cargo chef cook --release --recipe-path recipe.json -p struct_to_db --bin struct_to_db
+RUN cargo chef cook --release --recipe-path recipe.json -p struct_to_db -p link_import
 
 COPY . .
 
-RUN cargo build --release --bin struct_to_db -p struct_to_db
+RUN cargo build --release -p struct_to_db -p link_import
 
 FROM debian:bookworm-slim AS runtime
 
@@ -26,13 +26,13 @@ RUN apt-get update && \
 RUN useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin scholia
 
 WORKDIR /app
-COPY --from=builder /build/target/release/struct_to_db /usr/local/bin/struct_to_db
-# The per-corpus import manifest is shared verbatim with local dev
-# (`just db <corpus>`), so the job can never drift from the local flow.
-COPY scripts/ingest.sh scripts/lib.sh /app/scripts/
-COPY jobs/ingest/entrypoint.sh /app/entrypoint.sh
+COPY --from=builder /build/target/release/struct_to_db /build/target/release/link_import /usr/local/bin/
+# The import scripts are shared verbatim with local dev (`just db <corpus>`,
+# `just links`), so the jobs can never drift from the local flow.
+COPY scripts/ingest.sh scripts/links.sh scripts/lib.sh /app/scripts/
+COPY jobs/ingest/entrypoint.sh jobs/ingest/links_entrypoint.sh jobs/ingest/job_lib.sh /app/
 
-RUN chmod +x /app/entrypoint.sh /app/scripts/ingest.sh
+RUN chmod +x /app/entrypoint.sh /app/links_entrypoint.sh
 RUN mkdir -p /app/assets && chown -R scholia:scholia /app
 
 USER scholia

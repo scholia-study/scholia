@@ -1,0 +1,14 @@
+[package]
+name = "link_import"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+dataduct = { path = "../dataduct" }
+serde = { version = "1", features = ["derive"] }
+serde_yaml = "0.9"
+sqlx = { version = "0.9", features = ["runtime-tokio", "postgres", "uuid"] }
+tokio = { version = "1", features = ["full"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+dotenvy = "0.15"
+clap = { version = "4", features = ["derive"] }

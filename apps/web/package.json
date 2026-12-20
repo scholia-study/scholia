@@ -50,7 +50,8 @@
         "react-dom": "^19.2.8",
         "react-hot-toast": "^2.6.0",
         "srvx": "^0.12.7",
-        "tailwindcss": "^4.3.3"
+        "tailwindcss": "^4.3.3",
+        "three": "^0.187.0"
     },
     "devDependencies": {
         "@tailwindcss/typography": "^0.5.20",
@@ -65,6 +66,7 @@
         "@types/prismjs": "^1.26.6",
         "@types/react": "^19.2.18",
         "@types/react-dom": "^19.2.4",
+        "@types/three": "^0.187.0",
         "@vitejs/plugin-react": "^6.1.0",
         "jsdom": "^29.1.1",
         "nitro": "npm:nitro-nightly@3.0.1-20260821-005124-e36e7a60",

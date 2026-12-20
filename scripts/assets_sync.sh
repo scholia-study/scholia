@@ -35,4 +35,5 @@ exec rclone sync ./assets/ scholia:scholia-assets/ \
     --progress \
     --fast-list \
     --transfers=8 \
+    --exclude "links/external/.git/**" \
     "$@"

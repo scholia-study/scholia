@@ -18,7 +18,7 @@ pub const AUTHOR: &str = "Immanuel Kant";
 // presented ("Zweite Auflage 1787" per the half-title) is carried by
 // EDITION + ORIGINAL_YEAR.
 pub const BOOK_SLUG: &str = "kritik-der-reinen-vernunft-b";
-pub const BOOK_TITLE: &str = "Kritik der reinen Vernunft";
+pub const BOOK_TITLE: &str = "Kritik der reinen Vernunft [B]";
 pub const LANGUAGE: &str = "de";
 pub const SOURCE: &str = "Akademie-Ausgabe Band III";
 pub const YEAR: &str = "1911";
@@ -37,7 +37,7 @@ pub const LICENCE: &str = "Public Domain (source text); CC BY-NC-ND 4.0 (moderni
 
 // English translation edition.
 pub const BOOK_SLUG_EN: &str = "critique-of-pure-reason-b";
-pub const BOOK_TITLE_EN: &str = "Critique of Pure Reason";
+pub const BOOK_TITLE_EN: &str = "Critique of Pure Reason [B]";
 pub const LANGUAGE_EN: &str = "en";
 pub const SOURCE_EN: &str = "Scholia Sodalitas";
 pub const YEAR_EN: &str = "2026";

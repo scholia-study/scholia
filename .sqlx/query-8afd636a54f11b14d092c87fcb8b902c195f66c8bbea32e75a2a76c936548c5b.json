@@ -1,0 +1,19 @@
+{
+    "db_name": "PostgreSQL",
+    "query": "SELECT EXISTS (\n               SELECT 1 FROM resources\n               WHERE id = $1 AND archived_at IS NULL AND review_status = 'approved'\n           ) AS \"live!\"",
+    "describe": {
+        "columns": [
+            {
+                "ordinal": 0,
+                "name": "live!",
+                "type_info": "Bool",
+                "origin": "Expression"
+            }
+        ],
+        "parameters": {
+            "Left": ["Uuid"]
+        },
+        "nullable": [null]
+    },
+    "hash": "8afd636a54f11b14d092c87fcb8b902c195f66c8bbea32e75a2a76c936548c5b"
+}

@@ -1,0 +1,81 @@
+# Passage links: Hegel, Enzyklopädie der philosophischen Wissenschaften (1830) → Kant, Kritik der Urteilskraft.
+citing_book: enzyklopaedie-der-philosophischen-wissenschaften
+cited_book: kritik-der-urteilskraft
+links:
+  - id: 01a289f8-1f78-7a64-aa85-884b8eaae69e
+    weight: 1
+    citing: { kind: body, start: 635, fp: "c) Der reflektierenden Urteilskraft wird" }
+    cited: { kind: body, start: 1634, end: 1639, fp: "Unser Verstand hat also das Eigene für d" }
+    type: paraphrase
+    note: >
+      Hegel states that the reflecting power of judgment is credited with the principle of an intuitive understanding, in which the particular is determined by the universal itself. Kant sets out the intuitive, archetypal understanding against our discursive understanding in section 77 (B 348-350).
+  - id: 01a289f8-1f78-7ab3-8157-a14516a901b2
+    weight: 1
+    citing: { kind: body, start: 647, fp: "Solche Erfahrung zunächst im Subjekte ge" }
+    cited: { kind: body, start: 834, end: 836, fp: "Diese, in Ansehung einer Vorstellung, wo" }
+    type: paraphrase
+    note: >
+      Hegel describes the judgment of taste as the feeling of the accord of the imagination in its freedom with the understanding in its conformity to law. Kant grounds the judgment of taste in this free harmony in section 35.
+  - id: 01a289f8-1f78-75c1-8dc7-3977363831e6
+    weight: 1
+    citing: { kind: body, start: 647, fp: "Solche Erfahrung zunächst im Subjekte ge" }
+    cited: { kind: body, start: 1046, end: 1057, fp: "Wenn nun einem Begriffe eine Vorstellung" }
+    type: paraphrase
+    note: >
+      Hegel describes genius as the capacity for aesthetic ideas, free representations of the imagination that give much to think without being expressible in a concept. Kant defines the aesthetic idea in section 49 (B 315-317).
+  - id: 01a289f8-1f78-78ea-aa65-0c884a5093c1
+    weight: 1
+    citing: { kind: body, start: 648, end: 650, fp: "Das Prinzip der reflektierenden Urteilsk" }
+    cited: { kind: body, start: 1426, end: 1440, fp: "Zu einem Körper also, der an sich und se" }
+    type: paraphrase
+    note: >
+      Hegel presents purpose as the principle for judging living products, a purpose immanent in matter in which all members are both means and purpose for one another. Kant defines the organized natural product as one in which everything is both purpose and means in section 65 (B 291-296).
+  - id: 01a289f8-1f78-7b4f-8b69-90cfca05a073
+    weight: 1
+    citing: { kind: body, start: 655, fp: "Allein das Gute, – worin der Endzweck de" }
+    cited: { kind: body, start: 1900, end: 1903, fp: "Allein Endzweck ist bloß ein Begriff uns" }
+    type: paraphrase
+    note: >
+      Hegel says the good in which the final purpose of the world is placed is determined from the start only as our good, the moral law of our practical reason, so the unity reaches only to the accord of the world with our morality. Kant says this in section 88, limiting the final purpose to what pure practical reason demands.
+  - id: 01a289f8-1f78-7f8d-aab2-4cfb5bf7a774
+    weight: 1
+    citing: { kind: body, start: 1571, end: 1572, fp: "Mit dem Begriffe von innerer Zweckmäßigk" }
+    cited: { kind: body, start: 1400, end: 1414, fp: "Um aber etwas, das man als Naturprodukt e" }
+    type: paraphrase
+    note: >
+      Hegel credits Kant with reviving the idea of life through the concept of inner purposiveness, against the external, finite purposiveness of modern teleology.
+      The passage is Kant's analysis of the natural purpose, the tree as cause and effect of itself, in the Analytic of Teleological Judgment (sections 64-65).
+  - id: 01a289f8-1f78-7e60-8b59-9d832212b91f
+    weight: 1
+    citing: { kind: body, start: 2585, fp: "4) Sie ist als lebendig wesentlich Pro" }
+    cited: { kind: body, start: 1440, end: 1441, fp: "Dieses Prinzip, zugleich die Definition" }
+    type: allusion
+    note: >
+      Hegel's description of the animal organism, in which each member is reciprocally purpose and means, echoes Kant's
+      definition of an organized product of nature as that in which everything is end and reciprocally also means
+      (Critique of Judgment § 66). Hegel does not name Kant here; the link rests on his explicit naming of Kant a few paragraphs later (sentence 2616).
+  - id: 01a289f8-1f78-7a9c-a3f9-ed3e570dc865
+    weight: 1
+    citing: { kind: body, start: 2616, fp: "Die gründliche Bestimmung, welche Aristo" }
+    cited: { kind: body, start: 1424, end: 1427, fp: "Soll aber ein Ding als Naturprodukt in si" }
+    type: allusion
+    note: >
+      Hegel names Kant as having revived Aristotle's view of the living thing as acting according to purpose, through
+      "inner purposiveness" and the living thing as a purpose unto itself (Selbstzweck). In Kant this is the natural
+      purpose of Critique of Judgment §§ 64-65: parts reciprocally cause and effect of their form, an organized being
+      that organizes itself.
+  - id: 01a289f8-1f78-776a-bd27-531eeba2d523
+    weight: 1
+    citing: { kind: body, start: 3023, fp: "Wenn sie im Begriffe der reflektierenden Urteilskraft zwar" }
+    cited: { kind: body, start: 1633, end: 1640, fp: "Weil aber zum Erkenntnis doch auch Anschauung gehört" }
+    type: allusion
+    note: >
+      Hegel notes that in the concept of the reflecting power of judgment Kant reaches the idea of an intuitive understanding and of subject-objectivity, but demotes it to a merely subjective maxim. This points to the Critique of the Power of Judgment, section 77 (the intuitive, archetypal understanding versus our discursive one).
+  - id: 01a289f8-1f78-79bc-beba-1bfb958f12e5
+    weight: 2
+    citing: { kind: footnote, start: 43, end: 44, fp: "Endzweck ist bloß ein Begriff unserer pr" }
+    cited: { kind: body, start: 1900, end: 1901, fp: "Allein Endzweck ist bloß ein Begriff uns" }
+    type: verbatim
+    verbatim_kind: entirety
+    note: >
+      Hegel quotes in a footnote Kant's own words that a final purpose is only a concept of our practical reason and that the final purpose of creation is the condition of the world that agrees with the final purpose of pure practical reason. The quoted passage opens section 88 of the Critique of the Power of Judgment (Hegel cites it as page 427 of the edition he used).

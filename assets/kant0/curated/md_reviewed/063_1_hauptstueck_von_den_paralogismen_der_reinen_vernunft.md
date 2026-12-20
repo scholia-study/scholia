@@ -1,0 +1,60 @@
+---
+position: 63
+label: "1. Hauptstück. Von den Paralogismen der reinen Vernunft"
+depth: 5
+aa_page: 341
+---
+
+## {{{ 341 }}} Des Zweiten Buchs der transſcendentalen Dialectik Erſtes Hauptſtuͤck. Von den Paralogismen der reinen Vernunft.
+
+Der logiſche Paralogismus beſteht in der Falſchheit eines Vernunftſchluſſes der Form nach, ſein Inhalt mag uͤbrigens ſeyn, welcher er wolle. Ein transſcendentaler Paralogismus aber hat einen transſcendentalen Grund: der Form nach falſch zu ſchlieſſen. Auf ſolche Weiſe wird ein dergleichen Fehlſchluß in der Natur der Menſchenvernunft ſeinen Grund haben und eine unvermeidliche, obzwar nicht unaufloͤsliche Illuſion bey ſich fuͤhren.
+
+Jezt kommen wir auf einen Begriff, der oben, in der allgemeinen Liſte der transſcendentalen Begriffe, nicht verzeichnet worden, und dennoch dazu gezehlt werden muß, ohne doch darum iene Tafel im mindeſten zu veraͤndern und vor mangelhaft zu erklaͤren. Dieſes iſt der Begriff, oder, wenn man lieber will, das Urtheil: Ich denke. Man ſieht aber leicht: daß er das Vehikel aller Begriffe uͤberhaupt und mithin auch der transſcendentalen ſey und alſo unter dieſen iederzeit mit begriffen werde, und daher eben ſowol transſcendental ſey, aber keinen beſondern Titel haben koͤnne, weil er nur dazu dient, alles Denken, als zum Bewuſtſeyn gehoͤrig, aufzufuͤhren. Indeſſen, ſo {{{ 342 }}} rein er auch vom Empiriſchen (dem Eindrucke der Sinne) iſt, ſo dient er doch dazu, zweierley Gegenſtaͤnde aus der Natur unſerer Vorſtellungskraft zu unterſcheiden. Ich, als denkend, bin ein Gegenſtand des innern Sinnes und heiſſe Seele. Dasienige, was ein Gegenſtand aͤuſſerer Sinne iſt, heißt Coͤrper. Demnach bedeutet der Ausdruck: Ich, als ein denkend Weſen, ſchon den Gegenſtand der Pſychologie, welche die rationale Seelenlehre heiſſen kan, wenn ich von der Seele nichts weiter zu wiſſen verlange, als was unabhaͤngig von aller Erfahrung (welche mich naͤher und _in concreto_ beſtimt) aus dieſem Begriffe Ich, ſo fern er bey allem Denken vorkomt, geſchloſſen werden kan.
+
+Die rationale Seelenlehre iſt nun wirklich ein Unterfangen von dieſer Art, denn wenn das mindeſte Empiriſche meines Denkens, irgend eine beſondere Wahrnehmung meines inneren Zuſtandes, noch unter die Erkentnißgruͤnde dieſer Wiſſenſchaft gemiſcht wuͤrde, ſo waͤre ſie nicht mehr rationale, ſondern empiriſche Seelenlehre. Wir haben alſo ſchon eine angebliche Wiſſenſchaft vor uns, welche auf dem einzigen Satze: Ich denke, erbaut worden und deren Grund oder Ungrund wir hier ganz ſchicklich, und der Natur einer Transſcendentalphiloſophie gemaͤß, unterſuchen koͤnnen. Man darf ſich daran nicht ſtoſſen daß ich doch an dieſem Satze, der die Wahrnehmung ſeiner Selbſt ausdruͤkt, eine innere Erfahrung habe, und mithin die rationale Seelenlehre, welche darauf erbauet {{{ 343 }}} wird, niemals rein, ſondern zum Theil auf ein empiriſches Principium gegruͤndet ſey. Denn dieſe innere Wahrnehmung iſt nichts weiter, als die bloſſe Apperception: Ich denke, welche ſogar alle transſcendentale Begriffe moͤglich macht, in welchen es heißt: Ich denke die Subſtanz, die Urſache ꝛc. Denn innere Erfahrung uͤberhaupt und deren Moͤglichkeit, oder Wahrnehmung uͤberhaupt und deren Verhaͤltniß zu anderer Wahrnehmung, ohne das irgend ein beſonderer Unterſchied derſelben und Beſtimmung empiriſch gegeben iſt, kan nicht als empiriſche Erkentniß, ſondern muß als Erkentniß des Empiriſchen uͤberhaupt angeſehen werden, und gehoͤrt zur Unterſuchung der Moͤglichkeit einer ieden Erfahrung, welche allerdings transſcendental iſt. Das mindeſte Obiect der Wahrnehmung (z. B. nur Luſt oder Unluſt), welche zu der allgemeinen Vorſtellung des Selbſtbewuſtſeyns hinzu kaͤme, wuͤrde die rationale Pſychologie ſogleich in eine empiriſche verwandeln.
+
+Ich denke, iſt alſo der alleinige Text der rationalen Pſychologie, aus welchem ſie ihre ganze Weisheit auswickeln ſoll. Man ſieht leicht: daß dieſer Gedanke, wenn er auf einen Gegenſtand (mich ſelbſt) bezogen werden ſoll, nichts anders, als transſcendentale Praͤdicate deſſelben enthalten koͤnne; weil das mindeſte empiriſche Praͤdicat die rationale Reinigkeit und Unabhaͤngigkeit der Wiſſenſchaft von aller Erfahrung, verderben wuͤrde.
+
+{{{ 344 }}} Wir werden aber hier blos dem Leitfaden der Categorien zu folgen haben, nur, da hier zuerſt ein Ding, Ich, als denkend Weſen, gegeben worden, ſo werden wir zwar die obige Ordnung der Categorien unter einander, wie ſie in ihrer Tafel vorgeſtellet iſt, nicht veraͤndern, aber doch, hier von der Categorie der Subſtanz anfangen, dadurch ein Ding an ſich ſelbſt vorgeſtellet wird, und ſo ihrer Reihe ruͤckwerts nachgehen. Die Topik der rationalen Seelenlehre, woraus alles uͤbrige, was ſie nur enthalten mag, abgeleitet werden muß, iſt demnach folgende:[^*]
+
+<figure style="display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: auto auto auto; gap: 60px 20px; max-width: 800px; margin: 50px auto; text-align: center; padding: 40px;">
+    <figcaption></figcaption>
+    <div style="display: flex; flex-direction: column; align-items: center; line-height: 1.3; grid-column: 2; grid-row: 1;">
+        <span style="font-weight: bold; margin-bottom: 4px;">1.</span>
+        <span style="font-weight: bold; margin-bottom: 4px;">Die Seele iſt</span>
+        <div style="display: flex; flex-direction: column;">
+            <span>Subſtanz</span>
+        </div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; line-height: 1.3; grid-column: 1; grid-row: 2; align-self: center;">
+        <span style="font-weight: bold; margin-bottom: 4px;">2.</span>
+        <span style="font-weight: bold; margin-bottom: 4px;">Ihrer Qualitaͤt nach</span>
+        <div style="display: flex; flex-direction: column;">
+            <span>Einfach</span>
+        </div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; line-height: 1.3; grid-column: 3; grid-row: 2; align-self: center;">
+        <span style="font-weight: bold; margin-bottom: 4px;">3.</span>
+        <span style="font-weight: bold; margin-bottom: 4px;">Den verſchiedenen Zeiten nach, in welchen ſie da iſt,</span>
+        <div style="display: flex; flex-direction: column;">
+            <span>numeriſch-identiſch, d. i.</span>
+            <span>Einheit (nicht Vielheit.)</span>
+        </div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; line-height: 1.3; grid-column: 2; grid-row: 3;">
+        <span style="font-weight: bold; margin-bottom: 4px;">4.</span>
+        <span style="font-weight: bold; margin-bottom: 4px;">Im Verhaͤltniſſe zu moͤglichen Gegenſtaͤnden im Raume.</span>
+    </div>
+</figure>
+
+{{{ 345 }}} Aus dieſen Elementen entſpringen alle Begriffe der reinen Seelenlehre, lediglich durch die Zuſammenſetzung, ohne im mindeſten ein anderes Principium zu erkennen. Dieſe Subſtanz, blos als Gegenſtand des inneren Sinnes, giebt den Begriff der Immaterialitaͤt, als einfache Subſtanz, der Incorruptibilitaͤt, die Identitaͤt derſelben, als intellectueller Subſtanz, giebt die Perſonalitaͤt, alle dieſe drey Stuͤcke zuſammen die Spiritualitaͤt, das Verhaͤltniß zu den Gegenſtaͤnden im Raume giebt das Commercium mit Coͤrpern, mithin ſtellet ſie die denkende Subſtanz, als das Principium des Lebens in der Materie, d. i. ſie als Seele (_anima_) und als den Grund der Animalitaͤt vor, dieſe durch die Spiritualitaͤt eingeſchraͤnkt, Immortalitaͤt.
+
+Hierauf beziehen ſich nun vier Paralogismen einer transſcendentalen Seelenlehre, welche faͤlſchlich vor eine Wiſſenſchaft der reinen Vernunft, von der Natur unſeres denkenden Weſens, gehalten wird. Zum Grunde derſelben koͤnnen wird aber nichts anderes legen, als die einfache und vor ſich ſelbſt an Inhalt gaͤnzlich leere Vorſtellung: {{{ 346 }}} ***Ich***, von der man nicht einmal ſagen kan: daß ſie ein Begriff ſey, ſondern ein bloſſes Bewuſtſeyn, das alle Begriffe begleitet. Durch dieſes Ich, oder Er, oder Es (das Ding) welches denket, wird nun nichts weiter, als ein transſcendentales Subiect der Gedanken vorgeſtellt = _X_, welches nur durch die Gedanken, die ſeine Praͤdicate ſind, erkant wird und wovon wir, abgeſondert, niemals den mindeſten Begriff haben koͤnnen, um welches wir uns daher in einem beſtaͤndigen Cirkel herumdrehen, indem wir uns ſeiner Vorſtellung iederzeit ſchon bedienen muͤſſen, um irgend etwas von ihm zu urtheilen; eine Unbequemlichkeit, die davon nicht zu trennen iſt, weil das Bewuſtſeyn an ſich nicht ſowol eine Vorſtellung iſt, die ein beſonderes Obiect unterſcheidet, ſondern eine Form derſelben uͤberhaupt, ſo fern ſie Erkentniß genant werden ſoll; denn von der allein kan ich ſagen, daß ich dadurch irgend etwas denke.
+
+Es muß aber gleich anfangs befremdlich ſcheinen: daß die Bedingung, unter der ich uͤberhaupt denke und die mithin blos eine Beſchaffenheit meines Subiects iſt, zugleich vor alles, was denkt, guͤltig ſeyn ſolle, und daß wir auf einen empiriſch ſcheinenden Satz ein apodictiſches und allgemeines Urtheil zu gruͤnden uns anmaſſen koͤnnen, nemlich: daß alles, was denkt, ſo beſchaffen ſey, als der Ausſpruch des Selbſtbewuſtſeyns es an mir ausſagt. Die Urſache aber hievon liegt darin: daß wir den Dingen _a priori_ alle die Eigenſchaften nothwendig beilegen muͤſſen, {{{ 347 }}} die die Bedingungen ausmachen, unter welchen wir ſie allein denken. Nun kan ich von einem denkenden Weſen durch keine aͤuſſere Erfahrung, ſondern blos durch das Selbſtbewuſtſeyn die mindeſte Vorſtellung haben. Alſo ſind dergleichen Gegenſtaͤnde nichts weiter, als die Uebertragung dieſes meines Bewuſtſeyns auf andere Dinge, welche nur dadurch als denkende Weſen vorgeſtellet werden. Der Satz: Ich denke, wird aber hiebey nur problematiſch genommen; nicht ſo fern er eine Wahrnehmung von einem Daſeyn enthalten mag (das carteſianiſche _cogito; ergo ſum_), ſondern ſeiner bloßen Moͤglichkeit nach, um zu ſehen, welche Eigenſchaften aus dieſem ſo einfachen Satze auf das Subiect deſſelben (es mag dergleichen nun exiſtiren oder nicht) flieſſen moͤgen.
+
+Laͤge unſerer reinen Vernunfterkentniß von denkenden Weſen uͤberhaupt mehr, als das _cogito_ zum Grunde, wuͤrden wir die Beobachtungen, uͤber das Spiel unſerer Gedanken und die daraus zu ſchoͤpfende Naturgeſetze des denkenden Selbſt, auch zu Huͤlfe nehmen: ſo wuͤrde eine empiriſche Pſychologie entſpringen, welche eine Art der ***Phyſiologie*** des inneren Sinnes ſeyn wuͤrde und vielleicht die Erſcheinungen deſſelben zu erklaͤren, niemals aber dazu dienen koͤnte, ſolche Eigenſchaften, die gar nicht zur moͤglichen Erfahrung gehoͤren (als die des Einfachen) zu eroͤfnen, noch von denkenden Weſen uͤberhaupt etwas, das ihre Natur betrift, apodictiſch zu lehren; ſie waͤre alſo keine rationale Pſychologie.
+
+{{{ 348 }}} Da nun der Satz: Ich denke (problematiſch genommen), die Form eines ieden Verſtandesurtheils uͤberhaupt enthaͤlt und alle Categorien als ihr Vehikel, begleitet, ſo iſt klar: daß die Schluͤſſe aus demſelben einen blos transſcendentalen Gebrauch des Verſtandes enthalten koͤnnen, welcher alle Beimiſchung der Erfahrung ausſchlaͤgt, und an deſſen Fortgang wir, nach dem, was wir oben gezeigt haben, uns ſchon zum voraus keinen vortheilhaften Begriff machen koͤnnen. Wir wollen ihn alſo durch alle Praͤdicamente der reinen Seelenlehre mit einem critiſchen Auge verfolgen.
+
+[^*]: Der Leſer, der aus dieſen Ausdruͤcken, in ihrer transſcendentalen Abgezogenheit, nicht ſo leicht den pſychologiſchen Sinn der[ſ]elben und warum das leztere Attribut der Seele zur Categorie der Exiſtenz gehoͤre, errathen wird, wird ſie in dem folgenden hinreichend erklaͤrt und gerechtfertigt finden. Uebrigens habe ich wegen der lateiniſchen Ausdruͤcke, die ſtatt der gleichbedeutenden deutſchen, wider den Geſchmack der guten Schreibart, eingefloſſen ſind, ſowol bey dieſem Abſchnitte, als auch in Anſehung des ganzen Werks, zur Entſchuldigung anzufuͤhren: daß ich lieber etwas der Zierlichkeit der Sprache habe entziehen, als den Schulgebrauch durch die mindeſte Unverſtaͤndlichkeit erſchweren wollen.

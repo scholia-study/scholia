@@ -1,0 +1,18 @@
+# Passage links: Hegel, Enzyklopädie der philosophischen Wissenschaften (1830) → Hegel, Wissenschaft der Logik, Das Seyn (1812).
+citing_book: enzyklopaedie-der-philosophischen-wissenschaften
+cited_book: das-seyn-1812
+links:
+  - id: 01a289f8-1f5e-7079-8fdb-d9f1c60bf09d
+    weight: 1
+    citing: { kind: body, start: 555, fp: "Das weitere Bedürftige in der Ausführung" }
+    cited: { kind: body, start: 1426, end: 1434, fp: "Die Kantische Kritik der reinen Vernunft" }
+    type: allusion
+    note: >
+      Hegel says he has shown the further needs of the antinomies in his Science of Logic; the Remark on the Kantian antinomies in the chapter on Quantity (the second cosmological antinomy, the four-fold schema of the categories) is the matching passage in the 1812 first edition of the Doctrine of Being, the only edition Hegel can mean in 1830 (the revised 1832 text is in hegel2).
+  - id: 01a289f8-1f5e-7985-ba18-2dcfd0a63fac
+    weight: 1
+    citing: { kind: body, start: 1911, fp: "Ausführlicher habe ich die in dieser Kan" }
+    cited: { kind: body, start: 1283, end: 1292, fp: "Kant hat bekanntlich die Materie aus der" }
+    type: allusion
+    note: >
+      Hegel refers to his fuller account of the confusion in Kant's construction of matter from attraction and repulsion, in System of Logic vol. 1, part 1, p. 119 ff.; this is the Remark on Kant's construction of matter in the Being-for-itself chapter of the 1812 Doctrine of Being (revised version in hegel2).

@@ -27,6 +27,17 @@ db-reload:
     bash scripts/db_reset.sh
     for c in $(bash scripts/ingest.sh --list); do just db "$c"; done
     just db-bible
+    just links
+
+# apply the curated links (assets/links/internal/*.yaml, assets/links/external/<author>/*.yaml); flags reach link_import (e.g. --dry-run)
+[group("corpus")]
+links *flags:
+    bash scripts/links.sh {{ flags }}
+
+# give every curated link without an id its permanent UUIDv7 (run after drafting links; ADR 0017)
+[group("corpus")]
+links-ids *files:
+    python3 scripts/links_ids.py {{ files }}
 
 # mirror ./assets/ to the scholia-assets bucket; flags reach rclone (e.g. --dry-run)
 [group("assets")]

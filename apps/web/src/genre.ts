@@ -3,7 +3,15 @@
 // spines and catalogue rules) and the reader's toolbar, so a work carries the
 // same colour from the shelf into the text.
 
-export type Genre = "philosophy" | "poetry" | "drama" | "unclassified";
+export type Genre =
+    | "philosophy"
+    | "poetry"
+    | "drama"
+    | "science"
+    | "mathematics"
+    | "unclassified";
+/** Scripture is no genre, but takes the place of one wherever works are told apart. */
+export type WorkGenre = Genre | "scripture";
 export type Era =
     | "ancient"
     | "medieval"
@@ -46,6 +54,22 @@ export const GENRE_RAMPS: Record<Genre, Record<Era, string>> = {
         modern: "#6d202a",
         lateModern: "#58141b",
     },
+    // The last step is lighter than its contrast target asks: on target, the
+    // ochre falls to a brown too near the black of the commentary spines.
+    science: {
+        ancient: "#8f6a2a",
+        medieval: "#7d5917",
+        earlyModern: "#694808",
+        modern: "#543803",
+        lateModern: "#4d3000",
+    },
+    mathematics: {
+        ancient: "#2f7a80",
+        medieval: "#1c686e",
+        earlyModern: "#0f565c",
+        modern: "#084449",
+        lateModern: "#033338",
+    },
     // Deliberately drab: an unmapped author should look unplaced rather than
     // quietly borrow a genre it may not belong to.
     unclassified: {
@@ -55,6 +79,20 @@ export const GENRE_RAMPS: Record<Genre, Record<Era, string>> = {
         modern: "#454039",
         lateModern: "#2e2d28",
     },
+};
+
+/**
+ * A work's star: so many long rays, with as many short ones between them.
+ * Drawn in the reference explorer and stamped on spines.
+ */
+export const STAR_RAYS: Record<WorkGenre, number> = {
+    philosophy: 4,
+    poetry: 5,
+    drama: 6,
+    science: 7,
+    mathematics: 3,
+    scripture: 8,
+    unclassified: 4,
 };
 
 /** Scripture stands outside the scheme, and outside the era ramp with it. */
@@ -90,6 +128,7 @@ const GENRE_BY_AUTHOR: Record<string, Genre> = {
     "John Milton": "poetry",
     "William Shakespeare": "poetry",
     "Henrik Ibsen": "drama",
+    "Charles Darwin": "science",
 };
 
 /**
@@ -115,15 +154,20 @@ export function eraOf(year: number | null | undefined): Era {
     return "lateModern";
 }
 
+export function genreOf(authorLabel: string, slug?: string): WorkGenre {
+    if (isScripture(authorLabel, slug)) return "scripture";
+    return GENRE_BY_AUTHOR[authorLabel] ?? "unclassified";
+}
+
 export function accentFor(
     authorLabel: string,
     year: number | null | undefined,
     slug?: string,
 ): string {
-    if (isScripture(authorLabel, slug)) return SCRIPTURE_ACCENT;
-    return GENRE_RAMPS[GENRE_BY_AUTHOR[authorLabel] ?? "unclassified"][
-        eraOf(year)
-    ];
+    const genre = genreOf(authorLabel, slug);
+    return genre === "scripture"
+        ? SCRIPTURE_ACCENT
+        : GENRE_RAMPS[genre][eraOf(year)];
 }
 
 function relativeLuminance(hex: string): number {

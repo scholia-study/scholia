@@ -86,11 +86,55 @@ pub enum ResourceScope {
     Edition,
 }
 
+/// Stored as the Postgres enum `reference_direction` (ADR 0016). Always read
+/// from the anchor's side: `refers_to` = the anchored passage cites its
+/// counterpart, `referenced_by` = the counterpart cites the anchored passage.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema, sqlx::Type)]
+#[serde(rename_all = "snake_case")]
+#[sqlx(type_name = "reference_direction", rename_all = "snake_case")]
+pub enum ReferenceDirection {
+    RefersTo,
+    ReferencedBy,
+}
+
 use crate::system::serde_util::double_option;
+
+/// The Scholia passage at the other end of a passage-to-passage link.
+#[derive(Debug, Clone, Serialize, ToSchema)]
+pub struct LinkedPassage {
+    pub book_slug: String,
+    pub book_title: String,
+    pub language: String,
+    pub node_slug: String,
+    pub node_label: String,
+    pub sentence_kind: SentenceKind,
+    pub sentence_start_number: i32,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sentence_end_number: Option<i32>,
+    /// The linked sentences' text, joined.
+    pub excerpt: String,
+}
+
+/// The cited end of a new passage-to-passage link, addressed like an anchor.
+#[derive(Debug, Clone, Deserialize, ToSchema)]
+pub struct PassageTarget {
+    pub book_slug: String,
+    pub sentence_start: i32,
+    pub sentence_end: Option<i32>,
+    pub sentence_kind: SentenceKind,
+}
 
 #[derive(Debug, Serialize, ToSchema)]
 pub struct ResourceResponse {
     pub id: String,
+    /// Relative to the requested passage, so a link reads `refers_to` on the
+    /// citing passage and `referenced_by` on the cited one.
+    pub direction: ReferenceDirection,
+    /// Set when the counterpart is a Scholia passage; `source` is then that
+    /// passage's book. On the cited end (`referenced_by`) this is where the
+    /// row is anchored, so it is edited through `linked_passage.book_slug`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub linked_passage: Option<LinkedPassage>,
     pub resource_type: ResourceType,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub verbatim_kind: Option<VerbatimKind>,
@@ -111,6 +155,11 @@ pub struct ResourceResponse {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_location_freeform: Option<String>,
     pub is_featured: bool,
+    /// Editorial weight: 1 passing, 2 substantive, 3 central (ADR 0017).
+    pub weight: i16,
+    /// Whether the signed-in caller has marked this reference helpful.
+    /// Upvote counts are never exposed.
+    pub viewer_upvoted: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub admin_notes: Option<String>,
     /// Lifecycle: "approved" for live resources, "pending" for a community
@@ -170,6 +219,10 @@ pub struct ResourceSubmissionResponse {
     pub resource: ResourceResponse,
     pub book_slug: String,
     pub book_title: String,
+    pub anchor_node_slug: String,
+    /// Text of the anchored sentence range, so a reviewer can judge the
+    /// citing passage without opening the reader.
+    pub anchor_excerpt: String,
     /// `None` when the submitter's account has since been deleted.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub submitter: Option<ResourceSubmitter>,
@@ -342,6 +395,10 @@ pub struct SourceBrowseResponse {
 
 #[derive(Debug, Deserialize, ToSchema)]
 pub struct CreateResourceRequest {
+    pub direction: ReferenceDirection,
+    /// A Scholia passage this one cites. Requires `refers_to` and excludes
+    /// every source field; must belong to a different work.
+    pub target: Option<PassageTarget>,
     pub resource_type: ResourceType,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub verbatim_kind: Option<VerbatimKind>,
@@ -355,6 +412,8 @@ pub struct CreateResourceRequest {
     pub quoted_text: Option<String>,
     pub editor_note: Option<String>,
     pub is_featured: Option<bool>,
+    /// Editor only: 1 passing, 2 substantive (default), 3 central.
+    pub weight: Option<i16>,
     pub admin_notes: Option<String>,
     /// "work" (default) | "language" | "edition" — see ResourceResponse.scope.
     pub scope: Option<ResourceScope>,
@@ -362,6 +421,11 @@ pub struct CreateResourceRequest {
 
 #[derive(Debug, Deserialize, ToSchema)]
 pub struct UpdateResourceRequest {
+    /// Only for external references; a link's direction is fixed.
+    pub direction: Option<ReferenceDirection>,
+    /// Re-points an existing link. A resource cannot be converted between an
+    /// external reference and a link; archive it and create the other kind.
+    pub target: Option<PassageTarget>,
     pub resource_type: Option<ResourceType>,
     #[serde(default, deserialize_with = "double_option")]
     pub verbatim_kind: Option<Option<VerbatimKind>>,
@@ -381,6 +445,8 @@ pub struct UpdateResourceRequest {
     #[serde(default, deserialize_with = "double_option")]
     pub editor_note: Option<Option<String>>,
     pub is_featured: Option<bool>,
+    /// 1 passing, 2 substantive, 3 central.
+    pub weight: Option<i16>,
     #[serde(default, deserialize_with = "double_option")]
     pub admin_notes: Option<Option<String>>,
     /// NOT NULL column: plain Option — omit to leave unchanged.

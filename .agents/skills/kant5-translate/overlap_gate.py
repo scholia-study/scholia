@@ -34,6 +34,10 @@ MAX_OVERLAP = 0.03
 MAX_RUN = 15
 
 
+def verdict(overlap: float, longest: int) -> str:
+    return "PASS" if overlap < MAX_OVERLAP and longest < MAX_RUN else "FAIL"
+
+
 def tokenize(text: str) -> list:
     return re.findall(r"[a-z0-9']+", text.lower())
 
@@ -145,8 +149,7 @@ def main():
             hits = sum(1 for g in grams if g in control_grams)
             overlap = hits / len(grams)
             longest = longest_run(toks, control, pos) if hits else 0
-            ok = overlap < MAX_OVERLAP and longest < MAX_RUN
-            status = "PASS" if ok else "FAIL"
+            status = verdict(overlap, longest)
             print(
                 f"{f.name} vs {name}: {overlap:.1%} 8-gram overlap, "
                 f"longest run {longest} words — {status}"
@@ -154,7 +157,7 @@ def main():
             if span_min and hits:
                 for length, text in matched_runs(toks, control, pos, span_min):
                     print(f"    [{length}] {text[:160]}")
-            failed |= not ok
+            failed |= status == "FAIL"
     sys.exit(1 if failed else 0)
 
 

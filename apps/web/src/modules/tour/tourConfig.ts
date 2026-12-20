@@ -92,11 +92,11 @@ export function buildTourSteps(): TourStep[] {
         },
         {
             search: { s: RANGE, r: "1" },
-            element: `[data-tour="commentary"]`,
+            element: `[data-tour="references"]`,
             popover: {
-                title: "Cross-references",
+                title: "References",
                 description:
-                    "See where other works quote, paraphrase, or allude to the selected passage—grouped by how closely they echo it.",
+                    "See what refers to the selected passage, from other texts on Scholia, published works, and articles, and what the passage itself refers to. Each reference is marked as a verbatim quotation, a paraphrase, or an allusion.",
                 side: "left",
                 align: "start",
             },

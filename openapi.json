@@ -2724,6 +2724,51 @@
                 }
             }
         },
+        "/api/books/{slug}/reference-marks": {
+            "get": {
+                "tags": ["resources"],
+                "summary": "Count the references on each sentence of a book (logged-in readers)",
+                "operationId": "list_reference_marks",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "description": "Book slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "node",
+                        "in": "query",
+                        "description": "Slug of a TOC node: only marks inside it and its descendants.\nOmit for the whole book.",
+                        "required": false,
+                        "schema": {
+                            "type": ["string", "null"]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Reference counts by sentence range",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ReferenceMarksResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Not authenticated"
+                    },
+                    "404": {
+                        "description": "Book or node not found"
+                    }
+                }
+            }
+        },
         "/api/books/{slug}/resources": {
             "get": {
                 "tags": ["resources"],
@@ -3749,6 +3794,167 @@
                                 }
                             }
                         }
+                    },
+                    "401": {
+                        "description": "Not authenticated"
+                    }
+                }
+            }
+        },
+        "/api/references/graph": {
+            "get": {
+                "tags": ["resources"],
+                "summary": "Get the graph of references between works, counted per pair.",
+                "operationId": "get_reference_graph",
+                "responses": {
+                    "200": {
+                        "description": "Reference graph",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ReferenceGraphResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/references/passages": {
+            "get": {
+                "tags": ["resources"],
+                "summary": "List the references from one work to another, in the order of the text\nthey are anchored in.",
+                "operationId": "list_reference_passages",
+                "parameters": [
+                    {
+                        "name": "citing_work_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "citing_part",
+                        "in": "query",
+                        "description": "Limits the citing end to one part of a compilation.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "cited_work_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "cited_part",
+                        "in": "query",
+                        "description": "Limits the cited end to one part of a compilation.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "resource_type",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceType"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "References with the passages at both ends",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ReferencePassageListResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/resources/{id}/upvote": {
+            "put": {
+                "tags": ["resources"],
+                "summary": "Mark a reference helpful. Any signed-in reader with a verified email may\nupvote each reference once; the count only orders the list (ADR 0017).",
+                "operationId": "upvote_resource",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Resource ID",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Upvote recorded"
+                    },
+                    "400": {
+                        "description": "Invalid resource ID"
+                    },
+                    "401": {
+                        "description": "Not authenticated"
+                    },
+                    "404": {
+                        "description": "Resource not found"
+                    }
+                }
+            },
+            "delete": {
+                "tags": ["resources"],
+                "summary": "Withdraw the caller's upvote; a no-op when there is none.",
+                "operationId": "remove_upvote",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Resource ID",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Upvote withdrawn"
+                    },
+                    "400": {
+                        "description": "Invalid resource ID"
                     },
                     "401": {
                         "description": "Not authenticated"
@@ -6625,6 +6831,7 @@
             "CreateResourceRequest": {
                 "type": "object",
                 "required": [
+                    "direction",
                     "resource_type",
                     "sentence_start",
                     "sentence_kind"
@@ -6632,6 +6839,9 @@
                 "properties": {
                     "admin_notes": {
                         "type": ["string", "null"]
+                    },
+                    "direction": {
+                        "$ref": "#/components/schemas/ReferenceDirection"
                     },
                     "editor_note": {
                         "type": ["string", "null"]
@@ -6681,6 +6891,17 @@
                         "type": ["integer", "null"],
                         "format": "int32"
                     },
+                    "target": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/PassageTarget",
+                                "description": "A Scholia passage this one cites. Requires `refers_to` and excludes\nevery source field; must belong to a different work."
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
                     "verbatim_kind": {
                         "oneOf": [
                             {
@@ -6690,6 +6911,11 @@
                                 "type": "null"
                             }
                         ]
+                    },
+                    "weight": {
+                        "type": ["integer", "null"],
+                        "format": "int32",
+                        "description": "Editor only: 1 passing, 2 substantive (default), 3 central."
                     }
                 }
             },
@@ -7317,6 +7543,52 @@
                     }
                 }
             },
+            "LinkedPassage": {
+                "type": "object",
+                "description": "The Scholia passage at the other end of a passage-to-passage link.",
+                "required": [
+                    "book_slug",
+                    "book_title",
+                    "language",
+                    "node_slug",
+                    "node_label",
+                    "sentence_kind",
+                    "sentence_start_number",
+                    "excerpt"
+                ],
+                "properties": {
+                    "book_slug": {
+                        "type": "string"
+                    },
+                    "book_title": {
+                        "type": "string"
+                    },
+                    "excerpt": {
+                        "type": "string",
+                        "description": "The linked sentences' text, joined."
+                    },
+                    "language": {
+                        "type": "string"
+                    },
+                    "node_label": {
+                        "type": "string"
+                    },
+                    "node_slug": {
+                        "type": "string"
+                    },
+                    "sentence_end_number": {
+                        "type": ["integer", "null"],
+                        "format": "int32"
+                    },
+                    "sentence_kind": {
+                        "$ref": "#/components/schemas/SentenceKind"
+                    },
+                    "sentence_start_number": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
             "LinkedProvider": {
                 "type": "object",
                 "required": ["provider"],
@@ -7781,6 +8053,27 @@
                     }
                 }
             },
+            "PassageTarget": {
+                "type": "object",
+                "description": "The cited end of a new passage-to-passage link, addressed like an anchor.",
+                "required": ["book_slug", "sentence_start", "sentence_kind"],
+                "properties": {
+                    "book_slug": {
+                        "type": "string"
+                    },
+                    "sentence_end": {
+                        "type": ["integer", "null"],
+                        "format": "int32"
+                    },
+                    "sentence_kind": {
+                        "$ref": "#/components/schemas/SentenceKind"
+                    },
+                    "sentence_start": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
             "PersonResponse": {
                 "type": "object",
                 "required": ["id", "name", "created_by", "protected"],
@@ -8170,6 +8463,208 @@
                     }
                 }
             },
+            "ReferenceDirection": {
+                "type": "string",
+                "description": "Stored as the Postgres enum `reference_direction` (ADR 0016). Always read\nfrom the anchor's side: `refers_to` = the anchored passage cites its\ncounterpart, `referenced_by` = the counterpart cites the anchored passage.",
+                "enum": ["refers_to", "referenced_by"]
+            },
+            "ReferenceGraphEdge": {
+                "type": "object",
+                "description": "References of one type from one end to the other. An end inside a\ncompilation names its part, so a whole work's count is a sum over parts.",
+                "required": [
+                    "citing_work_id",
+                    "cited_work_id",
+                    "resource_type",
+                    "count"
+                ],
+                "properties": {
+                    "cited_part": {
+                        "type": ["string", "null"]
+                    },
+                    "cited_work_id": {
+                        "type": "string"
+                    },
+                    "citing_part": {
+                        "type": ["string", "null"]
+                    },
+                    "citing_work_id": {
+                        "type": "string"
+                    },
+                    "count": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "resource_type": {
+                        "$ref": "#/components/schemas/ResourceType"
+                    }
+                }
+            },
+            "ReferenceGraphPart": {
+                "type": "object",
+                "required": ["slug", "label"],
+                "properties": {
+                    "label": {
+                        "type": "string"
+                    },
+                    "slug": {
+                        "type": "string"
+                    }
+                }
+            },
+            "ReferenceGraphResponse": {
+                "type": "object",
+                "description": "Every work on Scholia, every external source referenced, and how often\neach cites the others.",
+                "required": ["works", "edges"],
+                "properties": {
+                    "edges": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ReferenceGraphEdge"
+                        }
+                    },
+                    "works": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ReferenceGraphWork"
+                        }
+                    }
+                }
+            },
+            "ReferenceGraphWork": {
+                "type": "object",
+                "description": "A work, not an edition: translations share one entry.",
+                "required": ["work_id", "title", "year_circa", "parts"],
+                "properties": {
+                    "author": {
+                        "type": ["string", "null"]
+                    },
+                    "book_slug": {
+                        "type": ["string", "null"],
+                        "description": "The edition to open. Absent for an external source."
+                    },
+                    "parts": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ReferenceGraphPart"
+                        },
+                        "description": "The works inside a compilation, in reading order."
+                    },
+                    "short_title": {
+                        "type": ["string", "null"]
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "The English edition's title where there is one, as in the library."
+                    },
+                    "work_id": {
+                        "type": "string"
+                    },
+                    "year": {
+                        "type": ["integer", "null"],
+                        "format": "int32",
+                        "description": "Negative is BCE. Absent for a work of no single date (the Bible)."
+                    },
+                    "year_circa": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "ReferenceMarksResponse": {
+                "type": "object",
+                "description": "How many references each sentence has, as\n`[first, last, referenced_by, refers_to]`: an inclusive range of sentence\nnumbers and the counts every sentence in it has. Ascending; sentences\nwithout references are left out.",
+                "required": ["body", "footnote"],
+                "properties": {
+                    "body": {
+                        "type": "array",
+                        "items": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "format": "int32"
+                            }
+                        }
+                    },
+                    "footnote": {
+                        "type": "array",
+                        "items": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "format": "int32"
+                            }
+                        }
+                    }
+                }
+            },
+            "ReferencePassage": {
+                "type": "object",
+                "required": ["id", "resource_type"],
+                "properties": {
+                    "cited": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/ReferencePassageEnd"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "citing": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/ReferencePassageEnd",
+                                "description": "Absent when this end is an external source, or is anchored on a whole\nsection rather than on sentences."
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "editor_note": {
+                        "type": ["string", "null"]
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "resource_type": {
+                        "$ref": "#/components/schemas/ResourceType"
+                    },
+                    "source_location": {
+                        "type": ["string", "null"],
+                        "description": "Where in the external source, when one end is external."
+                    }
+                }
+            },
+            "ReferencePassageEnd": {
+                "type": "object",
+                "required": ["locator", "passage"],
+                "properties": {
+                    "locator": {
+                        "type": "string",
+                        "description": "Where the passage stands in its work: \"Isaiah 45:10\", \"Book II · 1000\",\nor the section and sentence where the edition numbers neither verses\nnor lines."
+                    },
+                    "passage": {
+                        "$ref": "#/components/schemas/LinkedPassage"
+                    }
+                }
+            },
+            "ReferencePassageListResponse": {
+                "type": "object",
+                "required": ["passages", "total"],
+                "properties": {
+                    "passages": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ReferencePassage"
+                        }
+                    },
+                    "total": {
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                }
+            },
             "ReferencedArticle": {
                 "type": "object",
                 "required": [
@@ -8335,10 +8830,13 @@
                 "type": "object",
                 "required": [
                     "id",
+                    "direction",
                     "resource_type",
                     "anchor_sentence_start_number",
                     "sentence_kind",
                     "is_featured",
+                    "weight",
+                    "viewer_upvoted",
                     "review_status",
                     "scope",
                     "is_projected",
@@ -8359,6 +8857,10 @@
                     "created_at": {
                         "type": "string"
                     },
+                    "direction": {
+                        "$ref": "#/components/schemas/ReferenceDirection",
+                        "description": "Relative to the requested passage, so a link reads `refers_to` on the\nciting passage and `referenced_by` on the cited one."
+                    },
                     "editor_note": {
                         "type": ["string", "null"]
                     },
@@ -8371,6 +8873,17 @@
                     "is_projected": {
                         "type": "boolean",
                         "description": "True when this entry is projected from a sibling edition of the same\nwork (its anchor lives in `origin_book_slug`, not the requested book).\nProjected entries are read-only in the requesting edition."
+                    },
+                    "linked_passage": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/LinkedPassage",
+                                "description": "Set when the counterpart is a Scholia passage; `source` is then that\npassage's book. On the cited end (`referenced_by`) this is where the\nrow is anchored, so it is edited through `linked_passage.book_slug`."
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
                     },
                     "origin_book_slug": {
                         "type": ["string", "null"]
@@ -8434,6 +8947,15 @@
                                 "type": "null"
                             }
                         ]
+                    },
+                    "viewer_upvoted": {
+                        "type": "boolean",
+                        "description": "Whether the signed-in caller has marked this reference helpful.\nUpvote counts are never exposed."
+                    },
+                    "weight": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Editorial weight: 1 passing, 2 substantive, 3 central (ADR 0017)."
                     }
                 }
             },
@@ -8476,8 +8998,21 @@
             "ResourceSubmissionResponse": {
                 "type": "object",
                 "description": "One entry in the editor review queue: the proposed resource plus the\ncontext an editor needs to judge it (where it anchors, who suggested it).",
-                "required": ["resource", "book_slug", "book_title"],
+                "required": [
+                    "resource",
+                    "book_slug",
+                    "book_title",
+                    "anchor_node_slug",
+                    "anchor_excerpt"
+                ],
                 "properties": {
+                    "anchor_excerpt": {
+                        "type": "string",
+                        "description": "Text of the anchored sentence range, so a reviewer can judge the\nciting passage without opening the reader."
+                    },
+                    "anchor_node_slug": {
+                        "type": "string"
+                    },
                     "book_slug": {
                         "type": "string"
                     },
@@ -9674,6 +10209,17 @@
                     "admin_notes": {
                         "type": ["string", "null"]
                     },
+                    "direction": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/ReferenceDirection",
+                                "description": "Only for external references; a link's direction is fixed."
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
                     "editor_note": {
                         "type": ["string", "null"]
                     },
@@ -9736,6 +10282,17 @@
                         "type": ["integer", "null"],
                         "format": "int32"
                     },
+                    "target": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/PassageTarget",
+                                "description": "Re-points an existing link. A resource cannot be converted between an\nexternal reference and a link; archive it and create the other kind."
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
                     "verbatim_kind": {
                         "oneOf": [
                             {
@@ -9745,6 +10302,11 @@
                                 "type": "null"
                             }
                         ]
+                    },
+                    "weight": {
+                        "type": ["integer", "null"],
+                        "format": "int32",
+                        "description": "1 passing, 2 substantive, 3 central."
                     }
                 }
             },

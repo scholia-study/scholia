@@ -1,0 +1,87 @@
+# Passage links: Peirce, Essays in Pragmaticism → Kant, Kritik der reinen Vernunft (B).
+citing_book: essays-in-pragmaticism
+cited_book: kritik-der-reinen-vernunft-b
+links:
+  - id: 01a289f8-27b4-7e18-95e6-302247acef06
+    weight: 1
+    citing: { kind: body, start: 87, fp: "Now they are not brought to unity until " }
+    cited: { kind: body, start: 802, end: 808, fp: "Das: Ich denke, muss alle meine Vorstell" }
+    type: allusion
+    note: >
+      Peirce says impressions are brought to unity only when conceived together "as being ours"; this evokes Kant's transcendental unity of apperception, that all manifold representations must belong to one self-consciousness as "meine Vorstellungen" (Transcendental Deduction, section 16, B131-132). Section 16 is the B-edition formulation; the A-edition counterpart is the discussion of the three syntheses and of transcendental apperception at A106-108, so Peirce's wording may equally point at A; the link targets B section 16.
+  - id: 01a289f8-27b4-7d78-844b-62b7cc362eff
+    weight: 1
+    citing: { kind: body, start: 269, fp: "Pure apperception is the self-assertion " }
+    cited: { kind: body, start: 806, end: 807, fp: "Ich nenne sie die reine Apperzeption, um" }
+    type: allusion
+    note: >
+      Peirce contrasts his "private self" with Kant's "pure apperception", the self-assertion of the ego; Kant names it the pure or original apperception and transcendental unity of self-consciousness in the Transcendental Deduction, section 16 (B132). The term also appears in A (A107, A117n), but the link targets the B passage where Kant defines it.
+  - id: 01a289f8-27b4-7e69-9d25-aee42354be6a
+    weight: 1
+    citing: { kind: body, start: 735, fp: "But it is nothing new to say that metaph" }
+    cited: { kind: body, start: 679, end: 682, fp: "Dieselbe Funktion, welche den verschiedenen Vorste" }
+    type: allusion
+    note: >
+      Peirce says that Kant's categories are the characters of the different kinds of propositions, evoking the derivation of the categories from the logical functions of judgment. In Kant this is the passage in the Transcendental Analytic, section 3 (§10), B 105 f. This is the same in the first edition (A 79 f.), where the passage is also present, so no edition difference bears on the link; Peirce cites no edition.
+  - id: 01a289f8-27b4-7f12-903c-784501be6a00
+    weight: 2
+    citing: { kind: body, start: 1426, fp: "According to Kant, the central question of p" }
+    cited: { kind: body, start: 227, fp: "Die eigentliche Aufgabe der reinen Vernunft" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Peirce quotes Kant's formulation of the task of pure reason, "How are synthetical judgments a priori possible?" Scholia holds only the B edition (1787). Introduction section VI, where this question is posed in these words, was added in B (B19); the first edition raises the problem in its Introduction (about A9-10) without this formulation. Peirce cites no edition, and the link targets the B wording he quotes.
+  - id: 01a289f8-27b4-722a-b47e-6f071060e6c9
+    weight: 2
+    citing: { kind: body, start: 2427, fp: "Late in the last century, Immanuel Kant " }
+    cited: { kind: body, start: 227, fp: "Die eigentliche Aufgabe der reinen Vernu" }
+    type: verbatim
+    verbatim_kind: fragmentary
+    note: >
+      Peirce gives Kant's question "How are synthetical judgments a priori possible?" as the proper task of pure reason. Scholia holds only the B edition (1787). Introduction section VI, where this question is posed in these words, was added in B (B19); the first edition raises the problem in its Introduction (about A9-10) without this formulation. Peirce cites no edition, and the link targets the B wording he quotes.
+  - id: 01a289f8-27b4-77e9-90b1-cac0a115918a
+    weight: 1
+    citing: { kind: body, start: 2438, end: 2439, fp: "It will be interesting to see how the an" }
+    cited: { kind: body, start: 1089, end: 1090, fp: "Das oberste Prinzipium aller synthetisch" }
+    type: paraphrase
+    note: >
+      Peirce summarizes Kant's answer, that synthetical judgments a priori are possible because what is universally true is involved in the conditions of experience, and applies it to induction. In Kant this is the supreme principle of all synthetic judgments (System of all Principles, section 2, B197), the same in both editions (A158 / B197); Peirce cites no edition.
+  - id: 01a289f8-27b4-70e0-9382-b2de32fd25aa
+    weight: 1
+    citing: { kind: body, start: 2922, fp: "That systems ought to be constructed architec" }
+    cited: { kind: body, start: 4254, end: 4257, fp: "Ich verstehe unter einer Architektonik die K" }
+    type: allusion
+    note: >
+      Peirce says that the maxim that systems be constructed architectonically has been preached since Kant,
+      alluding to the Architectonic of Pure Reason (Transcendental Doctrine of Method, ch. 3, B 860-861), where
+      Kant defines architectonic as the art of systems and demands that knowledge form a system rather than a
+      rhapsody. The Architectonic is the same in both editions (the passage stands at A 832 / B 860); the link
+      targets the B text.
+  - id: 01a289f8-27b4-7407-9950-ba60b4dc9cb6
+    weight: 1
+    citing: { kind: body, start: 3471, end: 3474, fp: "Kant confounds it with infinite divisibility," }
+    cited: { kind: body, start: 1163, end: 1166, fp: "Die Eigenschaft der Größen, nach welcher an ihnen kein Teil der kleinstmögliche" }
+    type: paraphrase
+    note: >
+      Peirce restates Kant's definition of continuity (no part of a continuous magnitude is the smallest) and criticises it as confusing continuity with infinite divisibility. In Kant this is the Anticipations of Perception (B211), where space and time are called quanta continua; the passage is the same in both editions (A169 / B211), and Peirce cites no edition.
+  - id: 01a289f8-27b4-7872-ad10-00a047a30479
+    weight: 1
+    citing: { kind: body, start: 3488, fp: "Kant's definition expresses one simple property of a continuum;" }
+    cited: { kind: body, start: 1163, end: 1164, fp: "Die Eigenschaft der Größen, nach welcher an ihnen kein Teil der kleinstmögliche" }
+    type: allusion
+    note: >
+      Peirce returns to "Kant's definition" of continuity, saying it captures one property but allows gaps, and later (3499) names it the "Kanticity" of a series. Same Critique passage as the preceding link (Anticipations of Perception, B211; A169-170 in the first edition, same doctrine in both).
+  - id: 01a289f8-27b4-77c0-b7d0-2bde20c6eeaa
+    weight: 1
+    citing: { kind: footnote, start: 29, end: 33, fp: "Kant, it is true, makes space and time i" }
+    cited: { kind: body, start: 915, end: 918, fp: "Zuvorderst merke ich an, dass ich unter " }
+    type: paraphrase
+    note: >
+      Peirce says that for Kant the apprehension of space and time results from the "Synthesis der Apprehension in der Anschauung", citing the first edition (1781), pp. 98 et seq. (the A-edition deduction, A98-100), and claims his own theory is an account of that synthesis. Scholia holds only the B edition (1787); the link targets the corresponding B passage, the synthesis of apprehension in the transcendental deduction of 1787, section 26 (B160-161), which was rewritten for the B edition, so it is only the nearest counterpart of A98ff, not identical to it.
+  - id: 01a289f8-27b4-789d-a9e9-8f77a107e1b8
+    weight: 1
+    citing: { kind: footnote, start: 43, fp: "Kant points out, indeed, that the univer" }
+    cited: { kind: body, start: 132, end: 135, fp: "Zweitens: Erfahrung gibt niemals ihren U" }
+    type: paraphrase
+    note: >
+      Peirce reports Kant's point that the universality of scientific inductions is only an analogue of strict universality; Kant says in the Introduction (B3-4) that experience gives only assumed and comparative universality "durch Induktion", whereas necessity and strict universality mark a priori knowledge. The passage is the same in both editions (A2 / B3-4).

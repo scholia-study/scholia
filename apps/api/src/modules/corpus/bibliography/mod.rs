@@ -4,6 +4,7 @@
 //! (`models`) because their response shapes are mutually referential.
 
 mod persons;
+mod reference_graph;
 mod resources;
 // `sources` is `pub` so the reading subdomain (books) can resolve a
 // source for a quotation anchor; corpus keeps `bibliography` private, so
@@ -16,9 +17,25 @@ use utoipa_axum::router::OpenApiRouter;
 
 use crate::system::state::AppState;
 
-/// The single public bibliography endpoint: resources for an anchor.
+/// Public reads: resources for an anchor, and the graph across all works
+/// with the passages behind it.
 pub fn public_router() -> OpenApiRouter<AppState> {
-    OpenApiRouter::new().routes(utoipa_axum::routes!(resources::handlers::list_resources))
+    OpenApiRouter::new()
+        .routes(utoipa_axum::routes!(resources::handlers::list_resources))
+        .routes(utoipa_axum::routes!(
+            reference_graph::handlers::get_reference_graph
+        ))
+        .routes(utoipa_axum::routes!(
+            reference_graph::handlers::list_reference_passages
+        ))
+}
+
+/// Signed-in readers marking references helpful.
+pub fn user_router() -> OpenApiRouter<AppState> {
+    OpenApiRouter::new().routes(utoipa_axum::routes!(
+        resources::handlers::upvote_resource,
+        resources::handlers::remove_upvote
+    ))
 }
 
 /// Editor CRUD over resources, sources, and persons. Auth is enforced

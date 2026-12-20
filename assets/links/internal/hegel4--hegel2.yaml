@@ -1,0 +1,13 @@
+# Passage links: Hegel, Enzyklopädie der philosophischen Wissenschaften (1830) → Hegel, Wissenschaft der Logik.
+citing_book: enzyklopaedie-der-philosophischen-wissenschaften
+cited_book: wissenschaft-der-logik
+links:
+  - id: 01a289f8-1f5c-78b3-a593-95f778d813e0
+    weight: 1
+    citing: { kind: body, start: 222, fp: "Wenn aber ich von Wirklichkeit gesproche" }
+    cited: { kind: body, start: 5475, end: 5487, fp: "Die Wirklichkeit ist als diese reflektie" }
+    type: allusion
+    note: >
+      Hegel points to his detailed Logic for the sense of actuality (Wirklichkeit) as distinct
+      from the contingent, existence and Dasein; the Actuality chapter of the Doctrine of
+      Essence opens by distinguishing actuality from existence and contingency.
