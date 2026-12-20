@@ -1,6 +1,6 @@
-// Where everything stands. Height is time, oldest at the foot; the circle
-// around the axis is shared out between authors, so one author's works lean
-// the same way. Seen from above the tree flattens into a map, where distance
+// Where everything stands. Height is time, oldest at the foot, and the works
+// climb the axis in one spiral, so angle follows date too; a gap opens
+// wherever the author changes, so an author's consecutive works lean together. Seen from above the tree flattens into a map, where distance
 // from the centre takes over from height. Pure geometry, no three.js.
 
 import { type ExplorerGraph, type ExplorerNode, nodeWeight } from "./graph";
@@ -26,16 +26,20 @@ const COIL_RADIUS = 0.8;
 /** Empty space between two authors, as a share of one work's slot. */
 const AUTHOR_GAP = 0.6;
 
+/**
+ * `label` names the band; `ring` marks the boundary where it begins, which is
+ * what an era ring on the galaxy stands for.
+ */
 export const PERIODS = [
-    { start: Number.NEGATIVE_INFINITY, label: "Antiquity" },
-    { start: 500, label: "Middle Ages" },
-    { start: 1450, label: "1450–1800" },
-    { start: 1800, label: "1800–1850" },
-    { start: 1850, label: "1850–1900" },
-    { start: 1900, label: "1900–1950" },
-    { start: 1950, label: "1950–1990" },
-    { start: 1990, label: "1990–2010" },
-    { start: 2010, label: "Since 2010" },
+    { start: Number.NEGATIVE_INFINITY, label: "Antiquity", ring: "Antiquity" },
+    { start: 500, label: "Middle Ages", ring: "Middle Ages" },
+    { start: 1450, label: "1450–1800", ring: "1450–" },
+    { start: 1800, label: "1800–1850", ring: "1800–" },
+    { start: 1850, label: "1850–1900", ring: "1850–" },
+    { start: 1900, label: "1900–1950", ring: "1900–" },
+    { start: 1950, label: "1950–1990", ring: "1950–" },
+    { start: 1990, label: "1990–2010", ring: "1990–" },
+    { start: 2010, label: "Since 2010", ring: "2010–" },
 ];
 
 export function periodIndexOf(year: number | null | undefined): number {
@@ -121,17 +125,6 @@ function crownRadius(y: number): number {
 function mapRadius(y: number): number {
     const t = (y - FIRST_YEAR_Y) / (LAST_YEAR_Y - FIRST_YEAR_Y);
     return MAP_FIRST_YEAR + t * (MAP_LAST_YEAR - MAP_FIRST_YEAR);
-}
-
-function byAuthor(nodes: ExplorerNode[]): ExplorerNode[][] {
-    const groups = new Map<string, ExplorerNode[]>();
-    for (const node of nodes) {
-        const key = node.author ?? node.id;
-        const group = groups.get(key);
-        if (group) group.push(node);
-        else groups.set(key, [node]);
-    }
-    return [...groups.values()];
 }
 
 /**
@@ -236,23 +229,26 @@ export function layoutGraph(graph: ExplorerGraph): ExplorerLayout {
     };
     const nodes = [...graph.nodes.values()];
 
+    const authorOf = (node: ExplorerNode) => node.author ?? node.id;
+    // Same-year works of one author stay side by side.
     const byYear = (a: ExplorerNode, b: ExplorerNode) =>
-        (a.year ?? 0) - (b.year ?? 0);
+        (a.year ?? 0) - (b.year ?? 0) || authorOf(a).localeCompare(authorOf(b));
     const dated = nodes.filter((n) => n.year != null).sort(byYear);
     const crowned = dated.filter((n) => !n.external);
     const heights = yearHeights(crowned.map((n) => n.year ?? 0));
     const heightAt = heightInterpolator(heights);
-    const groups = byAuthor(crowned);
-    const step = (2 * Math.PI) / (crowned.length + groups.length * AUTHOR_GAP);
+    // Counted at i = 0 too: the last work and the first meet around the circle.
+    const isNewAuthor = (node: ExplorerNode, i: number) =>
+        authorOf(node) !== authorOf(crowned.at(i - 1) ?? node);
+    const gaps = crowned.filter(isNewAuthor).length;
+    const step = (2 * Math.PI) / (crowned.length + gaps * AUTHOR_GAP);
     let angle = 0;
-    for (const group of groups) {
-        for (const node of group) {
-            const y = heights.get(node.year ?? 0) ?? 0;
-            place(node.id, angle, crownRadius(y), y, mapRadius(y));
-            angle += step;
-        }
-        angle += step * AUTHOR_GAP;
-    }
+    crowned.forEach((node, i) => {
+        if (i > 0 && isNewAuthor(node, i)) angle += step * AUTHOR_GAP;
+        const y = heights.get(node.year ?? 0) ?? 0;
+        place(node.id, angle, crownRadius(y), y, mapRadius(y));
+        angle += step;
+    });
 
     const parts = nodes.filter((n) => n.partSlug && n.year == null);
     parts.forEach((node, i) => {
@@ -288,10 +284,10 @@ export function layoutGraph(graph: ExplorerGraph): ExplorerLayout {
     const eras: EraMark[] = [];
     const occupied = new Set(crowned.map((n) => periodIndexOf(n.year)));
     for (const index of [...occupied].sort((a, b) => a - b)) {
-        const { start, label } = PERIODS[index];
+        const { start, ring } = PERIODS[index];
         const y = index === 0 ? FIRST_YEAR_Y : heightAt(start);
         eras.push({
-            period: label,
+            period: ring,
             y,
             mapRadius:
                 index === 0
