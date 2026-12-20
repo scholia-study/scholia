@@ -1,3 +1,5 @@
+import ChevronLeftOutlined from "@mui/icons-material/ChevronLeftOutlined";
+import ChevronRightOutlined from "@mui/icons-material/ChevronRightOutlined";
 import PlayCircleOutlined from "@mui/icons-material/PlayCircleOutlined";
 import { Dialog } from "@mui/material";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -7,6 +9,7 @@ import {
     useCallback,
     useEffect,
     useMemo,
+    useRef,
     useState,
 } from "react";
 import {
@@ -34,6 +37,13 @@ import {
     LOC_STORAGE_KEYS,
     setLocalStorage,
 } from "../hooks/local-storage";
+import {
+    filterLibrary,
+    filterOptions,
+    type LibraryFilter,
+    LibraryFilterBar,
+    NO_FILTER,
+} from "../modules/library";
 import { SEO_COPY, seoHead } from "../modules/seo";
 import { libraryHasBook, TOUR_BOOK_SLUG, useReaderTour } from "../modules/tour";
 
@@ -67,6 +77,12 @@ function IndexPage() {
     const groups = useMemo(() => library?.groups ?? [], [library]);
     const bible = useBibleTranslations(groups);
     const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+    const [filter, setFilter] = useState<LibraryFilter>(NO_FILTER);
+    const options = useMemo(() => filterOptions(groups), [groups]);
+    const shownGroups = useMemo(
+        () => filterLibrary(groups, filter),
+        [groups, filter],
+    );
 
     return (
         <div className="flex-1 bg-white">
@@ -93,13 +109,26 @@ function IndexPage() {
                         )}
                         {!isLoading && groups.length > 0 && (
                             <>
+                                <LibraryFilterBar
+                                    filter={filter}
+                                    onChange={setFilter}
+                                    genres={options.genres}
+                                    eras={options.eras}
+                                    shown={countWorks(shownGroups)}
+                                    total={countWorks(groups)}
+                                />
+                                {shownGroups.length === 0 && (
+                                    <p className="text-sm text-stone-400 md:hidden">
+                                        No works match.
+                                    </p>
+                                )}
                                 <BookShelf
-                                    groups={groups}
+                                    groups={shownGroups}
                                     bibleSlugFor={bible.activeSlug}
                                     hoveredKey={hoveredKey}
                                 />
                                 <div className="space-y-8">
-                                    {groups.map((group) => (
+                                    {shownGroups.map((group) => (
                                         <GroupSection
                                             key={group.id}
                                             group={group}
@@ -258,32 +287,31 @@ type Spine = {
  * Spine thickness runs on a square-root scale between fixed bounds. Raw
  * character counts span a 42:1 range (the Bible against the Sonnets), so a
  * linear map would leave every philosophical work an indistinguishable
- * sliver beside one enormous Bible; the root compresses that to roughly 6:1
- * and the bounds keep the thinnest volume legible and the thickest from
- * dominating the shelf. Ordering is preserved, so the Bible is still
- * visibly the largest book on the shelf.
+ * sliver beside one enormous Bible; the root compresses that to roughly 6:1.
+ *
+ * The scale is pinned to absolute lengths, not to the works on the shelf, so
+ * a volume keeps its thickness however the shelf is filtered or grows: the
+ * shortest and longest texts held today mark the ends, and anything outside
+ * them stops at the bound.
  */
 const SPINE_MIN_WIDTH = 30;
 const SPINE_MAX_WIDTH = 90;
-/** Narrowest a spine may shrink to when the shelf is wider than its column. */
-const SPINE_SHRINK_FLOOR = 24;
+const SPINE_MIN_CHARS = 90_000;
+const SPINE_MAX_CHARS = 4_200_000;
 
-function spineWidths(lengths: number[]): number[] {
-    const measured = lengths.filter((n) => n > 0).map(Math.sqrt);
-    const mid = (SPINE_MIN_WIDTH + SPINE_MAX_WIDTH) / 2;
-    if (measured.length === 0) return lengths.map(() => mid);
-    const min = Math.min(...measured);
-    const max = Math.max(...measured);
-    return lengths.map((raw) => {
-        // Unmeasured editions (nested versions) sit mid-shelf rather than
-        // claiming to be the slimmest volume.
-        if (raw <= 0) return mid;
-        if (max === min) return mid;
-        const t = (Math.sqrt(raw) - min) / (max - min);
-        return Math.round(
-            SPINE_MIN_WIDTH + t * (SPINE_MAX_WIDTH - SPINE_MIN_WIDTH),
-        );
-    });
+function spineWidth(length: number): number {
+    // Unmeasured editions (nested versions) sit mid-shelf rather than
+    // claiming to be the slimmest volume.
+    if (length <= 0) return (SPINE_MIN_WIDTH + SPINE_MAX_WIDTH) / 2;
+    const low = Math.sqrt(SPINE_MIN_CHARS);
+    const high = Math.sqrt(SPINE_MAX_CHARS);
+    const t = Math.min(
+        1,
+        Math.max(0, (Math.sqrt(length) - low) / (high - low)),
+    );
+    return Math.round(
+        SPINE_MIN_WIDTH + t * (SPINE_MAX_WIDTH - SPINE_MIN_WIDTH),
+    );
 }
 
 /**
@@ -422,28 +450,130 @@ function BookShelf({
         () => buildSpines(groups, bibleSlugFor),
         [groups, bibleSlugFor],
     );
-    const widths = useMemo(
-        () => spineWidths(spines.map((s) => s.length)),
-        [spines],
-    );
-    if (spines.length === 0) return null;
+    const scrollerRef = useRef<HTMLDivElement>(null);
+    const [canScroll, setCanScroll] = useState({ left: false, right: false });
+
+    const measure = useCallback(() => {
+        const el = scrollerRef.current;
+        if (!el) return;
+        setCanScroll({
+            left: el.scrollLeft > 1,
+            right: el.scrollLeft + el.clientWidth < el.scrollWidth - 1,
+        });
+    }, []);
+
+    useEffect(() => {
+        const el = scrollerRef.current;
+        if (!el) return;
+        measure();
+        const observer = new ResizeObserver(measure);
+        observer.observe(el);
+        if (el.firstElementChild) observer.observe(el.firstElementChild);
+        return () => observer.disconnect();
+    }, [measure]);
+
+    // A filtered shelf starts again from its first volume.
+    useEffect(() => {
+        if (spines.length > 0) scrollerRef.current?.scrollTo({ left: 0 });
+    }, [spines]);
+
+    // A volume raised from the catalogue below is brought into view, along
+    // the shelf only: scrollIntoView would move the page as well.
+    useEffect(() => {
+        const el = scrollerRef.current;
+        if (!el || !hoveredKey) return;
+        const spine = el.querySelector<HTMLElement>(
+            `[data-spine="${CSS.escape(hoveredKey)}"]`,
+        );
+        if (!spine) return;
+        const left = spine.offsetLeft;
+        const right = left + spine.offsetWidth;
+        if (left < el.scrollLeft || right > el.scrollLeft + el.clientWidth) {
+            el.scrollTo({
+                left: left - (el.clientWidth - spine.offsetWidth) / 2,
+                behavior: "smooth",
+            });
+        }
+    }, [hoveredKey]);
+
+    const page = (direction: -1 | 1) => {
+        const el = scrollerRef.current;
+        el?.scrollBy({
+            left: direction * el.clientWidth * 0.8,
+            behavior: "smooth",
+        });
+    };
+
+    const fade = `linear-gradient(90deg, ${canScroll.left ? "transparent" : "black"}, black 3rem, black calc(100% - 3rem), ${canScroll.right ? "transparent" : "black"})`;
     return (
-        <div className="hidden md:block -mx-6 mb-10">
-            <div className="flex items-end justify-center gap-1 px-8 pt-20">
-                {spines.map((spine, i) => (
-                    <SpineLink
-                        key={spine.key}
-                        spine={spine}
-                        width={widths[i] ?? SPINE_MIN_WIDTH}
-                        raised={spine.key === hoveredKey}
-                    />
-                ))}
-            </div>
+        <div className="relative -mx-6 mb-10 hidden md:block">
             <div
-                className="h-3 rounded-sm shadow-[0_6px_10px_-6px_rgba(58,32,12,0.55)]"
-                style={{ backgroundImage: OAK_BOARD }}
-            />
+                ref={scrollerRef}
+                onScroll={measure}
+                className="overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                style={{ maskImage: fade, WebkitMaskImage: fade }}
+            >
+                {/* The card above a spine must fit inside the scroller,
+                    which clips both ways once it scrolls one. */}
+                <div className="w-max min-w-full px-8 pt-28">
+                    {/* As tall as the tallest spine can be, so the board
+                        stays put whatever the filter leaves on it. */}
+                    <div
+                        className="flex items-end justify-center gap-1"
+                        style={{ height: SPINE_MAX_HEIGHT }}
+                    >
+                        {spines.length === 0 && (
+                            <p className="self-center text-sm text-stone-400">
+                                No works match.
+                            </p>
+                        )}
+                        {spines.map((spine) => (
+                            <SpineLink
+                                key={spine.key}
+                                spine={spine}
+                                width={spineWidth(spine.length)}
+                                raised={spine.key === hoveredKey}
+                            />
+                        ))}
+                    </div>
+                    <div
+                        className="-mx-8 h-3 rounded-sm shadow-[0_6px_10px_-6px_rgba(58,32,12,0.55)]"
+                        style={{ backgroundImage: OAK_BOARD }}
+                    />
+                    <div className="h-3" />
+                </div>
+            </div>
+            {canScroll.left && (
+                <ShelfArrow direction={-1} onClick={() => page(-1)} />
+            )}
+            {canScroll.right && (
+                <ShelfArrow direction={1} onClick={() => page(1)} />
+            )}
         </div>
+    );
+}
+
+function ShelfArrow({
+    direction,
+    onClick,
+}: {
+    direction: -1 | 1;
+    onClick: () => void;
+}) {
+    const Icon = direction < 0 ? ChevronLeftOutlined : ChevronRightOutlined;
+    return (
+        <button
+            type="button"
+            onClick={onClick}
+            aria-label={
+                direction < 0 ? "Scroll shelf left" : "Scroll shelf right"
+            }
+            className={`absolute top-1/2 z-30 flex size-9 cursor-pointer items-center justify-center rounded-full border border-stone-300 bg-white/90 text-stone-600 shadow-sm hover:text-stone-900 ${
+                direction < 0 ? "left-0" : "right-0"
+            }`}
+        >
+            <Icon fontSize="small" />
+        </button>
     );
 }
 
@@ -499,8 +629,9 @@ function SpineLink({
     }`;
     return (
         <div
+            data-spine={spine.key}
             className={wrapper}
-            style={{ flex: `0 1 ${width}px`, minWidth: SPINE_SHRINK_FLOOR }}
+            style={{ flex: `0 0 ${width}px` }}
         >
             <TargetLink
                 target={spine.target}
@@ -1105,6 +1236,14 @@ function IntroVideoButton() {
                 </div>
             </Dialog>
         </>
+    );
+}
+
+/** A compilation counts once, as the shelf shows it. */
+function countWorks(groups: LibraryGroup[]): number {
+    return groups.reduce(
+        (sum, g) => sum + (g.primary_kind === "self" ? 1 : g.books.length),
+        0,
     );
 }
 
