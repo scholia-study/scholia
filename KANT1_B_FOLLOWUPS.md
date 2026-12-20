@@ -1,7 +1,27 @@
 # B edition (kant1): issues to return to
 
-Found while preparing the A edition (kant0). Nothing here has been changed in kant1.
+Found while preparing the A edition (kant0) and while linking commentaries. Nothing here has been changed in kant1.
 File names are under `assets/kant1/curated/`.
+
+## Missing text
+
+- **B 305, a whole paragraph (two sentences)** is missing in all three layers of file 051 (phenomena and noumena). It stands
+  between "… synthetische Grundsätze _a priori_ geben könne." and "Es liegt indessen hier …", i.e. between sentences 1644
+  and 1645. Text from the scan (AA III 208, lines 16-29, `assets/kant1/raw/pages/page-217.png`):
+
+  > Es kann daher rathſam ſein, ſich alſo auszudrücken: die reinen Kategorien ohne formale Bedingungen der Sinnlichkeit
+  > haben bloß transſcendentale Bedeutung, ſind aber von keinem transſcendentalen Gebrauch, weil dieſer an ſich ſelbſt
+  > unmöglich iſt, indem ihnen alle Bedingungen irgend eines Gebrauchs (in Urtheilen) abgehen, nämlich die formalen
+  > Bedingungen der Subſumtion irgend eines angeblichen Gegenſtandes unter dieſe Begriffe. Da ſie alſo (als bloß reine
+  > Kategorien) nicht von empiriſchem Gebrauche ſein ſollen und von transſcendentalem nicht ſein können, ſo ſind ſie von gar
+  > keinem Gebrauche, wenn man ſie von aller Sinnlichkeit abſondert, d. i. ſie können auf gar keinen angeblichen Gegenſtand
+  > angewandt werden; vielmehr ſind ſie bloß die reine Form des Verſtandesgebrauchs in Anſehung der Gegenſtände überhaupt
+  > und des Denkens, ohne doch durch ſie allein irgend ein Object denken oder beſtimmen zu können.
+
+  - The A edition has the paragraph (kant0 sentences 1391-1392), so its modernised text and English can be reused.
+  - Adding it moves every later sentence number up by two, so the sentence numbers in all link files that point to
+    later kant1 sentences (`assets/links/internal/` and `assets/links/external/`) must be moved in the same change.
+  - Grier pp. 82, 83 and 85 n. 24 cite this paragraph and are linked to kant0 for now; move them to kant1 afterwards.
 
 ## Probable errors
 
@@ -19,6 +39,9 @@ File names are under `assets/kant1/curated/`.
 ## To check
 
 - **A 61 "Vorgebens".** The B text has "Vorgehens"; check which B prints.
+- **B 144 "Einer Anschauung" (§21, sentence 858).** `md_reviewed/034_2_…` has "eines gegebenen Mannigfaltigen Einer
+  Anschauung"; `md_modernized` has a plain "einer", so the stress on *one* intuition is lost. In §20 (sentence 854) the
+  same word is kept as emphasis, "***einer***". Allison (*Kant's Transcendental Deduction*, p. 370) relies on both.
 - **Table of contents.** The nesting of "Anhang zur transzendentalen Dialektik".
 - **071 second antinomy, small grammar points left as printed in B, corrected in A:**
   "vieler einfachen Veränderungen" → "einfacher"; "die einfachen Substanzen als deren Elemente" → "dessen" (of the composite).
