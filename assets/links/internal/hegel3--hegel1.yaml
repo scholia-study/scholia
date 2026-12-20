@@ -5,7 +5,7 @@ links:
   - id: 01a289f8-1f57-7348-bf46-0fa023f32828
     weight: 1
     citing: { kind: body, start: 29, fp: "Die Philosophie, indem sie Wissenschaft " }
-    cited: { kind: body, start: 316, end: 323, fp: "Denn die Methode ist nichts anderes als " }
+    cited: { kind: body, start: 315, end: 322, fp: "Denn die Methode ist nichts anderes als " }
     type: paraphrase
     note: >
       Hegel recalls that philosophy cannot borrow its method from mathematics, as he noted elsewhere; the
@@ -13,7 +13,7 @@ links:
   - id: 01a289f8-1f57-720b-89b8-2e9e3bd80855
     weight: 1
     citing: { kind: body, start: 38, end: 43, fp: "— In dieser Weise habe ich das Bewußtsei" }
-    cited: { kind: body, start: 512, end: 515, fp: "Aus diesem Grunde soll hier die Darstell" }
+    cited: { kind: body, start: 511, end: 514, fp: "Aus diesem Grunde soll hier die Darstell" }
     type: allusion
     note: >
       Hegel says he tried to present consciousness this way in the Phenomenology and fixes its relation to
@@ -22,7 +22,7 @@ links:
   - id: 01a289f8-1f57-7954-a470-9cb393ab8d71
     weight: 1
     citing: { kind: body, start: 107, end: 109, fp: "In der Phänomenologie des Geistes (Bamb." }
-    cited: { kind: body, start: 530, end: 532, fp: "Indem dagegen das Resultat, wie es in Wa" }
+    cited: { kind: body, start: 529, end: 531, fp: "Indem dagegen das Resultat, wie es in Wa" }
     type: paraphrase
     note: >
       Hegel summarizes the Phenomenology as the progress of consciousness through all relations to the
@@ -31,7 +31,7 @@ links:
   - id: 01a289f8-1f57-756d-a75a-eccfd99dbe27
     weight: 1
     citing: { kind: body, start: 116, end: 118, fp: "Der Begriff der reinen Wissenschaft und " }
-    cited: { kind: body, start: 4763, end: 4766, fp: "Indem also der Geist den Begriff gewonne" }
+    cited: { kind: body, start: 4761, end: 4764, fp: "Indem also der Geist den Begriff gewonne" }
     type: paraphrase
     note: >
       The Phenomenology is called the deduction of the concept of pure science, absolute knowing being the
@@ -40,7 +40,7 @@ links:
   - id: 01a289f8-1f57-7cd4-a6d8-9b34b00d647d
     weight: 1
     citing: { kind: body, start: 159, fp: "Ich habe über diese Methode und überhaup" }
-    cited: { kind: body, start: 281, end: 290, fp: "Die eigentliche Mangelhaftigkeit dieses " }
+    cited: { kind: body, start: 280, end: 289, fp: "Die eigentliche Mangelhaftigkeit dieses " }
     type: allusion
     note: >
       Hegel points to the Phenomenology's Preface for what is essential about mathematical
@@ -49,7 +49,7 @@ links:
   - id: 01a289f8-1f57-7836-a283-9a59d80dd200
     weight: 1
     citing: { kind: body, start: 163, end: 164, fp: "Ich habe in der Phänomenologie des Geist" }
-    cited: { kind: body, start: 527, end: 530, fp: "Sie ist nämlich der Skeptizismus, der in" }
+    cited: { kind: body, start: 526, end: 529, fp: "Sie ist nämlich der Skeptizismus, der in" }
     type: paraphrase
     note: >
       Hegel cites the Phenomenology as an example of the method applied to consciousness, each shape
@@ -58,7 +58,7 @@ links:
   - id: 01a289f8-1f57-795e-b794-021bc6b0b4f3
     weight: 1
     citing: { kind: body, start: 244, fp: "Aus der Phänomenologie des Geistes, oder" }
-    cited: { kind: body, start: 4763, end: 4766, fp: "Indem also der Geist den Begriff gewonne" }
+    cited: { kind: body, start: 4761, end: 4764, fp: "Indem also der Geist den Begriff gewonne" }
     type: allusion
     note: >
       The Logic presupposes the Phenomenology's result that pure knowing is the last absolute

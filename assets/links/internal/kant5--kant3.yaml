@@ -5,7 +5,7 @@ links:
   - id: 01a289f8-250e-79fd-8a65-4eba4dd51f8e
     weight: 1
     citing: { kind: body, start: 12, end: 13, fp: "Es kann also der Moral nicht gleichgülti" }
-    cited: { kind: body, start: 1883, end: 1889, fp: "Wir können also einen rechtschaffenen Ma" }
+    cited: { kind: body, start: 1882, end: 1888, fp: "Wir können also einen rechtschaffenen Ma" }
     type: paraphrase
     note: >
       The upright person who honors the moral law and imagines a world with a final end recalls the Critique of Judgment's Spinoza-type upright man.
@@ -19,7 +19,7 @@ links:
   - id: 01a289f8-250e-7c4a-9f82-a0ed4f124c12
     weight: 1
     citing: { kind: body, start: 464, fp: "In Ansehung der letzteren kann ein jeder" }
-    cited: { kind: body, start: 2051, end: 2052, fp: "Die moralische Teleologie hingegen, welc" }
+    cited: { kind: body, start: 2050, end: 2051, fp: "Die moralische Teleologie hingegen, welc" }
     type: paraphrase
     note: >
       Kant says the concept of the deity springs only from awareness of the moral laws and reason's need for a power fulfilling the moral final end. The Critique of the Power of Judgment states that moral teleology alone gives the determinate concept of a world-author and leads to religion (Methodology, on moral theology).

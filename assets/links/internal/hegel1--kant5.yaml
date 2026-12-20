@@ -4,7 +4,7 @@ cited_book: die-religion-innerhalb-der-grenzen-der-blossen-vernunft
 links:
   - id: 01a289f8-1eeb-7bef-a166-45252aed97cc
     weight: 1
-    citing: { kind: body, start: 3689, end: 3690, fp: "Die Moralit\xE4t also im moralischen Bewuss" }
+    citing: { kind: body, start: 3687, end: 3688, fp: "Die Moralit\xE4t also im moralischen Bewuss" }
     cited: { kind: body, start: 655, fp: "Diesem Bed\xFCrfnisse der praktischen Vernu" }
     type: allusion
     note: >

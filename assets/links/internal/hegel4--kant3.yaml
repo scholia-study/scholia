@@ -33,7 +33,7 @@ links:
   - id: 01a289f8-1f78-7b4f-8b69-90cfca05a073
     weight: 1
     citing: { kind: body, start: 655, fp: "Allein das Gute, – worin der Endzweck de" }
-    cited: { kind: body, start: 1900, end: 1903, fp: "Allein Endzweck ist bloß ein Begriff uns" }
+    cited: { kind: body, start: 1899, end: 1902, fp: "Allein Endzweck ist bloß ein Begriff uns" }
     type: paraphrase
     note: >
       Hegel says the good in which the final purpose of the world is placed is determined from the start only as our good, the moral law of our practical reason, so the unity reaches only to the accord of the world with our morality. Kant says this in section 88, limiting the final purpose to what pure practical reason demands.
@@ -74,7 +74,7 @@ links:
   - id: 01a289f8-1f78-79bc-beba-1bfb958f12e5
     weight: 2
     citing: { kind: footnote, start: 43, end: 44, fp: "Endzweck ist bloß ein Begriff unserer pr" }
-    cited: { kind: body, start: 1900, end: 1901, fp: "Allein Endzweck ist bloß ein Begriff uns" }
+    cited: { kind: body, start: 1899, end: 1900, fp: "Allein Endzweck ist bloß ein Begriff uns" }
     type: verbatim
     verbatim_kind: entirety
     note: >

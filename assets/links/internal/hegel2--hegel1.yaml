@@ -5,7 +5,7 @@ links:
   - id: 01a289f8-1efe-70aa-802e-286875e81aa8
     weight: 1
     citing: { kind: body, start: 31, fp: "Die Philosophie, indem sie Wissenschaft " }
-    cited: { kind: body, start: 316, end: 323, fp: "Denn die Methode ist nichts anderes als " }
+    cited: { kind: body, start: 315, end: 322, fp: "Denn die Methode ist nichts anderes als " }
     type: paraphrase
     note: >
       Hegel recalls that philosophy cannot borrow its method from a subordinate science like mathematics;
@@ -14,7 +14,7 @@ links:
   - id: 01a289f8-1efe-76fa-9760-100f1eb7a71e
     weight: 1
     citing: { kind: body, start: 40, end: 45, fp: "– In dieser Weise habe ich das Bewusstse" }
-    cited: { kind: body, start: 512, end: 515, fp: "Aus diesem Grunde soll hier die Darstell" }
+    cited: { kind: body, start: 511, end: 514, fp: "Aus diesem Grunde soll hier die Darstell" }
     type: allusion
     note: >
       Hegel says he tried to present consciousness in this way in the Phenomenology and defines the
@@ -32,7 +32,7 @@ links:
   - id: 01a289f8-1efe-7114-b190-435d5cdd1e3a
     weight: 1
     citing: { kind: body, start: 193, end: 195, fp: "In der Phänomenologie des Geistes habe i" }
-    cited: { kind: body, start: 530, end: 532, fp: "Indem dagegen das Resultat, wie es in Wa" }
+    cited: { kind: body, start: 529, end: 531, fp: "Indem dagegen das Resultat, wie es in Wa" }
     type: paraphrase
     note: >
       Hegel summarizes the Phenomenology as the progress of consciousness through all forms of its
@@ -41,7 +41,7 @@ links:
   - id: 01a289f8-1efe-7102-92dd-83b96310da18
     weight: 1
     citing: { kind: body, start: 202, end: 204, fp: "Der Begriff der reinen Wissenschaft und " }
-    cited: { kind: body, start: 4763, end: 4766, fp: "Indem also der Geist den Begriff gewonne" }
+    cited: { kind: body, start: 4761, end: 4764, fp: "Indem also der Geist den Begriff gewonne" }
     type: paraphrase
     note: >
       The Phenomenology is said to be the deduction of the concept of pure science, absolute knowing being
@@ -50,7 +50,7 @@ links:
   - id: 01a289f8-1efe-7954-bb38-e236e642872c
     weight: 1
     citing: { kind: body, start: 246, fp: "Ich habe über diese Methode und überhaup" }
-    cited: { kind: body, start: 281, end: 290, fp: "Die eigentliche Mangelhaftigkeit dieses " }
+    cited: { kind: body, start: 280, end: 289, fp: "Die eigentliche Mangelhaftigkeit dieses " }
     type: allusion
     note: >
       Hegel points to the Phenomenology's Preface for what is essential about the method and the
@@ -60,7 +60,7 @@ links:
   - id: 01a289f8-1efe-72ff-ae67-52840ba20677
     weight: 1
     citing: { kind: body, start: 250, end: 251, fp: "Ich habe in der Phänomenologie des Geist" }
-    cited: { kind: body, start: 527, end: 530, fp: "Sie ist nämlich der Skeptizismus, der in" }
+    cited: { kind: body, start: 526, end: 529, fp: "Sie ist nämlich der Skeptizismus, der in" }
     type: paraphrase
     note: >
       Hegel cites the Phenomenology as an example of the method applied to consciousness, where each shape
@@ -69,7 +69,7 @@ links:
   - id: 01a289f8-1efe-7851-86ca-aa3be625386f
     weight: 1
     citing: { kind: body, start: 369, end: 370, fp: "Es ist in der Einleitung bemerkt, dass d" }
-    cited: { kind: body, start: 584, end: 585, fp: "Die Erfahrung, welche das Bewusstsein üb" }
+    cited: { kind: body, start: 583, end: 584, fp: "Die Erfahrung, welche das Bewusstsein üb" }
     type: allusion
     note: >
       Hegel recalls that the Phenomenology presents consciousness as having the concept of
@@ -79,7 +79,7 @@ links:
   - id: 01a289f8-1efe-7d32-b6cc-ba3d05e4df66
     weight: 1
     citing: { kind: body, start: 371, fp: "In dieser Wissenschaft des erscheinenden" }
-    cited: { kind: body, start: 586, end: 590, fp: "Das Wissen, welches zuerst oder unmittel" }
+    cited: { kind: body, start: 585, end: 589, fp: "Das Wissen, welches zuerst oder unmittel" }
     type: allusion
     note: >
       Hegel says the science of appearing spirit starts from empirical, sensuous consciousness as
@@ -88,7 +88,7 @@ links:
   - id: 01a289f8-1efe-7aa8-82fd-460cdde85c28
     weight: 1
     citing: { kind: body, start: 6008, fp: "In der Phänomenologie des Geistes, als d" }
-    cited: { kind: body, start: 802, end: 806, fp: "Dem Bewusstsein ist in der Dialektik der" }
+    cited: { kind: body, start: 801, end: 805, fp: "Dem Bewusstsein ist in der Dialektik der" }
     type: allusion
     note: >
       Hegel notes that the Phenomenology ascends from sensuous consciousness through perception
@@ -97,7 +97,7 @@ links:
   - id: 01a289f8-1efe-7a81-84eb-265ebccbe669
     weight: 1
     citing: { kind: body, start: 8103, fp: "Diese Stufe ist der Gegenstand der Phäno" }
-    cited: { kind: body, start: 512, end: 515, fp: "Aus diesem Grunde soll hier die Darstell" }
+    cited: { kind: body, start: 511, end: 514, fp: "Aus diesem Grunde soll hier die Darstell" }
     type: allusion
     note: >
       Hegel names the Phenomenology as the science of spirit as appearing, consciousness against
@@ -106,7 +106,7 @@ links:
   - id: 01a289f8-1efe-7811-bf11-a6a54cbf0faf
     weight: 1
     citing: { kind: body, start: 8488, fp: "Die vollständige Ausbildung des unaufgel" }
-    cited: { kind: body, start: 2222, end: 2236, fp: "Denn dasjenige, was er gegen den Feind k" }
+    cited: { kind: body, start: 2220, end: 2234, fp: "Denn dasjenige, was er gegen den Feind k" }
     type: allusion
     note: >
       Hegel refers to the Phenomenology, p. 323 ff. (1807 edition), for the full development of
@@ -116,7 +116,7 @@ links:
   - id: 01a289f8-1efe-7c13-8402-38ef2bb0b5a2
     weight: 1
     citing: { kind: footnote, start: 1, fp: "Phänomenologie des Geistes, Vorr. zur er" }
-    cited: { kind: body, start: 316, end: 323, fp: "Denn die Methode ist nichts anderes als " }
+    cited: { kind: body, start: 315, end: 322, fp: "Denn die Methode ist nichts anderes als " }
     type: allusion
     note: >
       Footnote naming the Preface to the first edition of the Phenomenology as the place where
@@ -125,7 +125,7 @@ links:
   - id: 01a289f8-1efe-7400-9dcb-5c63353bd057
     weight: 1
     citing: { kind: footnote, start: 43, fp: "(Vergl. Phänomenologie des Geistes. S. 9" }
-    cited: { kind: body, start: 1010, end: 1016, fp: "Aber indem sie die Abstraktion, nur das" }
+    cited: { kind: body, start: 1009, end: 1015, fp: "Aber indem sie die Abstraktion, nur das" }
     type: allusion
     note: >
       Hegel's footnote refers the reader to "Phänomenologie des Geistes S. 96 ff.", which in the 1807

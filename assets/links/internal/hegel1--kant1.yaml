@@ -4,7 +4,7 @@ cited_book: kritik-der-reinen-vernunft-b
 links:
   - id: 01a289f8-1edd-70b9-ae7b-98ae8d609b7a
     weight: 1
-    citing: { kind: body, start: 329, fp: "Ehensowenig ist, nachdem die kantische, " }
+    citing: { kind: body, start: 328, fp: "Ehensowenig ist, nachdem die kantische, " }
     cited: { kind: body, start: 709, end: 715, fp: "Dass allerwärts eine gleiche Zahl der Ka" }
     type: allusion
     note: >
@@ -14,14 +14,14 @@ links:
       and the third arises from combining the first two.
   - id: 01a289f8-1edd-743a-b2f9-5efe78598f3f
     weight: 1
-    citing: { kind: body, start: 1410, fp: "Die Vielheit der Kategorien aber auf irg" }
+    citing: { kind: body, start: 1409, fp: "Die Vielheit der Kategorien aber auf irg" }
     cited: { kind: body, start: 679, end: 684, fp: "Dieselbe Funktion, welche den verschiede" }
     type: allusion
     note: >
       Hegel calls it a disgrace for science to pick up the multiplicity of categories again from the judgments and simply accept them, demanding that the understanding show their necessity. This is the target of Kant's derivation of the categories from the logical functions of judgment in the Clue section (B 105-107), where Kant insists the division is systematic and not rhapsodic, unlike Aristotle's.
   - id: 01a289f8-1edd-7f58-a737-440ecd17d04d
     weight: 1
-    citing: { kind: body, start: 3620, fp: "Die moralische Weltanschauung ist daher " }
+    citing: { kind: body, start: 3618, fp: "Die moralische Weltanschauung ist daher " }
     cited: { kind: body, start: 3194, fp: "Ich habe kurz vorher gesagt, dass in die" }
     type: allusion
     note: >

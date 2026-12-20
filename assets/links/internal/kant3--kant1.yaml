@@ -159,63 +159,63 @@ links:
       Kant derives the divine attributes (omniscient, omnipotent, omnipresent, eternal) from the moral final end, as the Canon of Pure Reason does when it determines the concept of God from the moral unity of ends (B 842-843).
   - id: 01a289f8-24d1-7b38-89bb-04d1c5e11d3b
     weight: 1
-    citing: { kind: body, start: 1921, end: 1924, fp: "Sobald die Menschen über Recht und Unrec" }
+    citing: { kind: body, start: 1920, end: 1923, fp: "Sobald die Menschen über Recht und Unrec" }
     cited: { kind: body, start: 4171, end: 4173, fp: "Wir finden daher auch in der Geschichte " }
     type: allusion
     note: >
       The moral proof is said to be old, arising from human reflection on right and wrong before any attention to nature's purposiveness; the Canon makes the same historical point about moral concepts preceding the theology of nature (B 846-847).
   - id: 01a289f8-24d1-7c31-9e6f-6f5dad96f784
     weight: 1
-    citing: { kind: body, start: 1930, fp: "— Was aber Religion betrifft, d. i. die " }
+    citing: { kind: body, start: 1929, fp: "— Was aber Religion betrifft, d. i. die " }
     cited: { kind: body, start: 4174, end: 4177, fp: "Wenn aber praktische Vernunft nun diesen" }
     type: paraphrase
     note: >
       Religion must not be founded on theoretical knowledge of God but morality must come first, as the Canon says of moral theology (B 847-848).
   - id: 01a289f8-24d1-7803-8bce-426fd0441ab1
     weight: 1
-    citing: { kind: body, start: 1931, end: 1932, fp: "In Ansehung der Hoffnung eines künftigen" }
+    citing: { kind: body, start: 1930, end: 1931, fp: "In Ansehung der Hoffnung eines künftigen" }
     cited: { kind: body, start: 2180, end: 2182, fp: "Also wenn der Materialismus zur Erklärun" }
     type: paraphrase
     note: >
       The doctrine of the soul gives only a negative concept and guards against materialism without becoming pneumatology, as the first Critique's Paralogisms conclude (B 420-421).
   - id: 01a289f8-24d1-7792-94c2-c3328d88df1f
     weight: 1
-    citing: { kind: body, start: 1945, fp: "1) Was den logisch-gerechten, vom Allgem" }
+    citing: { kind: body, start: 1944, fp: "1) Was den logisch-gerechten, vom Allgem" }
     cited: { kind: body, start: 1662, end: 1666, fp: "Ich nenne einen Begriff problematisch, d" }
     type: paraphrase
     note: >
       Kant says the Critique established that the concept of a supersensible being has no corresponding intuition and stays problematic; this is the Phaenomena and Noumena chapter on the problematic concept of a noumenon (B 310-311).
   - id: 01a289f8-24d1-727f-b6c0-a9640d99363f
     weight: 1
-    citing: { kind: body, start: 1960, fp: "Erkennbare Dinge sind nun von dreifacher" }
+    citing: { kind: body, start: 1959, fp: "Erkennbare Dinge sind nun von dreifacher" }
     cited: { kind: body, start: 4190, end: 4194, fp: "Das Fürwahrhalten oder die subjektive Gü" }
     type: paraphrase
     note: >
       The three kinds of cognizable things (opinion, fact, faith) correspond to the Canon's grades of holding-to-be-true, opining, knowing and believing (B 850).
   - id: 01a289f8-24d1-773c-a815-86cd48a256e3
     weight: 1
-    citing: { kind: body, start: 1998, fp: "Gott, Freiheit und Seelenunsterblichkeit" }
+    citing: { kind: body, start: 1997, fp: "Gott, Freiheit und Seelenunsterblichkeit" }
     cited: { kind: body, start: 148, end: 149, fp: "Diese unvermeidlichen Aufgaben der reine" }
     type: paraphrase
     note: >
       God, freedom and immortality as the aim of all metaphysics restates the Introduction's statement of the unavoidable problems of pure reason (B 7).
   - id: 01a289f8-24d1-7e3d-a056-1dfa4d562933
     weight: 1
-    citing: { kind: body, start: 2016, fp: "Der einen bloß metaphysischen Naturbegri" }
+    citing: { kind: body, start: 2015, fp: "Der einen bloß metaphysischen Naturbegri" }
     cited: { kind: body, start: 3119, end: 3123, fp: "Wider alle diese allgemeine Schlüsse (de" }
     type: paraphrase
     note: >
       The Allgemeine Anmerkung restates the ontological proof from the concept of the most real being, which the first Critique dissects in its chapter on the impossibility of an ontological proof (B 620-625).
   - id: 01a289f8-24d1-762d-8b19-cf6fe8f33d86
     weight: 1
-    citing: { kind: body, start: 2017, fp: "— Der andere (den man auch den metaphysi" }
+    citing: { kind: body, start: 2016, fp: "— Der andere (den man auch den metaphysi" }
     cited: { kind: body, start: 3167, end: 3174, fp: "Er lautet also: Wenn etwas existiert, so" }
     type: paraphrase
     note: >
       Restates the cosmological proof from necessary existence to the most real being, as the first Critique presents and criticizes it in the chapter on the impossibility of a cosmological proof (B 632-634).
   - id: 01a289f8-24d1-76ca-91ad-e550266013d2
     weight: 1
-    citing: { kind: body, start: 2057, fp: "Auch wird die Befremdung, oder der vorge" }
+    citing: { kind: body, start: 2056, fp: "Auch wird die Befremdung, oder der vorge" }
     cited: { kind: body, start: 873, end: 875, fp: "Folglich liefern uns die Kategorien verm" }
     type: paraphrase
     note: >
