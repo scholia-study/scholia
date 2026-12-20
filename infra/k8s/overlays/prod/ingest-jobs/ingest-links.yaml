@@ -1,0 +1,70 @@
+# Links Job — CI-bumped, Argo-run. Applies assets/links/ once every corpus Job
+# in wave 1 has succeeded. Its name covers the link files and all corpus
+# hashes (scripts/links_job_bump.sh). Rationale for the shape: see
+# kustomization.yaml.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ingest-links-323999e63ecf
+  labels:
+    ingest: links
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+    argocd.argoproj.io/sync-options: Force=true,Replace=true
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        ingest: links
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: ingest-links
+          image: ghcr.io/scholia-study/scholia-ingest:main
+          imagePullPolicy: Always
+          command: ["/app/links_entrypoint.sh"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 1Gi
+          env:
+            - name: LINKS_HASH
+              value: "e8621cb5cd70"
+            - name: NTFY_URL
+              valueFrom:
+                secretKeyRef:
+                  name: ntfy
+                  key: NTFY_URL
+                  optional: true
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: user
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: password
+            - name: POSTGRES_DB
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: database
+            - name: POSTGRES_HOST
+              value: postgres
+            - name: POSTGRES_PORT
+              value: "5432"
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: assets-bucket
+                  key: AWS_ACCESS_KEY_ID
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: assets-bucket
+                  key: AWS_SECRET_ACCESS_KEY

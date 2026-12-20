@@ -40,6 +40,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
+  - ingest-kant0.yaml
   - ingest-kant1.yaml
   - ingest-kant2.yaml
   - ingest-kant3.yaml
@@ -56,3 +57,4 @@ resources:
   - ingest-peirce1.yaml
   - ingest-plato1.yaml
   - ingest-plato2.yaml
+  - ingest-links.yaml
