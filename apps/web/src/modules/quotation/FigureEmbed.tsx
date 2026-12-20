@@ -4,6 +4,11 @@
 export const FIGURE_FRAME_CLASSES =
     "not-prose whitespace-normal [&_figure]:relative [&_figure]:pb-8 [&_figcaption]:absolute [&_figcaption]:right-2 [&_figcaption]:bottom-0 [&_figcaption]:text-right [&_figcaption]:text-sm [&_figcaption]:text-stone-400";
 
+/** A book's picture can carry a printed caption of several lines, so it goes
+ *  below the picture instead of being pinned to the corner of the box. */
+export const BOOK_PICTURE_CLASSES =
+    "[&_figure_img]:mx-auto [&_figure_img]:h-auto [&_figure_img]:max-w-full [&_figure:has(img)]:pb-0 [&_figure:has(img)_figcaption]:static [&_figure:has(img)_figcaption]:mt-3 [&_figure:has(img)_figcaption]:text-center [&_figure:has(img)_figcaption]:text-stone-500";
+
 /** Hydrate a sanitized `div.figure-embed` (its `data-figure-*` attributes)
  *  into the real figure markup. Shared by every article-HTML renderer. */
 export function figureEmbedFromAttribs(attrs: Record<string, string>) {

@@ -242,6 +242,7 @@ jobs:
           hashes='{}'
           for c in $CORPORA; do
               bash scripts/struct.sh "$c"
+              bash scripts/book_images.sh check "$c"
               h=$(bash scripts/derived_hash.sh "$c")
               dest="scholia:scholia-assets-auto/$c/derived@$h"
               # `.complete` is uploaded LAST and is what the Job

@@ -16,6 +16,7 @@ import type {
     PageMarkerResponse,
     SentenceResponse,
 } from "../../../api/model";
+import { BOOK_PICTURE_CLASSES } from "../../quotation";
 import { useIsCompanionSentence } from "../context/companion";
 import { useQuotationContext } from "../context/Quotations";
 import { useReferenceMarks } from "../context/ReferenceMarks";
@@ -957,7 +958,7 @@ export function Block({
                         // bottom-right of the figure box and mute it so it
                         // doesn't read as a title. The figure is the
                         // positioning context.
-                        className={`cursor-pointer rounded-sm transition-colors [&_figure]:relative [&_figcaption]:absolute [&_figcaption]:right-6 [&_figcaption]:bottom-4 [&_figcaption]:text-right [&_figcaption]:text-sm [&_figcaption]:text-stone-400 ${
+                        className={`cursor-pointer rounded-sm transition-colors [&_figure]:relative [&_figcaption]:absolute [&_figcaption]:right-6 [&_figcaption]:bottom-4 [&_figcaption]:text-right [&_figcaption]:text-sm [&_figcaption]:text-stone-400 ${BOOK_PICTURE_CLASSES} ${
                             isSelected
                                 ? "ring-2 ring-sky-300 bg-sky-50"
                                 : showHighlights && figureSaved !== "none"

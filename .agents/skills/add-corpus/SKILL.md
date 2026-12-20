@@ -29,6 +29,8 @@ thin Job manifests (manual, dev, prod). Zero new crates, Dockerfiles, or CI filt
       truth — converters extract, never infer; missing data is the
       reviewer's call)
 - [ ] `derived/` — struct JSONs (gitignored, regenerated)
+- [ ] Pictures, if any (ADR 0018): `just image-add` each, then
+      `just images-upload <corpus>` before merging
 
 ## 2. Code (parser side)
 

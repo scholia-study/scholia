@@ -45,6 +45,10 @@ if [ -n "${STRUCT_TO_DB_BIN:-}" ]; then
 else
     cargo build -p struct_to_db --release
     BIN=target/release/struct_to_db
+    # On the clusters the pictures are already in the media bucket (ADR 0018).
+    if [[ " $* " != *" --dry-run "* ]]; then
+        bash "$(dirname "$0")/book_images.sh" local "$corpus"
+    fi
 fi
 
 case "$corpus" in
@@ -111,6 +115,9 @@ case "$corpus" in
         ;;
     hobbes1)
         "$BIN" --input-file assets/hobbes1/derived/output.json "$@"
+        ;;
+    darwin1 | darwin3 | darwin4)
+        "$BIN" --input-file "assets/$corpus/derived/output.json" "$@"
         ;;
     peirce1)
         # A growing selection: papers may be inserted mid-volume (see the

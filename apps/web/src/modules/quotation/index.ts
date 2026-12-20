@@ -3,6 +3,7 @@ export { ArticleSentences } from "./ArticleSentences";
 export type { AnchoredLike, ReaderAnchorSearch } from "./anchorLink";
 export { readerAnchorSearch, sentenceLabel } from "./anchorLink";
 export {
+    BOOK_PICTURE_CLASSES,
     FIGURE_FRAME_CLASSES,
     FigureEmbed,
     figureEmbedFromAttribs,

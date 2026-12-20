@@ -6,6 +6,7 @@ import { Fragment } from "react";
 import type { SentenceData, SentenceKind } from "../../api/model";
 import { batchSentences } from "../../api/sentences/sentences";
 import { formatPassageCitation } from "./citation";
+import { BOOK_PICTURE_CLASSES } from "./FigureEmbed";
 import {
     applyEdits,
     decodeEdits,
@@ -304,7 +305,7 @@ export function QuotationCard({
     // article's typography from re-adding list bullets, and the figcaption
     // is pinned bottom-right and muted exactly like the reader's figure box.
     const figureClasses = item.figure_html
-        ? " not-prose whitespace-normal [&_figure]:relative [&_figure]:pb-8 [&_figcaption]:absolute [&_figcaption]:right-2 [&_figcaption]:bottom-0 [&_figcaption]:text-right [&_figcaption]:text-sm [&_figcaption]:text-stone-400 [&_ul]:list-none [&_ul]:m-0 [&_ul]:p-0 [&_li]:m-0 [&_li]:p-0"
+        ? ` ${BOOK_PICTURE_CLASSES} not-prose whitespace-normal [&_figure]:relative [&_figure]:pb-8 [&_figcaption]:absolute [&_figcaption]:right-2 [&_figcaption]:bottom-0 [&_figcaption]:text-right [&_figcaption]:text-sm [&_figcaption]:text-stone-400 [&_ul]:list-none [&_ul]:m-0 [&_ul]:p-0 [&_li]:m-0 [&_li]:p-0`
         : "";
     const decodedEdits = decodeEdits(edits);
     const translation = trimmedLayer(

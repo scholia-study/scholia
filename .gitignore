@@ -50,6 +50,15 @@ assets/hegel3/*
 !assets/hegel4/
 assets/hegel4/*
 !assets/hegel4/curated/
+!assets/darwin1/
+assets/darwin1/*
+!assets/darwin1/curated/
+!assets/darwin3/
+assets/darwin3/*
+!assets/darwin3/curated/
+!assets/darwin4/
+assets/darwin4/*
+!assets/darwin4/curated/
 !assets/peirce1/
 assets/peirce1/*
 !assets/peirce1/curated/

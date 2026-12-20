@@ -16,6 +16,16 @@ struct corpus:
 db corpus *flags:
     bash scripts/ingest.sh {{ corpus }} {{ flags }}
 
+# convert a picture for a book's text, list it and print its <img> tag (description: short-file-name)
+[group("corpus")]
+image-add corpus picture description source:
+    bash scripts/book_images.sh add {{ quote(corpus) }} {{ quote(picture) }} {{ quote(description) }} {{ quote(source) }}
+
+# upload a book's pictures to both media buckets (dev + prod) — before merging text that shows them
+[group("corpus")]
+images-upload corpus:
+    bash scripts/book_images.sh upload {{ corpus }}
+
 # import all five Bible translations (KJV first — canonical)
 [group("corpus")]
 db-bible:

@@ -35,7 +35,6 @@ See ADR 0006.
   ibsen1_xml_to_md                                                      (HIS TEI)
   kant0_tei_to_md                                                       (DTA TEI, kant1-aligned)
   hobbes1_tei_to_md                                                     (EEBO-TCP TEI)
-  darwin_wikisource_to_md                                               (Wikisource wikitext)
   plato1_tei_to_md · plato2_tei_to_md                                   (Perseus EpiDoc TEI)
 
                     assets/<corpus>/curated/  (tracked, human-edited MD)
@@ -46,7 +45,7 @@ See ADR 0006.
                           kant2|kant3|kant4|        margin notes, figures, dual
                           kant5|hegel1|hegel2|      page systems. --translation
                           hegel3|hegel4|hobbes1|    = 1:1 locked edition;
-                          darwin1|peirce1|plato1
+                          darwin1|darwin3|darwin4|peirce1|plato1
                           [--translation|--single]  --single = one curated
                                                     layer, no orthography pair
   md_poetry_to_struct   --corpus shakespeare1|milton1  verse: line-per-sentence,
@@ -84,7 +83,7 @@ See ADR 0006.
   ─────────────────────────────────────────────────────────────────────────
   common                sentence splitters (de/en/grc/structural) · per-corpus
                         data modules (kant0..5, hegel1..4, hobbes1,
-                        darwin1, peirce1, plato1, plato2, shakespeare1, milton1,
+                        darwin1, darwin3, darwin4, peirce1, plato1, plato2, shakespeare1, milton1,
                         ibsen1) · drama (the shared drama node shape) ·
                         textmatch · epub tooling
   reconcile             align / deps / hash / keys / orchestrate — the
@@ -108,7 +107,7 @@ flowchart TB
 
     subgraph parsers ["genre parsers (corpus = config)"]
         direction LR
-        prose["md_prose_to_struct<br/>--corpus kant0|kant1|kant2|kant3|kant4|kant5|hegel1|hegel2|hegel3|hegel4|hobbes1|darwin1|peirce1|plato1"]
+        prose["md_prose_to_struct<br/>--corpus kant0|kant1|kant2|kant3|kant4|kant5|hegel1|hegel2|hegel3|hegel4|hobbes1|darwin1|darwin3|darwin4|peirce1|plato1"]
         poetry["md_poetry_to_struct<br/>--corpus shakespeare1|milton1"]
         drama["md_drama_to_struct<br/>--corpus ibsen1|plato2"]
     end
@@ -160,6 +159,34 @@ parameterize, `just db-reload` iterates `ingest.sh --list`, and CI's
 (a new block type, a new annotation kind) lands once in `text_struct` +
 `struct_to_db`, and every genre inherits it.
 
+## Pictures in a book's text
+
+The text says which picture stands where; the files travel outside git and
+outside the waist (ADR 0018).
+
+```
+  just image-add <corpus> …
+      ├──► assets/<corpus>/curated/images.tsv   tracked: name, size, source
+      └──► assets/<corpus>/images/<description>.<hash>.webp   gitignored
+                 │
+                 │  just images-upload <corpus>, by hand before merging
+                 ▼
+           scholia-media-dev + scholia-media, under books/<corpus>/
+                 │
+                 ▼
+           /media/books/<corpus>/<file>   nginx; in local dev the API,
+                                          from its media folder
+
+  curated MD  <figure><img src="/media/books/…"></figure>
+      └──► md_prose_to_struct checks every <img> against images.tsv
+           (needs no picture files) ──► figure block in the struct JSON
+```
+
+CI's `structs` job runs `scripts/book_images.sh check <corpus>` and fails if a
+listed picture is missing from either bucket, so no text is deployed without
+its pictures. The ingest Jobs never touch pictures; a local `just db <corpus>`
+copies them to the local media folder.
+
 ## The deploy flow — merge to reader
 
 The crate pipeline above runs identically in CI (the `structs` job)
@@ -176,6 +203,7 @@ CI — .github/workflows/build.yml  (one workflow, one final commit)
           │                                             │
           └──► structs (unconditional, every run):      │
                scripts/struct.sh <corpus>  ──►  derived JSON (the waist)
+               scripts/book_images.sh check <corpus>  (pictures uploaded?)
                scripts/derived_hash.sh <corpus> ──► <hash12>
                upload if absent ──► scholia-assets-auto/<corpus>/derived@<hash>
                assets/links/ ─────► scholia-assets-auto/links/files@<hash>

@@ -5,6 +5,9 @@
 # Re-running after edits transfers only the changed files (and deletes
 # remote files that no longer exist locally).
 #
+# Book pictures (<corpus>/images/) are left out: they go to the media buckets
+# with `just images-upload`.
+#
 # Pass-through args go to rclone — useful for `--dry-run`:
 #   just assets-sync --dry-run
 #
@@ -36,4 +39,5 @@ exec rclone sync ./assets/ scholia:scholia-assets/ \
     --fast-list \
     --transfers=8 \
     --exclude "links/external/.git/**" \
+    --exclude "/*/images/**" \
     "$@"
