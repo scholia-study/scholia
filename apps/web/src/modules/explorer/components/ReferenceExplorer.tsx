@@ -1,3 +1,4 @@
+import useMediaQuery from "@mui/material/useMediaQuery";
 import { useMemo, useState } from "react";
 import type { ReferenceGraphResponse } from "../../../api/model";
 import { StarMark } from "../../../components/StarMark";
@@ -60,6 +61,9 @@ export function ReferenceExplorer({
     const [isSpinPaused, setIsSpinPaused] = useState(false);
     const [showLinks, setShowLinks] = useState(true);
     const [chosen, setSelection] = useState<Target | null>(null);
+    // Neither stage works on a phone, so small screens get the panel alone.
+    // Server and first client render report false, keeping hydration stable.
+    const isWide = useMediaQuery("(min-width:1024px)");
 
     const graph = useMemo(
         () => buildGraph(data, { expandedWorkIds, showExternal }),
@@ -95,22 +99,8 @@ export function ReferenceExplorer({
         if (node?.expandable || node?.partSlug) toggleExpanded(node.workId);
     };
 
-    const sharedControls = (
+    const graphControls = (
         <>
-            <fieldset className="mr-2 flex">
-                <legend className="sr-only">View</legend>
-                {VIEWS.map(({ value, label }) => (
-                    <button
-                        key={value}
-                        type="button"
-                        aria-pressed={view === value}
-                        onClick={() => onViewChange(value)}
-                        className="cursor-pointer border border-stone-300 bg-white px-3 py-1 text-xs text-stone-600 first-of-type:rounded-l last:rounded-r last:border-l-0 hover:text-stone-900 aria-pressed:border-stone-800 aria-pressed:bg-stone-800 aria-pressed:text-white"
-                    >
-                        {label}
-                    </button>
-                ))}
-            </fieldset>
             {compilations.map((work) => (
                 <ToggleButton
                     key={work.work_id}
@@ -131,9 +121,36 @@ export function ReferenceExplorer({
         </>
     );
 
+    const sharedControls = (
+        <>
+            <fieldset className="mr-2 flex">
+                <legend className="sr-only">View</legend>
+                {VIEWS.map(({ value, label }) => (
+                    <button
+                        key={value}
+                        type="button"
+                        aria-pressed={view === value}
+                        onClick={() => onViewChange(value)}
+                        className="cursor-pointer border border-stone-300 bg-white px-3 py-1 text-xs text-stone-600 first-of-type:rounded-l last:rounded-r last:border-l-0 hover:text-stone-900 aria-pressed:border-stone-800 aria-pressed:bg-stone-800 aria-pressed:text-white"
+                    >
+                        {label}
+                    </button>
+                ))}
+            </fieldset>
+            {graphControls}
+        </>
+    );
+
     return (
         <div className="flex flex-col bg-white lg:h-[calc(100dvh-3rem)] lg:flex-row">
-            {isLineage ? (
+            {!isWide ? (
+                <>
+                    <div className="hidden flex-1 lg:block" />
+                    <div className="flex flex-wrap gap-2 px-5 pt-5 lg:hidden">
+                        {graphControls}
+                    </div>
+                </>
+            ) : isLineage ? (
                 <div className="flex h-[85dvh] min-w-0 flex-1 flex-col lg:h-auto">
                     <LineageStage
                         controls={sharedControls}
@@ -211,7 +228,7 @@ export function ReferenceExplorer({
                     </div>
                 </div>
             )}
-            <aside className="border-t border-stone-200 lg:w-96 lg:shrink-0 lg:overflow-y-auto lg:border-t-0 lg:border-l">
+            <aside className="border-stone-200 lg:w-96 lg:shrink-0 lg:overflow-y-auto lg:border-l">
                 <ExplorerPanel
                     graph={graph}
                     selection={selection}
