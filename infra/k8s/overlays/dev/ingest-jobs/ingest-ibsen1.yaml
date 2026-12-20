@@ -3,7 +3,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: ingest-ibsen1-dea99c4a8383
+  name: ingest-ibsen1-191ff5ffc6cf
   labels:
     ingest: ibsen1
   annotations:
@@ -31,7 +31,7 @@ spec:
             - name: CORPUS
               value: ibsen1
             - name: DERIVED_HASH
-              value: "dea99c4a8383"
+              value: "191ff5ffc6cf"
             - name: NTFY_URL
               valueFrom:
                 secretKeyRef:
