@@ -1181,6 +1181,201 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 translation_slugs: None,
             })
         }
+        "darwin1" => {
+            use common::darwin1::{filenames, meta, toc};
+            let toc_entries = toc::flat_toc_entries();
+            Some(Corpus {
+                name: "darwin1",
+                book: book_data(BookSpec {
+                    slug: meta::BOOK_SLUG,
+                    title: meta::BOOK_TITLE,
+                    author: meta::AUTHOR,
+                    language: meta::LANGUAGE,
+                    source: meta::SOURCE,
+                    year: meta::YEAR,
+                    about: meta::ABOUT,
+                    licence: meta::LICENCE,
+                    imprint: Imprint {
+                        publisher: Some(meta::PUBLISHER),
+                        place: Some(meta::PUBLICATION_PLACE),
+                        volume: None,
+                        edition: None,
+                        original_year: None,
+                        original_year_circa: false,
+                    },
+                }),
+                reference_systems: vec![ReferenceSystemData {
+                    slug: meta::PAGE_SYSTEM_SLUG.to_string(),
+                    label: meta::PAGE_SYSTEM_LABEL.to_string(),
+                    ref_type: meta::PAGE_SYSTEM_REF_TYPE.to_string(),
+                    cite_priority: Some(meta::PAGE_CITE_PRIORITY),
+                    cite_template: Some(meta::PAGE_CITE_TEMPLATE.to_string()),
+                    inline_cite_template: Some(meta::PAGE_INLINE_CITE_TEMPLATE.to_string()),
+                    margin_prefix: None,
+                }],
+                // Single mode has one curated layer, so both TOCs are the same
+                // table and `reviewed_dir` is never read.
+                toc_reviewed: toc_entries.clone(),
+                toc_modernized: toc_entries,
+                toc_en: None,
+                filenames: filenames::all_filenames(),
+                position_number: filenames::position_number,
+                slugify: filenames::slugify,
+                modernized_dir: meta::CURATED_DIR.to_string(),
+                reviewed_dir: String::new(),
+                translated_dir: String::new(),
+                output_file: meta::OUTPUT_FILE.to_string(),
+                figure_label: "Figure",
+                aa_system_slug: meta::PAGE_SYSTEM_SLUG,
+                // No `{{ }}` system in this corpus; the empty slug fails
+                // loudly at import if such a marker ever appears.
+                edition_system_slug: "",
+                edition_sort_arabic_fallback: false,
+                marker_labels: ("1859", "(none)"),
+                source_splitter_en: true,
+                strong_colon_splits: false,
+                paren_protected_splits: false,
+                reference_protected_splits: false,
+                enum_label_splits: false,
+                greek_splitter: false,
+                single_layer_source: false,
+                subpage_letter_sort: false,
+                section_remark_sort: false,
+                remark_fences: false,
+                node_source: None,
+                translation_slugs: None,
+            })
+        }
+        "darwin3" => {
+            use common::darwin3::{filenames, meta, toc};
+            let toc_entries = toc::flat_toc_entries();
+            Some(Corpus {
+                name: "darwin3",
+                book: book_data(BookSpec {
+                    slug: meta::BOOK_SLUG,
+                    title: meta::BOOK_TITLE,
+                    author: meta::AUTHOR,
+                    language: meta::LANGUAGE,
+                    source: meta::SOURCE,
+                    year: meta::YEAR,
+                    about: meta::ABOUT,
+                    licence: meta::LICENCE,
+                    imprint: Imprint {
+                        publisher: Some(meta::PUBLISHER),
+                        place: Some(meta::PUBLICATION_PLACE),
+                        volume: None,
+                        edition: Some(meta::EDITION),
+                        original_year: None,
+                        original_year_circa: false,
+                    },
+                }),
+                reference_systems: vec![ReferenceSystemData {
+                    slug: meta::PAGE_SYSTEM_SLUG.to_string(),
+                    label: meta::PAGE_SYSTEM_LABEL.to_string(),
+                    ref_type: meta::PAGE_SYSTEM_REF_TYPE.to_string(),
+                    cite_priority: Some(meta::PAGE_CITE_PRIORITY),
+                    cite_template: Some(meta::PAGE_CITE_TEMPLATE.to_string()),
+                    inline_cite_template: Some(meta::PAGE_INLINE_CITE_TEMPLATE.to_string()),
+                    margin_prefix: None,
+                }],
+                // Single mode has one curated layer, so both TOCs are the same
+                // table and `reviewed_dir` is never read.
+                toc_reviewed: toc_entries.clone(),
+                toc_modernized: toc_entries,
+                toc_en: None,
+                filenames: filenames::all_filenames(),
+                position_number: filenames::position_number,
+                slugify: filenames::slugify,
+                modernized_dir: meta::CURATED_DIR.to_string(),
+                reviewed_dir: String::new(),
+                translated_dir: String::new(),
+                output_file: meta::OUTPUT_FILE.to_string(),
+                figure_label: "Figure",
+                aa_system_slug: meta::PAGE_SYSTEM_SLUG,
+                // No `{{ }}` system in this corpus; the empty slug fails
+                // loudly at import if such a marker ever appears.
+                edition_system_slug: "",
+                edition_sort_arabic_fallback: false,
+                marker_labels: ("1860", "(none)"),
+                source_splitter_en: true,
+                strong_colon_splits: false,
+                paren_protected_splits: false,
+                reference_protected_splits: false,
+                enum_label_splits: false,
+                greek_splitter: false,
+                single_layer_source: false,
+                subpage_letter_sort: false,
+                section_remark_sort: false,
+                remark_fences: false,
+                node_source: None,
+                translation_slugs: None,
+            })
+        }
+        "darwin4" => {
+            use common::darwin4::{filenames, meta, toc};
+            let toc_entries = toc::flat_toc_entries();
+            Some(Corpus {
+                name: "darwin4",
+                book: book_data(BookSpec {
+                    slug: meta::BOOK_SLUG,
+                    title: meta::BOOK_TITLE,
+                    author: meta::AUTHOR,
+                    language: meta::LANGUAGE,
+                    source: meta::SOURCE,
+                    year: meta::YEAR,
+                    about: meta::ABOUT,
+                    licence: meta::LICENCE,
+                    imprint: Imprint {
+                        publisher: Some(meta::PUBLISHER),
+                        place: Some(meta::PUBLICATION_PLACE),
+                        volume: None,
+                        edition: None,
+                        original_year: None,
+                        original_year_circa: false,
+                    },
+                }),
+                reference_systems: vec![ReferenceSystemData {
+                    slug: meta::PAGE_SYSTEM_SLUG.to_string(),
+                    label: meta::PAGE_SYSTEM_LABEL.to_string(),
+                    ref_type: meta::PAGE_SYSTEM_REF_TYPE.to_string(),
+                    cite_priority: Some(meta::PAGE_CITE_PRIORITY),
+                    cite_template: Some(meta::PAGE_CITE_TEMPLATE.to_string()),
+                    inline_cite_template: Some(meta::PAGE_INLINE_CITE_TEMPLATE.to_string()),
+                    margin_prefix: None,
+                }],
+                // Single mode has one curated layer, so both TOCs are the same
+                // table and `reviewed_dir` is never read.
+                toc_reviewed: toc_entries.clone(),
+                toc_modernized: toc_entries,
+                toc_en: None,
+                filenames: filenames::all_filenames(),
+                position_number: filenames::position_number,
+                slugify: filenames::slugify,
+                modernized_dir: meta::CURATED_DIR.to_string(),
+                reviewed_dir: String::new(),
+                translated_dir: String::new(),
+                output_file: meta::OUTPUT_FILE.to_string(),
+                figure_label: "Figure",
+                aa_system_slug: meta::PAGE_SYSTEM_SLUG,
+                // No `{{ }}` system in this corpus; the empty slug fails
+                // loudly at import if such a marker ever appears.
+                edition_system_slug: "",
+                edition_sort_arabic_fallback: false,
+                marker_labels: ("1909", "(none)"),
+                source_splitter_en: true,
+                strong_colon_splits: false,
+                paren_protected_splits: false,
+                reference_protected_splits: false,
+                enum_label_splits: false,
+                greek_splitter: false,
+                single_layer_source: false,
+                subpage_letter_sort: false,
+                section_remark_sort: false,
+                remark_fences: false,
+                node_source: None,
+                translation_slugs: None,
+            })
+        }
         "peirce1" => {
             use common::peirce1::{filenames, meta, toc};
             let toc_entries = toc::flat_toc_entries();
@@ -1560,7 +1755,7 @@ mod plato1_tests {
     fn no_other_corpus_is_single_layer_or_greek() {
         for name in [
             "kant0", "kant1", "kant2", "kant3", "kant4", "kant5", "hegel1", "hegel2", "hegel3",
-            "hobbes1", "peirce1",
+            "hobbes1", "darwin1", "darwin3", "darwin4", "peirce1",
         ] {
             let c = by_name(name, false).unwrap_or_else(|| panic!("{name} missing"));
             assert!(!c.single_layer_source, "{name} must not be single-layer");

@@ -9,6 +9,7 @@
 pub mod corpus;
 pub mod figure;
 pub mod html;
+pub mod images;
 pub mod parse;
 pub mod roman;
 pub mod separator;

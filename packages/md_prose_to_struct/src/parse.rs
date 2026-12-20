@@ -3,7 +3,8 @@ use regex::Regex;
 use std::sync::LazyLock;
 
 // {{{ N }}} — AA page marker. Arabic or Roman: a single block system may
-// paginate a preface in Roman and the body in Arabic (hegel1's 1807 edition).
+// paginate a preface in Roman and the body in Arabic (hegel1's 1807 edition;
+// lowercase in darwin4).
 // An Arabic value may carry a letter suffix — the twice-printed 1651
 // Leviathan pages are disambiguated as 247b etc. A dotted volume.page form
 // spans multiple volumes of one edition in a single system (hegel2's GW
@@ -12,7 +13,7 @@ use std::sync::LazyLock;
 // would collide (peirce1: PSM 12:1, Monist 2:533, JSP 2:103).
 static AA_MARKER_RE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
-        r"\{\{\{\s*([A-Za-z]+ [0-9]+:[0-9]+|[0-9]+\.[0-9]+|[0-9]+[a-z]?|[IVXLCDM]+)\s*\}\}\}",
+        r"\{\{\{\s*([A-Za-z]+ [0-9]+:[0-9]+|[0-9]+\.[0-9]+|[0-9]+[a-z]?|[IVXLCDM]+|[ivxlcdm]+)\s*\}\}\}",
     )
     .unwrap()
 });

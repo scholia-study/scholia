@@ -11,6 +11,9 @@ pub type FlatTocEntry = (
     Option<&'static str>,
 );
 
+pub mod darwin1;
+pub mod darwin3;
+pub mod darwin4;
 pub mod drama;
 pub mod greek;
 pub mod hegel1;

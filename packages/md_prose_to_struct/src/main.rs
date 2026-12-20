@@ -18,6 +18,7 @@ use common::sentences::{
 };
 use md_prose_to_struct::corpus::{self, Corpus, FlatEntry};
 use md_prose_to_struct::html::{md_to_html, md_to_plain};
+use md_prose_to_struct::images::ImageList;
 use md_prose_to_struct::parse::{self, ParsedBlockType, parse_blocks};
 use md_prose_to_struct::structure::{Mode, ParsedFile, build_output};
 use text_struct::parse::{FrontMatter, parse_front_matter, scan_md_files};
@@ -86,9 +87,29 @@ fn main() {
         Mode::Translation => collect_translation_files(&corpus),
     };
 
+    check_images(&corpus, mode, &parsed_files);
+
     let output = build_output(&corpus, mode, &parsed_files);
     print_summary(&corpus, &output);
     write_output(&corpus.output_file, &output);
+}
+
+/// A translation may cover only part of the text, so only a source build must
+/// show every listed picture.
+fn check_images(corpus: &Corpus, mode: Mode, files: &[ParsedFile]) {
+    let list_path = Path::new(&corpus.modernized_dir).with_file_name("images.tsv");
+    let images = ImageList::load(corpus.name, &list_path).unwrap_or_else(|e| panic!("{e}"));
+    let blocks = files
+        .iter()
+        .flat_map(|f| f.blocks.iter().chain(f.original_blocks.iter().flatten()));
+    let problems = images.problems(blocks, !matches!(mode, Mode::Translation));
+    if !problems.is_empty() {
+        panic!(
+            "{} picture problem(s):\n  {}",
+            problems.len(),
+            problems.join("\n  ")
+        );
+    }
 }
 
 /// Scan a curated dir, panicking on IO errors (curated layers must exist).
