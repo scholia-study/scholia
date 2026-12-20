@@ -92,10 +92,18 @@ function columnsOf(
 ): Map<string, number> {
     const columns = new Map<string, number>();
     const datedIds = new Set(dated.map((n) => n.id));
-    const related = new Set(
+    const authorOf = (node: ExplorerNode) => node.author ?? node.id;
+    const linkedIds = new Set(
         links
             .filter((l) => datedIds.has(l.citingId) && datedIds.has(l.citedId))
             .flatMap((l) => [l.citingId, l.citedId]),
+    );
+    // A work without links of its own still stands in its author's run.
+    const linkedAuthors = new Set(
+        dated.filter((n) => linkedIds.has(n.id)).map(authorOf),
+    );
+    const related = new Set(
+        dated.filter((n) => linkedAuthors.has(authorOf(n))).map((n) => n.id),
     );
 
     let x = MARGIN_LEFT;
