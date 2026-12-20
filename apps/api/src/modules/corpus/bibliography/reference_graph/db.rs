@@ -64,12 +64,9 @@ async fn fetch_edges(pool: &PgPool) -> Result<Vec<EdgeRow>, AppError> {
     // source, ADR 0016) is turned round here to make every edge citing → cited.
     let rows = sqlx::query_as!(
         EdgeRow,
-        r#"WITH RECURSIVE work_of AS (
-               SELECT id AS source_id, id AS work_id
-               FROM sources WHERE translation_of_id IS NULL
-               UNION ALL
-               SELECT s.id, w.work_id
-               FROM sources s JOIN work_of w ON s.translation_of_id = w.source_id
+        r#"WITH work_of AS (
+               SELECT id AS source_id, COALESCE(translation_of_id, id) AS work_id
+               FROM sources
            ),
            part_of AS (
                SELECT n.id AS node_id, part.slug
@@ -140,12 +137,9 @@ async fn fetch_works(pool: &PgPool, edges: &[EdgeRow]) -> Result<Vec<WorkRow>, A
     // the library's. Among several the oldest printing wins (KJV for the Bible).
     let rows = sqlx::query_as!(
         WorkRow,
-        r#"WITH RECURSIVE work_of AS (
-               SELECT id AS source_id, id AS work_id
-               FROM sources WHERE translation_of_id IS NULL
-               UNION ALL
-               SELECT s.id, w.work_id
-               FROM sources s JOIN work_of w ON s.translation_of_id = w.source_id
+        r#"WITH work_of AS (
+               SELECT id AS source_id, COALESCE(translation_of_id, id) AS work_id
+               FROM sources
            ),
            edition AS (
                SELECT DISTINCT ON (w.work_id)
