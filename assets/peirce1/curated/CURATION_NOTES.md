@@ -14,7 +14,7 @@ discard any review edits, exactly as with hobbes1's modernized layer.
 
 | Papers | Source |
 |---|---|
-| 02000, 03000, 05000–16000 | Wikisource ProofreadPage transcriptions (`scripts/peirce1_fetch.sh` → `raw/`, then the converter) |
+| 02000, 03000, 05000–16000 | Wikisource ProofreadPage transcriptions (in `raw/`, then the converter) |
 | 01000 | Wikisource plain transcription; page breaks aligned from the IA scan |
 | 04000 | peirce.org transcription, collated against the IA scan |
 

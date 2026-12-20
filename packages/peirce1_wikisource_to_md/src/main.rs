@@ -1,14 +1,9 @@
 //! Bootstrap the peirce1 curated layer from Wikisource's proofread
 //! transcriptions.
 //!
-//! Two steps, because fetching and converting have different failure modes and
-//! the network step should not be repeated while iterating on the parse:
+//! `raw/` is gitignored and holds one wikitext file per scanned page:
 //!
-//!   scripts/peirce1_fetch.sh                 # → assets/peirce1/raw/ (gitignored)
 //!   cargo run -p peirce1_wikisource_to_md    # raw/ → curated/md_reviewed/
-//!
-//! `--fetch-plan` prints the scan pages to retrieve, so the fetch script does
-//! not carry a second copy of the source table.
 //!
 //! Like hobbes1's modernized layer, the curated markdown becomes hand-maintained
 //! once reviewers touch it. Two papers are hand-curated from the outset and this
@@ -76,12 +71,8 @@ fn main() {
         let mut raw_pages: Vec<(u32, String)> = Vec::new();
         for page in paper.from..=paper.to {
             let path = dir.join(format!("p{page}.txt"));
-            let text = fs::read_to_string(&path).unwrap_or_else(|e| {
-                panic!(
-                    "{}: {e} — run scripts/peirce1_fetch.sh first",
-                    path.display()
-                )
-            });
+            let text =
+                fs::read_to_string(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
             raw_pages.push((page, text));
         }
 
