@@ -12,6 +12,9 @@ pub const BOOK_TITLE: &str = "Journal of Researches";
 pub const LANGUAGE: &str = "en";
 pub const YEAR: &str = "1860";
 pub const EDITION: &str = "2nd ed., tenth thousand";
+/// The second edition, revised in 1845, whose text this printing carries;
+/// first published 1839.
+pub const ORIGINAL_YEAR: i16 = 1845;
 pub const PUBLISHER: &str = "John Murray";
 pub const PUBLICATION_PLACE: &str = "London";
 

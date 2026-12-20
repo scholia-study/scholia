@@ -11,6 +11,8 @@ pub const BOOK_SLUG: &str = "the-foundations-of-the-origin-of-species";
 pub const BOOK_TITLE: &str = "The Foundations of the Origin of Species";
 pub const LANGUAGE: &str = "en";
 pub const YEAR: &str = "1909";
+/// The 1844 essay, the longer and later of the two sketches.
+pub const ORIGINAL_YEAR: i16 = 1844;
 pub const PUBLISHER: &str = "Cambridge University Press";
 pub const PUBLICATION_PLACE: &str = "Cambridge";
 
