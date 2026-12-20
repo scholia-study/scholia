@@ -59,19 +59,13 @@ export function ReferenceExplorer({
     const [isFree, setIsFree] = useState(false);
     const [isSpinPaused, setIsSpinPaused] = useState(false);
     const [showLinks, setShowLinks] = useState(true);
-    const [showIndirect, setShowIndirect] = useState(false);
-    const [showCommentary, setShowCommentary] = useState(true);
     const [chosen, setSelection] = useState<Target | null>(null);
 
     const graph = useMemo(
-        () =>
-            buildGraph(data, {
-                expandedWorkIds,
-                showExternal: isLineage || showExternal,
-            }),
-        [data, isLineage, expandedWorkIds, showExternal],
+        () => buildGraph(data, { expandedWorkIds, showExternal }),
+        [data, expandedWorkIds, showExternal],
     );
-    // A source picked in the lineage may be hidden in the galaxy.
+    // A chosen source leaves the graph when external sources are hidden.
     const isPresent =
         chosen &&
         (chosen.type === "node" ? graph.nodes : graph.links).has(chosen.id);
@@ -101,66 +95,51 @@ export function ReferenceExplorer({
         if (node?.expandable || node?.partSlug) toggleExpanded(node.workId);
     };
 
-    const viewSwitch = (
-        <fieldset className="mr-2 flex">
-            <legend className="sr-only">View</legend>
-            {VIEWS.map(({ value, label }) => (
-                <button
-                    key={value}
-                    type="button"
-                    aria-pressed={view === value}
-                    onClick={() => onViewChange(value)}
-                    className="cursor-pointer border border-stone-300 bg-white px-3 py-1 text-xs text-stone-600 first:rounded-l last:rounded-r last:border-l-0 hover:text-stone-900 aria-pressed:border-stone-800 aria-pressed:bg-stone-800 aria-pressed:text-white"
+    const sharedControls = (
+        <>
+            <fieldset className="mr-2 flex">
+                <legend className="sr-only">View</legend>
+                {VIEWS.map(({ value, label }) => (
+                    <button
+                        key={value}
+                        type="button"
+                        aria-pressed={view === value}
+                        onClick={() => onViewChange(value)}
+                        className="cursor-pointer border border-stone-300 bg-white px-3 py-1 text-xs text-stone-600 first-of-type:rounded-l last:rounded-r last:border-l-0 hover:text-stone-900 aria-pressed:border-stone-800 aria-pressed:bg-stone-800 aria-pressed:text-white"
+                    >
+                        {label}
+                    </button>
+                ))}
+            </fieldset>
+            {compilations.map((work) => (
+                <ToggleButton
+                    key={work.work_id}
+                    pressed={expandedWorkIds.has(work.work_id)}
+                    onClick={() => toggleExpanded(work.work_id)}
                 >
-                    {label}
-                </button>
+                    {work.title} by book
+                </ToggleButton>
             ))}
-        </fieldset>
+            {hasExternal && (
+                <ToggleButton
+                    pressed={showExternal}
+                    onClick={() => setShowExternal(!showExternal)}
+                >
+                    External sources
+                </ToggleButton>
+            )}
+        </>
     );
-
-    const compilationToggles = compilations.map((work) => (
-        <ToggleButton
-            key={work.work_id}
-            pressed={expandedWorkIds.has(work.work_id)}
-            onClick={() => toggleExpanded(work.work_id)}
-        >
-            {work.title} by book
-        </ToggleButton>
-    ));
 
     return (
         <div className="flex flex-col bg-white lg:h-[calc(100dvh-3rem)] lg:flex-row">
             {isLineage ? (
                 <div className="flex h-[85dvh] min-w-0 flex-1 flex-col lg:h-auto">
                     <LineageStage
-                        controls={
-                            <>
-                                {viewSwitch}
-                                <ToggleButton
-                                    pressed={showIndirect}
-                                    onClick={() =>
-                                        setShowIndirect(!showIndirect)
-                                    }
-                                >
-                                    Indirect lines
-                                </ToggleButton>
-                                {compilationToggles}
-                                {hasExternal && (
-                                    <ToggleButton
-                                        pressed={showCommentary}
-                                        onClick={() =>
-                                            setShowCommentary(!showCommentary)
-                                        }
-                                    >
-                                        Commentary
-                                    </ToggleButton>
-                                )}
-                            </>
-                        }
+                        controls={sharedControls}
                         graph={graph}
                         selection={selection}
-                        showIndirect={showIndirect}
-                        showCommentary={hasExternal && showCommentary}
+                        showCommentary={hasExternal && showExternal}
                         onSelect={setSelection}
                     />
                 </div>
@@ -180,7 +159,7 @@ export function ReferenceExplorer({
                         onOpenLineage={() => onViewChange("lineage")}
                     />
                     <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-                        {viewSwitch}
+                        {sharedControls}
                         <ToggleButton
                             pressed={isMap}
                             onClick={() => setIsMap(!isMap)}
@@ -199,24 +178,12 @@ export function ReferenceExplorer({
                         >
                             Pause rotation
                         </ToggleButton>
-                        {compilationToggles}
                         <ToggleButton
                             pressed={showLinks}
                             onClick={() => setShowLinks(!showLinks)}
                         >
                             Links
                         </ToggleButton>
-                        {hasExternal && (
-                            <ToggleButton
-                                pressed={showExternal}
-                                onClick={() => {
-                                    setSelection(null);
-                                    setShowExternal(!showExternal);
-                                }}
-                            >
-                                External sources
-                            </ToggleButton>
-                        )}
                     </div>
                     <div className="pointer-events-none absolute right-4 bottom-4 left-4 flex flex-wrap justify-between gap-x-6 gap-y-1 text-xs text-stone-500">
                         <ul className="flex flex-wrap gap-x-4">

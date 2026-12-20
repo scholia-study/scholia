@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { ReferenceGraphResponse } from "../../api/model";
 import { buildGraph, formatYear } from "./graph";
 import { layoutGraph, yearHeights } from "./layout";
-import { layoutLineage, lineageOf } from "./lineage";
+import { layoutLineage } from "./lineage";
 import { shelfEntries, shelfFilters } from "./shelf";
 
 const data: ReferenceGraphResponse = {
@@ -232,16 +232,6 @@ describe("layoutLineage", () => {
         }
         expect(paths.every((p) => !p.d.includes("NaN"))).toBe(true);
     });
-});
-
-it("follows references both ways, however many steps", () => {
-    const { ancestors, descendants } = lineageOf(
-        buildGraph(data, collapsed),
-        "bible",
-    );
-    expect(ancestors.size).toBe(1);
-    expect(descendants.get("milton")).toBe(1);
-    expect(descendants.get("commentary")).toBe(2);
 });
 
 describe("the commentary shelf", () => {

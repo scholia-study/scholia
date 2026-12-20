@@ -54,7 +54,7 @@ export function CommentaryShelf({
             >
                 {subject
                     ? `${entries.length} on ${subject.label}, most references first`
-                    : `${entries.length} commentaries, oldest first`}
+                    : "External Sources (Commentaries)"}
             </p>
             <ul
                 ref={scrollRef}
@@ -70,7 +70,7 @@ export function CommentaryShelf({
                     <li
                         key={node.id}
                         data-spine={node.id}
-                        className="shrink-0 transition-opacity duration-500 first:ml-auto last:mr-auto motion-reduce:transition-none starting:opacity-0"
+                        className="fade-100 shrink-0 transition-[--fade] duration-500 first:ml-auto last:mr-auto motion-reduce:transition-none starting:fade-0"
                         style={{ width: SPINE_WIDTH * scale }}
                     >
                         <Spine
@@ -238,7 +238,7 @@ function Spine({
                 aria-pressed={selected}
                 aria-label={`${node.title}, ${byline}. ${count} references`}
                 onClick={onClick}
-                className={`block w-full cursor-pointer transition-opacity duration-300 motion-reduce:transition-none ${faded ? "opacity-20 hover:opacity-60" : ""}`}
+                className={`block w-full cursor-pointer transition-[--fade] duration-300 motion-reduce:transition-none ${faded ? "fade-20 hover:fade-60" : "fade-100"}`}
             >
                 <span
                     className={`flex w-full items-center justify-between overflow-hidden rounded-b-[3px] px-2 leading-none whitespace-nowrap text-fixed-white transition-[height] duration-300 [writing-mode:vertical-rl] motion-reduce:transition-none ${selected ? "outline-2 -outline-offset-2 outline-fixed-gilt" : ""}`}

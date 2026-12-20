@@ -146,6 +146,20 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Opacity for many elements that fade at once. A transition on `opacity`
+   itself gives each its own GPU layer, and hundreds of them flicker; one on
+   `--fade` is painted in place. */
+@property --fade {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@utility fade-* {
+  --fade: calc(--value(integer) / 100);
+  opacity: var(--fade);
+}
+
 @theme {
   --font-sans: "Libre Baskerville", serif;
   --font-serif: "Libre Baskerville", serif;

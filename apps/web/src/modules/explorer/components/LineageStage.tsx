@@ -16,37 +16,30 @@ import {
     formatYear,
     nodeWeight,
 } from "../graph";
-import {
-    type Box,
-    layoutLineage,
-    lineageOf,
-    lineWidth,
-    type Size,
-} from "../lineage";
+import { type Box, layoutLineage, lineWidth, type Size } from "../lineage";
 import type { Target } from "../scene";
 import { type ShelfFilter, shelfEntries, shelfFilters } from "../shelf";
 import { CommentaryShelf, ShelfFilterField } from "./CommentaryShelf";
 
-type Tone = "plain" | "quiet" | "refers-to" | "referenced-by" | "far" | "faded";
+type Tone = "plain" | "quiet" | "refers-to" | "referenced-by" | "faded";
 
 const STROKES: Record<Tone, string> = {
-    plain: "stroke-stone-500 opacity-40",
-    quiet: "stroke-stone-500 opacity-15",
-    "refers-to": "stroke-refers-to dark:brightness-150",
-    "referenced-by": "stroke-referenced-by dark:brightness-150",
-    far: "stroke-stone-500 opacity-40",
-    faded: "stroke-stone-500 opacity-5",
+    plain: "stroke-stone-500 fade-40",
+    quiet: "stroke-stone-500 fade-15",
+    "refers-to": "fade-100 stroke-refers-to dark:brightness-150",
+    "referenced-by": "fade-100 stroke-referenced-by dark:brightness-150",
+    faded: "stroke-stone-500 fade-5",
 };
 
 /** A little longer than the moves themselves. */
 const MOVE_MS = 600;
-const FADE = "transition-opacity duration-300 motion-reduce:transition-none";
+const FADE = "transition-[--fade] duration-300 motion-reduce:transition-none";
 const FADE_AND_MOVE =
-    "transition-[opacity,left,top,width,height] duration-500 ease-out motion-reduce:transition-none";
+    "transition-[--fade,left,top,width,height] duration-500 ease-out motion-reduce:transition-none";
 const LINE_FADE =
-    "transition-[opacity,stroke] duration-300 motion-reduce:transition-none";
+    "transition-[--fade,stroke] duration-300 motion-reduce:transition-none";
 const LINE_FADE_AND_MOVE =
-    "transition-[opacity,stroke,d] duration-500 ease-out motion-reduce:transition-none";
+    "transition-[--fade,stroke,d] duration-500 ease-out motion-reduce:transition-none";
 
 const MAX_TEXT_SCALE = 1.35;
 /** Narrower cards need all their room for the title. */
@@ -56,7 +49,6 @@ interface LineageStageProps {
     controls: ReactNode;
     graph: ExplorerGraph;
     selection: Target | null;
-    showIndirect: boolean;
     showCommentary: boolean;
     onSelect: (target: Target | null) => void;
 }
@@ -65,7 +57,6 @@ export function LineageStage({
     controls,
     graph,
     selection,
-    showIndirect,
     showCommentary,
     onSelect,
 }: LineageStageProps) {
@@ -96,10 +87,7 @@ export function LineageStage({
         [graph],
     );
     const [filters, setFilters] = useState<ShelfFilter[]>([]);
-    const tones = useMemo(
-        () => tonesFor(graph, selection, showIndirect),
-        [graph, selection, showIndirect],
-    );
+    const tones = useMemo(() => tonesFor(graph, selection), [graph, selection]);
 
     const selectedId = selection?.type === "node" ? selection.id : undefined;
     const subjectId = useShelfSubject(graph, selection);
@@ -163,7 +151,7 @@ export function LineageStage({
                     />
                 ))}
             </svg>
-            <div className="flex flex-wrap items-center gap-2 px-4 py-3">
+            <div className="flex flex-wrap items-start gap-2 px-4 pt-4 pb-3">
                 {controls}
                 {showCommentary && (
                     <ShelfFilterField
@@ -230,7 +218,7 @@ export function LineageStage({
                                         strokeDasharray={
                                             againstTime ? "5 4" : undefined
                                         }
-                                        className={`starting:opacity-0 ${isMoving ? LINE_FADE_AND_MOVE : LINE_FADE} ${STROKES[tones.links.get(link.id) ?? (inFan ? "quiet" : "plain")]}`}
+                                        className={`starting:fade-0 ${isMoving ? LINE_FADE_AND_MOVE : LINE_FADE} ${STROKES[tones.links.get(link.id) ?? (inFan ? "quiet" : "plain")]}`}
                                     />
                                     <path
                                         d={d}
@@ -285,8 +273,7 @@ interface CardProps {
 }
 
 function opacityOf(tone: Tone): string {
-    if (tone === "faded") return "opacity-20 hover:opacity-60";
-    return tone === "far" ? "opacity-60" : "";
+    return tone === "faded" ? "fade-20 hover:fade-60" : "fade-100";
 }
 
 /** One book of an opened compilation, upright; pale if nothing refers to it. */
@@ -300,8 +287,7 @@ function PartSpine({
     onClick,
 }: CardProps) {
     const isUnused = nodeWeight(node) === 0;
-    const opacity =
-        tone === "plain" && isUnused ? "opacity-45" : opacityOf(tone);
+    const opacity = tone === "plain" && isUnused ? "fade-45" : opacityOf(tone);
     return (
         <button
             type="button"
@@ -309,7 +295,7 @@ function PartSpine({
             aria-pressed={selected}
             title={node.title}
             onClick={onClick}
-            className={`absolute flex cursor-pointer items-center justify-start overflow-hidden rounded-t-[2px] px-1.5 leading-none whitespace-nowrap text-fixed-white starting:opacity-0 ${isMoving ? FADE_AND_MOVE : FADE} [writing-mode:vertical-rl] ${opacity} ${selected ? "z-10 outline-2 outline-offset-1 outline-stone-800" : ""}`}
+            className={`absolute flex cursor-pointer items-center justify-start overflow-hidden rounded-t-[2px] px-1.5 leading-none whitespace-nowrap text-fixed-white starting:fade-0 ${isMoving ? FADE_AND_MOVE : FADE} [writing-mode:vertical-rl] ${opacity} ${selected ? "z-10 outline-2 outline-offset-1 outline-stone-800" : ""}`}
             style={{
                 left: box.x,
                 top: box.y,
@@ -344,7 +330,7 @@ function WorkCard({
             aria-pressed={selected}
             title={node.title}
             onClick={onClick}
-            className={`absolute flex cursor-pointer flex-col items-center justify-center rounded-[3px] text-center leading-tight text-fixed-white starting:opacity-0 ${isMoving ? FADE_AND_MOVE : FADE} ${opacity} ${isRoomy ? "px-11" : "pr-0.5 pl-3.5"} ${selected ? "outline-2 outline-offset-2 outline-stone-800" : ""}`}
+            className={`absolute flex cursor-pointer flex-col items-center justify-center rounded-[3px] text-center leading-tight text-fixed-white starting:fade-0 ${isMoving ? FADE_AND_MOVE : FADE} ${opacity} ${isRoomy ? "px-11" : "pr-0.5 pl-3.5"} ${selected ? "outline-2 outline-offset-2 outline-stone-800" : ""}`}
             style={{
                 left: box.x,
                 top: box.y,
@@ -496,7 +482,6 @@ function isSourceFaded(
 function tonesFor(
     graph: ExplorerGraph,
     selection: Target | null,
-    showIndirect: boolean,
 ): { nodes: Map<string, Tone>; links: Map<string, Tone> } {
     const nodes = new Map<string, Tone>();
     const links = new Map<string, Tone>();
@@ -514,29 +499,18 @@ function tonesFor(
         return { nodes, links };
     }
 
-    const { ancestors, descendants } = lineageOf(graph, selection.id);
-    for (const id of graph.nodes.keys()) {
-        const steps = Math.min(
-            ancestors.get(id) ?? Number.POSITIVE_INFINITY,
-            descendants.get(id) ?? Number.POSITIVE_INFINITY,
-        );
-        const isFar = showIndirect && Number.isFinite(steps);
-        nodes.set(id, steps <= 1 ? "plain" : isFar ? "far" : "faded");
-    }
+    for (const id of graph.nodes.keys()) nodes.set(id, "faded");
+    nodes.set(selection.id, "plain");
     for (const { id, citingId, citedId } of graph.links.values()) {
-        const isOnLine =
-            (ancestors.has(citingId) && ancestors.has(citedId)) ||
-            (descendants.has(citingId) && descendants.has(citedId));
-        links.set(
-            id,
-            citingId === selection.id
-                ? "refers-to"
-                : citedId === selection.id
-                  ? "referenced-by"
-                  : showIndirect && isOnLine
-                    ? "far"
-                    : "faded",
-        );
+        if (citingId === selection.id) {
+            links.set(id, "refers-to");
+            nodes.set(citedId, "plain");
+        } else if (citedId === selection.id) {
+            links.set(id, "referenced-by");
+            nodes.set(citingId, "plain");
+        } else {
+            links.set(id, "faded");
+        }
     }
     return { nodes, links };
 }

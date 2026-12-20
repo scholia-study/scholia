@@ -409,38 +409,3 @@ export function layoutLineage(
         height: Math.floor(smallest.height * stretch.y),
     };
 }
-
-export interface Lineage {
-    /** Steps to every work this one refers to, directly or through others. */
-    ancestors: Map<string, number>;
-    /** Steps to every work that refers to this one, likewise. */
-    descendants: Map<string, number>;
-}
-
-export function lineageOf(graph: ExplorerGraph, id: string): Lineage {
-    const cites = new Map<string, string[]>();
-    const citedBy = new Map<string, string[]>();
-    const add = (map: Map<string, string[]>, from: string, to: string) => {
-        const targets = map.get(from);
-        if (targets) targets.push(to);
-        else map.set(from, [to]);
-    };
-    for (const { citingId, citedId } of graph.links.values()) {
-        add(cites, citingId, citedId);
-        add(citedBy, citedId, citingId);
-    }
-    return { ancestors: reach(cites, id), descendants: reach(citedBy, id) };
-}
-
-function reach(
-    neighbours: Map<string, string[]>,
-    start: string,
-): Map<string, number> {
-    const steps = new Map([[start, 0]]);
-    for (const [id, distance] of steps) {
-        for (const next of neighbours.get(id) ?? []) {
-            if (!steps.has(next)) steps.set(next, distance + 1);
-        }
-    }
-    return steps;
-}
