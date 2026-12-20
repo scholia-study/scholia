@@ -50,6 +50,10 @@ case "$corpus" in
         # English single-edition prose (two layers, no translation build).
         cargo run -p md_prose_to_struct -- --corpus "$corpus"
         ;;
+    darwin1 | darwin3 | darwin4)
+        # One curated layer: Darwin's spelling is already modern.
+        cargo run -p md_prose_to_struct -- --corpus "$corpus" --single
+        ;;
     peirce1)
         # One curated layer: Peirce's English is already modern, so there is no
         # original-orthography layer to pair against.
