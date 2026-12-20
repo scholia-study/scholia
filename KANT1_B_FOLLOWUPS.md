@@ -61,6 +61,13 @@ advance to" (A 624), "wrenched entirely away from its proper vocation" (A 636), 
 "is borne in upon the eye with great clarity" (A 450), "Bare operative nature, then, outstrips your every concept"
 (A 487). Since 2026-12-19 the rule is: 4 % hard limit, 3 % warning, and never twist Kant's language to escape a match.
 
+## Wrong sense in the English, checked against the German
+
+- **B 224 (044 Analogies, sentence 1223).** "we set the category itself off to the side, as a restricting condition" turns
+  Kant round. In "oder jener vielmehr als restringierende Bedingung … zur Seite setzen", `jener` is the dative for the
+  category: the *schema* is set beside the category as the category's restricting condition. Found through Allison,
+  *Kant's Transcendental Deduction*, p. 119.
+
 ## Reported while translating A 405-856, not yet checked
 
 Found by the translation agent in `md_modernized_translated`. B's German may explain some; check before changing. Numbers are
