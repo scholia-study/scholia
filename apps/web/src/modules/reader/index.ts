@@ -1,3 +1,4 @@
+export { BookContents, Headpiece } from "./components/BookContents";
 export { BibleShapeFullToc, PanelToc } from "./components/PanelToc";
 export { ReaderLayout } from "./components/ReaderLayout";
 // Reused by the editor submission-review page for edit-before-approve.

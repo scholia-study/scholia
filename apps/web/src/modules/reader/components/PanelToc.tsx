@@ -27,7 +27,7 @@ function findAncestorPath(
 }
 
 /** Slugs of every node with children — the set "expand all" opens. */
-function collectCollapsibleSlugs(nodes: TocNodeResponse[]): string[] {
+export function collectCollapsibleSlugs(nodes: TocNodeResponse[]): string[] {
     const slugs: string[] = [];
     function walk(node: TocNodeResponse) {
         if (node.children.length > 0) slugs.push(node.slug);
@@ -38,7 +38,7 @@ function collectCollapsibleSlugs(nodes: TocNodeResponse[]): string[] {
 }
 
 /** Initial open set: nodes with children in the top two levels. */
-function seedExpanded(nodes: TocNodeResponse[]): Set<string> {
+export function seedExpanded(nodes: TocNodeResponse[]): Set<string> {
     const set = new Set<string>();
     function walk(node: TocNodeResponse) {
         if (node.children.length > 0 && node.depth < 2) set.add(node.slug);

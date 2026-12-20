@@ -1,3 +1,4 @@
+import WestOutlined from "@mui/icons-material/WestOutlined";
 import {
     createFileRoute,
     Link,
@@ -13,7 +14,7 @@ import {
     getGetTocSuspenseQueryOptions,
     useGetTocSuspense,
 } from "../api/toc/toc";
-import { BibleShapeFullToc, PanelToc } from "../modules/reader";
+import { BibleShapeFullToc, BookContents, Headpiece } from "../modules/reader";
 import {
     bookJsonLd,
     breadcrumbJsonLd,
@@ -93,13 +94,32 @@ function BookPage() {
             <div className="max-w-3xl mx-auto px-8 py-16 w-full">
                 <Link
                     to="/"
-                    className="text-sm text-stone-500 hover:text-stone-700 mb-4 inline-block"
+                    className="group mb-4 inline-flex items-center gap-1.5 text-sm text-stone-500 transition-colors hover:text-stone-900"
                 >
-                    &larr; Library
+                    <WestOutlined
+                        sx={{ fontSize: 16 }}
+                        className="transition-transform group-hover:-translate-x-0.5"
+                    />
+                    Library
                 </Link>
-                <h1 className="text-3xl font-bold text-stone-900 mb-8">
-                    {book?.title ?? bookSlug}
-                </h1>
+                <header className="mt-6 mb-14 text-center">
+                    <div className="mb-6">
+                        <Headpiece />
+                    </div>
+                    {book.author && (
+                        <p className="mb-4 text-xs tracking-[0.3em] text-stone-500 uppercase">
+                            {book.author}
+                        </p>
+                    )}
+                    <h1 className="text-4xl font-bold text-balance text-stone-900">
+                        {book.title}
+                    </h1>
+                    {book.publication_year != null && (
+                        <p className="mt-4 text-sm text-stone-500 italic">
+                            {formatYear(book.publication_year)}
+                        </p>
+                    )}
+                </header>
                 {isLoading && <p className="text-stone-400">Loading...</p>}
                 {error ? (
                     <p className="text-red-500">
@@ -113,14 +133,13 @@ function BookPage() {
                         initialAnchor={initialAnchor}
                     />
                 ) : toc ? (
-                    <PanelToc
-                        toc={toc}
-                        bookSlug={bookSlug}
-                        activeNodeSlug={undefined}
-                        scrollable={false}
-                    />
+                    <BookContents toc={toc} bookSlug={bookSlug} />
                 ) : null}
             </div>
         </div>
     );
+}
+
+function formatYear(year: number): string {
+    return year < 0 ? `${-year} BCE` : String(year);
 }

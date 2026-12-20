@@ -12,7 +12,7 @@ import type {
     ReferenceDirection,
     ResourceResponse,
 } from "../../../api/model";
-import { DIRECTION_COLORS } from "../references";
+import { KIND_COLORS } from "../references";
 import {
     KindChip,
     LanguageChip,
@@ -147,7 +147,7 @@ export function ReferenceEntry({
     return (
         <div
             className="rounded border border-l-2 border-stone-200 text-sm"
-            style={{ borderLeftColor: DIRECTION_COLORS[resource.direction] }}
+            style={{ borderLeftColor: KIND_COLORS[resource.resource_type] }}
         >
             <button
                 type="button"

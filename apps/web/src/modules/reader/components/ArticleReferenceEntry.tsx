@@ -4,7 +4,7 @@ import type {
     PassageArticleResponse,
 } from "../../../api/model";
 import { publishedArticleLink } from "../../article";
-import { DIRECTION_COLORS } from "../references";
+import { KIND_COLORS } from "../references";
 import { KindChip, LanguageChip, OtherEditionChip } from "./ReferenceChips";
 
 /** Cross-edition origin chips, mirroring ReferenceEntry's badge model:
@@ -58,7 +58,7 @@ export function ArticleReferenceEntry({
             target="_blank"
             rel="noopener"
             className="block rounded border border-l-2 border-stone-200 bg-white px-3 py-2 text-sm group hover:bg-stone-50"
-            style={{ borderLeftColor: DIRECTION_COLORS.referenced_by }}
+            style={{ borderLeftColor: KIND_COLORS.article }}
         >
             <div className="flex items-center gap-1.5">
                 <span className="truncate text-stone-800 group-hover:underline">
