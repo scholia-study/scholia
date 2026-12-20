@@ -148,7 +148,8 @@ ORDER BY cta.local_ref_value;
 ## Adding a new translation
 
 1. Add the translation to `TRANSLATIONS` in `bible_to_db/src/main.rs`.
-2. Cache its chapters via `scripts/bible_fetch.sh`.
+2. Place its chapters in `assets/bible/<translation>/<book>/<chapter>.json`,
+   in bible-api.com's response format.
 3. Import. The parity-warnings count at the end of import will tell
    you which chapters drift relative to canonical (KJV).
 4. If any chapters drift, write a new alignment rule (analogous to
