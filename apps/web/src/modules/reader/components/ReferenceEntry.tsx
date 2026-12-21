@@ -12,7 +12,7 @@ import type {
     ReferenceDirection,
     ResourceResponse,
 } from "../../../api/model";
-import { KIND_COLORS } from "../references";
+import { KIND_LABELS, kindAccent } from "../references";
 import {
     KindChip,
     LanguageChip,
@@ -146,8 +146,8 @@ export function ReferenceEntry({
 
     return (
         <div
-            className="rounded border border-l-2 border-stone-200 text-sm"
-            style={{ borderLeftColor: KIND_COLORS[resource.resource_type] }}
+            className="relative rounded border border-l-[5px] border-stone-200 text-sm"
+            style={kindAccent(resource.resource_type)}
         >
             <button
                 type="button"
@@ -161,13 +161,15 @@ export function ReferenceEntry({
                                 sx={{ fontSize: 14, color: "rgb(202 138 4)" }}
                             />
                         )}
+                        <span className="sr-only">
+                            {KIND_LABELS[resource.resource_type]}:
+                        </span>
                         <span
                             className="truncate text-stone-800"
                             lang={passage?.language}
                         >
                             {title}
                         </span>
-                        <KindChip kind={resource.resource_type} />
                         {resource.review_status === "pending" && (
                             <PendingChip />
                         )}
@@ -204,7 +206,8 @@ export function ReferenceEntry({
             </button>
 
             {expanded && (
-                <div className="space-y-2 border-t border-stone-100 px-3 pt-1 pb-3">
+                <div className="space-y-2 border-t border-stone-100 px-3 pt-2 pb-3">
+                    <KindChip kind={resource.resource_type} />
                     {(resource.is_projected || resource.scope !== "work") && (
                         <p className="rounded bg-stone-50 px-2 py-1 text-xs text-stone-500">
                             {resource.is_projected && (

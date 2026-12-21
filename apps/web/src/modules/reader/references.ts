@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { ReferenceDirection, ResourceType } from "../../api/model";
 
 /** What a reference list entry is: a resource's closeness, or an article. */
@@ -24,6 +25,15 @@ export const KIND_COLORS: Record<ReferenceKind, string> = {
     allusion: "var(--color-kind-allusion)",
     article: "var(--color-kind-article)",
 };
+
+/** A reference card's left rule and faint wash, both in its kind's colour. */
+export function kindAccent(kind: ReferenceKind): CSSProperties {
+    const color = KIND_COLORS[kind];
+    return {
+        borderLeftColor: color,
+        backgroundColor: `color-mix(in srgb, ${color} 6%, transparent)`,
+    };
+}
 
 export const DIRECTION_LABELS: Record<ReferenceDirection, string> = {
     referenced_by: "Referenced by",

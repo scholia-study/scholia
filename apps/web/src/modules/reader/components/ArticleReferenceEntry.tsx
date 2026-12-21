@@ -4,8 +4,8 @@ import type {
     PassageArticleResponse,
 } from "../../../api/model";
 import { publishedArticleLink } from "../../article";
-import { KIND_COLORS } from "../references";
-import { KindChip, LanguageChip, OtherEditionChip } from "./ReferenceChips";
+import { kindAccent } from "../references";
+import { LanguageChip, OtherEditionChip } from "./ReferenceChips";
 
 /** Cross-edition origin chips, mirroring ReferenceEntry's badge model:
  *  prominent language chip when the article quotes another language's
@@ -57,14 +57,14 @@ export function ArticleReferenceEntry({
             {...publishedArticleLink(article)}
             target="_blank"
             rel="noopener"
-            className="block rounded border border-l-2 border-stone-200 bg-white px-3 py-2 text-sm group hover:bg-stone-50"
-            style={{ borderLeftColor: KIND_COLORS.article }}
+            className="relative block rounded border border-l-[5px] border-stone-200 px-3 py-2 text-sm group hover:bg-stone-50"
+            style={kindAccent("article")}
         >
             <div className="flex items-center gap-1.5">
                 <span className="truncate text-stone-800 group-hover:underline">
                     {article.title}
                 </span>
-                <KindChip kind="article" />
+                <span className="sr-only">Article:</span>
                 <OriginChips
                     origins={article.origins}
                     bookSlug={bookSlug}
