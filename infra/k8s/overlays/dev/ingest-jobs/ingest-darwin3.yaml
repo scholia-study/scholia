@@ -3,7 +3,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: ingest-darwin3-bootstrap
+  name: ingest-darwin3-6c83ea34d884
   labels:
     ingest: darwin3
   annotations:
@@ -31,7 +31,7 @@ spec:
             - name: CORPUS
               value: darwin3
             - name: DERIVED_HASH
-              value: ""
+              value: "6c83ea34d884"
             - name: NTFY_URL
               valueFrom:
                 secretKeyRef:
