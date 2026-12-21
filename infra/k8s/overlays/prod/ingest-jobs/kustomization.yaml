@@ -54,6 +54,9 @@ resources:
   - ingest-milton1.yaml
   - ingest-ibsen1.yaml
   - ingest-hobbes1.yaml
+  - ingest-darwin1.yaml
+  - ingest-darwin3.yaml
+  - ingest-darwin4.yaml
   - ingest-peirce1.yaml
   - ingest-plato1.yaml
   - ingest-plato2.yaml
