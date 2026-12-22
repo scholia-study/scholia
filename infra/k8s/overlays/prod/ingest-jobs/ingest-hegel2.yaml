@@ -3,7 +3,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: ingest-hegel2-4daad533ff9e
+  name: ingest-hegel2-3f863adb10a8
   labels:
     ingest: hegel2
   annotations:
@@ -31,7 +31,7 @@ spec:
             - name: CORPUS
               value: hegel2
             - name: DERIVED_HASH
-              value: "4daad533ff9e"
+              value: "3f863adb10a8"
             - name: NTFY_URL
               valueFrom:
                 secretKeyRef:
