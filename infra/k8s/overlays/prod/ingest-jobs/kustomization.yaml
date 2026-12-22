@@ -55,6 +55,7 @@ resources:
   - ingest-ibsen1.yaml
   - ingest-hobbes1.yaml
   - ingest-darwin1.yaml
+  - ingest-darwin2.yaml
   - ingest-darwin3.yaml
   - ingest-darwin4.yaml
   - ingest-peirce1.yaml
