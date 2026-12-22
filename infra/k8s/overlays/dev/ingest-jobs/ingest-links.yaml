@@ -5,7 +5,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: ingest-links-79b5b9ca3fe5
+  name: ingest-links-f6a5ffeed5f7
   labels:
     ingest: links
   annotations:
@@ -32,7 +32,7 @@ spec:
               memory: 1Gi
           env:
             - name: LINKS_HASH
-              value: "fc50453496e6"
+              value: "ad655e3f5284"
             - name: NTFY_URL
               valueFrom:
                 secretKeyRef:
