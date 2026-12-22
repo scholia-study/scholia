@@ -45,7 +45,8 @@ See ADR 0006.
                           kant2|kant3|kant4|        margin notes, figures, dual
                           kant5|hegel1|hegel2|      page systems. --translation
                           hegel3|hegel4|hobbes1|    = 1:1 locked edition;
-                          darwin1|darwin3|darwin4|peirce1|plato1
+                          darwin1|darwin2|darwin3|
+                          darwin4|peirce1|plato1
                           [--translation|--single]  --single = one curated
                                                     layer, no orthography pair
   md_poetry_to_struct   --corpus shakespeare1|milton1  verse: line-per-sentence,
@@ -83,7 +84,7 @@ See ADR 0006.
   ─────────────────────────────────────────────────────────────────────────
   common                sentence splitters (de/en/grc/structural) · per-corpus
                         data modules (kant0..5, hegel1..4, hobbes1,
-                        darwin1, darwin3, darwin4, peirce1, plato1, plato2, shakespeare1, milton1,
+                        darwin1, darwin2, darwin3, darwin4, peirce1, plato1, plato2, shakespeare1, milton1,
                         ibsen1) · drama (the shared drama node shape) ·
                         textmatch · epub tooling
   reconcile             align / deps / hash / keys / orchestrate — the
@@ -107,7 +108,7 @@ flowchart TB
 
     subgraph parsers ["genre parsers (corpus = config)"]
         direction LR
-        prose["md_prose_to_struct<br/>--corpus kant0|kant1|kant2|kant3|kant4|kant5|hegel1|hegel2|hegel3|hegel4|hobbes1|darwin1|darwin3|darwin4|peirce1|plato1"]
+        prose["md_prose_to_struct<br/>--corpus kant0|kant1|kant2|kant3|kant4|kant5|hegel1|hegel2|hegel3|hegel4|hobbes1|darwin1|darwin2|darwin3|darwin4|peirce1|plato1"]
         poetry["md_poetry_to_struct<br/>--corpus shakespeare1|milton1"]
         drama["md_drama_to_struct<br/>--corpus ibsen1|plato2"]
     end

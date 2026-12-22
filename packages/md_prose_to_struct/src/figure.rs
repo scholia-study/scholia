@@ -17,6 +17,33 @@ use crate::parse::{
     MarkerKind, ParsedBlock, RawMarker, figure_caption, prepend_figcaption_label, strip_html_tags,
 };
 use crate::roman::{block_sort_order, roman_to_int};
+use regex::Regex;
+use std::sync::LazyLock;
+
+// A printing's own figure label opening a figcaption: "Fig. 12.", "Figs. 6
+// and 7." (the number taken is the first), or as some woodcuts print it,
+// "Fig 28" without stops.
+static PRINTED_LABEL_RE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?s)(<figcaption[^>]*>\s*)(Figs?\.?\s*(\d+)(?:\s*(?:and|,|&)\s*\d+)*\.?)").unwrap()
+});
+
+/// How a figure's caption is labelled.
+pub enum FigureLabel<'a> {
+    /// The pipeline numbers figures in book order and prepends
+    /// "{word} {N}." — the word is language-specific ("Figure", "Abbildung").
+    Catalogue(&'a str),
+    /// The caption opens with the printing's own label ("Fig. 12."), which is
+    /// set in bold where it stands. A caption without one (a data table the
+    /// printing leaves unnumbered) is shown as written.
+    Printed,
+}
+
+/// The number of the printing's own label opening a figure's caption.
+pub fn printed_figure_number(figure_html: &str) -> Option<i32> {
+    PRINTED_LABEL_RE
+        .captures(figure_html)
+        .map(|caps| caps[3].parse().expect("figure label number fits i32"))
+}
 
 /// The corpus's own reference-system slugs. They travel together because a
 /// marker is routed to one or the other; hardcoding kant1's here once sent a
@@ -52,9 +79,8 @@ pub fn marker_to_page_marker(marker: &RawMarker, slugs: &SystemSlugs<'_>) -> Pag
 /// Build a `figure` content block from the primary (modernized/translation)
 /// figure and, when present, the reviewed/original figure.
 ///
-/// `label_word` is the language-specific catalogue word ("Figure", "Abbildung")
-/// prepended to the figcaption as "{label_word} {figure_number}." — baked in
-/// here because the pipeline, not the renderer, knows the language.
+/// The label is baked into the figcaption here (see [`FigureLabel`]) because
+/// the pipeline, not the renderer, knows the language and the printing.
 ///
 /// Panics if either layer lacks a `<figcaption>` — every figure must carry a
 /// label, and a missing one is an authoring error worth failing the build for.
@@ -64,7 +90,7 @@ pub fn build_figure_block(
     block_pos: usize,
     flat_index: usize,
     figure_number: i32,
-    label_word: &str,
+    label: &FigureLabel<'_>,
     slugs: &SystemSlugs<'_>,
 ) -> ContentBlockData {
     let caption = figure_caption(&primary.text).unwrap_or_else(|| {
@@ -85,9 +111,16 @@ pub fn build_figure_block(
         })
     });
 
-    let prefix = format!("{label_word} {figure_number}.");
-    let html = prepend_figcaption_label(&primary.text, &prefix);
-    let original_html = reviewed.map(|r| prepend_figcaption_label(&r.text, &prefix));
+    let prefix = match label {
+        FigureLabel::Catalogue(word) => Some(format!("{word} {figure_number}.")),
+        FigureLabel::Printed => None,
+    };
+    let labelled = |html: &str| match &prefix {
+        Some(prefix) => prepend_figcaption_label(html, prefix),
+        None => PRINTED_LABEL_RE.replace(html, "$1<b>$2</b>").into_owned(),
+    };
+    let html = labelled(&primary.text);
+    let original_html = reviewed.map(|r| labelled(&r.text));
 
     let page_markers = primary
         .markers
@@ -97,12 +130,17 @@ pub fn build_figure_block(
 
     // An empty caption means the figure is labelled by its number alone, so
     // the anchor sentence carries the catalogue prefix rather than nothing.
-    let anchor_caption = if caption.is_empty() {
-        prefix.clone()
-    } else {
-        caption
+    let anchor_text = |caption: String| match &prefix {
+        Some(prefix) if caption.is_empty() => prefix.clone(),
+        None if caption.is_empty() => panic!(
+            "file index {}, block {}: a figure without a catalogue number needs caption text",
+            flat_index + 1,
+            block_pos,
+        ),
+        _ => caption,
     };
-    let orig_anchor = orig_caption.map(|c| if c.is_empty() { prefix.clone() } else { c });
+    let anchor_caption = anchor_text(caption);
+    let orig_anchor = orig_caption.map(anchor_text);
 
     let anchor = SentenceData {
         position: 0,
@@ -156,7 +194,7 @@ mod tests {
             2,
             28,
             3,
-            "Figure",
+            &FigureLabel::Catalogue("Figure"),
             &SystemSlugs {
                 aa: "aa_iii",
                 edition: "b_edition",
@@ -196,7 +234,7 @@ mod tests {
             0,
             0,
             6,
-            "Figure",
+            &FigureLabel::Catalogue("Figure"),
             &SystemSlugs {
                 aa: "orig-pub",
                 edition: "",
@@ -215,7 +253,7 @@ mod tests {
             0,
             0,
             1,
-            "Figure",
+            &FigureLabel::Catalogue("Figure"),
             &SystemSlugs {
                 aa: "aa_iii",
                 edition: "b_edition",
@@ -224,5 +262,63 @@ mod tests {
         assert_eq!(block.figure_number, Some(1));
         assert_eq!(block.original_html, None);
         assert_eq!(block.sentences[0].original_text, None);
+    }
+
+    #[test]
+    fn printed_label_keeps_its_place_and_number() {
+        let primary = figure(
+            "<figure><img src=\"x\" alt=\"\"><figcaption>Fig. 12. Head of <i>Cebus</i> capucinus.</figcaption></figure>",
+        );
+        let n = printed_figure_number(&primary.text).unwrap();
+        assert_eq!(n, 12);
+        let block = build_figure_block(
+            &primary,
+            None,
+            0,
+            0,
+            n,
+            &FigureLabel::Printed,
+            &SystemSlugs {
+                aa: "appleton-1875",
+                edition: "",
+            },
+        );
+        assert_eq!(block.figure_number, Some(12));
+        assert!(
+            block.html.contains(
+                "<figcaption><b>Fig. 12.</b> Head of <i>Cebus</i> capucinus.</figcaption>"
+            )
+        );
+        assert_eq!(block.sentences[0].text, "Fig. 12. Head of Cebus capucinus.");
+    }
+
+    #[test]
+    fn printed_label_spanning_two_numbers_takes_the_first() {
+        let html = "<figure><figcaption>Figs. 6 and 7. Ears.</figcaption></figure>";
+        assert_eq!(printed_figure_number(html), Some(6));
+        assert_eq!(
+            printed_figure_number("<figure><figcaption>Table.</figcaption></figure>"),
+            None
+        );
+        let unstopped = "<figure><figcaption>Fig 28 Head of female salmon.</figcaption></figure>";
+        assert_eq!(printed_figure_number(unstopped), Some(28));
+    }
+
+    #[test]
+    #[should_panic(expected = "needs caption text")]
+    fn unlabelled_printed_figure_needs_a_caption() {
+        let primary = figure("<figure><table></table><figcaption></figcaption></figure>");
+        build_figure_block(
+            &primary,
+            None,
+            0,
+            0,
+            79,
+            &FigureLabel::Printed,
+            &SystemSlugs {
+                aa: "appleton-1875",
+                edition: "",
+            },
+        );
     }
 }

@@ -46,6 +46,10 @@ pub struct Corpus {
     /// Figure caption label word ("Abbildung" for the German edition,
     /// "Figure" for the translation).
     pub figure_label: &'static str,
+    /// Figure captions open with the printing's own label ("Fig. 12."), which
+    /// supplies the figure's number in place of the pipeline's catalogue
+    /// numbering (darwin2).
+    pub printed_figure_numbers: bool,
     pub aa_system_slug: &'static str,
     pub edition_system_slug: &'static str,
     /// The 1790 first edition paginates its preface in Roman numerals and its
@@ -264,6 +268,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 translated_dir: meta::TRANSLATED_DIR.to_string(),
                 output_file: output_file.to_string(),
                 figure_label,
+                printed_figure_numbers: false,
                 aa_system_slug: meta::EDITION_SYSTEM_SLUG,
                 // No `{{ }}` system in this corpus; the empty slug fails
                 // loudly at import if such a marker ever appears.
@@ -374,6 +379,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 translated_dir: meta::TRANSLATED_DIR.to_string(),
                 output_file: output_file.to_string(),
                 figure_label,
+                printed_figure_numbers: false,
                 aa_system_slug: meta::AA_SYSTEM_SLUG,
                 edition_system_slug: meta::EDITION_SYSTEM_SLUG,
                 edition_sort_arabic_fallback: false,
@@ -479,6 +485,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 translated_dir: meta::TRANSLATED_DIR.to_string(),
                 output_file: output_file.to_string(),
                 figure_label,
+                printed_figure_numbers: false,
                 aa_system_slug: meta::AA_SYSTEM_SLUG,
                 edition_system_slug: meta::EDITION_SYSTEM_SLUG,
                 edition_sort_arabic_fallback: true,
@@ -584,6 +591,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 translated_dir: meta::TRANSLATED_DIR.to_string(),
                 output_file: output_file.to_string(),
                 figure_label,
+                printed_figure_numbers: false,
                 aa_system_slug: meta::AA_SYSTEM_SLUG,
                 edition_system_slug: meta::EDITION_SYSTEM_SLUG,
                 edition_sort_arabic_fallback: true,
@@ -678,6 +686,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 translated_dir: meta::TRANSLATED_DIR.to_string(),
                 output_file: output_file.to_string(),
                 figure_label,
+                printed_figure_numbers: false,
                 aa_system_slug: meta::AA_SYSTEM_SLUG,
                 // No `{{ }}` system in this corpus; the empty slug fails
                 // loudly at import if such a marker ever appears.
@@ -774,6 +783,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 translated_dir: meta::TRANSLATED_DIR.to_string(),
                 output_file: output_file.to_string(),
                 figure_label,
+                printed_figure_numbers: false,
                 aa_system_slug: meta::AA_SYSTEM_SLUG,
                 // No `{{ }}` system in this corpus; the empty slug fails
                 // loudly at import if such a marker ever appears.
@@ -891,6 +901,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 translated_dir: meta::TRANSLATED_DIR.to_string(),
                 output_file: output_file.to_string(),
                 figure_label,
+                printed_figure_numbers: false,
                 aa_system_slug: meta::PAGE_SYSTEM_SLUG,
                 edition_system_slug: meta::GW_SYSTEM_SLUG,
                 // GW pages are Arabic throughout; without the fallback every
@@ -992,6 +1003,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 translated_dir: meta::TRANSLATED_DIR.to_string(),
                 output_file: output_file.to_string(),
                 figure_label,
+                printed_figure_numbers: false,
                 aa_system_slug: meta::GW_SYSTEM_SLUG,
                 // No `{{ }}` system in this corpus; the empty slug fails
                 // loudly at import if such a marker ever appears.
@@ -1094,6 +1106,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 translated_dir: meta::TRANSLATED_DIR.to_string(),
                 output_file: output_file.to_string(),
                 figure_label,
+                printed_figure_numbers: false,
                 aa_system_slug: meta::PAGE_SYSTEM_SLUG,
                 // No `{{ }}` system in this corpus; the empty slug fails
                 // loudly at import if such a marker ever appears.
@@ -1161,6 +1174,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 translated_dir: String::new(),
                 output_file: meta::OUTPUT_FILE.to_string(),
                 figure_label: "Figure",
+                printed_figure_numbers: false,
                 aa_system_slug: meta::PAGE_SYSTEM_SLUG,
                 // No `{{ }}` system in this corpus; the empty slug fails
                 // loudly at import if such a marker ever appears.
@@ -1226,12 +1240,81 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 translated_dir: String::new(),
                 output_file: meta::OUTPUT_FILE.to_string(),
                 figure_label: "Figure",
+                printed_figure_numbers: false,
                 aa_system_slug: meta::PAGE_SYSTEM_SLUG,
                 // No `{{ }}` system in this corpus; the empty slug fails
                 // loudly at import if such a marker ever appears.
                 edition_system_slug: "",
                 edition_sort_arabic_fallback: false,
                 marker_labels: ("1859", "(none)"),
+                source_splitter_en: true,
+                strong_colon_splits: false,
+                paren_protected_splits: false,
+                reference_protected_splits: false,
+                enum_label_splits: false,
+                greek_splitter: false,
+                single_layer_source: false,
+                subpage_letter_sort: false,
+                section_remark_sort: false,
+                remark_fences: false,
+                node_source: None,
+                translation_slugs: None,
+            })
+        }
+        "darwin2" => {
+            use common::darwin2::{filenames, meta, toc};
+            let toc_entries = toc::flat_toc_entries();
+            Some(Corpus {
+                name: "darwin2",
+                book: book_data(BookSpec {
+                    slug: meta::BOOK_SLUG,
+                    title: meta::BOOK_TITLE,
+                    author: meta::AUTHOR,
+                    language: meta::LANGUAGE,
+                    source: meta::SOURCE,
+                    year: meta::YEAR,
+                    about: meta::ABOUT,
+                    licence: meta::LICENCE,
+                    imprint: Imprint {
+                        publisher: Some(meta::PUBLISHER),
+                        place: Some(meta::PUBLICATION_PLACE),
+                        volume: None,
+                        edition: Some(meta::EDITION),
+                        original_year: Some(meta::ORIGINAL_YEAR),
+                        original_year_circa: false,
+                    },
+                }),
+                reference_systems: vec![ReferenceSystemData {
+                    slug: meta::PAGE_SYSTEM_SLUG.to_string(),
+                    label: meta::PAGE_SYSTEM_LABEL.to_string(),
+                    ref_type: meta::PAGE_SYSTEM_REF_TYPE.to_string(),
+                    cite_priority: Some(meta::PAGE_CITE_PRIORITY),
+                    cite_template: Some(meta::PAGE_CITE_TEMPLATE.to_string()),
+                    inline_cite_template: Some(meta::PAGE_INLINE_CITE_TEMPLATE.to_string()),
+                    margin_prefix: None,
+                }],
+                // Single mode has one curated layer, so both TOCs are the same
+                // table and `reviewed_dir` is never read.
+                toc_reviewed: toc_entries.clone(),
+                toc_modernized: toc_entries,
+                toc_en: None,
+                filenames: filenames::all_filenames(),
+                position_number: filenames::position_number,
+                slugify: filenames::slugify,
+                modernized_dir: meta::CURATED_DIR.to_string(),
+                reviewed_dir: String::new(),
+                translated_dir: String::new(),
+                output_file: meta::OUTPUT_FILE.to_string(),
+                // Figures carry their printed "Fig. N." labels; only the two
+                // uncaptioned data tables take this catalogue label.
+                figure_label: "Table",
+                printed_figure_numbers: true,
+                aa_system_slug: meta::PAGE_SYSTEM_SLUG,
+                // No `{{ }}` system in this corpus; the empty slug fails
+                // loudly at import if such a marker ever appears.
+                edition_system_slug: "",
+                edition_sort_arabic_fallback: false,
+                marker_labels: ("1875", "(none)"),
                 source_splitter_en: true,
                 strong_colon_splits: false,
                 paren_protected_splits: false,
@@ -1291,6 +1374,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 translated_dir: String::new(),
                 output_file: meta::OUTPUT_FILE.to_string(),
                 figure_label: "Figure",
+                printed_figure_numbers: false,
                 aa_system_slug: meta::PAGE_SYSTEM_SLUG,
                 // No `{{ }}` system in this corpus; the empty slug fails
                 // loudly at import if such a marker ever appears.
@@ -1356,6 +1440,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 translated_dir: String::new(),
                 output_file: meta::OUTPUT_FILE.to_string(),
                 figure_label: "Figure",
+                printed_figure_numbers: false,
                 aa_system_slug: meta::PAGE_SYSTEM_SLUG,
                 // No `{{ }}` system in this corpus; the empty slug fails
                 // loudly at import if such a marker ever appears.
@@ -1429,6 +1514,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 translated_dir: String::new(),
                 output_file: meta::OUTPUT_FILE.to_string(),
                 figure_label: "Figure",
+                printed_figure_numbers: false,
                 aa_system_slug: meta::PAGE_SYSTEM_SLUG,
                 // No `{{ }}` system in this corpus; the empty slug fails
                 // loudly at import if such a marker ever appears.
@@ -1524,6 +1610,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                     meta::OUTPUT_FILE.to_string()
                 },
                 figure_label: "Figure",
+                printed_figure_numbers: false,
                 aa_system_slug: meta::PAGE_SYSTEM_SLUG,
                 // No `{{ }}` system in this corpus; the empty slug fails
                 // loudly at import if such a marker ever appears.
@@ -1645,6 +1732,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 translated_dir: meta::TRANSLATED_DIR.to_string(),
                 output_file: output_file.to_string(),
                 figure_label: if translation { "Figure" } else { "Abbildung" },
+                printed_figure_numbers: false,
                 aa_system_slug: meta::GW_SYSTEM_SLUG,
                 edition_system_slug: meta::PARAGRAPH_SYSTEM_SLUG,
                 edition_sort_arabic_fallback: false,
@@ -1755,7 +1843,7 @@ mod plato1_tests {
     fn no_other_corpus_is_single_layer_or_greek() {
         for name in [
             "kant0", "kant1", "kant2", "kant3", "kant4", "kant5", "hegel1", "hegel2", "hegel3",
-            "hobbes1", "darwin1", "darwin3", "darwin4", "peirce1",
+            "hobbes1", "darwin1", "darwin2", "darwin3", "darwin4", "peirce1",
         ] {
             let c = by_name(name, false).unwrap_or_else(|| panic!("{name} missing"));
             assert!(!c.single_layer_source, "{name} must not be single-layer");

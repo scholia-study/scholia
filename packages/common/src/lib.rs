@@ -12,6 +12,7 @@ pub type FlatTocEntry = (
 );
 
 pub mod darwin1;
+pub mod darwin2;
 pub mod darwin3;
 pub mod darwin4;
 pub mod drama;

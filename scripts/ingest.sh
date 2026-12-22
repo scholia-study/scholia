@@ -116,7 +116,7 @@ case "$corpus" in
     hobbes1)
         "$BIN" --input-file assets/hobbes1/derived/output.json "$@"
         ;;
-    darwin1 | darwin3 | darwin4)
+    darwin1 | darwin2 | darwin3 | darwin4)
         "$BIN" --input-file "assets/$corpus/derived/output.json" "$@"
         ;;
     peirce1)

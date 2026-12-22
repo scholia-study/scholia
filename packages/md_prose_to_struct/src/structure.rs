@@ -21,12 +21,12 @@ use common::sentences::{
     strip_forced_splits_keep_runs, take_run_marker, unescape_periods,
 };
 use regex::Regex;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
 use text_struct::parse::resolve_marker_to_sentence;
 
 use crate::corpus::Corpus;
-use crate::figure::{SystemSlugs, build_figure_block};
+use crate::figure::{FigureLabel, SystemSlugs, build_figure_block, printed_figure_number};
 use crate::html::{FOOTNOTE_REF_RE, md_to_html, md_to_plain};
 use crate::model::*;
 use crate::parse::{
@@ -153,6 +153,7 @@ struct BlockCtx<'a> {
     /// English for translation).
     splitter: Splitter,
     figure_label: &'a str,
+    printed_figure_numbers: bool,
     /// Splitter for heading blocks — the base splitter, without the prose
     /// herald/enumerator rules that would carve a title apart.
     heading_splitter: Splitter,
@@ -250,6 +251,7 @@ pub fn build_output(corpus: &Corpus, mode: Mode, parsed_files: &[ParsedFile]) ->
             split_sentences_forced
         },
         figure_label: corpus.figure_label,
+        printed_figure_numbers: corpus.printed_figure_numbers,
         // Same selection as `splitter`, minus the peirce prose rules. No Greek
         // arm here: this corpus's division headings are English editorial
         // titles present in both editions, so they must split identically on
@@ -277,8 +279,13 @@ pub fn build_output(corpus: &Corpus, mode: Mode, parsed_files: &[ParsedFile]) ->
     let mut counters = Counters {
         paragraph: 1,
         sentence: 1,
-        figure: 1,
+        figure: if corpus.printed_figure_numbers {
+            last_printed_figure_number(parsed_files) + 1
+        } else {
+            1
+        },
         margin_note: 0,
+        attached_footnotes: HashSet::new(),
     };
     let lookups = Lookups {
         marker_map: &marker_map,
@@ -364,11 +371,35 @@ fn to_owned_entries(entries: &[crate::corpus::FlatEntry]) -> Vec<Entry> {
         .collect()
 }
 
+/// The highest printed figure number in the book, checking that no number is
+/// printed twice. Figures the printing leaves unnumbered are numbered after
+/// it, so every figure still has its own address.
+fn last_printed_figure_number(parsed_files: &[ParsedFile]) -> i32 {
+    let mut seen = HashSet::new();
+    for pf in parsed_files {
+        for block in &pf.blocks {
+            if let ParsedBlockType::Figure = block.block_type
+                && let Some(n) = printed_figure_number(&block.text)
+            {
+                assert!(
+                    seen.insert(n),
+                    "file index {}: figure number {n} is printed twice",
+                    pf.flat_index + 1
+                );
+            }
+        }
+    }
+    seen.into_iter().max().unwrap_or(0)
+}
+
 struct Counters {
     paragraph: i32,
     sentence: i32,
     figure: i32,
     margin_note: i32,
+    /// A note the print calls twice (Darwin's "Lubbock" note on p. 589) is
+    /// attached at its first call only; later calls keep their marker.
+    attached_footnotes: HashSet<i32>,
 }
 
 struct Lookups<'a> {
@@ -387,15 +418,26 @@ fn build_block(
     ctx: &BlockCtx<'_>,
 ) -> ContentBlockData {
     if let ParsedBlockType::Figure = &block.block_type {
-        let n = counters.figure;
-        counters.figure += 1;
+        let printed = ctx
+            .printed_figure_numbers
+            .then(|| printed_figure_number(&block.text))
+            .flatten();
+        let n = printed.unwrap_or_else(|| {
+            counters.figure += 1;
+            counters.figure - 1
+        });
+        let label = if printed.is_some() {
+            FigureLabel::Printed
+        } else {
+            FigureLabel::Catalogue(ctx.figure_label)
+        };
         return build_figure_block(
             block,
             original_block,
             block_pos,
             flat_index,
             n,
-            ctx.figure_label,
+            &label,
             &SystemSlugs {
                 aa: ctx.aa_system_slug,
                 edition: ctx.edition_system_slug,
@@ -568,6 +610,9 @@ fn build_block(
             .filter_map(|caps| {
                 let number: i32 = caps[1].parse().ok()?;
                 let key = lookups.number_to_key.get(&number)?;
+                if !counters.attached_footnotes.insert(number) {
+                    return None;
+                }
                 let content = lookups.footnote_content.get(key)?;
 
                 // Sentence-split the footnote body. A reviewed layer splits at
@@ -859,6 +904,7 @@ mod tests {
         BlockCtx {
             splitter: split_sentences_forced,
             figure_label: "Abbildung",
+            printed_figure_numbers: false,
             heading_splitter: split_sentences_forced,
             aa_system_slug: "aa_iii",
             edition_system_slug: "b_edition",
@@ -903,6 +949,7 @@ mod tests {
             sentence: 1,
             figure: 1,
             margin_note: 0,
+            attached_footnotes: HashSet::new(),
         };
 
         let block = build_block(&sep, Some(&sep), 4, 0, &mut counters, &lookups, &test_ctx());
@@ -940,6 +987,7 @@ mod tests {
             sentence: 20,
             figure: 1,
             margin_note: 0,
+            attached_footnotes: HashSet::new(),
         };
         let ctx = BlockCtx {
             section_remark_sort: true,
@@ -978,6 +1026,7 @@ mod tests {
             sentence: 1,
             figure: 1,
             margin_note: 0,
+            attached_footnotes: HashSet::new(),
         };
         build_block(&remark, None, 0, 0, &mut counters, &lookups, &test_ctx());
     }
@@ -1003,6 +1052,7 @@ mod tests {
             sentence: 1,
             figure: 1,
             margin_note: 0,
+            attached_footnotes: HashSet::new(),
         };
 
         let out = build_block(&block, None, 0, 0, &mut counters, &lookups, &test_ctx());
@@ -1037,6 +1087,7 @@ mod tests {
             sentence: 1,
             figure: 1,
             margin_note: 0,
+            attached_footnotes: HashSet::new(),
         };
 
         // Pass the same block as modernized + original (identical run structure).
@@ -1101,6 +1152,7 @@ Weil die Kategorien fortgehen.
             sentence: 1,
             figure: 1,
             margin_note: 0,
+            attached_footnotes: HashSet::new(),
         };
 
         let out = build_block(
@@ -1171,6 +1223,7 @@ Weil die Kategorien fortgehen.
             sentence: 1,
             figure: 1,
             margin_note: 0,
+            attached_footnotes: HashSet::new(),
         };
 
         let ctx = BlockCtx {
@@ -1246,6 +1299,7 @@ Weil die Kategorien fortgehen.
             sentence: 1,
             figure: 1,
             margin_note: 0,
+            attached_footnotes: HashSet::new(),
         };
 
         let ctx = BlockCtx {
@@ -1267,6 +1321,49 @@ Weil die Kategorien fortgehen.
             "Notes here."
         );
         assert!(out.sentences[0].margin_notes.is_empty());
+    }
+
+    #[test]
+    fn test_note_called_twice_attaches_once() {
+        let block = ParsedBlock {
+            block_type: ParsedBlockType::Paragraph,
+            text: "First call.[^1] Second call.[^1]".to_string(),
+            markers: Vec::new(),
+        };
+
+        let marker_map = HashMap::new();
+        let key = (0, "1".to_string());
+        let footnote_content = HashMap::from([(
+            key.clone(),
+            FootnoteContent {
+                text: "The note.".to_string(),
+                original_text: None,
+            },
+        )]);
+        let number_to_key = HashMap::from([(1, key)]);
+        let lookups = Lookups {
+            marker_map: &marker_map,
+            footnote_content: &footnote_content,
+            number_to_key: &number_to_key,
+        };
+        let mut counters = Counters {
+            paragraph: 1,
+            sentence: 1,
+            figure: 1,
+            margin_note: 0,
+            attached_footnotes: HashSet::new(),
+        };
+
+        let ctx = BlockCtx {
+            splitter: split_sentences_en_forced,
+            ..test_ctx()
+        };
+        let out = build_block(&block, None, 0, 0, &mut counters, &lookups, &ctx);
+
+        assert_eq!(out.sentences.len(), 2);
+        assert_eq!(out.sentences[0].footnotes.len(), 1);
+        assert!(out.sentences[1].footnotes.is_empty());
+        assert!(out.sentences[1].html.contains("<sup>1</sup>"));
     }
 
     #[test]
@@ -1296,6 +1393,7 @@ Weil die Kategorien fortgehen.
             sentence: 1,
             figure: 1,
             margin_note: 0,
+            attached_footnotes: HashSet::new(),
         };
 
         build_block(

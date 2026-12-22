@@ -76,7 +76,7 @@ case "$command" in
             echo "error: description must be lowercase words joined by hyphens" >&2
             exit 1
         fi
-        mkdir -p "$images"
+        mkdir -p "$images" "$(dirname "$list")"
         work="$(mktemp -d)"
         trap 'rm -rf "$work"' EXIT
         convert "$picture" -auto-orient -background white -flatten \

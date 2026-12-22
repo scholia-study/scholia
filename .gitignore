@@ -53,6 +53,9 @@ assets/hegel4/*
 !assets/darwin1/
 assets/darwin1/*
 !assets/darwin1/curated/
+!assets/darwin2/
+assets/darwin2/*
+!assets/darwin2/curated/
 !assets/darwin3/
 assets/darwin3/*
 !assets/darwin3/curated/
