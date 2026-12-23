@@ -3,7 +3,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: ingest-plato32-bootstrap
+  name: ingest-plato32-945eaffc65be
   labels:
     ingest: plato32
   annotations:
@@ -31,7 +31,7 @@ spec:
             - name: CORPUS
               value: plato32
             - name: DERIVED_HASH
-              value: ""
+              value: "945eaffc65be"
             - name: NTFY_URL
               valueFrom:
                 secretKeyRef:
