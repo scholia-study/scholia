@@ -4,7 +4,7 @@
 //! split/merge only reshuffles ordinals inside the one affected unit, so the
 //! aligner just needs each unit's old rows and new texts.
 
-use common::textmatch::{concat_similarity, normalized_eq, similarity};
+use common::textmatch::{concat_similarity, normalize_for_match, normalized_eq, similarity};
 use uuid::Uuid;
 
 /// Concatenation similarity required to accept a split/merge hypothesis.
@@ -12,6 +12,11 @@ const SPLIT_MERGE_MIN_SIM: f64 = 0.90;
 /// Below this, a same-count sentence is too different to be a plausible
 /// in-place edit — treat as a scrambled unit and abort.
 const SCRAMBLE_MIN_SIM: f64 = 0.25;
+/// Up to this length a letter-by-letter ratio says nothing: "I do." → "Yes." is
+/// an ordinary edit that scores 0.20.
+const SHORT_SENTENCE_MAX_CHARS: usize = 40;
+/// At or above this, a sentence counts as resembling another one in its unit.
+const REORDER_MIN_SIM: f64 = 0.60;
 
 /// An existing sentence row in the unit being reconciled.
 pub struct Existing {
@@ -41,6 +46,19 @@ fn trunc(s: &str) -> String {
     }
 }
 
+/// Whether the dissimilar pair at `i` is a short sentence reworded in place, not
+/// one half of a reorder: neither side may resemble a sentence at another
+/// position in the unit.
+fn is_short_rewording(old: &[Existing], new: &[&str], i: usize) -> bool {
+    let is_short = |s: &str| normalize_for_match(s).chars().count() <= SHORT_SENTENCE_MAX_CHARS;
+    is_short(&old[i].text)
+        && is_short(new[i])
+        && (0..new.len()).filter(|&j| j != i).all(|j| {
+            similarity(&old[j].text, new[i]) < REORDER_MIN_SIM
+                && similarity(&old[i].text, new[j]) < REORDER_MIN_SIM
+        })
+}
+
 /// Align one unit's existing rows against the desired sentence texts. Returns an
 /// error (caller aborts the whole run) for any ambiguous change. `label`
 /// identifies the unit in error messages (e.g. `"node 001 / block 2"`,
@@ -54,12 +72,13 @@ pub fn plan_block(label: &str, old: &[Existing], new: &[&str]) -> Result<BlockPl
 
     // No count change → 1:1 by position. Each pair is an unchanged sentence or
     // an in-place edit; both keep the UUID. A pair too dissimilar to be an edit
-    // signals a hidden reorder/replace we won't risk mis-anchoring.
+    // signals a hidden reorder/replace we won't risk mis-anchoring, unless it is
+    // a short sentence, where the ratio can't tell.
     if m == n {
         for i in 0..n {
             if !normalized_eq(&old[i].text, new[i]) {
                 let sim = similarity(&old[i].text, new[i]);
-                if sim < SCRAMBLE_MIN_SIM {
+                if sim < SCRAMBLE_MIN_SIM && !is_short_rewording(old, new, i) {
                     return Err(format!(
                         "{label}: sentence {} changed too drastically to match safely \
                          (similarity {sim:.2}); use `just db-reload`",
@@ -242,5 +261,39 @@ mod tests {
         let old = vec![ex(1, "One."), ex(2, "Two."), ex(3, "Three.")];
         let plan = plan_block("t", &old, &["One.", "Three."]).unwrap();
         assert_eq!(plan.retired, vec![(Uuid::from_u128(2), None)]);
+    }
+
+    #[test]
+    fn short_reply_reworded_keeps_uuid() {
+        let old = vec![ex(1, "I do.")];
+        let plan = plan_block("t", &old, &["Yes."]).unwrap();
+        assert_eq!(plan.assignment, vec![Some(Uuid::from_u128(1))]);
+
+        let old = vec![ex(1, "What?"), ex(2, "Don't they have the greatest power?")];
+        let new = [
+            "What do you mean, not regarded?",
+            "Don't they have the greatest power?",
+        ];
+        let plan = plan_block("t", &old, &new).unwrap();
+        assert_eq!(
+            plan.assignment,
+            vec![Some(Uuid::from_u128(1)), Some(Uuid::from_u128(2))]
+        );
+        assert!(plan.retired.is_empty());
+    }
+
+    #[test]
+    fn reordered_short_sentences_abort() {
+        let old = vec![ex(1, "I do."), ex(2, "Yes.")];
+        assert!(plan_block("t", &old, &["Yes.", "I do."]).is_err());
+        assert!(plan_block("t", &old, &["Yes.", "Quite so, Socrates."]).is_err());
+        assert!(plan_block("t", &old, &["Of course not.", "I do."]).is_err());
+    }
+
+    #[test]
+    fn long_sentence_replaced_aborts() {
+        let long = "It was the custom there to hold the festival in the spring.";
+        assert!(plan_block("t", &[ex(1, long)], &["Yes."]).is_err());
+        assert!(plan_block("t", &[ex(1, "Yes.")], &[long]).is_err());
     }
 }
