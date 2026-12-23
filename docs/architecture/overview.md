@@ -35,7 +35,7 @@ See ADR 0006.
   ibsen1_xml_to_md                                                      (HIS TEI)
   kant0_tei_to_md                                                       (DTA TEI, kant1-aligned)
   hobbes1_tei_to_md                                                     (EEBO-TCP TEI)
-  plato1_tei_to_md · plato2_tei_to_md                                   (Perseus EpiDoc TEI)
+  plato1_tei_to_md · plato_staged_tei_to_md                             (Perseus EpiDoc TEI)
 
                     assets/<corpus>/curated/  (tracked, human-edited MD)
                                  │
@@ -46,14 +46,15 @@ See ADR 0006.
                           kant5|hegel1|hegel2|      page systems. --translation
                           hegel3|hegel4|hobbes1|    = 1:1 locked edition;
                           darwin1|darwin2|darwin3|
-                          darwin4|peirce1|plato1
+                          darwin4|peirce1|plato1|
+                          plato25|plato26|plato27
                           [--translation|--single]  --single = one curated
                                                     layer, no orthography pair
   md_poetry_to_struct   --corpus shakespeare1|milton1  verse: line-per-sentence,
                                                     indent levels
-  md_drama_to_struct    --corpus ibsen1|plato2      drama: @ speaker / @stage /
-                        [--translation]             | verse / {{{ N }}} pages.
-                                                    plato2 adds the Greek
+  md_drama_to_struct    --corpus ibsen1|plato2|     drama: @ speaker / @stage /
+                          …|plato24                 | verse / {{{ N }}} pages.
+                        [--translation]             plato2–24 add the Greek
                                                     splitter + Stephanus markers
                                  │
                                  ▼
@@ -84,7 +85,7 @@ See ADR 0006.
   ─────────────────────────────────────────────────────────────────────────
   common                sentence splitters (de/en/grc/structural) · per-corpus
                         data modules (kant0..5, hegel1..4, hobbes1,
-                        darwin1, darwin2, darwin3, darwin4, peirce1, plato1, plato2, shakespeare1, milton1,
+                        darwin1, darwin2, darwin3, darwin4, peirce1, plato1..24, shakespeare1, milton1,
                         ibsen1) · drama (the shared drama node shape) ·
                         textmatch · epub tooling
   reconcile             align / deps / hash / keys / orchestrate — the
@@ -100,7 +101,7 @@ flowchart TB
         direction LR
         ocr["kant1_ocr_to_lines"] --> lines["kant1_lines_to_elements"] --> elem["kant1_elements_to_md"]
         tei["ibsen1_xml_to_md<br/>kant0_tei_to_md"]
-        greek["plato1_tei_to_md<br/>plato2_tei_to_md"]
+        greek["plato1_tei_to_md<br/>plato_staged_tei_to_md"]
     end
 
     curated[("assets/&lt;corpus&gt;/curated/<br/>human-reviewed MD — tracked")]
@@ -108,9 +109,9 @@ flowchart TB
 
     subgraph parsers ["genre parsers (corpus = config)"]
         direction LR
-        prose["md_prose_to_struct<br/>--corpus kant0|kant1|kant2|kant3|kant4|kant5|hegel1|hegel2|hegel3|hegel4|hobbes1|darwin1|darwin2|darwin3|darwin4|peirce1|plato1"]
+        prose["md_prose_to_struct<br/>--corpus kant0|kant1|kant2|kant3|kant4|kant5|hegel1|hegel2|hegel3|hegel4|hobbes1|darwin1|darwin2|darwin3|darwin4|peirce1|plato1|plato25|plato26|plato27"]
         poetry["md_poetry_to_struct<br/>--corpus shakespeare1|milton1"]
-        drama["md_drama_to_struct<br/>--corpus ibsen1|plato2"]
+        drama["md_drama_to_struct<br/>--corpus ibsen1|plato2|…|plato24"]
     end
 
     curated --> parsers

@@ -1,6 +1,6 @@
 //! A tiny regex-driven tokenizer for Perseus's EpiDoc TEI, not a general XML
-//! parser. The body's element set is small and fixed — verified by counting
-//! (see `ALLOWED_ELEMENTS`) — so a hand-rolled tag scanner plus an explicit
+//! parser. The element set is small and fixed across the staged dialogues
+//! (see `ALLOWED_ELEMENTS`), so a hand-rolled tag scanner plus an explicit
 //! open-element stack is simpler and easier to audit than pulling in a DOM
 //! crate for a document this regular. No entities, no CDATA, no comments and
 //! no unquoted/single-quoted attributes appear in the source, so none of
@@ -11,8 +11,8 @@ use std::sync::LazyLock;
 
 use regex::Regex;
 
-/// Exhaustive, per the spec's element count. Anything else in the body is a
-/// shape the converter was not told about and must not silently swallow.
+/// Exhaustive for the staged dialogues. Anything else in the body is a shape
+/// the converter was not told about and must not silently swallow.
 pub const ALLOWED_ELEMENTS: &[&str] = &[
     "milestone",
     "div",
@@ -27,6 +27,11 @@ pub const ALLOWED_ELEMENTS: &[&str] = &[
     "add",
     "gap",
     "cit",
+    "head",
+    "sic",
+    "corr",
+    "term",
+    "emph",
 ];
 
 #[derive(Debug, Clone, PartialEq)]
@@ -76,7 +81,7 @@ fn push_node(stack: &mut [Frame], top: &mut Vec<Node>, node: Node) {
 /// Parse the inside of `<body>...</body>` (pass the whole `<body>...</body>`
 /// span; the wrapping tag itself is skipped like any other allowed element
 /// would be — it isn't in `ALLOWED_ELEMENTS` on purpose, since "the body" is
-/// the scope the spec's element count is verified against, not an element
+/// the scope the element set is checked against, not an element
 /// inside it) into a flat list of top-level nodes.
 pub fn parse_body(body_span: &str) -> Result<Vec<Node>, String> {
     let inner_start = body_span.find('>').map(|i| i + 1).unwrap_or(0);

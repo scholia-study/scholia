@@ -27,6 +27,11 @@ pub enum Piece {
     Line(String),
     /// An `ed="P" unit="para"` milestone: a paragraph break hint.
     ParaBreak,
+    /// Where a speech inside a narrated dialogue begins or ends. The source
+    /// marks these even where it lost Burnet's dash between two of them.
+    SpeechEdge {
+        opens: bool,
+    },
     /// A genuine (non-merge) `<said>`: the speaker line a division renderer
     /// must emit before the pieces that follow, up to the next `TurnStart`.
     TurnStart {
@@ -63,10 +68,16 @@ pub struct ReportRow {
 
 #[derive(Default)]
 pub struct Ctx {
+    /// One voice tells the whole dialogue, so `<said>` starts no speaker line.
+    pub narrated: bool,
     pub current_stephanus: Option<String>,
     pub report: Vec<ReportRow>,
     pub said_index: usize,
+    /// (section, element, text) for every `<sic>` and `<corr>`: readings Perseus
+    /// itself doubted, which the reviewer must rule on.
+    pub doubted: Vec<(String, String, String)>,
     last_report_idx: Option<usize>,
+    said_depth: usize,
 }
 
 static WS_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\s+").unwrap());
@@ -111,6 +122,11 @@ fn milestone_kind(attrs: &HashMap<String, String>) -> MilestoneKind {
     match (unit, resp, ed) {
         (Some("page"), _, _) => MilestoneKind::Page,
         (Some("para"), _, Some("P")) => MilestoneKind::Para,
+        (Some("section"), None, _)
+            if attrs.get("n").map(String::as_str) == Some("imbedded dialogue") =>
+        {
+            MilestoneKind::Para
+        }
         (Some("section"), Some("Stephanus"), _) => {
             let n = attrs
                 .get("n")
@@ -187,14 +203,24 @@ pub fn render_inline(nodes: &[Node], ctx: &mut Ctx) -> String {
                     out.push_str(&render_inline(children, ctx));
                     out.push(']');
                 }
-                other => panic!(
-                    "unexpected inline element <{other}> nested inside add/del/l — the spec's \
-                     exhaustive nesting check did not anticipate this"
-                ),
+                "sic" | "corr" => {
+                    record_doubted(node, name, ctx);
+                    out.push_str(&render_inline(children, ctx));
+                }
+                "term" | "emph" => out.push_str(&render_inline(children, ctx)),
+                other => panic!("unexpected inline element <{other}> nested inside add/del/l"),
             },
         }
     }
     out
+}
+
+fn record_doubted(node: &Node, name: &str, ctx: &mut Ctx) {
+    ctx.doubted.push((
+        ctx.current_stephanus.clone().unwrap_or_default(),
+        name.to_string(),
+        collapse_ws(&plain_text(node)).trim().to_string(),
+    ));
 }
 
 fn record_quote_report(node: &Node, ctx: &mut Ctx, kind: QuoteKind) {
@@ -253,6 +279,51 @@ fn render_said(attrs: &HashMap<String, String>, children: &[Node], ctx: &mut Ctx
     out
 }
 
+fn holds_whole_speeches(children: &[Node]) -> bool {
+    children
+        .iter()
+        .any(|c| matches!(c, Node::Element { name, .. } if name == "said"))
+}
+
+/// Burnet supplies whole speeches in places, and the source then wraps the
+/// `<said>` in `<add>`. The bracket belongs on the words, not on the speaker,
+/// so each speech gets its own around what follows its `<label>`.
+fn bracket_inside_speeches(children: &[Node]) -> Vec<Node> {
+    children
+        .iter()
+        .map(|child| match child {
+            Node::Element {
+                name,
+                attrs,
+                children,
+            } if name == "said" => {
+                let words = 1 + children
+                    .iter()
+                    .position(|c| matches!(c, Node::Element { name, .. } if name == "label"))
+                    .expect("a supplied speech carries its <label>");
+                let mut supplied = children[words..].to_vec();
+                if let Some(Node::Text(first)) = supplied.first_mut() {
+                    *first = first.trim_start().to_string();
+                }
+                let mut inner = children[..words].to_vec();
+                inner.push(Node::Text(" ".to_string()));
+                inner.push(Node::Element {
+                    name: "add".to_string(),
+                    attrs: HashMap::new(),
+                    children: supplied,
+                });
+                Node::Element {
+                    name: name.clone(),
+                    attrs: attrs.clone(),
+                    children: inner,
+                }
+            }
+            Node::Text(s) if s.trim().is_empty() => child.clone(),
+            other => panic!("unexpected content beside a supplied speech: {other:?}"),
+        })
+        .collect()
+}
+
 /// Block-level rendering for the direct content of `<body>` (and everything
 /// beneath it). Returns the flattened sequence of [`Piece`]s for the whole
 /// span passed in.
@@ -270,7 +341,26 @@ pub fn render_block(nodes: &[Node], ctx: &mut Ctx) -> Vec<Piece> {
                     validate_div_shape(attrs);
                     out.extend(render_block(children, ctx));
                 }
-                "p" | "cit" => out.extend(render_block(children, ctx)),
+                "head" => {}
+                "sic" | "corr" => {
+                    record_doubted(node, name, ctx);
+                    out.extend(render_block(children, ctx));
+                }
+                "p" | "cit" | "term" | "emph" => out.extend(render_block(children, ctx)),
+                "said" if ctx.narrated => {
+                    // The outermost one is the narrator, reopened on each page.
+                    let is_speech = ctx.said_depth > 0;
+                    ctx.said_depth += 1;
+                    let content = render_block(children, ctx);
+                    ctx.said_depth -= 1;
+                    if is_speech {
+                        out.push(Piece::SpeechEdge { opens: true });
+                        out.extend(content);
+                        out.push(Piece::SpeechEdge { opens: false });
+                    } else {
+                        out.extend(content);
+                    }
+                }
                 "said" => out.extend(render_said(attrs, children, ctx)),
                 "label" => unreachable!(
                     "render_said strips <label> before calling render_block on its siblings"
@@ -301,6 +391,9 @@ pub fn render_block(nodes: &[Node], ctx: &mut Ctx) -> Vec<Piece> {
                     }
                 }
                 "l" => out.push(Piece::Line(render_inline(children, ctx))),
+                "add" if holds_whole_speeches(children) => {
+                    out.extend(render_block(&bracket_inside_speeches(children), ctx));
+                }
                 "add" => out.push(Piece::Prose(format!("⟨{}⟩", render_inline(children, ctx)))),
                 "del" => out.push(Piece::Prose(format!("[{}]", render_inline(children, ctx)))),
                 "gap" => {
@@ -336,6 +429,19 @@ pub fn find_markers(pieces: &[Piece]) -> Vec<String> {
         .collect()
 }
 
+/// The words of the speech whose `TurnStart` sits at `turn`, markers removed.
+pub fn turn_text(pieces: &[Piece], turn: usize) -> String {
+    let words: String = pieces[turn + 1..]
+        .iter()
+        .take_while(|p| !matches!(p, Piece::TurnStart { .. }))
+        .map(|p| match p {
+            Piece::Prose(s) | Piece::Line(s) => marker_free(s),
+            _ => " ".to_string(),
+        })
+        .collect();
+    collapse_ws(&words).trim().to_string()
+}
+
 /// Every `TurnStart` in a piece stream, in document order.
 pub fn find_turns(pieces: &[Piece]) -> Vec<(usize, &str, usize, Option<&str>)> {
     pieces
@@ -362,6 +468,9 @@ fn finalize_paragraph(pieces: &[Piece]) -> String {
                 lines.push(String::new());
             }
             Piece::ParaBreak => unreachable!("ParaBreak must be split out before finalizing"),
+            Piece::SpeechEdge { .. } => {
+                unreachable!("SpeechEdge must be resolved before finalizing")
+            }
             Piece::TurnStart { .. } => {
                 unreachable!("TurnStart must be split into its own speech before finalizing")
             }
@@ -444,26 +553,84 @@ pub fn render_paragraphs(pieces: &[Piece]) -> Vec<String> {
     attach_orphan_markers(paragraphs)
 }
 
-/// Renders one division's span of pieces into `@ Speaker` blocks. The span
-/// must open on a [`Piece::TurnStart`] — every division boundary lands there
-/// by construction, since divisions never split a speech.
+/// Resolves the [`Piece::SpeechEdge`]s of a narrated dialogue. One speech
+/// ending where the next begins, with no paragraph break between, is a change of
+/// speaker inside a paragraph, which Burnet prints as a dash.
+pub fn restore_exchange_dashes(pieces: Vec<Piece>) -> Vec<Piece> {
+    let mut out = Vec::with_capacity(pieces.len());
+    let mut speech_just_ended = false;
+    for piece in pieces {
+        match piece {
+            Piece::SpeechEdge { opens: false } => speech_just_ended = true,
+            Piece::SpeechEdge { opens: true } => {
+                if speech_just_ended {
+                    out.push(Piece::Prose("—".to_string()));
+                }
+                speech_just_ended = false;
+            }
+            Piece::Prose(ref s) if s.trim().is_empty() || marker_value(s).is_some() => {
+                out.push(piece);
+            }
+            _ => {
+                speech_just_ended = false;
+                out.push(piece);
+            }
+        }
+    }
+    out
+}
+
+static EXCHANGE_DASH_RE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?m)([.;]\]?|^)[ \t]*((?:\{\{\{[^}]*\}\}\}[ \t]*)?)—[ \t]*(\S)").unwrap()
+});
+static LOOSE_DASH_RE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"([^\s.;\]}])[ \t]*—[ \t]*(\p{Greek})").unwrap());
+static LINE_START_SPACE_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^[ \t]+").unwrap());
+static FUSED_MARKER_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(\}\}\})(\S)").unwrap());
+
+/// Renders one division of a narrated dialogue. A dash that changes the speaker
+/// is spaced on both sides so that each reply is a sentence of its own; any
+/// other dash is closed up. Verse is an indented run, as in plato1.
+pub fn render_narration(pieces: &[Piece]) -> String {
+    render_paragraphs(pieces)
+        .iter()
+        .map(|paragraph| {
+            let text = FUSED_MARKER_RE.replace_all(paragraph, "$1 $2");
+            let text = LOOSE_DASH_RE.replace_all(&text, "$1—$2");
+            let text = EXCHANGE_DASH_RE.replace_all(&text, "$1 $2— $3");
+            let text = LINE_START_SPACE_RE.replace_all(&text, "");
+            text.lines()
+                .map(|line| match line.strip_prefix("| ") {
+                    Some(verse) => format!("+ {verse}"),
+                    None => line.to_string(),
+                })
+                .collect::<Vec<_>>()
+                .join("\n")
+        })
+        .collect::<Vec<_>>()
+        .join("\n\n")
+}
+
+/// Renders one division's span of pieces into `@ Speaker` blocks. What precedes
+/// the first [`Piece::TurnStart`] continues a speech begun in the division
+/// before, so it gets no speaker line.
 pub fn render_speeches(pieces: &[Piece]) -> String {
-    let mut speeches: Vec<(&str, Vec<Piece>)> = Vec::new();
+    let mut speeches: Vec<(Option<&str>, Vec<Piece>)> = vec![(None, Vec::new())];
     for p in pieces {
         match p {
-            Piece::TurnStart { speaker, .. } => speeches.push((speaker.as_str(), Vec::new())),
-            other => speeches
-                .last_mut()
-                .expect("division span must open on a TurnStart")
-                .1
-                .push(other.clone()),
+            Piece::TurnStart { speaker, .. } => {
+                speeches.push((Some(speaker.as_str()), Vec::new()));
+            }
+            other => speeches.last_mut().unwrap().1.push(other.clone()),
         }
     }
     speeches
         .into_iter()
-        .map(|(speaker, content)| {
-            let paragraphs = render_paragraphs(&content);
-            format!("@ {speaker}\n\n{}", paragraphs.join("\n\n"))
+        .flat_map(|(speaker, content)| {
+            speaker
+                .map(|name| format!("@ {name}"))
+                .into_iter()
+                .chain(render_paragraphs(&content))
         })
         .collect::<Vec<_>>()
         .join("\n\n")
@@ -476,6 +643,31 @@ mod tests {
 
     fn nodes(xml: &str) -> Vec<Node> {
         parse_body(&format!("<body>{xml}</body>")).unwrap()
+    }
+
+    fn narrate(xml: &str) -> String {
+        let mut ctx = Ctx {
+            narrated: true,
+            ..Ctx::default()
+        };
+        let pieces = render_block(&nodes(xml), &mut ctx);
+        render_narration(&restore_exchange_dashes(pieces))
+    }
+
+    #[test]
+    fn narrated_change_of_speaker_gets_a_spaced_dash() {
+        assert_eq!(
+            narrate("<said><p><said>πῶς;</said> <said>οὐδαμῶς.</said></p></said>"),
+            "πῶς; — οὐδαμῶς."
+        );
+    }
+
+    #[test]
+    fn narrators_own_words_between_speeches_get_no_dash() {
+        assert_eq!(
+            narrate("<said><p><said>πῶς;</said> ἦν δ’ ἐγώ. <said>οὐδαμῶς.</said></p></said>"),
+            "πῶς; ἦν δ’ ἐγώ. οὐδαμῶς."
+        );
     }
 
     #[test]
@@ -745,6 +937,34 @@ mod tests {
         );
         let turns = find_turns(&pieces);
         assert_eq!(turns, vec![(0, "Καλλίκλης", 0, Some("447a"))]);
+    }
+}
+
+#[cfg(test)]
+mod doubted_reading_tests {
+    use super::*;
+    use crate::xml::parse_body;
+
+    #[test]
+    fn sic_and_corr_keep_their_text_and_are_reported() {
+        let nodes = parse_body("<body>a <sic>b</sic> <emph>c</emph></body>").unwrap();
+        let mut ctx = Ctx {
+            current_stephanus: Some("98c".to_string()),
+            ..Default::default()
+        };
+        let pieces = render_block(&nodes, &mut ctx);
+        assert_eq!(render_paragraphs(&pieces), vec!["a b c"]);
+        assert_eq!(
+            ctx.doubted,
+            vec![("98c".to_string(), "sic".to_string(), "b".to_string())]
+        );
+    }
+
+    #[test]
+    fn head_is_dropped() {
+        let nodes = parse_body("<body><head>Μένων</head>a</body>").unwrap();
+        let pieces = render_block(&nodes, &mut Ctx::default());
+        assert_eq!(render_paragraphs(&pieces), vec!["a"]);
     }
 }
 

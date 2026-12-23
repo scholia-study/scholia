@@ -135,6 +135,131 @@ case "$corpus" in
         "$BIN" --input-file assets/plato2/derived/translation_output.json \
                --source-book-slug gorgias-grc "$@"
         ;;
+    plato3)
+        "$BIN" --input-file assets/plato3/derived/output.json "$@"
+        "$BIN" --input-file assets/plato3/derived/translation_output.json \
+               --source-book-slug euthyphro-grc "$@"
+        ;;
+    plato4)
+        "$BIN" --input-file assets/plato4/derived/output.json "$@"
+        "$BIN" --input-file assets/plato4/derived/translation_output.json \
+               --source-book-slug crito-grc "$@"
+        ;;
+    plato5)
+        "$BIN" --input-file assets/plato5/derived/output.json "$@"
+        "$BIN" --input-file assets/plato5/derived/translation_output.json \
+               --source-book-slug meno-grc "$@"
+        ;;
+    plato6)
+        "$BIN" --input-file assets/plato6/derived/output.json "$@"
+        "$BIN" --input-file assets/plato6/derived/translation_output.json \
+               --source-book-slug ion-grc "$@"
+        ;;
+    plato7)
+        "$BIN" --input-file assets/plato7/derived/output.json "$@"
+        "$BIN" --input-file assets/plato7/derived/translation_output.json \
+               --source-book-slug laches-grc "$@"
+        ;;
+    plato8)
+        "$BIN" --input-file assets/plato8/derived/output.json "$@"
+        "$BIN" --input-file assets/plato8/derived/translation_output.json \
+               --source-book-slug phaedrus-grc "$@"
+        ;;
+    plato9)
+        "$BIN" --input-file assets/plato9/derived/output.json "$@"
+        "$BIN" --input-file assets/plato9/derived/translation_output.json \
+               --source-book-slug cratylus-grc "$@"
+        ;;
+    plato10)
+        "$BIN" --input-file assets/plato10/derived/output.json "$@"
+        "$BIN" --input-file assets/plato10/derived/translation_output.json \
+               --source-book-slug theaetetus-grc "$@"
+        ;;
+    plato11)
+        "$BIN" --input-file assets/plato11/derived/output.json "$@"
+        "$BIN" --input-file assets/plato11/derived/translation_output.json \
+               --source-book-slug sophist-grc "$@"
+        ;;
+    plato12)
+        "$BIN" --input-file assets/plato12/derived/output.json "$@"
+        "$BIN" --input-file assets/plato12/derived/translation_output.json \
+               --source-book-slug statesman-grc "$@"
+        ;;
+    plato13)
+        "$BIN" --input-file assets/plato13/derived/output.json "$@"
+        "$BIN" --input-file assets/plato13/derived/translation_output.json \
+               --source-book-slug philebus-grc "$@"
+        ;;
+    plato14)
+        "$BIN" --input-file assets/plato14/derived/output.json "$@"
+        "$BIN" --input-file assets/plato14/derived/translation_output.json \
+               --source-book-slug alcibiades-1-grc "$@"
+        ;;
+    plato15)
+        "$BIN" --input-file assets/plato15/derived/output.json "$@"
+        "$BIN" --input-file assets/plato15/derived/translation_output.json \
+               --source-book-slug alcibiades-2-grc "$@"
+        ;;
+    plato16)
+        "$BIN" --input-file assets/plato16/derived/output.json "$@"
+        "$BIN" --input-file assets/plato16/derived/translation_output.json \
+               --source-book-slug hipparchus-grc "$@"
+        ;;
+    plato17)
+        "$BIN" --input-file assets/plato17/derived/output.json "$@"
+        "$BIN" --input-file assets/plato17/derived/translation_output.json \
+               --source-book-slug theages-grc "$@"
+        ;;
+    plato18)
+        "$BIN" --input-file assets/plato18/derived/output.json "$@"
+        "$BIN" --input-file assets/plato18/derived/translation_output.json \
+               --source-book-slug greater-hippias-grc "$@"
+        ;;
+    plato19)
+        "$BIN" --input-file assets/plato19/derived/output.json "$@"
+        "$BIN" --input-file assets/plato19/derived/translation_output.json \
+               --source-book-slug lesser-hippias-grc "$@"
+        ;;
+    plato20)
+        "$BIN" --input-file assets/plato20/derived/output.json "$@"
+        "$BIN" --input-file assets/plato20/derived/translation_output.json \
+               --source-book-slug menexenus-grc "$@"
+        ;;
+    plato21)
+        "$BIN" --input-file assets/plato21/derived/output.json "$@"
+        "$BIN" --input-file assets/plato21/derived/translation_output.json \
+               --source-book-slug cleitophon-grc "$@"
+        ;;
+    plato22)
+        "$BIN" --input-file assets/plato22/derived/output.json "$@"
+        "$BIN" --input-file assets/plato22/derived/translation_output.json \
+               --source-book-slug minos-grc "$@"
+        ;;
+    plato23)
+        "$BIN" --input-file assets/plato23/derived/output.json "$@"
+        "$BIN" --input-file assets/plato23/derived/translation_output.json \
+               --source-book-slug epinomis-grc "$@"
+        ;;
+    plato24)
+        "$BIN" --input-file assets/plato24/derived/output.json "$@"
+        "$BIN" --input-file assets/plato24/derived/translation_output.json \
+               --source-book-slug critias-grc "$@"
+        ;;
+    plato25)
+        "$BIN" --input-file assets/plato25/derived/output.json "$@"
+        "$BIN" --input-file assets/plato25/derived/translation_output.json \
+               --source-book-slug charmides-grc "$@"
+        ;;
+    plato26)
+        "$BIN" --input-file assets/plato26/derived/output.json "$@"
+        "$BIN" --input-file assets/plato26/derived/translation_output.json \
+               --source-book-slug lysis-grc "$@"
+        ;;
+    plato27)
+        "$BIN" --input-file assets/plato27/derived/output.json "$@"
+        "$BIN" --input-file assets/plato27/derived/translation_output.json \
+               --source-book-slug parmenides-grc "$@"
+        ;;
     *)
         # Unreachable: membership in SCHOLIA_CORPORA is checked above. Hitting
         # this means the array and the case arms drifted apart.

@@ -2,7 +2,8 @@
 //! `common::<corpus>`; this assembles it into a [`Corpus`]. A new drama corpus =
 //! a new `common::<corpus>` module + a builder here — never a new parser.
 
-use common::{ibsen1, plato2};
+use common::ibsen1;
+use common::staged::{self, Dialogue};
 use text_struct::model::{BookData, ReferenceSystemData};
 
 pub struct Corpus {
@@ -45,9 +46,14 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
     match (name, translation) {
         ("ibsen1" | "ibsen", false) => Some(ibsen1()),
         ("ibsen1" | "ibsen", true) => Some(ibsen1_translation()),
-        ("plato2", false) => Some(plato2()),
-        ("plato2", true) => Some(plato2_translation()),
-        _ => None,
+        _ => {
+            let dialogue = staged::by_corpus(name)?;
+            Some(if translation {
+                staged_translation(dialogue)
+            } else {
+                staged_greek(dialogue)
+            })
+        }
     }
 }
 
@@ -149,87 +155,84 @@ pub fn ibsen1_translation() -> Corpus {
     }
 }
 
-/// Stephanus pagination — page and section together (`447a`), which is how
-/// Plato is cited. The book title supplies the work, so the template is the
-/// bare reference and there is no margin prefix. The translation edition
-/// reuses the source book's system (the importer maps markers by slug).
+/// The translation edition reuses the source book's system (the importer maps
+/// markers by slug).
 fn stephanus_system() -> Vec<ReferenceSystemData> {
     vec![ReferenceSystemData {
-        slug: plato2::meta::PAGE_SYSTEM_SLUG.into(),
-        label: plato2::meta::PAGE_SYSTEM_LABEL.into(),
-        ref_type: plato2::meta::PAGE_SYSTEM_REF_TYPE.into(),
-        cite_priority: Some(plato2::meta::PAGE_CITE_PRIORITY),
-        cite_template: Some(plato2::meta::PAGE_CITE_TEMPLATE.into()),
+        slug: staged::PAGE_SYSTEM_SLUG.into(),
+        label: staged::PAGE_SYSTEM_LABEL.into(),
+        ref_type: staged::PAGE_SYSTEM_REF_TYPE.into(),
+        cite_priority: Some(staged::PAGE_CITE_PRIORITY),
+        cite_template: Some(staged::PAGE_CITE_TEMPLATE.into()),
         inline_cite_template: None,
         margin_prefix: None,
     }]
 }
 
-/// The Greek source edition. Single-layer: Burnet's constituted text has no
-/// original-orthography companion, so `reviewed_dir` is `None`.
-pub fn plato2() -> Corpus {
-    use plato2::meta;
+/// A staged Platonic dialogue's Greek edition. Single-layer: Burnet's
+/// constituted text has no original-orthography companion, so `reviewed_dir` is
+/// `None`.
+fn staged_greek(d: &Dialogue) -> Corpus {
     Corpus {
         book: BookData {
-            slug: meta::BOOK_SLUG.into(),
-            title: meta::BOOK_TITLE.into(),
+            slug: format!("{}-grc", d.slug),
+            title: d.title_grc.into(),
             short_title: None,
-            author: meta::AUTHOR.into(),
-            language: meta::LANGUAGE.into(),
-            publisher: Some(meta::PUBLISHER.into()),
-            publication_place: Some(meta::PUBLICATION_PLACE.into()),
-            original_year: Some(meta::ORIGINAL_YEAR),
-            original_year_circa: meta::ORIGINAL_YEAR_CIRCA,
+            author: staged::AUTHOR.into(),
+            language: "grc".into(),
+            publisher: Some(staged::PUBLISHER.into()),
+            publication_place: Some(staged::PUBLICATION_PLACE.into()),
+            original_year: Some(d.original_year),
+            original_year_circa: true,
             edition: None,
-            volume: Some(meta::VOLUME.into()),
+            volume: Some(d.volume.into()),
             url: None,
-            source: meta::SOURCE.into(),
-            source_date: meta::YEAR.to_string(),
-            about_text: meta::ABOUT.into(),
-            licence: meta::LICENCE.into(),
+            source: d.source.into(),
+            source_date: d.volume_year.into(),
+            about_text: d.about.into(),
+            licence: staged::LICENCE.into(),
             nodes_per_page: None,
         },
         reference_systems: stephanus_system(),
-        modernized_dir: meta::MODERNIZED_DIR.into(),
+        modernized_dir: d.asset("curated/md_modernized"),
         reviewed_dir: None,
-        output_file: meta::OUTPUT_FILE.into(),
-        nodes: node_specs(plato2::toc::nodes()),
+        output_file: d.asset("derived/output.json"),
+        nodes: node_specs(d.nodes()),
         subpage_letter_sort: true,
         greek_splitter: true,
     }
 }
 
-/// The English translation edition: a separate book locked 1:1 to `plato2()`
-/// and imported with `--source-book-slug gorgias-grc`. It does NOT set
+/// The English translation edition: a separate book locked 1:1 to the Greek one
+/// and imported with `--source-book-slug <slug>-grc`. It does NOT set
 /// `greek_splitter` — the English splits on its own punctuation, and the
 /// sentence-parity lock is enforced at import.
-pub fn plato2_translation() -> Corpus {
-    use plato2::meta;
+fn staged_translation(d: &Dialogue) -> Corpus {
     Corpus {
         book: BookData {
-            slug: meta::BOOK_SLUG_EN.into(),
-            title: meta::BOOK_TITLE_EN.into(),
+            slug: d.slug.into(),
+            title: d.title_en.into(),
             short_title: None,
-            author: meta::AUTHOR.into(),
-            language: meta::LANGUAGE_EN.into(),
-            publisher: Some(meta::PUBLISHER_EN.into()),
+            author: staged::AUTHOR.into(),
+            language: "en".into(),
+            publisher: Some(staged::PUBLISHER_EN.into()),
             publication_place: None,
-            original_year: Some(meta::ORIGINAL_YEAR),
-            original_year_circa: meta::ORIGINAL_YEAR_CIRCA,
+            original_year: Some(d.original_year),
+            original_year_circa: true,
             edition: None,
             volume: None,
             url: None,
-            source: meta::SOURCE_EN.into(),
-            source_date: meta::YEAR_EN.to_string(),
-            about_text: meta::ABOUT_EN.into(),
-            licence: meta::LICENCE_EN.into(),
+            source: staged::SOURCE_EN.into(),
+            source_date: staged::YEAR_EN.into(),
+            about_text: d.about_en.into(),
+            licence: staged::LICENCE_EN.into(),
             nodes_per_page: None,
         },
         reference_systems: stephanus_system(),
-        modernized_dir: meta::TRANSLATED_DIR.into(),
+        modernized_dir: d.asset("curated/md_modernized_translated"),
         reviewed_dir: None,
-        output_file: meta::TRANSLATION_OUTPUT_FILE.into(),
-        nodes: node_specs(plato2::toc::nodes()),
+        output_file: d.asset("derived/translation_output.json"),
+        nodes: node_specs(d.nodes()),
         subpage_letter_sort: true,
         greek_splitter: false,
     }
@@ -248,33 +251,36 @@ mod tests {
     }
 
     #[test]
-    fn plato2_greek_edition_is_single_layer_and_greek_split() {
-        let c = plato2();
-        assert_eq!(c.book.slug, "gorgias-grc");
-        assert_eq!(c.book.title, "Γοργίας");
-        assert_eq!(c.book.language, "grc");
-        assert!(c.reviewed_dir.is_none(), "the Greek has no second layer");
-        assert!(c.greek_splitter);
-        assert!(c.subpage_letter_sort);
-        assert_eq!(c.nodes.len(), 22);
+    fn staged_greek_editions_are_single_layer_and_greek_split() {
+        for d in staged::DIALOGUES {
+            let c = by_name(d.corpus, false).unwrap();
+            assert_eq!(c.book.slug, format!("{}-grc", d.slug));
+            assert_eq!(c.book.language, "grc");
+            assert!(c.reviewed_dir.is_none(), "the Greek has no second layer");
+            assert!(c.greek_splitter);
+            assert!(c.subpage_letter_sort);
+        }
     }
 
     /// The English splits on its own punctuation; only the Greek is
     /// Greek-split. Both editions keep the Stephanus sort, since both carry
     /// the same markers.
     #[test]
-    fn plato2_translation_is_english_split_but_stephanus_sorted() {
-        let c = plato2_translation();
-        assert_eq!(c.book.slug, "gorgias");
-        assert_eq!(c.book.language, "en");
-        assert!(!c.greek_splitter);
-        assert!(c.subpage_letter_sort);
-        assert_eq!(c.nodes.len(), plato2().nodes.len());
+    fn staged_translations_are_english_split_but_stephanus_sorted() {
+        for d in staged::DIALOGUES {
+            let c = by_name(d.corpus, true).unwrap();
+            assert_eq!(c.book.slug, d.slug);
+            assert_eq!(c.book.language, "en");
+            assert!(!c.greek_splitter);
+            assert!(c.subpage_letter_sort);
+            assert_eq!(c.nodes.len(), d.toc.len());
+        }
     }
 
     #[test]
-    fn plato2_editions_share_the_stephanus_system() {
-        for c in [plato2(), plato2_translation()] {
+    fn staged_editions_share_the_stephanus_system() {
+        for translation in [false, true] {
+            let c = by_name("plato2", translation).unwrap();
             let s = &c.reference_systems[0];
             assert_eq!(s.slug, "stephanus");
             assert_eq!(s.cite_template.as_deref(), Some("{ref}"));

@@ -1751,7 +1751,118 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 translation_slugs: Some(common::hegel4::toc_en_slugs::EN_SLUGS),
             })
         }
-        _ => None,
+        _ => common::staged::narrated_by_corpus(name).map(|d| narrated_dialogue(d, translation)),
+    }
+}
+
+/// One of Plato's narrated dialogues after the *Republic*, shaped like plato1:
+/// a single Greek layer and a parity-locked English edition.
+fn narrated_dialogue(d: &'static common::staged::Dialogue, translation: bool) -> Corpus {
+    use common::staged;
+    let toc: Vec<FlatEntry> = d
+        .toc
+        .iter()
+        .enumerate()
+        .map(|(i, division)| {
+            (
+                i,
+                Some(division.stephanus.to_string()),
+                division.depth,
+                division.label,
+                None,
+            )
+        })
+        .collect();
+    let filenames = d
+        .nodes()
+        .into_iter()
+        .map(|n| n.filename)
+        .enumerate()
+        .collect();
+    let reference_systems = vec![ReferenceSystemData {
+        slug: staged::PAGE_SYSTEM_SLUG.to_string(),
+        label: staged::PAGE_SYSTEM_LABEL.to_string(),
+        ref_type: staged::PAGE_SYSTEM_REF_TYPE.to_string(),
+        cite_priority: Some(staged::PAGE_CITE_PRIORITY),
+        cite_template: Some(staged::PAGE_CITE_TEMPLATE.to_string()),
+        inline_cite_template: None,
+        margin_prefix: None,
+    }];
+    let mut book = book_data(BookSpec {
+        slug: d.slug,
+        title: if translation { d.title_en } else { d.title_grc },
+        author: staged::AUTHOR,
+        language: if translation { "en" } else { "grc" },
+        source: if translation {
+            staged::SOURCE_EN
+        } else {
+            d.source
+        },
+        year: if translation {
+            staged::YEAR_EN
+        } else {
+            d.volume_year
+        },
+        about: if translation { d.about_en } else { d.about },
+        licence: if translation {
+            staged::LICENCE_EN
+        } else {
+            staged::LICENCE
+        },
+        imprint: Imprint {
+            publisher: Some(if translation {
+                staged::PUBLISHER_EN
+            } else {
+                staged::PUBLISHER
+            }),
+            place: (!translation).then_some(staged::PUBLICATION_PLACE),
+            volume: (!translation).then_some(d.volume),
+            edition: None,
+            original_year: Some(d.original_year),
+            original_year_circa: true,
+        },
+    });
+    if !translation {
+        book.slug = format!("{}-grc", d.slug);
+    }
+    Corpus {
+        name: d.corpus,
+        book,
+        reference_systems,
+        toc_reviewed: toc.clone(),
+        toc_modernized: toc,
+        toc_en: None,
+        filenames,
+        position_number: |flat_index| flat_index + 1,
+        slugify: staged::slugify,
+        modernized_dir: d.asset("curated/md_modernized"),
+        reviewed_dir: String::new(),
+        translated_dir: d.asset("curated/md_modernized_translated"),
+        output_file: d.asset(if translation {
+            "derived/translation_output.json"
+        } else {
+            "derived/output.json"
+        }),
+        figure_label: "Figure",
+        printed_figure_numbers: false,
+        aa_system_slug: staged::PAGE_SYSTEM_SLUG,
+        edition_system_slug: "",
+        edition_sort_arabic_fallback: false,
+        marker_labels: ("Stephanus", "(none)"),
+        // Headings are English in both editions; only the Greek body takes the
+        // Greek splitter.
+        source_splitter_en: true,
+        strong_colon_splits: false,
+        paren_protected_splits: false,
+        reference_protected_splits: false,
+        enum_label_splits: false,
+        greek_splitter: true,
+        single_layer_source: true,
+        subpage_letter_sort: true,
+        section_remark_sort: false,
+        remark_fences: false,
+        node_source: None,
+        translation_slugs: None,
     }
 }
 
@@ -1848,6 +1959,28 @@ mod plato1_tests {
             let c = by_name(name, false).unwrap_or_else(|| panic!("{name} missing"));
             assert!(!c.single_layer_source, "{name} must not be single-layer");
             assert!(!c.greek_splitter, "{name} must not use the Greek splitter");
+        }
+    }
+}
+
+#[cfg(test)]
+mod narrated_dialogue_tests {
+    use super::*;
+
+    #[test]
+    fn every_narrated_dialogue_has_a_greek_and_an_english_edition() {
+        for d in common::staged::NARRATED {
+            let greek = by_name(d.corpus, false).expect("Greek arm missing");
+            let english = by_name(d.corpus, true).expect("translation arm missing");
+            assert_eq!(greek.book.slug, format!("{}-grc", english.book.slug));
+            assert_eq!(greek.book.language, "grc");
+            assert_eq!(english.book.language, "en");
+            for c in [&greek, &english] {
+                assert!(c.greek_splitter && c.single_layer_source);
+                assert_eq!(c.toc_modernized.len(), d.toc.len());
+                assert_eq!(c.filenames.len(), d.toc.len());
+                assert_eq!(c.reference_systems.len(), 1);
+            }
         }
     }
 }

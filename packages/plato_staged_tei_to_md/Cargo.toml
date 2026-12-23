@@ -1,5 +1,5 @@
 [package]
-name = "plato2_tei_to_md"
+name = "plato_staged_tei_to_md"
 version = "0.1.0"
 edition = "2024"
 

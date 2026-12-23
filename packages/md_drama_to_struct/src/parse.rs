@@ -226,7 +226,7 @@ fn extract_footnotes(
         let r = reviewed.and_then(|rv| rv.get(pos));
         let is_modern_fn = mb.kind == BlockKind::Footnote;
         let is_reviewed_fn = r.is_some_and(|r| r.kind == BlockKind::Footnote);
-        if is_modern_fn != is_reviewed_fn {
+        if reviewed.is_some() && is_modern_fn != is_reviewed_fn {
             return Err(format!(
                 "{label} block {pos}: footnote-definition mismatch between layers"
             )
@@ -1316,6 +1316,16 @@ mod tests {
             content.original_text.as_deref(),
             Some("Iliad 2.100 (norsk).")
         );
+    }
+
+    #[test]
+    fn extract_footnotes_accepts_a_single_layer() {
+        let modern = parse_blocks("Dialogue[^1].\n\n[^1]: A note.");
+        let mut n = 0;
+        let lookup = extract_footnotes("test", &modern, None, &mut n).unwrap();
+        assert_eq!(n, 1);
+        assert_eq!(lookup.by_number[&1].text, "A note.");
+        assert_eq!(lookup.by_number[&1].original_text, None);
     }
 
     #[test]

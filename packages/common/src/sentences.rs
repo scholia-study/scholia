@@ -994,7 +994,10 @@ fn find_text_split_positions_with(
                     || !head.ends_with(|c: char| c.is_alphabetic())
             }
         });
-        if is_single {
+        // In an exchange run on in one paragraph (`— No. — Nor yet the same`)
+        // "No." is an answer, not "number".
+        let is_answer = trimmed.ends_with("\u{2014} No.") && matched.contains('\u{2014}');
+        if is_single && !is_answer {
             continue;
         }
 
@@ -1183,6 +1186,24 @@ mod tests {
     fn a_day_ordinal_before_a_month_name_does_not_split() {
         assert_eq!(reference_split("Berlin, den 25. May 1827.").len(), 1);
         assert_eq!(reference_split("Berlin, den 19. September, 1830.").len(), 1);
+    }
+
+    #[test]
+    fn no_as_an_answer_between_dashes_splits() {
+        let text = "Is it one? — No. — Nor yet the same. See No. IV of the list.";
+        let texts: Vec<String> = split_sentences_en(text, text)
+            .into_iter()
+            .map(|(t, _)| t.trim().to_string())
+            .collect();
+        assert_eq!(
+            texts,
+            [
+                "Is it one?",
+                "— No.",
+                "— Nor yet the same.",
+                "See No. IV of the list."
+            ]
+        );
     }
 
     #[test]
