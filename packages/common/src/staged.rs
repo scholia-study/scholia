@@ -81,6 +81,7 @@ pub const DIALOGUES: &[&Dialogue] = &[
     &crate::plato31::DIALOGUE,
     &crate::plato32::DIALOGUE,
     &crate::plato33::DIALOGUE,
+    &crate::plato34::DIALOGUE,
 ];
 
 pub const NARRATED: &[&Dialogue] = &[
