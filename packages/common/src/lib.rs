@@ -59,6 +59,7 @@ pub mod plato31;
 pub mod plato32;
 pub mod plato33;
 pub mod plato34;
+pub mod plato35;
 pub mod plato4;
 pub mod plato5;
 pub mod plato6;

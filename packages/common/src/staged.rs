@@ -90,6 +90,7 @@ pub const NARRATED: &[&Dialogue] = &[
     &crate::plato27::DIALOGUE,
     &crate::plato28::DIALOGUE,
     &crate::plato29::DIALOGUE,
+    &crate::plato35::DIALOGUE,
 ];
 
 pub const AUTHOR: &str = "Plato";
