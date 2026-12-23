@@ -158,6 +158,7 @@ fn validate_div_shape(attrs: &HashMap<String, String>) {
     match (t, subtype, resp) {
         (Some("edition"), None, None) => {}
         (Some("textpart"), Some("section"), Some("perseus")) => {}
+        (Some("textpart"), Some("letter"), None) => {}
         other => panic!("unexpected <div> shape: type/subtype/resp = {other:?}"),
     }
 }
@@ -416,6 +417,9 @@ pub fn render_block(nodes: &[Node], ctx: &mut Ctx) -> Vec<Piece> {
                 "milestone" => match milestone_kind(attrs) {
                     MilestoneKind::Redundant => {}
                     MilestoneKind::Para => out.push(Piece::ParaBreak),
+                    // One of the *Letters* ends and the next begins in the same
+                    // section; the source marks it in both.
+                    MilestoneKind::Section(n) if ctx.current_stephanus.as_ref() == Some(&n) => {}
                     MilestoneKind::Section(n) => {
                         ctx.current_stephanus = Some(n.clone());
                         out.push(Piece::Prose(marker_text(&n)));

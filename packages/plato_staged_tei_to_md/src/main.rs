@@ -798,23 +798,27 @@ mod tests {
 
     const ONE_LONG_SPEECH: &str = r##"<body><said who="#Σωκράτης"><milestone unit="section" resp="Stephanus" n="1e"/><label>ΣΩ.</label> πρῶτον. <milestone unit="section" resp="Stephanus" n="2a"/> δεύτερόν ἐστʼ ἐκεῖνο, δεύτερον. τρίτον.</said></body>"##;
 
+    fn divisions_at_1e_and_2a(second: Opening) -> Dialogue {
+        let division = |stephanus, label, opens| staged::Division {
+            stephanus,
+            depth: 0,
+            label,
+            opens,
+        };
+        Dialogue {
+            toc: Vec::leak(vec![
+                division("1e", "One", Opening::Section),
+                division("2a", "Two", second),
+            ]),
+            ..two_divisions(Opening::Section)
+        }
+    }
+
     fn split_long_speech(words: &'static str) -> Result<ConversionResult, String> {
-        let mut dialogue = two_divisions(Opening::Sentence(words));
-        dialogue.toc = Vec::leak(vec![
-            staged::Division {
-                stephanus: "1e",
-                depth: 0,
-                label: "One",
-                opens: Opening::Section,
-            },
-            staged::Division {
-                stephanus: "2a",
-                depth: 0,
-                label: "Two",
-                opens: Opening::Sentence(words),
-            },
-        ]);
-        convert_tei_str(&dialogue, ONE_LONG_SPEECH)
+        convert_tei_str(
+            &divisions_at_1e_and_2a(Opening::Sentence(words)),
+            ONE_LONG_SPEECH,
+        )
     }
 
     #[test]
@@ -837,12 +841,27 @@ mod tests {
 
     #[test]
     fn a_new_paragraph_can_open_a_division_after_a_dash() {
-        let dialogue = two_divisions(Opening::Sentence("ὦ παῖδες"));
-        let xml = r##"<body><said who="#Σωκράτης"><milestone unit="section" resp="Stephanus" n="2a"/><label>ΣΩ.</label> ἔλεγον δὲ τάδε— <milestone unit="section" resp="Stephanus" n="SECOND"/> <milestone ed="P" unit="para"/>ὦ παῖδες, ἀκούετε.</said></body>"##
+        let dialogue = divisions_at_1e_and_2a(Opening::Sentence("ὦ παῖδες"));
+        let xml = r##"<body><said who="#Σωκράτης"><milestone unit="section" resp="Stephanus" n="1e"/><label>ΣΩ.</label> ἔλεγον δὲ τάδε— <milestone unit="section" resp="Stephanus" n="SECOND"/> <milestone ed="P" unit="para"/>ὦ παῖδες, ἀκούετε.</said></body>"##
             .replace("SECOND", dialogue.toc[1].stephanus);
         let files = convert_tei_str(&dialogue, &xml).unwrap().files;
         assert!(files[0].1.ends_with("ἔλεγον δὲ τάδε—\n"));
         assert!(files[1].1.ends_with("}}} ὦ παῖδες, ἀκούετε.\n"));
+    }
+
+    #[test]
+    fn a_section_shared_by_two_letters_is_marked_once() {
+        let dialogue = Dialogue {
+            corpus: "plato35",
+            ..divisions_at_1e_and_2a(Opening::Sentence("δεύτερον"))
+        };
+        let shared = dialogue.toc[1].stephanus;
+        let xml = r##"<body><div type="textpart" subtype="letter" n="1"><p><milestone unit="section" resp="Stephanus" n="1e"/>ἀρχή. <milestone unit="section" resp="Stephanus" n="SHARED"/>πρῶτον.</p></div><div type="textpart" subtype="letter" n="2"><p><milestone unit="section" resp="Stephanus" n="SHARED"/>δεύτερον.</p></div></body>"##
+            .replace("SHARED", shared);
+        let files = convert_tei_str(&dialogue, &xml).unwrap().files;
+        let marker = format!("{{{{{{ {shared} }}}}}}");
+        assert_eq!(files[0].1.matches(&marker).count(), 1);
+        assert!(files[1].1.ends_with("\n\nδεύτερον.\n"));
     }
 
     #[test]
