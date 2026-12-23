@@ -22,8 +22,8 @@ for the *Apology* and *Lovers*.
 
 Every speech is introduced by its own speaker line; there are no attribution
 tags (`ἦ δʼ ὅς`, `ἔφη`) in the prose. The *Symposium* (plato31), the
-*Phaedo* (plato32) and the *Protagoras* (plato33) are the exceptions: see their
-sections.
+*Phaedo* (plato32), the *Protagoras* (plato33) and the *Euthydemus* (plato34) are
+the exceptions: see their sections.
 
 ```
 @ Καλλίκλης
@@ -415,3 +415,17 @@ one long speech by Socrates, without speaker lines. "I" is Socrates, and `ἦ δ
   Prodicus's pairs of near-synonyms are fixed in the terminology.
 - The many are questioned as if present (files 023–026): their answers and the
   questions to them are direct address, unquoted.
+
+### plato34 — *Euthydemus*
+
+25 files. Socrates tells Crito about the day before. Speaker lines (Crito and Socrates)
+stand only where the two of them talk: files 001, the head of 002, 014, the head of 015,
+024 and 025, and one at the head of 016. The rest is one long speech by Socrates, without
+speaker lines: "I" is Socrates, and `ἦ δ’ ὅς` or `ἔφη` is whoever he is talking with.
+
+- Most files have quick exchanges inside a paragraph, each turn set off by a spaced dash
+  ` — `. Keep those dashes; every other dash is closed up.
+- The brothers' arguments are fallacies that live on a word with two senses. The
+  terminology fixes the word for each. Keep it the same at every step, so that a reader
+  of the English can see the trick being done.
+- Never explain a pun and never repair an argument.

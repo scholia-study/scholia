@@ -197,6 +197,10 @@ assets/plato32/*
 assets/plato33/*
 !assets/plato33/curated/
 !assets/plato33/*.md
+!assets/plato34/
+assets/plato34/*
+!assets/plato34/curated/
+!assets/plato34/*.md
 !assets/kant4/
 assets/kant4/*
 !assets/kant4/curated/

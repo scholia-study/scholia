@@ -55,7 +55,7 @@ See ADR 0006.
                                                     indent levels
   md_drama_to_struct    --corpus ibsen1|plato2|     drama: @ speaker / @stage /
                           …|plato24|                | verse / {{{ N }}} pages.
-                          plato30|…|plato33         The plato corpora add the
+                          plato30|…|plato34         The plato corpora add the
                         [--translation]             Greek splitter + Stephanus
                                                     markers
                                  │
@@ -113,7 +113,7 @@ flowchart TB
         direction LR
         prose["md_prose_to_struct<br/>--corpus kant0|kant1|kant2|kant3|kant4|kant5|hegel1|hegel2|hegel3|hegel4|hobbes1|darwin1|darwin2|darwin3|darwin4|peirce1|plato1|plato25|plato26|plato27|plato28|plato29"]
         poetry["md_poetry_to_struct<br/>--corpus shakespeare1|milton1"]
-        drama["md_drama_to_struct<br/>--corpus ibsen1|plato2|…|plato24|plato30|…|plato33"]
+        drama["md_drama_to_struct<br/>--corpus ibsen1|plato2|…|plato24|plato30|…|plato34"]
     end
 
     curated --> parsers
