@@ -20,6 +20,13 @@
 - Remove `books.nodes_per_page` (no longer read since the byte-budgeted page window, migration 0032) once 0032 is
   live on prod: drop migration, the `nodes_per_page` field in `text_struct` model + the three `md_*_to_struct`
   corpus configs + `struct_to_db` import, and regenerate `docs/db/schema.simplified.sql`
+- `assets/plato2/LICENSE-NOTE.md` and the about text in `packages/common/src/plato2.rs` list "the
+  footnotes identifying the poets Plato quotes" among what is ours, but *Gorgias* has no footnotes: drop the claim, or
+  add the footnotes
+- *Republic* (plato1) file 116, "The Choice of Lives, and the River of Forgetfulness", opens in the middle of one of
+  Burnet's paragraphs (616e). Move its start to the next paragraph, 617d ("This is the word of Lachesis"), in both
+  layers, so the spindle passage stays whole in file 115. Test on a scratch database first that quotations anchored in
+  the moved sentences survive
 
 ## 🏗️ INFRA / EXTERNAL SETUP
 - Auth callback       <domain>/api/auth/github/callback
