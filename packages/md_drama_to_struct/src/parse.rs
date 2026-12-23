@@ -315,7 +315,9 @@ fn build_node(
 
     Ok(TocNodeData {
         source_ref: spec.source_ref.clone(),
-        slug: spec.slug.clone(),
+        // URL slug is hyphen-separated; the filename and ltree path keep the
+        // underscore form.
+        slug: spec.slug.replace('_', "-"),
         path: spec.path.clone(),
         sort_order,
         depth: spec.depth,
@@ -992,6 +994,21 @@ mod tests {
             greek_splitter: false,
             splitter: split_sentences_structural,
             footnotes,
+        }
+    }
+
+    #[test]
+    fn node_slugs_are_hyphenated_and_paths_keep_underscores() {
+        let footnotes = FootnoteLookup::default();
+        let ctx = test_ctx("stephanus", &footnotes);
+        for d in common::staged::DIALOGUES {
+            let corpus = crate::corpus::by_name(d.corpus, true).unwrap();
+            for spec in &corpus.nodes {
+                let node = build_node(spec, String::new(), 0, &[], None, &mut 1, &ctx).unwrap();
+                assert!(!node.slug.contains('_'), "{}: {}", d.corpus, node.slug);
+                assert_eq!(node.slug, spec.slug.replace('_', "-"));
+                assert_eq!(node.path, spec.path);
+            }
         }
     }
 
