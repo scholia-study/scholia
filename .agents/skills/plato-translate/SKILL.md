@@ -17,10 +17,13 @@ existing translation**.
 ## Shape
 
 This is the shape of a staged dialogue. For *Charmides*, *Lysis* and *Parmenides*
-read "Narrated dialogues" below first: they have no speaker lines.
+read "Narrated dialogues" below first: they have no speaker lines. The same holds
+for the *Apology* and *Lovers*.
 
 Every speech is introduced by its own speaker line; there are no attribution
-tags (`ἦ δʼ ὅς`, `ἔφη`) in the prose.
+tags (`ἦ δʼ ὅς`, `ἔφη`) in the prose. The *Symposium* (plato31), the
+*Phaedo* (plato32) and the *Protagoras* (plato33) are the exceptions: see their
+sections.
 
 ```
 @ Καλλίκλης
@@ -90,8 +93,9 @@ report it.
 
 ## Narrated dialogues
 
-*Charmides* (plato25), *Lysis* (plato26) and *Parmenides* (plato27) are told by a
-narrator, so they are prose and go through `md_prose_to_struct`, not the drama
+*Charmides* (plato25), *Lysis* (plato26), *Parmenides* (plato27) and *Lovers*
+(plato29) are told by a narrator, and the *Apology* (plato28) is a speech, so they
+are prose and go through `md_prose_to_struct`, not the drama
 parser. All the rest of this skill holds, with these differences.
 
 - **No speaker lines.** The Greek's own tags (`ἦν δ’ ἐγώ`, `ἔφη`, `ἦ δ’ ὅς`) say who
@@ -331,3 +335,83 @@ Pythodorus. The Greek marks this with `φάναι` in reported speech all throug
 bare question and answer with exchange dashes, over a thousand sentences. Translate
 it word for word alike: a term changed for elegance breaks the argument. Count the
 negatives in every sentence.
+
+### plato28 — *Apology*
+
+23 files, of which `001`, `015` and `019` carry only front matter and headings.
+Socrates speaks throughout. In files 008 and 009 Meletus' replies are paragraphs of
+their own with nothing to say who speaks: add no name and no tag. Words that Socrates
+puts in someone's mouth (20c, 28b, 29c, 37e) stay unquoted, as direct address. The
+forms of address and "things to do with spirits" are fixed: read the advisory section
+of the terminology first. The half-lines of Homer at 28c–d are prose here, inside the
+sentence.
+
+### plato29 — *Lovers*
+
+7 files, narrated by Socrates. One verse line, from Solon (133c), in the middle of a
+sentence. From file 006 on it is short question and answer, mostly without tags: add
+none. "Moderate" is kept for σωφροσύνη, so μέτριος is "the right amount". Probably not
+Plato's.
+
+### plato30 — *Timaeus*
+
+36 files, of which `001`, `005`, `014` and `025` carry only front matter and a heading.
+Four speakers in files 002–004; from file 006 on it is one long speech by Timaeus, so
+those files have no speaker line, as the Greek does. File 003 is the story of
+Atlantis: names and measures as in `assets/plato24`. "Reason" is νοῦς and "account"
+λόγος, never the other way round. The sentences are the longest in Plato: keep each
+whole, but build it from clear English clauses. Every number, fraction, ratio and
+shape must be exact, and so must "becoming" against "being".
+
+### plato31 — *Symposium*
+
+24 files. Files 001 and the head of 002 have speaker lines (Apollodorus and a
+"Friend"). From there on it is one long speech by Apollodorus, who tells what
+Aristodemus told him, so there are no more speaker lines and the Greek's own tags say
+who speaks: `ἔφη`, `ἦν δ’ ἐγώ`, `φάναι`, `εἰπεῖν`. Translate each, as "he said", "I
+said", and add none.
+
+- Most of the talk is reported speech in the infinitive. Write it as plain narrative
+  and plain direct speech: "Agathon said", not "he said that Agathon said".
+  Aristodemus is "he" when the Greek reports him, and "I" only where the Greek has
+  him speak in the first person.
+- Turns stay unquoted, as in every other dialogue. A tag after a question is its own
+  sentence, as it is in the Greek: `τίνες οὗτοι; ἦν δ’ ἐγώ.` is "Who are they? I
+  asked."
+- The quoted verses are `| ` lines inside a paragraph. A line may begin or end with
+  `…`: keep it there.
+- Each guest has a manner of his own; the terminology describes them.
+
+### plato32 — *Phaedo*
+
+36 files. Phaedo tells the last day to Echecrates. Speaker lines stand only where the
+two of them talk: file 001, the head of 002, file 018, and the end of 024 with the
+head of 025. Everywhere else it is one long speech by Phaedo, without speaker lines,
+and the Greek's own tags say who speaks: `ἔφη`, `ἦ δ’ ὅς`, `ἦν δ’ ἐγώ`. Translate
+each, as "he said", "Cebes said", "I said", and add none.
+
+- Turns stay unquoted. A tag after a question is its own sentence: "Why? he said."
+- "Attunement" is ἁρμονία. The *Symposium* and the *Timaeus* have "harmony", so do not
+  copy from them.
+- The arguments run on single words, "opposite", "equal", "itself", "perish",
+  "immortal", "indestructible". Keep each the same all through an argument.
+- Three verse lines: two of Homer in file 020, one in 031.
+- Phaedo is a disciple reporting a death. He never comments on his own feeling except
+  where the Greek does.
+
+### plato33 — *Protagoras*
+
+28 files. File 001 has speaker lines (a "Friend" and Socrates). From file 002 on it is
+one long speech by Socrates, without speaker lines. "I" is Socrates, and `ἦ δ’ ὅς` or
+`ἔφη` is whoever he is talking with.
+
+- Files 003, 013, 014, 021, 022 and 024–027 have quick exchanges inside a paragraph,
+  each turn set off by a spaced dash ` — `. Keep those dashes; every other dash is
+  closed up.
+- The poem of Simonides (files 016–019) comes in `| ` lines, and Socrates and Protagoras
+  argue over its words. Wherever a phrase of it comes back in the prose, use the same
+  English words as in the `| ` line.
+- The speeches of Prodicus and Hippias (file 015) are parodies of their style.
+  Prodicus's pairs of near-synonyms are fixed in the terminology.
+- The many are questioned as if present (files 023–026): their answers and the
+  questions to them are direct address, unquoted.

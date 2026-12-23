@@ -59,7 +59,7 @@ case "$corpus" in
         # original-orthography layer to pair against.
         cargo run -p md_prose_to_struct -- --corpus "$corpus" --single
         ;;
-    plato1|plato25|plato26|plato27)
+    plato1|plato25|plato26|plato27|plato28|plato29)
         # Single-layer Greek source (Burnet's constituted text has no
         # original-orthography companion) plus a parity-locked English
         # translation. The corpus flag puts the source build in single mode,
@@ -67,7 +67,7 @@ case "$corpus" in
         cargo run -p md_prose_to_struct -- --corpus "$corpus"
         cargo run -p md_prose_to_struct -- --corpus "$corpus" --translation
         ;;
-    plato2|plato3|plato4|plato5|plato6|plato7|plato8|plato9|plato10|plato11|plato12|plato13|plato14|plato15|plato16|plato17|plato18|plato19|plato20|plato21|plato22|plato23|plato24)
+    plato2|plato3|plato4|plato5|plato6|plato7|plato8|plato9|plato10|plato11|plato12|plato13|plato14|plato15|plato16|plato17|plato18|plato19|plato20|plato21|plato22|plato23|plato24|plato30|plato31|plato32|plato33)
         # Staged dialogues, so they go through the drama parser while plato1's
         # narrated Republic goes through the prose one. Same shape otherwise:
         # single-layer Greek source plus a parity-locked English translation.

@@ -260,6 +260,36 @@ case "$corpus" in
         "$BIN" --input-file assets/plato27/derived/translation_output.json \
                --source-book-slug parmenides-grc "$@"
         ;;
+    plato28)
+        "$BIN" --input-file assets/plato28/derived/output.json "$@"
+        "$BIN" --input-file assets/plato28/derived/translation_output.json \
+               --source-book-slug apology-grc "$@"
+        ;;
+    plato29)
+        "$BIN" --input-file assets/plato29/derived/output.json "$@"
+        "$BIN" --input-file assets/plato29/derived/translation_output.json \
+               --source-book-slug lovers-grc "$@"
+        ;;
+    plato30)
+        "$BIN" --input-file assets/plato30/derived/output.json "$@"
+        "$BIN" --input-file assets/plato30/derived/translation_output.json \
+               --source-book-slug timaeus-grc "$@"
+        ;;
+    plato31)
+        "$BIN" --input-file assets/plato31/derived/output.json "$@"
+        "$BIN" --input-file assets/plato31/derived/translation_output.json \
+               --source-book-slug symposium-grc "$@"
+        ;;
+    plato32)
+        "$BIN" --input-file assets/plato32/derived/output.json "$@"
+        "$BIN" --input-file assets/plato32/derived/translation_output.json \
+               --source-book-slug phaedo-grc "$@"
+        ;;
+    plato33)
+        "$BIN" --input-file assets/plato33/derived/output.json "$@"
+        "$BIN" --input-file assets/plato33/derived/translation_output.json \
+               --source-book-slug protagoras-grc "$@"
+        ;;
     *)
         # Unreachable: membership in SCHOLIA_CORPORA is checked above. Hitting
         # this means the array and the case arms drifted apart.
