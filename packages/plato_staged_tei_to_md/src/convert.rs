@@ -109,8 +109,12 @@ pub fn marker_free(line: &str) -> String {
     MARKER_RE.replace_all(line, "").to_string()
 }
 
+static SECTION_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^\d+[a-e]$").unwrap());
+
 enum MilestoneKind {
-    Page,
+    /// A printed page or, in the *Apology*, one of its three speeches. The
+    /// section markers and the contents list already carry both.
+    Redundant,
     Para,
     Section(String),
 }
@@ -120,17 +124,18 @@ fn milestone_kind(attrs: &HashMap<String, String>) -> MilestoneKind {
     let resp = attrs.get("resp").map(String::as_str);
     let ed = attrs.get("ed").map(String::as_str);
     match (unit, resp, ed) {
-        (Some("page"), _, _) => MilestoneKind::Page,
+        (Some("page" | "speech"), _, _) => MilestoneKind::Redundant,
         (Some("para"), _, Some("P")) => MilestoneKind::Para,
         (Some("section"), None, _)
             if attrs.get("n").map(String::as_str) == Some("imbedded dialogue") =>
         {
             MilestoneKind::Para
         }
-        (Some("section"), Some("Stephanus"), _) => {
+        (Some("section"), None | Some("Stephanus"), _) => {
             let n = attrs
                 .get("n")
                 .unwrap_or_else(|| panic!("section milestone missing n attribute"));
+            assert!(SECTION_RE.is_match(n), "not a Stephanus section: {n:?}");
             MilestoneKind::Section(n.clone())
         }
         other => panic!("unexpected <milestone> shape: unit/resp/ed = {other:?}"),
@@ -183,7 +188,7 @@ pub fn render_inline(nodes: &[Node], ctx: &mut Ctx) -> String {
                 children,
             } => match name.as_str() {
                 "milestone" => match milestone_kind(attrs) {
-                    MilestoneKind::Page | MilestoneKind::Para => {}
+                    MilestoneKind::Redundant | MilestoneKind::Para => {}
                     MilestoneKind::Section(n) => {
                         ctx.current_stephanus = Some(n.clone());
                         out.push_str(&marker_text(&n));
@@ -207,7 +212,9 @@ pub fn render_inline(nodes: &[Node], ctx: &mut Ctx) -> String {
                     record_doubted(node, name, ctx);
                     out.push_str(&render_inline(children, ctx));
                 }
-                "term" | "emph" => out.push_str(&render_inline(children, ctx)),
+                "term" | "emph" | "persName" | "placeName" | "name" | "rs" => {
+                    out.push_str(&render_inline(children, ctx))
+                }
                 other => panic!("unexpected inline element <{other}> nested inside add/del/l"),
             },
         }
@@ -346,7 +353,9 @@ pub fn render_block(nodes: &[Node], ctx: &mut Ctx) -> Vec<Piece> {
                     record_doubted(node, name, ctx);
                     out.extend(render_block(children, ctx));
                 }
-                "p" | "cit" | "term" | "emph" => out.extend(render_block(children, ctx)),
+                "p" | "cit" | "term" | "emph" | "persName" | "placeName" | "name" | "rs" => {
+                    out.extend(render_block(children, ctx))
+                }
                 "said" if ctx.narrated => {
                     // The outermost one is the narrator, reopened on each page.
                     let is_speech = ctx.said_depth > 0;
@@ -360,6 +369,10 @@ pub fn render_block(nodes: &[Node], ctx: &mut Ctx) -> Vec<Piece> {
                     } else {
                         out.extend(content);
                     }
+                }
+                // Talk reported inside a speaker's narration, not a turn.
+                "said" if attrs.get("direct").map(String::as_str) == Some("false") => {
+                    out.extend(render_block(children, ctx));
                 }
                 "said" => out.extend(render_said(attrs, children, ctx)),
                 "label" => unreachable!(
@@ -401,7 +414,7 @@ pub fn render_block(nodes: &[Node], ctx: &mut Ctx) -> Vec<Piece> {
                     out.push(Piece::Prose("…".to_string()));
                 }
                 "milestone" => match milestone_kind(attrs) {
-                    MilestoneKind::Page => {}
+                    MilestoneKind::Redundant => {}
                     MilestoneKind::Para => out.push(Piece::ParaBreak),
                     MilestoneKind::Section(n) => {
                         ctx.current_stephanus = Some(n.clone());
@@ -588,18 +601,23 @@ static LOOSE_DASH_RE: LazyLock<Regex> =
 static LINE_START_SPACE_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^[ \t]+").unwrap());
 static FUSED_MARKER_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(\}\}\})(\S)").unwrap());
 
-/// Renders one division of a narrated dialogue. A dash that changes the speaker
-/// is spaced on both sides so that each reply is a sentence of its own; any
-/// other dash is closed up. Verse is an indented run, as in plato1.
+/// A dash that changes the speaker is spaced on both sides so that each reply
+/// is a sentence of its own; any other dash is closed up.
+fn settle_dashes(paragraph: &str) -> String {
+    let text = FUSED_MARKER_RE.replace_all(paragraph, "$1 $2");
+    let text = LOOSE_DASH_RE.replace_all(&text, "$1—$2");
+    let text = EXCHANGE_DASH_RE.replace_all(&text, "$1 $2— $3");
+    LINE_START_SPACE_RE.replace_all(&text, "").to_string()
+}
+
+/// Renders one division of a narrated dialogue. Verse is an indented run, as in
+/// plato1.
 pub fn render_narration(pieces: &[Piece]) -> String {
     render_paragraphs(pieces)
         .iter()
         .map(|paragraph| {
-            let text = FUSED_MARKER_RE.replace_all(paragraph, "$1 $2");
-            let text = LOOSE_DASH_RE.replace_all(&text, "$1—$2");
-            let text = EXCHANGE_DASH_RE.replace_all(&text, "$1 $2— $3");
-            let text = LINE_START_SPACE_RE.replace_all(&text, "");
-            text.lines()
+            settle_dashes(paragraph)
+                .lines()
                 .map(|line| match line.strip_prefix("| ") {
                     Some(verse) => format!("+ {verse}"),
                     None => line.to_string(),
@@ -627,10 +645,11 @@ pub fn render_speeches(pieces: &[Piece]) -> String {
     speeches
         .into_iter()
         .flat_map(|(speaker, content)| {
-            speaker
-                .map(|name| format!("@ {name}"))
-                .into_iter()
-                .chain(render_paragraphs(&content))
+            speaker.map(|name| format!("@ {name}")).into_iter().chain(
+                render_paragraphs(&content)
+                    .into_iter()
+                    .map(|p| settle_dashes(&p)),
+            )
         })
         .collect::<Vec<_>>()
         .join("\n\n")
@@ -652,6 +671,36 @@ mod tests {
         };
         let pieces = render_block(&nodes(xml), &mut ctx);
         render_narration(&restore_exchange_dashes(pieces))
+    }
+
+    #[test]
+    fn speech_milestone_leaves_no_trace() {
+        assert_eq!(
+            narrate(r#"<p><milestone unit="speech" n="2"/>τὸ μὲν μὴ ἀγανακτεῖν.</p>"#),
+            "τὸ μὲν μὴ ἀγανακτεῖν."
+        );
+    }
+
+    #[test]
+    fn reported_talk_inside_a_staged_speech_is_no_turn() {
+        let mut ctx = Ctx::default();
+        let pieces = render_block(
+            &nodes(
+                r##"<said who="#Σωκράτης"><label>ΣΩ.</label> ἢ οὔ;—<said who="#Πρωταγόρας" direct="false">ναί,</said> ἔφη.</said>"##,
+            ),
+            &mut ctx,
+        );
+        assert_eq!(render_speeches(&pieces), "@ Σωκράτης\n\nἢ οὔ; — ναί, ἔφη.");
+    }
+
+    #[test]
+    fn names_and_unsigned_sections_are_read() {
+        let mut ctx = Ctx::default();
+        let pieces = render_block(
+            &nodes(r#"<milestone unit="section" n="58e"/>ὦ <persName key="x">Φαίδων</persName>"#),
+            &mut ctx,
+        );
+        assert_eq!(render_paragraphs(&pieces), vec!["{{{ 58e }}}ὦ Φαίδων"]);
     }
 
     #[test]

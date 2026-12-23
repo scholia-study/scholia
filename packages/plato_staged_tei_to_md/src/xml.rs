@@ -32,6 +32,10 @@ pub const ALLOWED_ELEMENTS: &[&str] = &[
     "corr",
     "term",
     "emph",
+    "persName",
+    "placeName",
+    "name",
+    "rs",
 ];
 
 #[derive(Debug, Clone, PartialEq)]

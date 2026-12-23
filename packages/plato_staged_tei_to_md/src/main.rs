@@ -240,6 +240,23 @@ fn opening_turn(
     }
 }
 
+/// The paragraph's text from byte `at` of the first piece on. Name tags cut one
+/// sentence into several prose pieces.
+fn sentence_text(pieces: &[Piece], at: usize) -> String {
+    let mut text = String::new();
+    for piece in pieces {
+        match piece {
+            Piece::Prose(prose) if convert::marker_value(prose).is_none() => text.push_str(prose),
+            Piece::Prose(_) => {}
+            _ => break,
+        }
+    }
+    normalize_greek(&text[at..])
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
 /// Breaks the speech before the sentence that begins with `opening`, taking the
 /// section's marker along when it stands right in front, and returns the piece
 /// the division opens on with the speech's said index.
@@ -276,7 +293,7 @@ fn open_sentence(
                 && ends_sentence
                 && previous.is_whitespace()
                 && !c.is_whitespace()
-                && normalize_greek(&text[at..]).starts_with(opening)
+                && sentence_text(&pieces[idx..], at).starts_with(opening)
             {
                 matches.push((idx, at, said));
             }

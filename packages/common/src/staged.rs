@@ -77,12 +77,18 @@ pub const DIALOGUES: &[&Dialogue] = &[
     &crate::plato22::DIALOGUE,
     &crate::plato23::DIALOGUE,
     &crate::plato24::DIALOGUE,
+    &crate::plato30::DIALOGUE,
+    &crate::plato31::DIALOGUE,
+    &crate::plato32::DIALOGUE,
+    &crate::plato33::DIALOGUE,
 ];
 
 pub const NARRATED: &[&Dialogue] = &[
     &crate::plato25::DIALOGUE,
     &crate::plato26::DIALOGUE,
     &crate::plato27::DIALOGUE,
+    &crate::plato28::DIALOGUE,
+    &crate::plato29::DIALOGUE,
 ];
 
 pub const AUTHOR: &str = "Plato";
