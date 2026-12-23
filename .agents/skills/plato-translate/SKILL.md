@@ -94,8 +94,8 @@ report it.
 ## Narrated dialogues
 
 *Charmides* (plato25), *Lysis* (plato26), *Parmenides* (plato27) and *Lovers*
-(plato29) are told by a narrator, and the *Apology* (plato28) is a speech, so they
-are prose and go through `md_prose_to_struct`, not the drama
+(plato29) are told by a narrator, the *Apology* (plato28) is a speech and the *Letters*
+(plato35) are letters, so they are prose and go through `md_prose_to_struct`, not the drama
 parser. All the rest of this skill holds, with these differences.
 
 - **No speaker lines.** The Greek's own tags (`ἦν δ’ ἐγώ`, `ἔφη`, `ἦ δ’ ὅς`) say who
@@ -429,3 +429,22 @@ speaker lines: "I" is Socrates, and `ἦ δ’ ὅς` or `ἔφη` is whoever he
   terminology fixes the word for each. Keep it the same at every step, so that a reader
   of the English can see the trick being done.
 - Never explain a pun and never repair an argument.
+
+### plato35 — *Letters*
+
+35 files, of which `002`, `006`, `013`, `025` and `032` carry only front matter and
+headings. Thirteen letters: no speaker lines, and no exchange dashes.
+
+- The greeting is a paragraph of its own: "Plato to Dionysius: do well." Read the
+  section on greetings in the terminology first; 315a–c argues about the wording.
+- The sentences of the Seventh and Eighth are among the longest in Plato, some over a
+  hundred words. Keep each whole and build it from clear English clauses. Say the name
+  again where an English "he" would be doubtful.
+- 342a–344d is the hardest passage in the book. Its five are "name", "account",
+  "image", "knowledge" and "the fifth", the same words all the way through.
+- Conversations with Dionysius (346a–350b) are direct address without quotation marks,
+  as everywhere. A long speech put in someone's mouth may run on for several sentences.
+- Verse lines `+ ` stand in files 001, 007 and 022. At 344d and 345a a phrase of verse or
+  dialect is prose inside the sentence.
+- The Twelfth ends with an ancient reader's note in round brackets, the only pair in the
+  text: "(…)", one sentence. Keep the brackets.

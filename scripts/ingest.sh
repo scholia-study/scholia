@@ -295,6 +295,11 @@ case "$corpus" in
         "$BIN" --input-file assets/plato34/derived/translation_output.json \
                --source-book-slug euthydemus-grc "$@"
         ;;
+    plato35)
+        "$BIN" --input-file assets/plato35/derived/output.json "$@"
+        "$BIN" --input-file assets/plato35/derived/translation_output.json \
+               --source-book-slug plato-letters-grc "$@"
+        ;;
     *)
         # Unreachable: membership in SCHOLIA_CORPORA is checked above. Hitting
         # this means the array and the case arms drifted apart.

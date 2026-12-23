@@ -15,7 +15,7 @@ from pathlib import Path
 PROSE_AND_VERSE = ("paragraph", "verse")
 
 # Told by a narrator, so without speaker lines, and parsed as prose.
-NARRATED = {"plato25", "plato26", "plato27", "plato28", "plato29"}
+NARRATED = {"plato25", "plato26", "plato27", "plato28", "plato29", "plato35"}
 
 
 def parse_edition(corpus, translation=False):

@@ -48,7 +48,7 @@ See ADR 0006.
                           darwin1|darwin2|darwin3|
                           darwin4|peirce1|plato1|
                           plato25|plato26|plato27|
-                          plato28|plato29
+                          plato28|plato29|plato35
                           [--translation|--single]  --single = one curated
                                                     layer, no orthography pair
   md_poetry_to_struct   --corpus shakespeare1|milton1  verse: line-per-sentence,
@@ -111,7 +111,7 @@ flowchart TB
 
     subgraph parsers ["genre parsers (corpus = config)"]
         direction LR
-        prose["md_prose_to_struct<br/>--corpus kant0|kant1|kant2|kant3|kant4|kant5|hegel1|hegel2|hegel3|hegel4|hobbes1|darwin1|darwin2|darwin3|darwin4|peirce1|plato1|plato25|plato26|plato27|plato28|plato29"]
+        prose["md_prose_to_struct<br/>--corpus kant0|kant1|kant2|kant3|kant4|kant5|hegel1|hegel2|hegel3|hegel4|hobbes1|darwin1|darwin2|darwin3|darwin4|peirce1|plato1|plato25|plato26|plato27|plato28|plato29|plato35"]
         poetry["md_poetry_to_struct<br/>--corpus shakespeare1|milton1"]
         drama["md_drama_to_struct<br/>--corpus ibsen1|plato2|…|plato24|plato30|…|plato34"]
     end
