@@ -1,0 +1,22 @@
+---
+position: 4
+label: "The Plan for the Day"
+depth: 1
+page_stephanus: "25d"
+---
+
+## The Plan for the Day
+
+You have now heard, Socrates, to put it briefly, what was said by the old {{{ 25e }}} Critias as he had heard it from Solon; and yesterday, while you were speaking about the constitution and the men you were describing, I was amazed as I recalled the very things I am now telling you, noticing how, by some marvellous chance and not wide of the mark, you agreed on most points with what Solon had said. I did not, {{{ 26a }}} however, wish to speak at once; for after so long a time I did not remember it well enough. So I decided that I ought first to go over it all properly in my own mind, and only then tell it. That is why I readily agreed yesterday to the task you set us, thinking that we should be reasonably well provided for what is the greatest labour in all such cases, that of laying down as a basis some account suited to our purposes. And so, as Hermocrates here said, yesterday, as soon as I left this place, {{{ 26b }}} I began to report it to these men as I recalled it, and after leaving them I recovered nearly all of it by going over it during the night. How true it is, as the saying goes, that what we learn as children has a wonderful hold on the memory. For I do not know whether I could bring back into memory all that I heard yesterday; but as for these things, which I heard such a very long time ago, I should be altogether surprised if any of them has escaped me. They were listened to at the time with great pleasure and {{{ 26c }}} childlike delight, and the old man was eager to teach me, since I kept asking him question after question, so that they have remained fixed in me like the burnt-in colours of a painting that cannot be washed out; and what is more, I told these very things to the others here first thing at daybreak, so that they might be as well supplied with things to say as I was. Now, then—and this is the purpose for which all this has been said—I am ready to tell it, Socrates, not merely in its main points but as I heard it, detail by detail; and the citizens and the city that you described to us yesterday as in a story we shall now transfer {{{ 26d }}} into the realm of truth and set down here, taking that city to be this one, and we shall say that the citizens you had in mind are those real ancestors of ours of whom the priest spoke. They will fit perfectly, and we shall not strike a false note if we say that they are the very people who lived at that time. Dividing the work among us, we shall all try, to the best of our abilities, to render what is fitting to the tasks you set. So we must consider, Socrates, whether this account is to our mind, {{{ 26e }}} or whether we must look for some other in its place.
+
+@ Socrates
+
+And what account, Critias, could we better take up in place of this one, which would suit the present sacrifice to the goddess best of all, because of its kinship with her, while the fact that it is no invented story but a true account is surely of the greatest importance? For how and from where shall we find others if we let these go? It cannot be done, but you must speak, and good luck be with you, while I, in return for my speeches of yesterday, now {{{ 27a }}} keep quiet and listen in my turn.
+
+@ Critias
+
+Consider, then, Socrates, the order of the hospitality we have arranged for you. We decided that Timaeus, since he is the best astronomer among us and has made it his special business to know about the nature of the universe, should speak first, beginning with the birth of the world and ending with the nature of human beings; and that I should follow him, as one who has received from him human beings brought into existence by his account, and from you some of them exceptionally well {{{ 27b }}} educated, and that, bringing them before us as before judges, according to Solon's account and law, I should make them citizens of this city, on the ground that they are the Athenians of that time, whom the report of the sacred writings revealed when they had vanished from sight, and from then on should speak of them as of people who are already citizens and Athenians.
+
+@ Socrates
+
+It seems that the feast of speeches I am to receive in return will be complete and splendid. So it would be your task, it seems, Timaeus, to speak next, after calling on the gods according to custom.
