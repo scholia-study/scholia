@@ -1,0 +1,10 @@
+---
+position: 5
+label: "The Oracle at Delphi"
+depth: 1
+page_stephanus: "20c"
+---
+
+## The Oracle at Delphi
+
+Now perhaps one of you might retort: But, Socrates, what is this business of yours? Where have these slanders against you come from? For surely all this talk and rumour didn't arise while you were busying yourself with nothing more out of the ordinary than other people, unless you were doing something different from what most people do. So tell us what it {{{ 20d }}} is, so that we don't make up our own minds about you at random. That seems to me a fair thing for the speaker to say, and I'll try to show you what it is that has given me this name and this slander. So listen. And perhaps some of you will think I'm joking; but be assured, I shall tell you the whole truth. For I, men of Athens, have got this name through nothing but a certain wisdom. What sort of wisdom is this? The very one which is, perhaps, human wisdom; for in that I really do seem to be wise. But those I was speaking of just now {{{ 20e }}} may perhaps be wise with a wisdom greater than human, or else I don't know what to say of it; for I certainly don't know it, and whoever says I do is lying and is saying it to slander me. And please, men of Athens, don't make a disturbance, not even if I seem to you to be making a big claim; for the account I'm going to give isn't my own, but I shall refer you to a speaker you can rely on. For of my wisdom, if it really is wisdom, and of what sort it is, I shall offer you as witness the god at Delphi. You know Chaerephon, I suppose. He {{{ 21a }}} was a companion of mine from youth, and a companion of your democracy too, and he shared in that recent exile of yours and came back with you. And you know what sort of man Chaerephon was, how impetuous in whatever he set out to do. And in particular, once he went to Delphi and had the nerve to put this question to the oracle—and, as I say, don't make a disturbance, gentlemen—for he actually asked whether there was anyone wiser than me. Well, the Pythia replied that no one was wiser. And his brother here will be a witness to you about this, since Chaerephon himself is dead.
