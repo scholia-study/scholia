@@ -86,4 +86,12 @@ resources:
   - ingest-plato25.yaml
   - ingest-plato26.yaml
   - ingest-plato27.yaml
+  - ingest-plato28.yaml
+  - ingest-plato29.yaml
+  - ingest-plato30.yaml
+  - ingest-plato31.yaml
+  - ingest-plato32.yaml
+  - ingest-plato33.yaml
+  - ingest-plato34.yaml
+  - ingest-plato35.yaml
   - ingest-links.yaml
