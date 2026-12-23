@@ -20,6 +20,19 @@ scholia_corpus_known() {
     return 1
 }
 
+# Expand `<family>-all` (plato-all, kant-all, …) to the roster's numbered
+# members, one per line; any other name passes through for the caller to check.
+scholia_corpora_in() {
+    if [[ "$1" != *-all ]]; then
+        printf '%s\n' "$1"
+        return 0
+    fi
+    if ! printf '%s\n' "${SCHOLIA_CORPORA[@]}" | grep -E "^${1%-all}[0-9]+$"; then
+        echo "error: no corpora in family '${1%-all}'" >&2
+        return 1
+    fi
+}
+
 # Guard: sqlx-cli present (migrations).
 scholia_require_sqlx() {
     if ! command -v sqlx >/dev/null 2>&1; then

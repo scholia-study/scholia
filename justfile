@@ -6,15 +6,23 @@ set shell := ["bash", "-uc"]
 default:
     @just --list --unsorted
 
-# regenerate a corpus's struct JSON(s) from curated MD (see `just struct --list`)
+# regenerate a corpus's struct JSON(s) from curated MD (see `just struct --list`); `plato-all` runs a whole family
 [group("corpus")]
 struct corpus:
-    bash scripts/struct.sh {{ corpus }}
+    #!/usr/bin/env bash
+    set -euo pipefail
+    source scripts/lib.sh
+    corpora=$(scholia_corpora_in {{ quote(corpus) }})
+    for c in $corpora; do echo "==> struct $c"; bash scripts/struct.sh "$c"; done
 
-# import a corpus's struct JSON(s) into Postgres; flags reach the importer (e.g. --dry-run, --database-url …)
+# import a corpus's struct JSON(s) into Postgres; `plato-all` runs a whole family; flags reach the importer (e.g. --dry-run, --database-url …)
 [group("corpus")]
 db corpus *flags:
-    bash scripts/ingest.sh {{ corpus }} {{ flags }}
+    #!/usr/bin/env bash
+    set -euo pipefail
+    source scripts/lib.sh
+    corpora=$(scholia_corpora_in {{ quote(corpus) }})
+    for c in $corpora; do echo "==> db $c"; bash scripts/ingest.sh "$c" {{ flags }}; done
 
 # convert a picture for a book's text, list it and print its <img> tag (description: short-file-name)
 [group("corpus")]
