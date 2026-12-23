@@ -61,4 +61,29 @@ resources:
   - ingest-peirce1.yaml
   - ingest-plato1.yaml
   - ingest-plato2.yaml
+  - ingest-plato3.yaml
+  - ingest-plato4.yaml
+  - ingest-plato5.yaml
+  - ingest-plato6.yaml
+  - ingest-plato7.yaml
+  - ingest-plato8.yaml
+  - ingest-plato9.yaml
+  - ingest-plato10.yaml
+  - ingest-plato11.yaml
+  - ingest-plato12.yaml
+  - ingest-plato13.yaml
+  - ingest-plato14.yaml
+  - ingest-plato15.yaml
+  - ingest-plato16.yaml
+  - ingest-plato17.yaml
+  - ingest-plato18.yaml
+  - ingest-plato19.yaml
+  - ingest-plato20.yaml
+  - ingest-plato21.yaml
+  - ingest-plato22.yaml
+  - ingest-plato23.yaml
+  - ingest-plato24.yaml
+  - ingest-plato25.yaml
+  - ingest-plato26.yaml
+  - ingest-plato27.yaml
   - ingest-links.yaml
