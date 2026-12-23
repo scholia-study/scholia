@@ -1,0 +1,20 @@
+---
+position: 29
+label: "We Live in the Hollows of the Earth"
+depth: 0
+page_stephanus: "108d"
+---
+
+## We Live in the Hollows of the Earth
+
+{{{ 108d }}} And Simmias said, What do you mean by that, Socrates? I have heard many things about the earth myself, you know, but not these that convince you; so I'd be glad to hear them.
+
+Well, Simmias, I don't think it takes the art of Glaucus to relate what they are; but to show that they are true seems to me too hard even for the art of Glaucus, and for one thing I probably couldn't do it, and for another, even if I knew how, my life, Simmias, doesn't seem to me long enough for the length of the account. Still, nothing prevents me from telling you what shape I am convinced the earth has, {{{ 108e }}} and what its regions are.
+
+Well, said Simmias, even that is enough.
+
+I am convinced, then, he said, first, that if it is round and in the middle of the heaven, it has no need either {{{ 109a }}} of air or of any other force of that kind to keep it from falling, but that the likeness of the heaven itself to itself in every direction, and the even balance of the earth itself, are enough to hold it; for an evenly balanced thing set in the middle of something that is alike all round will be unable to incline more or less in any direction, and being in a like state it will stay without inclining. That, he said, is the first thing I am convinced of.
+
+And rightly, said Simmias.
+
+Next, he said, it is something very large, and we {{{ 109b }}} who live between the river Phasis and the Pillars of Heracles live in a small part of it, dwelling around the sea like ants or frogs around a pond, and many other people live elsewhere in many such places. For all over the earth there are many hollows of all sorts, both in shape and in size, into which water and mist and air have flowed together; but the earth itself lies pure in the pure heaven where the stars are, which {{{ 109c }}} most of those who are used to speaking about such things call ether; and these things are the sediment of this, and they are always flowing together into the hollows of the earth. So we who live in its hollows don't notice it, and we think we live up on the surface of the earth, just as if someone living at the bottom in the middle of the ocean should think he lived on the surface of the sea and, seeing the sun and the other stars through the water, should suppose the sea was heaven, and because of {{{ 109d }}} sluggishness and weakness had never reached the top of the sea, nor, by coming up and raising his head out of the sea into this region here, had seen how much purer and more beautiful it is than the one where his people are, nor had heard it from anyone else who had seen it. And this very thing has happened to us too: living in some hollow of the earth, we think we live on top of it, and we call the air heaven, as though this were the heaven through which the stars move; and this is the same case, that {{{ 109e }}} because of weakness and sluggishness we are unable to pass through to the limit of the air; for if anyone came to the top of it, or grew wings and flew up, he ⟨would⟩ raise his head and see—just as the fish here raise their heads out of the sea and see the things here, so he would see the things there—and if his nature were able to bear the sight, he would know that that is the true heaven and the genuine light {{{ 110a }}} and the earth as it truly is. For this earth, and its stones, and the whole region here, are spoiled and eaten away, as things in the sea are by the brine, and nothing worth mentioning grows in the sea, and there is nothing there, one might say, that is perfect, but there are caverns and sand and endless mud and slime wherever there is [the] earth as well, things in no way fit to be compared with the beauties we have. But the things up there would be seen to surpass ours by far more still; {{{ 110b }}} for if it is a fine thing to tell a story too, Simmias, it is worth hearing what the things on the earth under the heaven are really like.

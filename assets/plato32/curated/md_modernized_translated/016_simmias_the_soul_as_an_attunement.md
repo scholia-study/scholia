@@ -1,0 +1,10 @@
+---
+position: 16
+label: "Simmias: The Soul as an Attunement"
+depth: 0
+page_stephanus: "85e"
+---
+
+## Simmias: The Soul as an Attunement
+
+To my mind, he said, in this respect: one could use this very same argument about an attunement too, and a lyre and its strings, saying that the attunement is something unseen and bodiless and altogether beautiful and {{{ 86a }}} divine in the tuned lyre, while the lyre itself and its strings are bodies and bodily and composite and earthy and akin to the mortal. So when someone smashes the lyre, or cuts and snaps its strings, suppose someone should insist, by the same argument as yours, that the attunement must still exist and has not perished—for there could be no way that the lyre should still exist, when its strings are broken, and the strings too, which are of a mortal kind, while the attunement, {{{ 86b }}} which is of one nature and kin with the divine and immortal, had perished, perishing before the mortal—but he would say that the attunement itself must still exist somewhere, and that the wood and the strings will rot away before anything happens to it—and indeed, Socrates, I think you yourself have taken this to heart, that we suppose the soul to be something very much of this sort: that, our body being strung, as it were, and held together by hot and cold and dry and wet and some such things, our soul is a blend and attunement {{{ 86c }}} of these very things, when they are well and duly blended with one another—so if the soul really is a kind of attunement, it is clear that when our body is loosened or stretched beyond measure by diseases and other ills, the soul must at once perish, though it is most divine, just like other attunements, those in musical notes and in all the works of craftsmen, while the remains of each body last a long time, {{{ 86d }}} until they are burnt up or rot away—see, then, what we shall say to this argument, if someone claims that the soul, being a blend of the things in the body, is the first to perish in what is called death.
