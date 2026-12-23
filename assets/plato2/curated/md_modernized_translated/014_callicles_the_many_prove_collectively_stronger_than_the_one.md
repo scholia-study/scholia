@@ -25,7 +25,7 @@ How so?
 
 @ Socrates
 
-I know perfectly well that if you agree with me about the things my soul holds an opinion on, those things are already the truth itself. Because I realize {{{ 487a }}} that anyone who's going to test properly whether a soul is living rightly or not needs three things, all of which you happen to have: knowledge, goodwill, and frankness. I run into plenty of people who aren't able to test me because they're not wise the way you are; others are wise, but they're unwilling to tell me the truth because they don't care about me the way you do; but these two strangers here, Gorgias and Polus, are wise and {{{ 487b }}} they're my friends, but they're rather short on frankness and more prone to embarrassment than they ought to be — how could they not be? Both of them have reached such a pitch of embarrassment that, out of sheer embarrassment, each of them dares to contradict himself in front of a great many people, and about the most important matters at that. But you have all these things that the others lack — you've been well enough educated, as plenty of Athenians would say, and you're well disposed toward me. {{{ 487c }}} What evidence am I using? I'll tell you. I know that the four of you, Callicles, have become partners in wisdom — you, Teisander of Aphidnae, Andron son of Androtion, and Nausicydes of Cholarges; and I once overheard you deliberating about how far one ought to pursue wisdom, and I know that the view that won out among you was not to be eager to philosophize down to the last precision, and you {{{ 487d }}} urged one another to be careful not to become wiser than you needed to be and ruin yourselves without noticing it. So when I hear you giving me the same advice you gave your closest companions, that's sufficient evidence to me that you're truly well disposed toward me. And as for being the kind of man who speaks frankly and isn't embarrassed, you say so yourself, and the speech you gave a little while ago backs you up on it. So this is clearly how things stand right now regarding these matters — {{{ 487e }}} if you agree with me on something in the argument, it will already have been sufficiently tested by both of us, and there will be no need to bring it before any further test. Because you'd never concede it either from lack of wisdom or from excess of embarrassment, and you wouldn't concede it to deceive me either — you're my friend, as you say yourself. So in truth, any agreement between you and me will already have reached the very end of the truth. And the finest inquiry of all, Callicles, concerns exactly what you criticized me over — what kind of man one ought to be, and what {{{ 488a }}} one ought to pursue, and up to what point, both as an older man and as a younger one. As for me, if I'm doing something wrong in my own life, you should know well that I'm not erring on purpose, but out of my own ignorance; so, since you've already begun to admonish me, don't stop now — show me clearly what it is I ought to be pursuing, and how I might acquire it, and if you ever catch me agreeing with you now, and then, later on, not doing the same things I agreed to, consider me a complete fool and {{{ 488b }}} never bother admonishing me again afterward, as being worth nothing at all. So tell me again, from the beginning — how do you and Pindar say the just thing stands, according to nature? That the stronger should take by force what belongs to the weaker, the better man should rule the worse, and the superior man should have more than the inferior one? Is that anything different from what you say justice is, or am I remembering correctly?
+I know perfectly well that if you agree with me about the things my soul holds an opinion on, those things are already the truth itself. Because I realize {{{ 487a }}} that anyone who's going to test properly whether a soul is living rightly or not needs three things, all of which you happen to have: knowledge, goodwill, and frankness. I run into plenty of people who aren't able to test me because they're not wise the way you are; others are wise, but they're unwilling to tell me the truth because they don't care about me the way you do; but these two strangers here, Gorgias and Polus, are wise and {{{ 487b }}} they're my friends, but they're rather short on frankness and more prone to embarrassment than they ought to be — how could they not be? Both of them have reached such a pitch of embarrassment that, out of sheer embarrassment, each of them dares to contradict himself in front of a great many people, and about the most important matters at that. But you have all these things that the others lack — you've been well enough educated, as plenty of Athenians would say, and you're well disposed towards me. {{{ 487c }}} What evidence am I using? I'll tell you. I know that the four of you, Callicles, have become partners in wisdom — you, Teisander of Aphidnae, Andron son of Androtion, and Nausicydes of Cholarges; and I once overheard you deliberating about how far one ought to pursue wisdom, and I know that the view that won out among you was not to be eager to philosophize down to the last precision, and you {{{ 487d }}} urged one another to be careful not to become wiser than you needed to be and ruin yourselves without noticing it. So when I hear you giving me the same advice you gave your closest companions, that's sufficient evidence to me that you're truly well disposed towards me. And as for being the kind of man who speaks frankly and isn't embarrassed, you say so yourself, and the speech you gave a little while ago backs you up on it. So this is clearly how things stand right now regarding these matters — {{{ 487e }}} if you agree with me on something in the argument, it will already have been sufficiently tested by both of us, and there will be no need to bring it before any further test. Because you'd never concede it either from lack of wisdom or from excess of embarrassment, and you wouldn't concede it to deceive me either — you're my friend, as you say yourself. So in truth, any agreement between you and me will already have reached the goal, which is the truth. And the finest inquiry of all, Callicles, concerns exactly what you criticized me over — what kind of man one ought to be, and what {{{ 488a }}} one ought to pursue, and up to what point, both as an older man and as a younger one. As for me, if I'm doing something wrong in my own life, you should know well that I'm not erring on purpose, but out of my own ignorance; so, since you've already begun to admonish me, don't stop now — show me clearly what it is I ought to be pursuing, and how I might acquire it, and if you ever catch me agreeing with you now, and then, later on, not doing the same things I agreed to, consider me a complete fool and {{{ 488b }}} never bother admonishing me again afterwards, as being worth nothing at all. So tell me again, from the beginning — how do you and Pindar say it stands with what's just by nature? That the stronger should take by force what belongs to the weaker, the better man should rule the worse, and the superior man should have more than the inferior one? Is that anything different from what you say justice is, or am I remembering correctly?
 
 @ Callicles
 
@@ -33,7 +33,7 @@ Well, that's what I was saying then, and that's what I'm saying now.
 
 @ Socrates
 
-Do you call the same man better and stronger? {{{ 488c }}} Because even then I wasn't able to figure out what exactly you meant. Do you call the stronger men the better ones, and say the weaker must obey the stronger — which is what you seemed to me to be showing earlier too, when you said that big cities attack small ones according to what's just by nature, because they're stronger and more powerful, on the assumption that the stronger, the more powerful, and the better are the same thing — or can someone be better while also weaker and less powerful, and stronger while also more corrupt, or is the {{{ 488d }}} definition of the better and of the stronger one and the same? Just make this itself clear to me — are the stronger, the better, and the more powerful the same thing, or different?
+Do you call the same man better and stronger? {{{ 488c }}} Because even then I wasn't able to figure out what exactly you meant. Do you call the more powerful men the stronger ones, and say the less powerful must obey the more powerful — which is what you seemed to me to be showing earlier too, when you said that big cities attack small ones according to what's just by nature, because they're stronger and more powerful, on the assumption that the stronger, the more powerful, and the better are the same thing — or can someone be better while also weaker and less powerful, and stronger while also more corrupt, or is the {{{ 488d }}} definition of the better and of the stronger one and the same? Just make this itself clear to me — are the stronger, the better, and the more powerful the same thing, or different?
 
 @ Callicles
 
@@ -81,7 +81,7 @@ Well, the many do believe that.
 
 @ Socrates
 
-So it's not only by convention that doing wrong is more shameful than {{{ 489b }}} suffering it, and that having an equal share is just — it's by nature too; which means you run the risk of not having spoken the truth earlier, and of accusing me wrongly when you said that convention and nature are opposed, something I supposedly know and exploit to cheat in argument, dragging anyone who speaks by nature over to convention, and anyone who speaks by convention over to nature.
+So it's not only by convention that doing wrong is more shameful than {{{ 489b }}} suffering it, and that having an equal share is just — it's by nature too; which means it looks as if you weren't telling the truth earlier, and were accusing me wrongly when you said that convention and nature are opposed, something I supposedly know and exploit to cheat in argument, dragging anyone who speaks by nature over to convention, and anyone who speaks by convention over to nature.
 
 @ Callicles
 
@@ -97,7 +97,7 @@ That's exactly it.
 
 @ Socrates
 
-{{{ 489d }}} Well, my good man, I myself have suspected for a while now that this is roughly what you mean by "the stronger," and I've been asking because I'm eager to know clearly what you mean. Because surely you don't think two men are better than one, or that your own slaves are better than you, just because they're physically stronger than you. So tell me again, from the beginning, who you mean by "the better," since it's not the stronger? And, my extraordinary friend, teach me a bit more gently, so I don't run off and leave your school.
+{{{ 489d }}} Well, my good man, I myself have suspected for a while now that this is roughly what you mean by "the stronger", and I've been asking because I'm eager to know clearly what you mean. Because surely you don't think two men are better than one, or that your own slaves are better than you, just because they're physically stronger than you. So tell me again, from the beginning, who you mean by "the better", since it's not the physically stronger? And, my extraordinary friend, teach me a bit more gently, so I don't run off and leave your school.
 
 @ Callicles
 
@@ -105,7 +105,7 @@ That's exactly it.
 
 @ Socrates
 
-By Zethus, Callicles — the very character you used a moment ago to poke fun at me — no, come on, tell me: who do you mean by "the better"?
+No, by Zethus, Callicles — the very character you used a moment ago for a great deal of sarcasm at my expense; but come on, tell me: who do you mean by "the better"?
 
 @ Callicles
 
@@ -117,7 +117,7 @@ Do you see, then, that you're just uttering words yourself and explaining nothin
 
 @ Callicles
 
-Yes, by god, that's exactly who I mean, and emphatically so.
+Yes, by Zeus, that's exactly who I mean, and emphatically so.
 
 @ Socrates
 
@@ -129,7 +129,7 @@ Yes, that's exactly what I mean. Because I think this is what's just by nature �
 
 @ Socrates
 
-{{{ 490b }}} Hold on right there. What exactly are you saying now? If we were all together in one place, as we are now, a whole crowd of us, and we had plenty of food and drink in common, and we were all sorts — some strong, some weak — and one of us, being a doctor, were more knowledgeable than the rest about these things, and were, as is likely, stronger than some of us and weaker than others, wouldn't this man, being more intelligent than we are, turn out to be better and stronger than us in this area?
+{{{ 490b }}} Hold on right there. What exactly are you saying now? If we were all together in one place, as we are now, a whole crowd of us, and we had plenty of food and drink in common, and we were all sorts — some strong, some weak — and one of us, being a doctor, were more intelligent than the rest about these things, and were, as is likely, physically stronger than some of us and weaker than others, wouldn't this man, being more intelligent than we are, turn out to be better and stronger than us in this area?
 
 @ Callicles
 
@@ -137,7 +137,7 @@ Certainly.
 
 @ Socrates
 
-{{{ 490c }}} So should he then have a greater share of this food than the rest of us, because he's better — or should the distribution all be up to him as ruler, while when it comes to using it up and consuming it for his own body he shouldn't get more than his share, unless he means to suffer for it, but should get more of some things and less of others — and if he happens to be the weakest of all, should the best man get the least of all, Callicles? Isn't that how it is, my good man?
+{{{ 490c }}} So should he then have a greater share of this food than the rest of us, because he's better — or should the distribution all be up to him as ruler, while when it comes to using it up and consuming it for his own body he shouldn't get more than his share, unless he means to suffer for it, but should have more than some of us and less than others — and if he happens to be the weakest of all, should the best man get the least of all, Callicles? Isn't that how it is, my good man?
 
 @ Callicles
 
@@ -177,7 +177,7 @@ What shoes? You won't stop talking nonsense.
 
 @ Socrates
 
-Well, if you don't mean things like that, maybe you mean something like this — say, a man who's skilled, fine, and good when it comes to farming; perhaps he ought to get more seed than his share, and use as much seed as possible on his own land.
+Well, if you don't mean things like that, maybe you mean something like this — say, a farmer who's intelligent about land, a fine and good man; perhaps he ought to get more seed than his share, and use as much seed as possible on his own land.
 
 @ Callicles
 
@@ -201,7 +201,7 @@ I've been telling you for a while now. First of all, by "the stronger" I don't m
 
 @ Socrates
 
-Do you see, my excellent Callicles, that your accusation against me and my accusation against you aren't the same? You say I always say the same things, and you find fault with me for it; but I find fault with you for the opposite reason — that you never say the same thing twice about the same subject, but first you defined the better and the stronger as {{{ 491c }}} the physically stronger, then as the more intelligent, and now you've come around with something else again — now you say the braver men are the stronger and the better. So, my good man, just tell me plainly, once and for all, who exactly you mean by the better and the stronger, and in what respect, and be done with it.
+Do you see, my excellent Callicles, that your accusation against me and my accusation against you aren't the same? You say I always say the same things, and you find fault with me for it; but I find fault with you for the opposite reason — that you never say the same thing twice about the same subject, but first you defined the better and the stronger as {{{ 491c }}} the physically stronger, then as the more intelligent, and now you've come around with something else again — now you say the more courageous men are the stronger and the better. So, my good man, just tell me plainly, once and for all, who exactly you mean by the better and the stronger, and in what respect, and be done with it.
 
 @ Callicles
 

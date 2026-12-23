@@ -13,11 +13,11 @@ page_stephanus: "472e"
 
 @ Polus
 
-I do.
+Yes.
 
 @ Socrates
 
-But in my opinion, Polus, the wrongdoer — the unjust man — is wretched in every case, but more wretched if he doesn't pay the penalty and doesn't meet with punishment for his wrongdoing, and less wretched if he does pay the penalty and gets his due from gods and men.
+But in my opinion, Polus, the man who does wrong and is unjust is wretched in every case, but more wretched if he doesn't pay the penalty and doesn't meet with punishment for his wrongdoing, and less wretched if he does pay the penalty and gets his due from gods and men.
 
 @ Polus
 
@@ -77,7 +77,7 @@ Not at all, Polus — impossible, in fact; the truth is never refuted.
 
 @ Polus
 
-What do you mean? If a man doing wrong is caught plotting {{{ 473c }}} to set himself up as tyrant, and once caught is racked and mutilated and has his eyes burned out, and after suffering many other great torments of every kind himself, and watching his own children and wife suffer them too, is finally crucified or coated in pitch and burned — will this man be happier than if he escapes, sets himself up as tyrant, and lives out his life as ruler in the city doing whatever he wants, envied and counted happy by the {{{ 473d }}} citizens and by other foreigners too? Is that what you're saying is impossible to refute?
+What do you mean? If a man doing wrong is caught plotting {{{ 473c }}} to set himself up as tyrant, and once caught is racked and mutilated and has his eyes burned out, and after suffering many other great torments of every kind himself, and watching his own children and wife suffer them too, is finally crucified or coated in pitch and burned — will this man be happier than if he escapes, sets himself up as tyrant, and lives out his life as ruler in the city doing whatever he wants, envied and counted happy by the {{{ 473d }}} citizens and by foreigners as well? Is that what you're saying is impossible to refute?
 
 @ Socrates
 
@@ -89,7 +89,7 @@ I did.
 
 @ Socrates
 
-Well then, neither of them will ever be happier than the other — neither the one who's gotten hold of the tyranny unjustly nor the one who pays the penalty — since, between two wretched men, {{{ 473e }}} neither could be happier — but the one who escapes and becomes tyrant is the more wretched of the two. What's this, Polus? Are you laughing? Is this some other kind of refutation, laughing whenever someone says something, instead of refuting it?
+Well then, neither of them will ever be happier than the other — neither the one who's got hold of the tyranny unjustly nor the one who pays the penalty — since, between two wretched men, {{{ 473e }}} neither could be happier — but the one who escapes and becomes tyrant is the more wretched of the two. What's this, Polus? Are you laughing? Is this some other kind of refutation, laughing whenever someone says something, instead of refuting it?
 
 @ Polus
 
@@ -153,7 +153,7 @@ No, I don't.
 
 @ Socrates
 
-And what about this? Do you call all fine things fine — bodies, colors, shapes, sounds, and practices — every time, without looking to anything? Take fine bodies first — don't you call them fine either in view of their use, whatever each is useful for, or in view of some pleasure, if they make the people looking at them enjoy the sight? Can you name anything about physical beauty outside these two?
+And what about this? Do you call all fine things fine — bodies, colours, shapes, sounds, and practices — every time, without looking to anything? Take fine bodies first — don't you call them fine either in view of their use, whatever each is useful for, or in view of some pleasure, if they make the people looking at them enjoy the sight? Can you name anything about physical beauty outside these two?
 
 @ Polus
 
@@ -161,7 +161,7 @@ And what about this? Do you call all fine things fine — bodies, colors, shapes
 
 @ Socrates
 
-Then don't you call everything else fine the same way too — shapes and colors — either because of some pleasure, or because of benefit, or both?
+Then don't you call everything else fine the same way too — shapes and colours — either because of some pleasure, or because of benefit, or both?
 
 @ Polus
 
@@ -193,7 +193,7 @@ Certainly; and you're defining it well now, Socrates, defining the fine by pleas
 
 @ Socrates
 
-Then the shameful is the opposite — by pain and bad?
+Then the shameful by the opposite, by pain and bad?
 
 @ Polus
 
@@ -225,7 +225,7 @@ I did.
 
 @ Socrates
 
-So if doing wrong is more shameful than suffering it, then it must either be more painful — more shameful by exceeding in pain — or in bad, or in both? Isn't that necessary too?
+So if doing wrong is more shameful than suffering it, then it must either be more painful, and more shameful by exceeding in pain, or else exceed in bad, or in both? Isn't that necessary too?
 
 @ Polus
 

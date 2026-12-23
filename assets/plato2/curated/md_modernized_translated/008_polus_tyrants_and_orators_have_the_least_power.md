@@ -17,11 +17,11 @@ I'm asking, yes.
 
 @ Socrates
 
-It doesn't even seem to me that they're regarded as such.
+They don't seem to me to be regarded at all.
 
 @ Polus
 
-What? Don't they have the greatest power in their cities?
+What do you mean, not regarded? Don't they have the greatest power in their cities?
 
 @ Socrates
 
@@ -145,7 +145,7 @@ That's outrageous and absurd, Socrates.
 
 @ Socrates
 
-Don't speak ill of me, my excellent Polus {{{ 467c }}} — to greet you in your own style — but if you're in a position to question me, show that I'm lying; if not, answer the questions yourself.
+Don't speak ill of me, my excellent Polus {{{ 467c }}} — to greet you in your own style — but if you're in a position to question me, show that what I say is false; if not, answer the questions yourself.
 
 @ Polus
 
@@ -181,7 +181,7 @@ Now, is there anything among existing things that isn't either good, or bad, or 
 
 @ Polus
 
-That must be so, Socrates.
+It must be one or another of those, Socrates.
 
 @ Socrates
 
@@ -209,7 +209,7 @@ The in-between things, {{{ 468b }}} surely, for the sake of the good ones.
 
 @ Socrates
 
-So it's in pursuit of the good that we walk, when we walk, thinking it's better to do so, and in pursuit of the same thing, the good, that we stand still, when we stand — or isn't that so?
+So it's in pursuit of the good that we walk, when we walk, thinking it's better to do so, and, conversely, for the sake of the same thing, the good, that we stand still, when we stand — or isn't that so?
 
 @ Polus
 
@@ -349,4 +349,4 @@ Not in the least.
 
 @ Polus
 
-So you would rather suffer wrong than do it.
+So you would rather suffer wrong than do it?

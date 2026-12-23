@@ -49,7 +49,7 @@ That much is clear, Socrates, at least about Cinesias.
 
 @ Socrates
 
-And what about his father, Meles? Did he seem to you to sing to the lyre with an eye toward what's best? Or didn't even he aim at what's most pleasant? Because his singing annoyed the audience. But consider — doesn't the whole art of singing to the lyre, and the composing of dithyrambs, seem to you to have been invented for the sake of pleasure?
+And what about his father, Meles? Did he seem to you to sing to the lyre with an eye towards what's best? Or didn't even he aim at what's most pleasant? Because his singing annoyed the audience. But consider — doesn't all singing to the lyre, and the composing of dithyrambs, seem to you to have been invented for the sake of pleasure?
 
 @ Callicles
 
@@ -73,7 +73,7 @@ Certainly.
 
 @ Socrates
 
-Now, if someone stripped away the melody, the rhythm, and the meter from all poetry, wouldn't what's left just be speeches?
+Now, if someone stripped away the melody, the rhythm, and the metre from all poetry, wouldn't what's left just be speeches?
 
 @ Callicles
 
@@ -97,7 +97,7 @@ So poetry turns out to be a kind of public speaking to the crowd.
 
 @ Socrates
 
-So it would be a rhetorical kind of public speaking — or don't the poets seem to you to be practicing rhetoric in the theaters?
+So it would be a rhetorical kind of public speaking — or don't the poets seem to you to be practising rhetoric in the theatres?
 
 @ Callicles
 
@@ -113,7 +113,7 @@ Certainly.
 
 @ Socrates
 
-Very well — but what about the rhetoric addressed to the Athenian people {{{ 502e }}} and the other free citizens in other cities — what is this rhetoric, for us? Do the orators seem to you always to speak with an eye to what's best, aiming at making the citizens as good as possible through their speeches, or are they too driven toward gratifying the citizens, neglecting the common good for the sake of their own private interest, treating the people like children, trying only to please them, and giving no thought at all to whether {{{ 503a }}} this makes them better or worse?
+Very well — but what about the rhetoric addressed to the Athenian people {{{ 502e }}} and the other free citizens in other cities — what is this rhetoric, for us? Do the orators seem to you always to speak with an eye to what's best, aiming at making the citizens as good as possible through their speeches, or are they too driven towards gratifying the citizens, neglecting the common good for the sake of their own private interest, treating the people like children, trying only to please them, and giving no thought at all to whether {{{ 503a }}} this makes them better or worse?
 
 @ Callicles
 
@@ -129,7 +129,7 @@ By Zeus, I can't name a single one of the current orators for you.
 
 @ Socrates
 
-What about this? Among the men of old, can you name one on whose account the Athenians became better, when before his public speaking began they were worse? Because I myself don't know who this man could be.
+What about this? Among the men of old, can you name one on whose account the Athenians are said to have become better, when before his public speaking began they were worse? Because I myself don't know who this man could be.
 
 @ Callicles
 
@@ -137,7 +137,7 @@ What about this? Among the men of old, can you name one on whose account the Ath
 
 @ Socrates
 
-If, Callicles, the virtue you spoke of earlier is the true one — satisfying one's own appetites and other people's — well and good; but if it isn't that, and instead it's what we were forced to agree to later on, that of the appetites, the ones that make a person better when filled {{{ 503d }}} should be satisfied, and the ones that make him worse should not, and that this takes some skill — then I myself have no way to say that any of these men [became] such a man.
+If, Callicles, the virtue you spoke of earlier is the true one — satisfying one's own appetites and other people's — well and good; but if it isn't that, and instead it's what we were forced to agree to later on, that of the appetites, the ones that make a person better when filled {{{ 503d }}} should be satisfied, and the ones that make him worse should not, and that this is a kind of craft — then I myself have no way to say that any of these men [became] such a man.
 
 @ Callicles
 
@@ -201,7 +201,7 @@ Why don't you just say it yourself, Socrates?
 
 @ Socrates
 
-Well, if you'd rather I did, I'll say it — and you, if you think I'm putting it well, say so, and if not, refute me, don't just let it pass. Because it seems to me the name for the body's arrangements is "healthy," the thing from which health arises in it, along with the body's other excellence. Is this so, or not?
+Well, if you'd rather I did, I'll say it — and you, if you think I'm putting it well, say so, and if not, refute me, don't just let it pass. Because it seems to me the name for the body's arrangements is "healthy", the thing from which health arises in it, along with the body's other excellence. Is this so, or not?
 
 @ Callicles
 
@@ -225,7 +225,7 @@ I agree.
 
 @ Socrates
 
-Because what good is it, Callicles, to give a body that's sick and in bad condition plenty of food, even the most pleasant kind, or drink, or anything else, if it won't do it any more good — and, by a fair reckoning, even less good than the opposite would? Isn't that so?
+Because what good is it, Callicles, to give a body that's sick and in bad condition plenty of food, even the most pleasant kind, or drink, or anything else, if it won't do it any more good than the opposite would — and, by a fair reckoning, even less? Isn't that so?
 
 @ Callicles
 
@@ -273,7 +273,7 @@ Yes.
 
 @ Socrates
 
-So being corrected is better for the soul than lacking restraint, just as you thought a moment ago.
+So being corrected is better for the soul than lack of restraint, which is what you thought better a moment ago.
 
 @ Callicles
 
@@ -285,7 +285,7 @@ This man can't stand being helped, or undergoing the very thing our discussion i
 
 @ Callicles
 
-And I don't care in the least about what you're saying — and I only answered you this far as a favor to Gorgias.
+And I don't care in the least about what you're saying — and I only answered you this far as a favour to Gorgias.
 
 @ Socrates
 
@@ -297,7 +297,7 @@ You'll have to decide that yourself.
 
 @ Socrates
 
-But they say it isn't even permitted to leave stories unfinished in the middle {{{ 505d }}} — you have to put a head on them, so they don't go around headless. So answer the rest too, so our discussion can get a head.
+But they say it isn't permitted to leave even stories unfinished in the middle {{{ 505d }}} — you have to put a head on them, so they don't go around headless. So answer the rest too, so our discussion can get a head.
 
 @ Callicles
 

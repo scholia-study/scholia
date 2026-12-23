@@ -1,7 +1,7 @@
 # plato2 terminology standard
 
 Governed renderings for the English edition. A term listed here renders one way
-across the whole dialogue; `scripts/plato2_terminology_gate.py` enforces that
+across the whole dialogue; `scripts/plato_staged_terminology_gate.py` enforces that
 mechanically, and this file is the only place the decision lives.
 
 Where a term is shared with the *Republic*, plato2 follows
@@ -25,7 +25,9 @@ has to be argued with.
 
 `root` is the English substring that must then appear — the SHORTEST root all
 legitimate renderings share, not the headword: `flatter`, which covers
-"flattery", "flattering" and "flatterer" alike.
+"flattery", "flattering" and "flatterer" alike. Where a term has two senses that
+share no root, the cell lists the alternatives separated by an escaped pipe
+(`correct\|restrain`), each a plain substring; any one of them satisfies the row.
 
 `conversations` scopes a term to `gorgias`, `polus`, `callicles` (the three
 depth-0 nodes) or `*` for the whole dialogue.
@@ -58,7 +60,7 @@ depth-0 nodes) or `*` for the whole dialogue.
 | τάξις | - | arrangement | - | * | ADVISORY — see below. Kept distinct from κόσμος: two governed terms may not share one English word. |
 | φύσις | φυσ | nature | natur | * | Half of Callicles' νόμος/φύσις antithesis. |
 | εὐδαιμονία | ευδαιμ | happiness | happ | * | Never 'flourishing' — an Aristotelian term of art Plato is not using here. |
-| κόλασις | κολα(ζ\|σ) | correction | correct | * | Punishment as medicine for the soul (478d). |
+| κόλασις | κολα(ζ\|σ) | correction | correct\|restrain | * | Punishment as medicine for the soul (478d): 'correct'. Where the object is the appetites (491e, 492d) the sense is holding them in check: 'restrain'. The gate cannot see the object, so it accepts either wherever the word occurs; use 'restrain' for the appetites only. |
 | τιμωρία | τιμωρ | punishment | punish | * | Kept distinct from κόλασις. |
 | παρρησία | παρρησ | frankness | frank | * | Callicles' claimed virtue as an interlocutor (487a). |
 | πόλις | πολι(σ\|ν) | city | cit | * | As plato1. Never 'state'. Narrow stem: the πολιτικ- family is advisory. |
@@ -114,4 +116,4 @@ Plato's Greek here is conversational and combative — the *Gorgias* has more
 open hostility in it than any other dialogue. Callicles is rude. Socrates is
 needling. Render that as speech people actually make, and avoid the Victorian
 register that makes Plato sound like scripture: it is both bad English and the
-single strongest attractor toward Jowett's phrasing.
+single strongest attractor towards Jowett's phrasing.

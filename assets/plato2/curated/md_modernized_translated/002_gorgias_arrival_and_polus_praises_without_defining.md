@@ -25,7 +25,7 @@ Well, Callicles, Chaerephon here is to blame for that — he made us waste time 
 
 @ Chaerephon
 
-{{{ 447b }}} No trouble, Socrates; I'll set it right myself. Gorgias is a friend of mine, so he'll perform for us — now, if he likes, or later, if you'd rather.
+{{{ 447b }}} No trouble, Socrates; I'll set it right myself. Gorgias is a friend of mine, so he'll perform for us — now, if you like, or later, if you'd rather.
 
 @ Callicles
 
@@ -85,7 +85,7 @@ You're welcome to put that to the test, Chaerephon.
 
 @ Polus
 
-By Zeus — or if you'd rather, Chaerephon, test me. Gorgias seems to me worn out, in fact — he's just been through a great deal.
+By Zeus — or if you'd rather, Chaerephon, test me. Gorgias seems to me worn out, in fact — he's just gone through a great many subjects.
 
 @ Chaerephon
 
@@ -105,7 +105,7 @@ Ask.
 
 @ Chaerephon
 
-All right, I'm asking. If Gorgias happened to know the same craft as his brother Herodicus, what would we rightly call him? Wouldn't it be what we call him?
+All right, I'm asking. If Gorgias happened to know the same craft as his brother Herodicus, what would we rightly call him? Wouldn't it be what we call his brother?
 
 @ Polus
 
@@ -129,11 +129,11 @@ And if he had the skill of Aristophon son of Aglaophon, or of his brother, what 
 
 @ Chaerephon
 
-But as it is, since he's knowledgeable in some craft, what would we call him, to name him rightly?
+But as it is, what craft does he have knowledge of, and so what would we call him, to name him rightly?
 
 @ Polus
 
-Chaerephon, there are many crafts among men, worked out from experience, in an experienced way — for knack makes our lifetime proceed by craft, while lack of experience makes it proceed by chance. Different people share in each of these in different ways, and the best people share in the best of them; and Gorgias here is one of these, and has a share in the finest of the crafts.
+Chaerephon, there are many crafts among men, worked out by experience from knacks — for experience makes our lifetime proceed by craft, while lack of experience makes it proceed by chance. Different people share in different ones of these in different ways, and the best people share in the best of them; and Gorgias here is one of these, and has a share in the finest of the crafts.
 
 @ Socrates
 
@@ -153,7 +153,7 @@ Well, ask him yourself, if you like.
 
 @ Socrates
 
-No — not if you're willing to answer yourself; I'd much rather it were you. Because it's clear to me from what Polus has said that he's practiced what's called rhetoric more than he's practiced conversation.
+No — not if you're willing to answer yourself; I'd much rather it were you. Because it's clear to me from what Polus has said that he's practised what's called rhetoric more than he's practised conversation.
 
 @ Polus
 
@@ -169,7 +169,7 @@ Didn't I answer that it's the finest one?
 
 @ Socrates
 
-You certainly did. But no one is asking what kind of craft Gorgias's craft is, but what it is, and what we ought to call Gorgias — just as Chaerephon put it to you before, and you answered him well {{{ 449a }}} and briefly, so now tell me the same way: what is the craft, and what must we call Gorgias? Or rather, Gorgias, tell us yourself what we should call you, as someone with knowledge of what craft.
+You certainly did. But no one is asking what kind of craft Gorgias' craft is, but what it is, and what we ought to call Gorgias — just as Chaerephon put it to you before, and you answered him well {{{ 449a }}} and briefly, so now tell me the same way: what is the craft, and what must we call Gorgias? Or rather, Gorgias, tell us yourself what we should call you, as someone with knowledge of what craft.
 
 @ Gorgias
 

@@ -37,7 +37,7 @@ Yes.
 
 @ Socrates
 
-But you're not stopping with the good and bad things at the same time, as you agreed — or do you not agree with that now?
+But he doesn't stop having the good and bad things at the same time, as you agreed — or do you not agree with that now?
 
 @ Callicles
 
@@ -45,7 +45,7 @@ I do — so what of it?
 
 @ Socrates
 
-It's because the good and the pleasant don't turn out to be the same thing, my friend, and neither do the bad and the painful. Because he stops with some of these at the same time, but not with others, since they're different — so how could the pleasant be the same as the good, or the painful the same as the bad? But if you like, look at it this way too — I don't think you'll agree with me on this one either {{{ 497e }}}; think it over — you call good men good by the presence of good things in them, don't you, just as you call fine men fine when fineness is present in them?
+It's because the good and the pleasant don't turn out to be the same thing, my friend, and neither do the bad and the painful. Because he stops with some of these at the same time, but not with others, since they're different — so how could the pleasant be the same as the good, or the painful the same as the bad? But if you like, look at it this way too — I don't think you'll agree with me on this one either; {{{ 497e }}} think it over — you call good men good by the presence of good things in them, don't you, just as you call fine men fine when fineness is present in them?
 
 @ Callicles
 
@@ -109,7 +109,7 @@ Of course.
 
 @ Socrates
 
-Well then? When the enemy retreats, which men seemed to you to feel more pleasure, the cowards or the brave?
+Well then? When the enemy retreats, which men seemed to you to feel more pleasure, the cowards or the courageous?
 
 @ Callicles
 
@@ -133,7 +133,7 @@ Yes.
 
 @ Socrates
 
-But when the enemy advances, do only the cowards feel pain, or the brave as well?
+But when the enemy advances, do only the cowards feel pain, or the courageous as well?
 
 @ Callicles
 
@@ -157,7 +157,7 @@ Perhaps.
 
 @ Socrates
 
-So both the foolish and the intelligent, both the cowardly and the brave, feel pain and pleasure about equally, {{{ 498c }}} as you say — only the cowards more than the brave?
+So both the foolish and the intelligent, both the cowardly and the courageous, feel pain and pleasure about equally, {{{ 498c }}} as you say — only the cowards more than the courageous?
 
 @ Callicles
 
@@ -165,7 +165,7 @@ Yes.
 
 @ Socrates
 
-But surely the intelligent and the brave are good, and the cowardly and foolish are bad?
+But surely the intelligent and the courageous are good, and the cowardly and foolish are bad?
 
 @ Callicles
 
@@ -245,15 +245,15 @@ Yes.
 
 @ Socrates
 
-So you're saying the intelligent and the foolish, and the cowardly and the brave, feel pleasure and pain about equally — or even the cowards a bit more?
+So you're saying the intelligent and the foolish, and the cowardly and the courageous, feel pleasure and pain about equally — or even the cowards a bit more?
 
 @ Callicles
 
-I do.
+Yes.
 
 @ Socrates
 
-Now reason it out together with me, what follows for us from what we've agreed — since they say it's fine to state and examine fine things {{{ 499a }}} even twice and three times over. We say the intelligent and brave man is good. Isn't that so?
+Now reason it out together with me, what follows for us from what we've agreed — since they say it's fine to state and examine fine things {{{ 499a }}} even twice and three times over. We say the intelligent and courageous man is good. Isn't that so?
 
 @ Callicles
 
@@ -293,15 +293,15 @@ Yes.
 
 @ Socrates
 
-So doesn't the bad man turn out just as good as the good man — or even more good {{{ 499b }}} than him? Isn't this exactly what followed before too, if someone says the pleasant and the good are the same thing? Isn't this necessary, Callicles?
+So doesn't the bad man turn out just as bad and as good as the good man — or even more good {{{ 499b }}} than him? Doesn't this follow, and those earlier things too, if someone says the pleasant and the good are the same thing? Isn't this necessary, Callicles?
 
 @ Callicles
 
-I've been listening to you agree along for a while now, Socrates, thinking to myself that whenever someone concedes you anything, even in play, you grab onto it gladly, like the boys do. As if you really think I, or anyone else alive, don't believe some pleasures are better and others worse.
+I've been listening to you for a while now, Socrates, and agreeing, thinking to myself that whenever someone concedes you anything, even in play, you grab onto it gladly, like the boys do. As if you really think I, or anyone else alive, don't believe some pleasures are better and others worse.
 
 @ Socrates
 
-Well, well, Callicles, what a schemer you are — you're treating me {{{ 499c }}} like a child, first claiming things are one way, then another, deceiving me. And yet I didn't think at the start I'd be willingly deceived by you, since I took you for a friend — but now I've been proven wrong, and it seems, as the old saying goes, I must make the best of what's here and accept this gift you're now offering. So what you're now saying, it seems, is that some pleasures are good and others bad — isn't that so?
+Well, well, Callicles, what a schemer you are — you're treating me {{{ 499c }}} like a child, first claiming things are one way, then another, deceiving me. And yet I didn't think at the start I'd be deliberately deceived by you, since I took you for a friend — but now I've been proven wrong, and it seems, as the old saying goes, I must make the best of what's here and accept this gift you're now offering. So what you're now saying, it seems, is that some pleasures are good and others bad — isn't that so?
 
 @ Callicles
 
@@ -317,7 +317,7 @@ Certainly.
 
 @ Socrates
 
-And the beneficial ones are the ones that produce something good, and the harmful ones produce something bad?
+And the beneficial ones are the ones that produce something good, and the bad ones are the ones that produce something bad?
 
 @ Callicles
 
@@ -325,7 +325,7 @@ Yes.
 
 @ Socrates
 
-Do you mean something like this: take the bodily pleasures we were just talking about, in eating and drinking — of these, whichever produce health in the body, or strength, or some other excellence of the body, those are good, and their {{{ 499e }}} opposites bad?
+Do you mean something like this: take the bodily pleasures we were just talking about, in eating and drinking — of these, whichever produce health in the body, or strength, or some other excellence of the body, those are good, and the ones that produce the {{{ 499e }}} opposites are bad?
 
 @ Callicles
 
@@ -381,7 +381,7 @@ A skilled person.
 
 @ Socrates
 
-Let's remember what I happened to be saying to Polus and Gorgias. I was saying, if you recall, {{{ 500b }}} that there are some preparations that go only as far as pleasure, providing just that and nothing more, ignorant of what's better and what's worse, and others that know what's good and what's bad; and I put cookery among those concerned with pleasure — a knack, not a craft — and medicine among those concerned with the good, a craft. And by Philia's god, Callicles, don't you go thinking you need to joke around with me, answering whatever comes to mind against what you actually believe, and don't {{{ 500c }}} take what I say as a joke either — because you see that our discussion concerns the very thing a person with even a little sense would take most seriously: how one ought to live — whether following the way you're urging me toward, doing the things a real man does, speaking before the assembly and practicing rhetoric and engaging in politics the way you people do now, or living this life spent in philosophy, and what it is that makes this one different from that one. So perhaps it's best, {{{ 500d }}} as I just tried to do, to make a distinction, and once we've distinguished the two and agreed with each other whether there really are these two different lives, to examine how they differ from each other and which of the two is worth living. Perhaps you don't yet know what I mean.
+Let's remember what I happened to be saying to Polus and Gorgias. I was saying, if you recall, {{{ 500b }}} that there are some preparations that go only as far as pleasure, providing just that and nothing more, ignorant of what's better and what's worse, and others that know what's good and what's bad; and I put cookery among those concerned with pleasure — a knack, not a craft — and medicine among those concerned with the good, a craft. And by the god of friendship, Callicles, don't you go thinking you need to joke around with me, answering whatever comes to mind against what you actually believe, and don't {{{ 500c }}} take what I say as a joke either — because you see that our discussion concerns the very thing a person with even a little sense would take most seriously: how one ought to live — whether following the way you're urging me towards, doing the things a real man does, speaking before the assembly and practising rhetoric and engaging in politics the way you people do now, or living this life spent in philosophy, and what it is that makes this one different from that one. So perhaps it's best, {{{ 500d }}} as I just tried to do, to make a distinction, and once we've distinguished the two and agreed with each other whether there really are these two different lives, to examine how they differ from each other and which of the two is worth living. Perhaps you don't yet know what I mean.
 
 @ Callicles
 
@@ -389,7 +389,7 @@ No, I don't.
 
 @ Socrates
 
-But I'll tell you more clearly. Since you and I have agreed that there's such a thing as the good, and such a thing as the pleasant, and that the pleasant is different from the good, and that each of the two has its own practice and pursuit for acquiring it, one the hunt for the pleasant, the other the hunt for the good — this very point, first, either agree with me on it {{{ 500e }}} or not. Do you agree?
+But I'll tell you more clearly. Since you and I have agreed that there's such a thing as the good, and such a thing as the pleasant, and that the pleasant is different from the good, and that each of the two has its own practice and preparation for acquiring it, one the hunt for the pleasant, the other the hunt for the good — this very point, first, either agree with me on it {{{ 500e }}} or not. Do you agree?
 
 @ Callicles
 
@@ -401,4 +401,4 @@ Come then, agree with me on the things I was saying earlier to Polus and Gorgias
 
 @ Callicles
 
-I don't disagree — I concede it, so your argument can reach its conclusion, and so I can do Gorgias here a favor.
+I don't disagree — I concede it, so your argument can reach its conclusion, and so I can do Gorgias here a favour.

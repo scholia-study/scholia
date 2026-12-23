@@ -99,6 +99,6 @@ already stand unbracketed in the same sentence, so the English says them once.
 The other two, `[ἐπὶ]` and `[αὑτούς]`, are a preposition and a reflexive that
 English carries inside a verb rather than as a separate word; bracketing an
 arbitrary English word to stand in for them would assert a dependency that is
-not there. The rule is in the `plato2-translate` skill: bracket the English
+not there. The rule is in the `plato-translate` skill: bracket the English
 element whose presence depends on the Greek one, and where none does, leave the
 sentence unbracketed and say so.

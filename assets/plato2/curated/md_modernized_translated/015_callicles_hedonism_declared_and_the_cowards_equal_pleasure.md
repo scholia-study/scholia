@@ -9,19 +9,19 @@ page_stephanus: "491e"
 
 @ Callicles
 
-How sweet you are — you call the moderate ones fools.
+How sweet you are — it's the fools you mean by "the moderate".
 
 @ Socrates
 
-How could it [not]? There's no one who wouldn't know that isn't what I mean.
+How could I [not]? There's no one who wouldn't know that isn't what I mean.
 
 @ Callicles
 
-Yes, very much so, Socrates. How could a man ever be happy while he's a slave to anything? But this is what's fine and just by nature — I'll say it to you now, speaking frankly — that the man who's going to live rightly should let his own appetites grow as large as possible and not restrain them, {{{ 492a }}} and when they're as large as possible, be capable of serving them through courage and intelligence, and satisfy them with whatever he happens to desire at any time. But most people, I think, can't do this — that's why they criticize men like that out of shame, hiding their own inability, and call lack of restraint shameful, exactly what I said before, enslaving the men who are naturally superior; and because they themselves can't secure enough to fill their pleasures, they praise moderation {{{ 492b }}} and justice, out of their own lack of manhood. Since for those who from the start happened to be sons of kings, or were naturally capable of securing some rule or tyranny or domination for themselves, ⟨what⟩ could truly be more shameful and worse than moderation and justice for men like this — men who could enjoy good things with nothing standing in their way, and yet bring upon themselves as master the law and the talk and the blame of the common crowd? Or how would they not turn out wretched, {{{ 492c }}} brought low by the so-called fineness of justice and moderation, giving no more to their own friends than to their enemies — and that while ruling their own city? No, the truth, Socrates — the very thing you claim to be pursuing — is this: luxury and lack of restraint and freedom, when they have support behind them, that is virtue and happiness; everything else, all this finery, is just conventions men have agreed on, against nature, nonsense and worth nothing.
+You most certainly do, Socrates. How could a man ever be happy while he's a slave to anything? But this is what's fine and just by nature — I'll say it to you now, speaking frankly — that the man who's going to live rightly should let his own appetites grow as large as possible and not restrain them, {{{ 492a }}} and when they're as large as possible, be capable of serving them through courage and intelligence, and satisfy them with whatever he happens to desire at any time. But most people, I think, can't do this — that's why they criticize men like that out of shame, hiding their own inability, and call lack of restraint shameful, exactly what I said before, enslaving the men who are naturally superior; and because they themselves can't secure enough to fill their pleasures, they praise moderation {{{ 492b }}} and justice, out of their own lack of manhood. Since for those who from the start happened to be sons of kings, or were naturally capable of securing some rule or tyranny or domination for themselves, ⟨what⟩ could truly be more shameful and worse than moderation and justice for men like this — men who could enjoy good things with nothing standing in their way, and yet bring upon themselves as master the law and the talk and the blame of the common crowd? Or how would they not turn out wretched, {{{ 492c }}} brought low by the so-called fineness of justice and moderation, giving no more to their own friends than to their enemies — and that while ruling their own city? No, the truth, Socrates — the very thing you claim to be pursuing — is this: luxury and lack of restraint and freedom, when they have support behind them, that is virtue and happiness; everything else, all this finery, is just conventions men have agreed on, against nature, nonsense and worth nothing.
 
 @ Socrates
 
-{{{ 492d }}} That's no cowardly way to pursue the argument, Callicles, speaking as frankly as you do — you're plainly saying now what everyone else thinks but isn't willing to say. So I ask you not to let up in any way, so that it can really become clear how one ought to live. Now tell me: you say the appetites shouldn't be restrained, if a person is going to be what he should be, but that he should let them grow as large as possible and provide them fulfillment from wherever he can, {{{ 492e }}} and that this is virtue?
+{{{ 492d }}} That's no cowardly way to pursue the argument, Callicles, speaking as frankly as you do — you're plainly saying now what everyone else thinks but isn't willing to say. So I ask you not to let up in any way, so that it can really become clear how one ought to live. Now tell me: you say the appetites shouldn't be restrained, if a person is going to be what he should be, but that he should let them grow as large as possible and provide them fulfilment from wherever he can, {{{ 492e }}} and that this is virtue?
 
 @ Callicles
 
@@ -37,7 +37,7 @@ Because on that view stones and corpses would be the happiest of all.
 
 @ Socrates
 
-Well, on your account life is a strange thing indeed. I wouldn't be surprised if Euripides is telling the truth in these lines, where he says—
+Well, on your account too life is a strange thing. I wouldn't be surprised if Euripides is telling the truth in these lines, where he says—
 | Who knows if to live is really to die,
 | and dying, to live …
 {{{ 493a }}} And it may be that we really are dead — I have in fact heard from the wise that we are dead right now, that the body is a tomb for us, and that the part of the soul in which our appetites live happens to be the kind of thing that can be talked around and flipped upside down, and that some clever storyteller — a Sicilian, perhaps, or an Italian — twisting the name for the sake of the pun, called it, because it is so persuadable and so easily swayed, a jar, and called the mindless the uninitiated {{{ 493b }}} — and that in the mindless, this same part of the soul where the appetites are, its unrestrained and leaky part, he compared, on account of its greed, to a jar full of holes. This man, then, is showing you the opposite, Callicles — that among those in Hades, playing on the "unseen" in the name, the most wretched would be exactly these uninitiated ones, and that they would carry water into that leaky jar using another vessel just as full of holes, a sieve. The sieve, so the man who told me this {{{ 493c }}} said, stands for the soul — he likened the soul of the mindless to a sieve because it's full of holes, since it can't hold anything, thanks to its faithlessness and forgetfulness. This is all admittedly rather strange, but it shows what I want to point out to you, in case I can somehow persuade you to change your mind and choose, instead of the insatiable and unrestrained life, the orderly life, one content and satisfied with whatever is at hand each time. So, {{{ 493d }}} am I persuading you at all, and getting you to change your mind that the orderly are happier than the unrestrained, or would you not shift your position even if I told many more such tales?
@@ -48,7 +48,7 @@ That's truer, Socrates.
 
 @ Socrates
 
-Come now, let me give you another image, from the same school as the one just now. Consider whether this is what you mean about each life, the moderate one and the unrestrained one: suppose two men each had many jars {{{ 493e }}} — one man's healthy and full, one of wine, one of honey, one of milk, and many others full of many things, but the streams feeding each of these were scarce and hard to come by, procured only with much painful effort; so this first man, once he'd filled his jars, would draw no more from them and give them no further thought, but would be at ease on their account; while the other man, though he too could get the streams, with just as much difficulty, had jars that were cracked and full of holes, and was forced to keep filling them, night and {{{ 494a }}} day, or else suffer the worst pains — given that each life is like this, do you say the unrestrained man's life is happier than the orderly man's? Am I persuading you at all by saying this, to agree that the orderly life is better than the unrestrained one, or am I not persuading you?
+Come now, let me give you another image, from the same school as the one just now. Consider whether this is what you mean about each life, the moderate one and the unrestrained one: suppose two men each had many jars {{{ 493e }}} — one man's sound and full, one of wine, one of honey, one of milk, and many others full of many things, but the streams feeding each of these were scarce and hard to come by, procured only with much painful effort; so this first man, once he'd filled his jars, would channel no more into them and give them no further thought, but would be at ease on their account; while the other man, though he too could get the streams, with just as much difficulty, had jars that were cracked and full of holes, and was forced to keep filling them, night and {{{ 494a }}} day, or else suffer the worst pains — given that each life is like this, do you say the unrestrained man's life is happier than the orderly man's? Am I persuading you at all by saying this, to agree that the orderly life is better than the unrestrained one, or am I not persuading you?
 
 @ Callicles
 
@@ -80,7 +80,7 @@ Yes, and having all the other appetites too, and being able to satisfy them, and
 
 @ Socrates
 
-Well said, my excellent fellow — keep going the way you started, and don't get embarrassed. And it seems I mustn't get embarrassed either. So first tell me: is it possible to live happily by scratching, if one is scabby and itchy and has plenty to scratch with, spending one's whole life scratching?
+Well said, my excellent fellow — keep going the way you started, and don't get embarrassed. And it seems I mustn't get embarrassed either. So first tell me: is it possible to live happily by scratching, if one is scabby and itchy and can scratch as much as one likes, spending one's whole life scratching?
 
 @ Callicles
 
@@ -88,7 +88,7 @@ Well said, my excellent fellow — keep going the way you started, and don't get
 
 @ Socrates
 
-That's exactly why, Callicles, I managed to shock Polus and Gorgias and make them embarrassed, but you won't be shocked or embarrassed, because you're a brave man. Just answer, that's all.
+That's exactly why, Callicles, I managed to shock Polus and Gorgias and make them embarrassed, but you won't be shocked or embarrassed, because you're a courageous man. Just answer, that's all.
 
 @ Callicles
 
@@ -104,7 +104,7 @@ Certainly.
 
 @ Socrates
 
-{{{ 494e }}} What if it's only his head he itches — or why do I even keep asking you this? Watch what you'll answer, Callicles, if someone asks you everything that follows from this, one thing after another. And, taking all such things to their conclusion, isn't the life of catamites terrible and shameful and wretched? Or will you dare to say that they're happy, as long as they have plenty of what they need?
+{{{ 494e }}} What if it's only his head that itches — or am I to ask you something further? Watch what you'll answer, Callicles, if someone asks you everything that follows from this, one thing after another. And, taking all such things to their conclusion, isn't the life of catamites terrible and shameful and wretched? Or will you dare to say that they're happy, as long as they have plenty of what they need?
 
 @ Callicles
 
@@ -116,19 +116,19 @@ Am I the one dragging it there, my noble friend, or is it whoever claims, withou
 
 @ Callicles
 
-So as not to contradict myself, in case I'd have to say they're different, I say they're the same.
+So that my argument won't contradict itself, as it will if I say they're different, I say they're the same.
 
 @ Socrates
 
-You're ruining our earlier agreements, Callicles, and you won't be able to examine the truth properly with me any longer, if you're going to speak against what you actually believe.
+You're ruining what you said at first, Callicles, and you won't be able to examine the truth properly with me any longer, if you're going to speak against what you actually believe.
 
 @ Callicles
 
-{{{ 495b }}} So do you, Socrates.
+{{{ 495b }}} So are you, Socrates.
 
 @ Socrates
 
-Well then, neither of us is doing right, if I'm doing that, nor are you. But, my good man, consider whether the good might not simply be feeling pleasure in every case — because many shameful things clearly follow from what was just hinted at, if that's really so, and many other absurdities besides.
+Well then, I'm not doing right, if I'm doing that, and neither are you. But, my good man, consider whether the good may turn out not to be this, feeling pleasure in every case — because the many shameful things just hinted at clearly follow, if that's really so, and many others besides.
 
 @ Callicles
 
@@ -292,7 +292,7 @@ Let's go back to what we agreed on earlier. Did you say being hungry is pleasant
 
 @ Callicles
 
-Painful, I'd say — though eating while hungry, I say, is pleasant {{{ 496d }}}.
+Painful, I'd say — though eating while hungry, I say, is {{{ 496d }}} pleasant.
 
 @ Socrates
 
@@ -320,7 +320,7 @@ I agree — just stop asking.
 
 @ Socrates
 
-Very well — and do you say that drinking while thirsty is anything other than pleasant?
+Very well — and don't you say that drinking while thirsty is pleasant?
 
 @ Callicles
 
@@ -328,7 +328,7 @@ I do.
 
 @ Socrates
 
-So in what you're describing, the thirsty part is surely in pain?
+So in what you're describing, being thirsty is surely being in pain?
 
 @ Callicles
 
@@ -400,7 +400,7 @@ I don't know what sophistries you're up to, Socrates.
 
 @ Socrates
 
-You do know it, but you're playing innocent, Callicles — go on a bit further still [since you're knowingly talking nonsense], so you can see how wise {{{ 497b }}} you sound, lecturing me. Doesn't each of us stop being thirsty and start feeling pleasure through drinking, at the same time?
+You do know it, but you're playing innocent, Callicles — go on a bit further still [since you won't stop talking nonsense], so you can see how wise {{{ 497b }}} you sound, lecturing me. Doesn't each of us stop being thirsty and stop feeling pleasure through drinking, at the same time?
 
 @ Callicles
 

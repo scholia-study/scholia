@@ -13,7 +13,7 @@ page_stephanus: "476b"
 
 @ Polus
 
-Yes, I think they are, Socrates.
+No, I think they are, Socrates.
 
 @ Socrates
 
@@ -33,7 +33,7 @@ It must.
 
 @ Socrates
 
-And if the one striking, strikes hard or fast, {{{ 476c }}} must the thing struck be struck in that same way?
+And if the one striking strikes hard or fast, {{{ 476c }}} must the thing struck be struck in that same way?
 
 @ Polus
 
@@ -273,7 +273,7 @@ I don't think so, Socrates, not judging by that.
 
 @ Socrates
 
-So it must be by some extraordinary, tremendous harm and astonishing badness, exceeding {{{ 477e }}} everything else, that the soul's badness is the most shameful of all — since it's not by pain, on your own account.
+So it must be by some extraordinary, tremendous harm and astonishing evil, exceeding {{{ 477e }}} everything else, that the soul's badness is the most shameful of all — since it's not by pain, on your own account.
 
 @ Polus
 
@@ -333,7 +333,7 @@ To pay the penalty, isn't that right?
 
 @ Polus
 
-I do.
+Yes.
 
 @ Socrates
 
@@ -433,7 +433,7 @@ Yes, it was.
 
 @ Socrates
 
-Because it chastens them, and makes them more just, and judicial correction becomes a kind of medicine for badness.
+Because it chastens them, and makes them more just, and justice becomes a medicine for badness.
 
 @ Polus
 
@@ -561,7 +561,7 @@ Well, what else are we to say, Socrates?
 
 @ Socrates
 
-So when it comes to defending his own injustice, or that of his parents, or his friends, or his children, or a wrongdoing country, rhetoric is of no use to us at all, Polus — unless someone should suppose the opposite {{{ 480c }}}: that a man ought to accuse himself most of all, and then his own household, and anyone else among his friends who happens to be doing wrong at any given time, and not hide the wrongdoing but bring it out into the open, so that he pays the penalty and becomes healthy, forcing himself and others not to shrink back but to offer himself up, shutting his eyes and bravely, the way one offers oneself to a doctor for cutting and burning, pursuing what's good and fine and not counting the pain — if he's done something deserving a beating, {{{ 480d }}} offering himself to be beaten, if deserving imprisonment, to be bound, if a fine, paying it, if exile, going into exile, if death, dying — being himself the first accuser, both of himself and of the rest of his household, and using rhetoric for this very purpose, so that once the wrongdoings are made plain, they may be rid of the greatest evil, injustice. Shall we say this, or not, Polus?
+So when it comes to defending his own injustice, or that of his parents, or his friends, or his children, or a wrongdoing country, rhetoric is of no use to us at all, Polus — unless someone should suppose the opposite: {{{ 480c }}} that a man ought to accuse himself most of all, and then his own household, and anyone else among his friends who happens to be doing wrong at any given time, and not hide the wrongdoing but bring it out into the open, so that he pays the penalty and becomes healthy, forcing himself and others not to shrink back but to offer himself up, shutting his eyes and bravely, the way one offers oneself to a doctor for cutting and burning, pursuing what's good and fine and not counting the pain — if he's done something deserving a beating, {{{ 480d }}} offering himself to be beaten, if deserving imprisonment, to be bound, if a fine, paying it, if exile, going into exile, if death, dying — being himself the first accuser, both of himself and of the rest of his household, and using rhetoric for this very purpose, so that once the wrongdoings are made plain, they may be rid of the greatest evil, injustice. Shall we say this, or not, Polus?
 
 @ Polus
 

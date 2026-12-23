@@ -9,11 +9,11 @@ page_stephanus: "452e"
 
 @ Gorgias
 
-{{{ 452e }}} I mean the ability to persuade with speeches — jurors in a courtroom, councillors in a council-chamber, assemblymen in an assembly, and every other gathering there is, whatever kind of political gathering it turns out to be. And yet with that power you will have the doctor as your slave, and the trainer as your slave too; and as for that businessman, he will turn out to be making his money for someone else, not for himself — for you, the one able to speak and persuade the masses.
+{{{ 452e }}} I mean the ability to persuade with speeches — jurors in a courtroom, councillors in a council-chamber, assemblymen in an assembly, and every other gathering there is, whatever kind of political gathering it turns out to be. And indeed with that power you will have the doctor as your slave, and the trainer as your slave too; and as for that moneymaker, he will turn out to be making his money for someone else, not for himself — for you, the one able to speak and persuade the masses.
 
 @ Socrates
 
-Now, Gorgias, I think you've made fairly clear what kind of craft you take {{{ 453a }}} rhetoric to be — if I understand you, you're saying rhetoric is a producer of persuasion, and that its whole business and its sum total comes down to that; or can you say that rhetoric is able to do anything more than produce persuasion for the soul of the listener?
+Now, Gorgias, I think you've made fairly clear what kind of craft you take {{{ 453a }}} rhetoric to be — if I understand you, you're saying rhetoric is a producer of persuasion, and that its whole business and its sum total comes down to that; or can you say that rhetoric is able to do anything more than produce persuasion in the souls of its listeners?
 
 @ Gorgias
 
@@ -29,7 +29,7 @@ What is it, then, Socrates?
 
 @ Socrates
 
-I'll tell you now. The persuasion that comes from rhetoric — whatever it is that you mean, and whatever sort of things it's persuasion about — I certainly don't know for sure, though I do have a guess as to what you mean and what it concerns; but I'll ask you all the same what you mean by the persuasion that comes from {{{ 453c }}} rhetoric, and what it's about. Now why am I asking you, when I have my own guess, instead of just saying it myself? Not for your sake, but for the sake of the argument, so that it proceeds in whatever way will make the subject clearest to us. Consider whether you think I'm right to press you this way — suppose I happened to be asking you who Zeuxis is among painters, and you told me he's the one who paints animals, wouldn't I be right to ask further which animals, and where?
+I'll tell you now. The persuasion that comes from rhetoric — whatever it is that you mean, and whatever sort of things it's persuasion about — I certainly don't know for sure, though I do have a guess as to what you mean and what it concerns; but I'll ask you all the same what you mean by the persuasion that comes from {{{ 453c }}} rhetoric, and what it's about. Now why am I asking you, when I have my own guess, instead of just saying it myself? Not for your sake, but for the sake of the argument, so that it proceeds in whatever way will make the subject clearest to us. Consider whether you think I'm right to press you this way — suppose I happened to be asking you who Zeuxis is among painters, and you told me he's the one who paints figures, wouldn't I be right to ask further which figures, and where?
 
 @ Gorgias
 
@@ -37,7 +37,7 @@ Quite so.
 
 @ Socrates
 
-{{{ 453d }}} Is that because there are other painters too, painting many other animals?
+{{{ 453d }}} Is that because there are other painters too, painting many other figures?
 
 @ Gorgias
 
@@ -53,15 +53,15 @@ How could it not?
 
 @ Socrates
 
-Come now, tell me about rhetoric too: do you think persuasion is produced by rhetoric alone, or by other crafts as well? What I mean is this: whoever teaches any subject at all — does what he teaches persuade, or not?
+Come now, tell me about rhetoric too: do you think persuasion is produced by rhetoric alone, or by other crafts as well? What I mean is this: whoever teaches any subject at all — does he persuade people of what he teaches, or not?
 
 @ Gorgias
 
-Certainly it does, Socrates — more than anything.
+Certainly he does, Socrates — more than anything.
 
 @ Socrates
 
-{{{ 453e }}} Let's go back, then, to the same crafts we just mentioned — doesn't arithmetic teach us how many things there are, in number, and the arithmetician too?
+{{{ 453e }}} Let's go back, then, to the same crafts we just mentioned — doesn't arithmetic teach us all that belongs to number, and the arithmetician too?
 
 @ Gorgias
 
@@ -173,7 +173,7 @@ True.
 
 @ Socrates
 
-{{{ 454e }}} But surely those who have learned have been convinced, and so have those who have merely come to believe.
+{{{ 454e }}} But surely those who have learned have been persuaded, and so have those who have come to believe.
 
 @ Gorgias
 
@@ -213,7 +213,7 @@ Not at all.
 
 @ Socrates
 
-Come, then, let's look at what we're actually saying about {{{ 455b }}} rhetoric — I myself still can't quite work out what I mean by it. When the city holds an assembly to choose doctors, or shipbuilders, or some other body of craftsmen, surely the orator won't be the one giving advice then? For clearly, in each such choice, it's the most skilled person who ought to be chosen. Nor when it's a matter of building walls, or constructing harbours or dockyards — there it's the engineers; nor again when the advice concerns choosing generals, or how to deploy against an enemy, or {{{ 455c }}} seizing ground — there it's the generals who will give the advice, and not the orators; or how do you account for such cases, Gorgias? Since you say yourself that you're an orator and that you make other men into orators, it's only right to find out the facts of your craft from you. And believe that right now I'm working for your interest as well as my own; because it may well be that one of the people here wants to become your student — I sense quite a few of them do, in fact — and they might well be too embarrassed to question you themselves. So when I question you, {{{ 455d }}} take it that they're questioning you too — Gorgias, what will we get out of it, if we study with you? On what matters will we be able to advise the city? Only about the just and the unjust, or about the other things Socrates just mentioned too? Try, then, to answer for their sake.
+Come, then, let's look at what we're actually saying about {{{ 455b }}} rhetoric — I myself still can't quite work out what I mean by it. When the city holds an assembly to choose doctors, or shipbuilders, or some other body of craftsmen, surely the orator won't be the one giving advice then? For clearly, in each such choice, it's the most skilled person who ought to be chosen. Nor when it's a matter of building walls, or constructing harbours or dockyards — there it's the engineers; nor again when the advice concerns choosing generals, or how to deploy against an enemy, or {{{ 455c }}} seizing ground — there it's the generals who will give the advice, and not the orators; or how do you account for such cases, Gorgias? Since you say yourself that you're an orator and that you make other men into orators, it's only right to find out the facts of your craft from you. And believe that right now I'm working for your interest as well as my own; because it may well be that one of the people here wants to become your student — I sense quite a few of them do, in fact — and they might well be too embarrassed to question you themselves. So when I question you, {{{ 455d }}} take it that they're questioning you too — Gorgias, what will we get out of it, if we study with you? On what matters will we be able to advise the city? Only about the just and the unjust, or about the other things Socrates just mentioned too? Try, then, to answer them.
 
 @ Gorgias
 

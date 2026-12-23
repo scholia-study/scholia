@@ -1,6 +1,6 @@
 # plato2 golden values
 
-Regression baseline for `scripts/plato2_verify.sh`. These are facts about the
+Regression baseline for `scripts/plato_staged_verify.py`. These are facts about the
 curated Greek as it stands; a change here should be a deliberate edit with a
 reason, never a surprise.
 
@@ -19,6 +19,14 @@ digits to paragraph length. That is what the median band catches.
 
 Sentences are the quotable ones: `speaker` and `heading` blocks are inert and
 excluded, so this counts dialogue and verse only.
+
+| speaker | English | turns |
+|---|---|---:|
+| Σωκράτης | Socrates | 527 |
+| Καλλίκλης | Callicles | 236 |
+| Πῶλος | Polus | 207 |
+| Γοργίας | Gorgias | 97 |
+| Χαιρεφῶν | Chaerephon | 14 |
 
 | conversation | sentences |
 |---|---:|
