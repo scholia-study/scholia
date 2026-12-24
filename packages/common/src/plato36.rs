@@ -29,7 +29,7 @@ of this edition are Scholia's own.";
 
 const ABOUT: &str = "Plato's Laws (Νόμοι) in the Greek text constituted by John Burnet for the Oxford \
 Classical Texts, 1907. Burnet's editorial brackets are kept: ⟨ ⟩ marks what he supplied, [ ] \
-what he judged interpolated.\n\nThis edition so far holds Books I to VI of the twelve. The \
+what he judged interpolated.\n\nThis edition so far holds Books I to IX of the twelve. The \
 others will follow.\n\nThe division into twelve books comes down with the text. The divisions \
 inside each book, and their English titles, are Scholia's. Burnet prints no such \
 divisions and none are transmitted with the text; they are offered as an aid to navigation, \
@@ -39,7 +39,7 @@ Library, Tufts University.\n\nThe digital edition on Scholia is a community-driv
 corrections are welcome.";
 
 const ABOUT_EN: &str = "An English reading translation of Plato's Laws, prepared from the Greek text of Burnet's \
-Platonis Opera, Tomus V (Oxford, 1907).\n\nThis edition so far holds Books I to VI of the \
+Platonis Opera, Tomus V (Oxford, 1907).\n\nThis edition so far holds Books I to IX of the \
 twelve. The others will follow.\n\nThe divisions inside each book and their titles are \
 Scholia's.\n\nThis translation is Scholia's own work, licensed CC BY-NC-ND 4.0. A community \
 project published by Scholia Sodalitas; corrections are welcome.";
@@ -722,5 +722,419 @@ pub const TOC: &[Division] = &[
         depth: 1,
         label: "Having Children for the City",
         opens: Opening::Speech("καλῶς. ἔλθωμεν"),
+    },
+    Division {
+        stephanus: "788a",
+        depth: 0,
+        label: "Book VII",
+        opens: Opening::Section,
+    },
+    Division {
+        stephanus: "788a",
+        depth: 1,
+        label: "What Goes On in the Home",
+        opens: Opening::Section,
+    },
+    Division {
+        stephanus: "788c",
+        depth: 1,
+        label: "Exercise before Birth",
+        opens: Opening::Speech("οὐκοῦν ὅτι μὲν σώματα"),
+    },
+    Division {
+        stephanus: "790c",
+        depth: 1,
+        label: "Rocking and Dancing",
+        opens: Opening::Speech("λάβωμεν τοίνυν τοῦτο"),
+    },
+    Division {
+        stephanus: "791c",
+        depth: 1,
+        label: "Neither Pampered nor Crushed",
+        opens: Opening::Speech("καὶ μὴν τό γε μὴ δύσκολον"),
+    },
+    Division {
+        stephanus: "793a",
+        depth: 1,
+        label: "Unwritten Customs",
+        opens: Opening::Speech("μάλα μὲν οὖν ὀρθῶς, ὦ Κλεινία. τόδε"),
+    },
+    Division {
+        stephanus: "793d",
+        depth: 1,
+        label: "From Three Years Old to Six",
+        opens: Opening::Speech("εἰς μὲν τοίνυν τὴν τοῦ"),
+    },
+    Division {
+        stephanus: "794d",
+        depth: 1,
+        label: "The Right Hand and the Left",
+        opens: Opening::Speech("ὡς ἄρα τὰ δεξιὰ"),
+    },
+    Division {
+        stephanus: "795d",
+        depth: 1,
+        label: "Wrestling and Dancing",
+        opens: Opening::Sentence("τὰ δὲ μαθήματά που διττά"),
+    },
+    Division {
+        stephanus: "796e",
+        depth: 1,
+        label: "Children’s Games Must Not Change",
+        opens: Opening::Speech("τὸ τοίνυν τούτοις ἑξῆς"),
+    },
+    Division {
+        stephanus: "798d",
+        depth: 1,
+        label: "Music Made Sacred",
+        opens: Opening::Speech("τί οὖν; τοῖς ἔμπροσθεν λόγοις"),
+    },
+    Division {
+        stephanus: "800b",
+        depth: 1,
+        label: "Rules for Songs and Prayers",
+        opens: Opening::Speech("τίνα δὴ τρόπον αὐτὰ"),
+    },
+    Division {
+        stephanus: "802a",
+        depth: 1,
+        label: "Choosing the Songs",
+        opens: Opening::Speech("τούς γε μὴν ἔτι ζῶντας"),
+    },
+    Division {
+        stephanus: "803c",
+        depth: 1,
+        label: "Playthings of the God",
+        opens: Opening::Speech("φημὶ χρῆναι τὸ μὲν σπουδαῖον"),
+    },
+    Division {
+        stephanus: "804c",
+        depth: 1,
+        label: "The Same Schooling for Girls",
+        opens: Opening::Sentence("τὸ δ’ ἑξῆς τούτοις"),
+    },
+    Division {
+        stephanus: "806d",
+        depth: 1,
+        label: "How the Free Should Spend the Day",
+        opens: Opening::Speech("τίς δὴ τρόπος ἀνθρώποις"),
+    },
+    Division {
+        stephanus: "808c",
+        depth: 1,
+        label: "Off to School at Dawn",
+        opens: Opening::Sentence("νὺξ μὲν δὴ διαγομένη"),
+    },
+    Division {
+        stephanus: "810c",
+        depth: 1,
+        label: "What Children Should Read",
+        opens: Opening::Speech("ὀρθῶς ὑπέλαβες, ὦ Κλεινία"),
+    },
+    Division {
+        stephanus: "812b",
+        depth: 1,
+        label: "The Lyre Teacher",
+        opens: Opening::Speech("ἆρ’ οὖν οὐ μετὰ τὸν γραμματιστὴν"),
+    },
+    Division {
+        stephanus: "813b",
+        depth: 1,
+        label: "Weapons for Women Too",
+        opens: Opening::Speech("πάλιν δὴ τὸν τὰ πλεῖστα"),
+    },
+    Division {
+        stephanus: "814d",
+        depth: 1,
+        label: "Dances of War and Dances of Peace",
+        opens: Opening::Speech("νῦν δὴ τῆς μὲν"),
+    },
+    Division {
+        stephanus: "816d",
+        depth: 1,
+        label: "Comedy and Tragedy",
+        opens: Opening::Sentence("τὰ μὲν οὖν τῶν καλῶν"),
+    },
+    Division {
+        stephanus: "817e",
+        depth: 1,
+        label: "What Even a God Must Know",
+        opens: Opening::Speech("ἔτι δὴ τοίνυν τοῖς ἐλευθέροις"),
+    },
+    Division {
+        stephanus: "819a",
+        depth: 1,
+        label: "Number and Measure",
+        opens: Opening::Speech("τοσάδε τοίνυν ἑκάστων"),
+    },
+    Division {
+        stephanus: "820e",
+        depth: 1,
+        label: "The Planets Do Not Wander",
+        opens: Opening::Speech("ἄστρων δὴ τὸ μετὰ ταῦτα"),
+    },
+    Division {
+        stephanus: "822d",
+        depth: 1,
+        label: "Praise and Blame for Hunters",
+        opens: Opening::Speech("ἤδη τοίνυν χρὴ φάναι"),
+    },
+    Division {
+        stephanus: "828a",
+        depth: 0,
+        label: "Book VIII",
+        opens: Opening::Section,
+    },
+    Division {
+        stephanus: "828a",
+        depth: 1,
+        label: "A Festival for Every Day",
+        opens: Opening::Section,
+    },
+    Division {
+        stephanus: "830c",
+        depth: 1,
+        label: "Training for the Greatest Contest",
+        opens: Opening::Speech("τί οὖν; τὸ τῆς πόλεως"),
+    },
+    Division {
+        stephanus: "831b",
+        depth: 1,
+        label: "Why Cities Do Not Train",
+        opens: Opening::Speech("ἆρ’ οὖν γιγνώσκομεν ἅπαντες"),
+    },
+    Division {
+        stephanus: "832d",
+        depth: 1,
+        label: "Races in Armour",
+        opens: Opening::Speech("ἆρ’ οὖν οὐ τούτοις ἐφεξῆς"),
+    },
+    Division {
+        stephanus: "834d",
+        depth: 1,
+        label: "Contests in Music",
+        opens: Opening::Sentence("ἀγωνία δὴ νῦν ἤδη"),
+    },
+    Division {
+        stephanus: "835d",
+        depth: 1,
+        label: "The Danger of Desire",
+        opens: Opening::Speech("εἰκότως γε· ἀλλὰ δὴ πειράσομαι"),
+    },
+    Division {
+        stephanus: "837a",
+        depth: 1,
+        label: "Three Kinds of Love",
+        opens: Opening::Speech("φίλον μέν που καλοῦμεν"),
+    },
+    Division {
+        stephanus: "837e",
+        depth: 1,
+        label: "The Power of What Everyone Says",
+        opens: Opening::Speech("ἔοικά γε, ὅπερ καὶ ἐτόπαζον"),
+    },
+    Division {
+        stephanus: "839e",
+        depth: 1,
+        label: "Athletes Who Abstained",
+        opens: Opening::Speech("πότερον οὖν τις ἀφροδισίων"),
+    },
+    Division {
+        stephanus: "841a",
+        depth: 1,
+        label: "The Second-Best Law",
+        opens: Opening::Speech("δῆλον ὅτι τὸν ἐχόμενον"),
+    },
+    Division {
+        stephanus: "842b",
+        depth: 1,
+        label: "Laws for Farmers",
+        opens: Opening::Speech("ἀλλὰ μὴν νῦν γε προϊόντες"),
+    },
+    Division {
+        stephanus: "842e",
+        depth: 1,
+        label: "Boundaries and Neighbours",
+        opens: Opening::Sentence("πρῶτον δὴ νόμοι ἔστωσαν"),
+    },
+    Division {
+        stephanus: "844d",
+        depth: 1,
+        label: "Picking the Fruit",
+        opens: Opening::Sentence("ὀπώρας δὲ δὴ χρὴ"),
+    },
+    Division {
+        stephanus: "845d",
+        depth: 1,
+        label: "Water and the Harvest",
+        opens: Opening::Sentence("ὕδωρ δὲ πάντων μὲν"),
+    },
+    Division {
+        stephanus: "846d",
+        depth: 1,
+        label: "One Person, One Craft",
+        opens: Opening::Sentence("τὸ δὲ τῶν ἄλλων δημιουργῶν"),
+    },
+    Division {
+        stephanus: "847b",
+        depth: 1,
+        label: "Imports and Exports",
+        opens: Opening::Sentence("τέλος δὲ ἐν τῇ πόλει"),
+    },
+    Division {
+        stephanus: "847e",
+        depth: 1,
+        label: "Sharing Out the Food",
+        opens: Opening::Sentence("τροφῆς δὲ καὶ διανομῆς"),
+    },
+    Division {
+        stephanus: "848c",
+        depth: 1,
+        label: "The Twelve Villages",
+        opens: Opening::Sentence("τὸ δὲ μετὰ τοῦτο αὐτοῖς"),
+    },
+    Division {
+        stephanus: "849a",
+        depth: 1,
+        label: "The Market and the Resident Foreigners",
+        opens: Opening::Sentence("τοῖς δὲ δὴ ἀγορανόμοις"),
+    },
+    Division {
+        stephanus: "853a",
+        depth: 0,
+        label: "Book IX",
+        opens: Opening::Section,
+    },
+    Division {
+        stephanus: "853a",
+        depth: 1,
+        label: "The Shame of Needing Such Laws",
+        opens: Opening::Section,
+    },
+    Division {
+        stephanus: "854c",
+        depth: 1,
+        label: "Robbing a Temple",
+        opens: Opening::Sentence("ταῦτα ἡμῶν ᾀδόντων"),
+    },
+    Division {
+        stephanus: "856b",
+        depth: 1,
+        label: "Overthrowing the Constitution",
+        opens: Opening::Sentence("μετὰ δὲ τὰ περὶ θεοὺς"),
+    },
+    Division {
+        stephanus: "857b",
+        depth: 1,
+        label: "Should Every Theft Be Punished Alike?",
+        opens: Opening::Speech("πῶς δὴ λέγομεν, ὦ ξένε"),
+    },
+    Division {
+        stephanus: "858c",
+        depth: 1,
+        label: "What the Lawgiver Writes",
+        opens: Opening::Speech("γένοιτο γοῦν ἄν, ὦ Κλεινία"),
+    },
+    Division {
+        stephanus: "859c",
+        depth: 1,
+        label: "The Just and the Fine",
+        opens: Opening::Speech("περὶ δὴ καλῶν καὶ δικαίων"),
+    },
+    Division {
+        stephanus: "860c",
+        depth: 1,
+        label: "No One Is Unjust Willingly",
+        opens: Opening::Speech("τὸ τοίνυν ἡμέτερον, ὦ Κλεινία"),
+    },
+    Division {
+        stephanus: "861e",
+        depth: 1,
+        label: "Harm and Injustice",
+        opens: Opening::Speech("ταῦτα ἔσται. φέρε δή"),
+    },
+    Division {
+        stephanus: "863a",
+        depth: 1,
+        label: "Anger, Pleasure and Ignorance",
+        opens: Opening::Speech("πειρατέον τοίνυν ὡς κελεύετε"),
+    },
+    Division {
+        stephanus: "864c",
+        depth: 1,
+        label: "The Mad, the Sick and the Very Young",
+        opens: Opening::Speech("ἴωμεν δὴ τὰ μετὰ ταῦτα"),
+    },
+    Division {
+        stephanus: "865a",
+        depth: 1,
+        label: "Involuntary Killing",
+        opens: Opening::Sentence("φόνου δὴ καθάπερ ἠρξάμεθα"),
+    },
+    Division {
+        stephanus: "867c",
+        depth: 1,
+        label: "Killing in Anger",
+        opens: Opening::Speech("πάλιν ἐπανελθόντες τοίνυν"),
+    },
+    Division {
+        stephanus: "869e",
+        depth: 1,
+        label: "Deliberate Murder",
+        opens: Opening::Speech("πάλιν δὴ πρῶτον περὶ"),
+    },
+    Division {
+        stephanus: "872c",
+        depth: 1,
+        label: "Killing One’s Own Kin",
+        opens: Opening::Sentence("ἐὰν δὲ δὴ γίγνηται"),
+    },
+    Division {
+        stephanus: "873c",
+        depth: 1,
+        label: "Suicide",
+        opens: Opening::Sentence("τὸν δὲ δὴ πάντων οἰκειότατον"),
+    },
+    Division {
+        stephanus: "873e",
+        depth: 1,
+        label: "Animals, Lifeless Things and Unknown Killers",
+        opens: Opening::Sentence("ἐὰν δ’ ἄρα ὑποζύγιον"),
+    },
+    Division {
+        stephanus: "874b",
+        depth: 1,
+        label: "When the Killer Is Clean",
+        opens: Opening::Sentence("καὶ τὰ μὲν περὶ τὰ τοιαῦτα"),
+    },
+    Division {
+        stephanus: "874d",
+        depth: 1,
+        label: "Why Human Beings Need Laws",
+        opens: Opening::Sentence("τὰ μὲν τοίνυν περὶ τροφήν"),
+    },
+    Division {
+        stephanus: "876a",
+        depth: 1,
+        label: "The Courts, and Wounding with Intent",
+        opens: Opening::Speech("τάδε δὴ μετὰ ταῦτα"),
+    },
+    Division {
+        stephanus: "878b",
+        depth: 1,
+        label: "Wounds Given in Anger",
+        opens: Opening::Sentence("ἔστιν δὲ οὐ πάντων"),
+    },
+    Division {
+        stephanus: "879b",
+        depth: 1,
+        label: "Assault and Respect for Age",
+        opens: Opening::Sentence("βίαια μὲν δὴ"),
+    },
+    Division {
+        stephanus: "880d",
+        depth: 1,
+        label: "Violence against Parents",
+        opens: Opening::Sentence("νόμοι δέ, ὡς ἔοικεν"),
     },
 ];
