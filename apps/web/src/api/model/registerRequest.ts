@@ -10,6 +10,11 @@ export interface RegisterRequest {
     email: string;
     password: string;
     /**
+     * Site path to offer once the email is verified.
+     * @nullable
+     */
+    redirect?: string | null;
+    /**
      * Cloudflare Turnstile response token. Required (and verified
      * server-side) only when the deployment has the bot gate enabled;
      * ignored otherwise.

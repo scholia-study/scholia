@@ -14,6 +14,7 @@ pub mod media;
 pub mod migrate;
 pub mod ntfy;
 pub mod rate_limit;
+pub mod return_path;
 pub mod sanitize;
 pub mod serde_util;
 pub mod state;

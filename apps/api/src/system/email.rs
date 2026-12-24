@@ -2,6 +2,7 @@ use resend_rs::Resend;
 use resend_rs::types::CreateEmailBaseOptions;
 
 use crate::system::config::AppConfig;
+use crate::system::return_path::url_with_return_path;
 
 const ADMIN_NOTIFICATION_EMAIL: &str = "contact@filipniklas.com";
 
@@ -9,12 +10,15 @@ pub async fn send_verification_email(
     config: &AppConfig,
     to: &str,
     token: &str,
+    return_path: Option<&str>,
 ) -> Result<(), String> {
     let resend = Resend::new(&config.resend_api_key);
-    let link = format!(
-        "{}/api/auth/verify-email?token={}",
-        config.backend_url, token
-    );
+    let link = url_with_return_path(
+        &format!("{}/api/auth/verify-email", config.backend_url),
+        ("token", token),
+        return_path,
+    )
+    .replace('&', "&amp;");
 
     let html = format!(
         r#"<h2>Verify your email</h2>

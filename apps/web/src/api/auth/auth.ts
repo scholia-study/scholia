@@ -34,7 +34,9 @@ import type {
     AvatarUploadForm,
     ForgotPasswordRequest,
     GithubCallbackParams,
+    GithubLoginParams,
     GoogleCallbackParams,
+    GoogleLoginParams,
     LoginRequest,
     MessageResponse,
     ProfileResponse,
@@ -442,42 +444,65 @@ export type githubLoginResponseError = githubLoginResponse302 & {
 
 export type githubLoginResponse = githubLoginResponseError;
 
-export const getGithubLoginUrl = () => {
-    return `/api/auth/github`;
+export const getGithubLoginUrl = (params?: GithubLoginParams) => {
+    const normalizedParams = new URLSearchParams();
+
+    Object.entries(params || {}).forEach(([key, value]) => {
+        if (value !== undefined) {
+            normalizedParams.append(
+                key,
+                value === null ? "null" : String(value),
+            );
+        }
+    });
+
+    const stringifiedParams = normalizedParams.toString();
+
+    return stringifiedParams.length > 0
+        ? `/api/auth/github?${stringifiedParams}`
+        : `/api/auth/github`;
 };
 
 /**
  * @summary Redirect to GitHub OAuth
  */
 export const githubLogin = async (
+    params?: GithubLoginParams,
     options?: Parameters<typeof customFetch>[1],
 ): Promise<githubLoginResponse> => {
-    return customFetch<githubLoginResponse>(getGithubLoginUrl(), {
+    return customFetch<githubLoginResponse>(getGithubLoginUrl(params), {
         ...options,
         method: "GET",
     });
 };
 
-export const getGithubLoginQueryKey = () => {
-    return [`/api/auth/github`] as const;
+export const getGithubLoginQueryKey = (params?: GithubLoginParams) => {
+    return [`/api/auth/github`, ...(params ? [params] : [])] as const;
 };
 
 export const getGithubLoginQueryOptions = <
     TData = Awaited<ReturnType<typeof githubLogin>>,
     TError = void,
->(options?: {
-    query?: Partial<
-        UseQueryOptions<Awaited<ReturnType<typeof githubLogin>>, TError, TData>
-    >;
-    request?: SecondParameter<typeof customFetch>;
-}) => {
+>(
+    params?: GithubLoginParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof githubLogin>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+) => {
     const { query: queryOptions, request: requestOptions } = options ?? {};
 
-    const queryKey = queryOptions?.queryKey ?? getGithubLoginQueryKey();
+    const queryKey = queryOptions?.queryKey ?? getGithubLoginQueryKey(params);
 
     const queryFn: QueryFunction<Awaited<ReturnType<typeof githubLogin>>> = ({
         signal,
-    }) => githubLogin({ signal, ...requestOptions });
+    }) => githubLogin(params, { signal, ...requestOptions });
 
     return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
         Awaited<ReturnType<typeof githubLogin>>,
@@ -496,6 +521,7 @@ export function useGithubLogin<
     TData = Awaited<ReturnType<typeof githubLogin>>,
     TError = void,
 >(
+    params: undefined | GithubLoginParams,
     options: {
         query: Partial<
             UseQueryOptions<
@@ -523,6 +549,7 @@ export function useGithubLogin<
     TData = Awaited<ReturnType<typeof githubLogin>>,
     TError = void,
 >(
+    params?: GithubLoginParams,
     options?: {
         query?: Partial<
             UseQueryOptions<
@@ -550,6 +577,7 @@ export function useGithubLogin<
     TData = Awaited<ReturnType<typeof githubLogin>>,
     TError = void,
 >(
+    params?: GithubLoginParams,
     options?: {
         query?: Partial<
             UseQueryOptions<
@@ -569,6 +597,7 @@ export function useGithubLogin<
     TData = Awaited<ReturnType<typeof githubLogin>>,
     TError = void,
 >(
+    params?: GithubLoginParams,
     options?: {
         query?: Partial<
             UseQueryOptions<
@@ -583,7 +612,7 @@ export function useGithubLogin<
 ): UseQueryResult<TData, TError> & {
     queryKey: DataTag<QueryKey, TData, TError>;
 } {
-    const queryOptions = getGithubLoginQueryOptions(options);
+    const queryOptions = getGithubLoginQueryOptions(params, options);
 
     const query = useQuery(queryOptions, queryClient) as UseQueryResult<
         TData,
@@ -596,23 +625,26 @@ export function useGithubLogin<
 export const getGithubLoginSuspenseQueryOptions = <
     TData = Awaited<ReturnType<typeof githubLogin>>,
     TError = void,
->(options?: {
-    query?: Partial<
-        UseSuspenseQueryOptions<
-            Awaited<ReturnType<typeof githubLogin>>,
-            TError,
-            TData
-        >
-    >;
-    request?: SecondParameter<typeof customFetch>;
-}) => {
+>(
+    params?: GithubLoginParams,
+    options?: {
+        query?: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof githubLogin>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+) => {
     const { query: queryOptions, request: requestOptions } = options ?? {};
 
-    const queryKey = queryOptions?.queryKey ?? getGithubLoginQueryKey();
+    const queryKey = queryOptions?.queryKey ?? getGithubLoginQueryKey(params);
 
     const queryFn: QueryFunction<Awaited<ReturnType<typeof githubLogin>>> = ({
         signal,
-    }) => githubLogin({ signal, ...requestOptions });
+    }) => githubLogin(params, { signal, ...requestOptions });
 
     return queryOptionsBuilder({
         queryKey,
@@ -639,6 +671,7 @@ export function useGithubLoginSuspense<
     TData = Awaited<ReturnType<typeof githubLogin>>,
     TError = void,
 >(
+    params: undefined | GithubLoginParams,
     options: {
         query: Partial<
             UseSuspenseQueryOptions<
@@ -658,6 +691,7 @@ export function useGithubLoginSuspense<
     TData = Awaited<ReturnType<typeof githubLogin>>,
     TError = void,
 >(
+    params?: GithubLoginParams,
     options?: {
         query?: Partial<
             UseSuspenseQueryOptions<
@@ -677,6 +711,7 @@ export function useGithubLoginSuspense<
     TData = Awaited<ReturnType<typeof githubLogin>>,
     TError = void,
 >(
+    params?: GithubLoginParams,
     options?: {
         query?: Partial<
             UseSuspenseQueryOptions<
@@ -696,6 +731,7 @@ export function useGithubLoginSuspense<
     TData = Awaited<ReturnType<typeof githubLogin>>,
     TError = void,
 >(
+    params?: GithubLoginParams,
     options?: {
         query?: Partial<
             UseSuspenseQueryOptions<
@@ -710,7 +746,7 @@ export function useGithubLoginSuspense<
 ): UseSuspenseQueryResult<TData, TError> & {
     queryKey: DataTag<QueryKey, TData, TError>;
 } {
-    const queryOptions = getGithubLoginSuspenseQueryOptions(options);
+    const queryOptions = getGithubLoginSuspenseQueryOptions(params, options);
 
     const query = useSuspenseQuery(
         queryOptions,
@@ -1058,42 +1094,65 @@ export type googleLoginResponseError = googleLoginResponse302 & {
 
 export type googleLoginResponse = googleLoginResponseError;
 
-export const getGoogleLoginUrl = () => {
-    return `/api/auth/google`;
+export const getGoogleLoginUrl = (params?: GoogleLoginParams) => {
+    const normalizedParams = new URLSearchParams();
+
+    Object.entries(params || {}).forEach(([key, value]) => {
+        if (value !== undefined) {
+            normalizedParams.append(
+                key,
+                value === null ? "null" : String(value),
+            );
+        }
+    });
+
+    const stringifiedParams = normalizedParams.toString();
+
+    return stringifiedParams.length > 0
+        ? `/api/auth/google?${stringifiedParams}`
+        : `/api/auth/google`;
 };
 
 /**
  * @summary Redirect to Google OAuth
  */
 export const googleLogin = async (
+    params?: GoogleLoginParams,
     options?: Parameters<typeof customFetch>[1],
 ): Promise<googleLoginResponse> => {
-    return customFetch<googleLoginResponse>(getGoogleLoginUrl(), {
+    return customFetch<googleLoginResponse>(getGoogleLoginUrl(params), {
         ...options,
         method: "GET",
     });
 };
 
-export const getGoogleLoginQueryKey = () => {
-    return [`/api/auth/google`] as const;
+export const getGoogleLoginQueryKey = (params?: GoogleLoginParams) => {
+    return [`/api/auth/google`, ...(params ? [params] : [])] as const;
 };
 
 export const getGoogleLoginQueryOptions = <
     TData = Awaited<ReturnType<typeof googleLogin>>,
     TError = void,
->(options?: {
-    query?: Partial<
-        UseQueryOptions<Awaited<ReturnType<typeof googleLogin>>, TError, TData>
-    >;
-    request?: SecondParameter<typeof customFetch>;
-}) => {
+>(
+    params?: GoogleLoginParams,
+    options?: {
+        query?: Partial<
+            UseQueryOptions<
+                Awaited<ReturnType<typeof googleLogin>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+) => {
     const { query: queryOptions, request: requestOptions } = options ?? {};
 
-    const queryKey = queryOptions?.queryKey ?? getGoogleLoginQueryKey();
+    const queryKey = queryOptions?.queryKey ?? getGoogleLoginQueryKey(params);
 
     const queryFn: QueryFunction<Awaited<ReturnType<typeof googleLogin>>> = ({
         signal,
-    }) => googleLogin({ signal, ...requestOptions });
+    }) => googleLogin(params, { signal, ...requestOptions });
 
     return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
         Awaited<ReturnType<typeof googleLogin>>,
@@ -1112,6 +1171,7 @@ export function useGoogleLogin<
     TData = Awaited<ReturnType<typeof googleLogin>>,
     TError = void,
 >(
+    params: undefined | GoogleLoginParams,
     options: {
         query: Partial<
             UseQueryOptions<
@@ -1139,6 +1199,7 @@ export function useGoogleLogin<
     TData = Awaited<ReturnType<typeof googleLogin>>,
     TError = void,
 >(
+    params?: GoogleLoginParams,
     options?: {
         query?: Partial<
             UseQueryOptions<
@@ -1166,6 +1227,7 @@ export function useGoogleLogin<
     TData = Awaited<ReturnType<typeof googleLogin>>,
     TError = void,
 >(
+    params?: GoogleLoginParams,
     options?: {
         query?: Partial<
             UseQueryOptions<
@@ -1185,6 +1247,7 @@ export function useGoogleLogin<
     TData = Awaited<ReturnType<typeof googleLogin>>,
     TError = void,
 >(
+    params?: GoogleLoginParams,
     options?: {
         query?: Partial<
             UseQueryOptions<
@@ -1199,7 +1262,7 @@ export function useGoogleLogin<
 ): UseQueryResult<TData, TError> & {
     queryKey: DataTag<QueryKey, TData, TError>;
 } {
-    const queryOptions = getGoogleLoginQueryOptions(options);
+    const queryOptions = getGoogleLoginQueryOptions(params, options);
 
     const query = useQuery(queryOptions, queryClient) as UseQueryResult<
         TData,
@@ -1212,23 +1275,26 @@ export function useGoogleLogin<
 export const getGoogleLoginSuspenseQueryOptions = <
     TData = Awaited<ReturnType<typeof googleLogin>>,
     TError = void,
->(options?: {
-    query?: Partial<
-        UseSuspenseQueryOptions<
-            Awaited<ReturnType<typeof googleLogin>>,
-            TError,
-            TData
-        >
-    >;
-    request?: SecondParameter<typeof customFetch>;
-}) => {
+>(
+    params?: GoogleLoginParams,
+    options?: {
+        query?: Partial<
+            UseSuspenseQueryOptions<
+                Awaited<ReturnType<typeof googleLogin>>,
+                TError,
+                TData
+            >
+        >;
+        request?: SecondParameter<typeof customFetch>;
+    },
+) => {
     const { query: queryOptions, request: requestOptions } = options ?? {};
 
-    const queryKey = queryOptions?.queryKey ?? getGoogleLoginQueryKey();
+    const queryKey = queryOptions?.queryKey ?? getGoogleLoginQueryKey(params);
 
     const queryFn: QueryFunction<Awaited<ReturnType<typeof googleLogin>>> = ({
         signal,
-    }) => googleLogin({ signal, ...requestOptions });
+    }) => googleLogin(params, { signal, ...requestOptions });
 
     return queryOptionsBuilder({
         queryKey,
@@ -1255,6 +1321,7 @@ export function useGoogleLoginSuspense<
     TData = Awaited<ReturnType<typeof googleLogin>>,
     TError = void,
 >(
+    params: undefined | GoogleLoginParams,
     options: {
         query: Partial<
             UseSuspenseQueryOptions<
@@ -1274,6 +1341,7 @@ export function useGoogleLoginSuspense<
     TData = Awaited<ReturnType<typeof googleLogin>>,
     TError = void,
 >(
+    params?: GoogleLoginParams,
     options?: {
         query?: Partial<
             UseSuspenseQueryOptions<
@@ -1293,6 +1361,7 @@ export function useGoogleLoginSuspense<
     TData = Awaited<ReturnType<typeof googleLogin>>,
     TError = void,
 >(
+    params?: GoogleLoginParams,
     options?: {
         query?: Partial<
             UseSuspenseQueryOptions<
@@ -1312,6 +1381,7 @@ export function useGoogleLoginSuspense<
     TData = Awaited<ReturnType<typeof googleLogin>>,
     TError = void,
 >(
+    params?: GoogleLoginParams,
     options?: {
         query?: Partial<
             UseSuspenseQueryOptions<
@@ -1326,7 +1396,7 @@ export function useGoogleLoginSuspense<
 ): UseSuspenseQueryResult<TData, TError> & {
     queryKey: DataTag<QueryKey, TData, TError>;
 } {
-    const queryOptions = getGoogleLoginSuspenseQueryOptions(options);
+    const queryOptions = getGoogleLoginSuspenseQueryOptions(params, options);
 
     const query = useSuspenseQuery(
         queryOptions,

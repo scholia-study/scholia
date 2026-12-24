@@ -12,20 +12,27 @@ use tower_sessions::Session;
 
 use crate::system::state::AppState;
 
-use flow::CallbackQuery;
+use flow::{CallbackQuery, StartQuery};
 use provider::Provider;
 
 /// Redirect to GitHub OAuth
 #[utoipa::path(
     get,
     path = "/api/auth/github",
+    params(
+        ("redirect" = Option<String>, Query, description = "Site path to return to after login"),
+    ),
     responses(
         (status = 302, description = "Redirect to GitHub")
     ),
     tag = "auth"
 )]
-pub async fn github_login(State(state): State<AppState>, session: Session) -> Response {
-    flow::start(state, session, Provider::GitHub).await
+pub async fn github_login(
+    State(state): State<AppState>,
+    session: Session,
+    Query(query): Query<StartQuery>,
+) -> Response {
+    flow::start(state, session, Provider::GitHub, query).await
 }
 
 /// Handle GitHub OAuth callback
@@ -54,13 +61,20 @@ pub async fn github_callback(
 #[utoipa::path(
     get,
     path = "/api/auth/google",
+    params(
+        ("redirect" = Option<String>, Query, description = "Site path to return to after login"),
+    ),
     responses(
         (status = 302, description = "Redirect to Google")
     ),
     tag = "auth"
 )]
-pub async fn google_login(State(state): State<AppState>, session: Session) -> Response {
-    flow::start(state, session, Provider::Google).await
+pub async fn google_login(
+    State(state): State<AppState>,
+    session: Session,
+    Query(query): Query<StartQuery>,
+) -> Response {
+    flow::start(state, session, Provider::Google, query).await
 }
 
 /// Handle Google OAuth callback

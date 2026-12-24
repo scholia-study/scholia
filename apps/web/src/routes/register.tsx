@@ -5,10 +5,18 @@ import { FetchError } from "../api/fetcher";
 import { Turnstile } from "../components/Turnstile";
 import config from "../config";
 import { SEO_COPY, seoHead } from "../modules/seo";
+import { oauthHref, parseReturnPath } from "../returnPath";
 
 const turnstileEnabled = Boolean(config.TURNSTILE_SITE_KEY);
 
+interface RegisterSearch {
+    redirect?: string;
+}
+
 export const Route = createFileRoute("/register")({
+    validateSearch: (search: Record<string, unknown>): RegisterSearch => ({
+        redirect: parseReturnPath(search.redirect),
+    }),
     head: () =>
         seoHead({
             title: SEO_COPY.auth.register,
@@ -19,6 +27,7 @@ export const Route = createFileRoute("/register")({
 });
 
 function RegisterPage() {
+    const { redirect: returnPath } = Route.useSearch();
     const [email, setEmail] = useState("");
     const [displayName, setDisplayName] = useState("");
     const [password, setPassword] = useState("");
@@ -41,6 +50,7 @@ function RegisterPage() {
                     display_name: displayName,
                     password,
                     turnstile_token: turnstileToken ?? undefined,
+                    redirect: returnPath,
                 },
             });
             setSuccess(true);
@@ -70,6 +80,7 @@ function RegisterPage() {
                     </p>
                     <Link
                         to="/login"
+                        search={{ redirect: returnPath }}
                         className="text-sm underline text-stone-500 hover:text-stone-700"
                     >
                         Back to login
@@ -168,13 +179,13 @@ function RegisterPage() {
 
                 <div className="mt-4 space-y-2">
                     <a
-                        href={`${config.API_BASE_URL}/api/auth/github`}
+                        href={oauthHref("github", returnPath)}
                         className="block w-full py-2 text-center rounded border border-stone-300 bg-white hover:bg-stone-50 transition-colors text-stone-800"
                     >
                         Sign up with GitHub
                     </a>
                     <a
-                        href={`${config.API_BASE_URL}/api/auth/google`}
+                        href={oauthHref("google", returnPath)}
                         className="block w-full py-2 text-center rounded border border-[#EA4335] bg-[#EA4335] hover:bg-[#C5221F] hover:border-[#C5221F] transition-colors text-white"
                     >
                         Sign up with Google
@@ -203,6 +214,7 @@ function RegisterPage() {
                     Already have an account?{" "}
                     <Link
                         to="/login"
+                        search={{ redirect: returnPath }}
                         className="underline hover:text-stone-700"
                     >
                         Log in

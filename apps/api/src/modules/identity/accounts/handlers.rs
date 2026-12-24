@@ -22,6 +22,7 @@ use crate::system::auth::tokens;
 use crate::system::cache;
 use crate::system::email;
 use crate::system::error::AppError;
+use crate::system::return_path::{parse_return_path, url_with_return_path};
 use crate::system::state::AppState;
 use crate::system::validation::{
     MAX_DISPLAY_NAME, MAX_EMAIL, MAX_PASSWORD, MAX_PASSWORD_CHANGE_PER_HOUR, MIN_PASSWORD,
@@ -38,6 +39,9 @@ pub struct RegisterRequest {
     /// ignored otherwise.
     #[serde(default)]
     pub turnstile_token: Option<String>,
+    /// Site path to offer once the email is verified.
+    #[serde(default)]
+    pub redirect: Option<String>,
 }
 
 #[derive(Deserialize, ToSchema)]
@@ -60,6 +64,7 @@ pub struct ResetPasswordRequest {
 #[derive(Deserialize)]
 pub struct VerifyEmailQuery {
     pub token: String,
+    pub redirect: Option<String>,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -384,8 +389,12 @@ pub async fn register(
     // Send verification email (fire and forget)
     let config = state.config.clone();
     let email_addr = email.clone();
+    let return_path = body.redirect.and_then(parse_return_path);
     tokio::spawn(async move {
-        if let Err(e) = email::send_verification_email(&config, &email_addr, &raw_token).await {
+        if let Err(e) =
+            email::send_verification_email(&config, &email_addr, &raw_token, return_path.as_deref())
+                .await
+        {
             tracing::error!("Failed to send verification email: {e}");
         }
     });
@@ -697,7 +706,10 @@ pub async fn reset_password(
 #[utoipa::path(
     get,
     path = "/api/auth/verify-email",
-    params(("token" = String, Query, description = "Verification token")),
+    params(
+        ("token" = String, Query, description = "Verification token"),
+        ("redirect" = Option<String>, Query, description = "Site path to offer once verified"),
+    ),
     responses(
         (status = 302, description = "Redirects to frontend"),
     ),
@@ -708,6 +720,7 @@ pub async fn verify_email(
     session: Session,
     Query(query): Query<VerifyEmailQuery>,
 ) -> Response {
+    let return_path = query.redirect.and_then(parse_return_path);
     let token_hash = tokens::hash_token(&query.token);
     let now = OffsetDateTime::now_utc();
 
@@ -721,9 +734,10 @@ pub async fn verify_email(
     {
         Ok(Some(t)) => t,
         _ => {
-            return Redirect::to(&format!(
-                "{}/login?error=invalid_token",
-                state.config.frontend_url
+            return Redirect::to(&url_with_return_path(
+                &format!("{}/login", state.config.frontend_url),
+                ("error", "invalid_token"),
+                return_path.as_deref(),
             ))
             .into_response();
         }
@@ -748,9 +762,10 @@ pub async fn verify_email(
     // Auto-login
     let _ = set_session_user(&session, &state.pool, user_id).await;
 
-    Redirect::to(&format!(
-        "{}/verify-email?success=true",
-        state.config.frontend_url
+    Redirect::to(&url_with_return_path(
+        &format!("{}/verify-email", state.config.frontend_url),
+        ("success", "true"),
+        return_path.as_deref(),
     ))
     .into_response()
 }

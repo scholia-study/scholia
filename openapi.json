@@ -1550,6 +1550,17 @@
                 "tags": ["auth"],
                 "summary": "Redirect to GitHub OAuth",
                 "operationId": "github_login",
+                "parameters": [
+                    {
+                        "name": "redirect",
+                        "in": "query",
+                        "description": "Site path to return to after login",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
                 "responses": {
                     "302": {
                         "description": "Redirect to GitHub"
@@ -1603,6 +1614,17 @@
                 "tags": ["auth"],
                 "summary": "Redirect to Google OAuth",
                 "operationId": "google_login",
+                "parameters": [
+                    {
+                        "name": "redirect",
+                        "in": "query",
+                        "description": "Site path to return to after login",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
                 "responses": {
                     "302": {
                         "description": "Redirect to Google"
@@ -1891,6 +1913,15 @@
                         "in": "query",
                         "description": "Verification token",
                         "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "redirect",
+                        "in": "query",
+                        "description": "Site path to offer once verified",
+                        "required": false,
                         "schema": {
                             "type": "string"
                         }
@@ -8772,6 +8803,10 @@
                     },
                     "password": {
                         "type": "string"
+                    },
+                    "redirect": {
+                        "type": ["string", "null"],
+                        "description": "Site path to offer once the email is verified."
                     },
                     "turnstile_token": {
                         "type": ["string", "null"],

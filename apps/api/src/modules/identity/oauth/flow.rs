@@ -16,6 +16,7 @@ use uuid::Uuid;
 use crate::system::auth::handle::derive_handle;
 use crate::system::auth::middleware::set_session_user;
 use crate::system::auth::sort_name::derive_sort_name;
+use crate::system::return_path::{parse_return_path, url_with_return_path};
 use crate::system::state::AppState;
 
 use super::provider::{OAuthIdentity, Provider};
@@ -35,6 +36,15 @@ type OAuthClient = oauth2::Client<
     oauth2::EndpointNotSet,
     EndpointSet,
 >;
+
+/// Where to send the user after login, kept in the session while they are at
+/// the provider.
+const RETURN_PATH_KEY: &str = "oauth_return_path";
+
+#[derive(Deserialize)]
+pub struct StartQuery {
+    pub redirect: Option<String>,
+}
 
 /// `code`/`state` are absent when the user cancels at the provider's consent
 /// screen, which arrives as `?error=access_denied` instead.
@@ -60,7 +70,12 @@ fn build_oauth_client(state: &AppState, provider: Provider) -> OAuthClient {
         .set_redirect_uri(RedirectUrl::new(credentials.redirect_uri.to_string()).unwrap())
 }
 
-pub async fn start(state: AppState, session: Session, provider: Provider) -> Response {
+pub async fn start(
+    state: AppState,
+    session: Session,
+    provider: Provider,
+    query: StartQuery,
+) -> Response {
     let client = build_oauth_client(&state, provider);
 
     let mut request = client.authorize_url(CsrfToken::new_random);
@@ -69,10 +84,14 @@ pub async fn start(state: AppState, session: Session, provider: Provider) -> Res
     }
     let (auth_url, csrf_state) = request.url();
 
-    if session
-        .insert(&state_session_key(provider), csrf_state.secret().clone())
-        .await
-        .is_err()
+    // Written even when absent, so an abandoned earlier attempt can't decide
+    // where this one lands.
+    let return_path = query.redirect.and_then(parse_return_path);
+    if session.insert(RETURN_PATH_KEY, return_path).await.is_err()
+        || session
+            .insert(&state_session_key(provider), csrf_state.secret().clone())
+            .await
+            .is_err()
     {
         return axum::http::StatusCode::INTERNAL_SERVER_ERROR.into_response();
     }
@@ -86,10 +105,18 @@ pub async fn callback(
     provider: Provider,
     query: CallbackQuery,
 ) -> Response {
+    let return_path = session
+        .remove::<Option<String>>(RETURN_PATH_KEY)
+        .await
+        .ok()
+        .flatten()
+        .flatten();
+
     let error_redirect = |msg: &str| -> Response {
-        Redirect::to(&format!(
-            "{}/login?error={}",
-            state.config.frontend_url, msg
+        Redirect::to(&url_with_return_path(
+            &format!("{}/login", state.config.frontend_url),
+            ("error", msg),
+            return_path.as_deref(),
         ))
         .into_response()
     };
@@ -142,7 +169,12 @@ pub async fn callback(
         return error_redirect("session_failed");
     }
 
-    Redirect::to(&state.config.frontend_url).into_response()
+    Redirect::to(&format!(
+        "{}{}",
+        state.config.frontend_url,
+        return_path.as_deref().unwrap_or_default()
+    ))
+    .into_response()
 }
 
 async fn link_or_create_user(

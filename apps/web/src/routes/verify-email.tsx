@@ -1,13 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SEO_COPY, seoHead } from "../modules/seo";
+import { parseReturnPath } from "../returnPath";
 
 interface VerifyEmailSearch {
     success?: string;
+    redirect?: string;
 }
 
 export const Route = createFileRoute("/verify-email")({
     validateSearch: (search: Record<string, unknown>): VerifyEmailSearch => ({
         success: search.success as string | undefined,
+        redirect: parseReturnPath(search.redirect),
     }),
     head: () =>
         seoHead({
@@ -19,7 +22,7 @@ export const Route = createFileRoute("/verify-email")({
 });
 
 function VerifyEmailPage() {
-    const { success } = Route.useSearch();
+    const { success, redirect: returnPath } = Route.useSearch();
 
     if (success) {
         return (
@@ -31,12 +34,12 @@ function VerifyEmailPage() {
                     <p className="text-stone-600 mb-4">
                         Your email has been verified and you're now logged in.
                     </p>
-                    <Link
-                        to="/"
+                    <a
+                        href={returnPath ?? "/"}
                         className="inline-block px-4 py-2 rounded bg-stone-800 text-white hover:bg-stone-700 transition-colors"
                     >
-                        Get started
-                    </Link>
+                        {returnPath ? "Continue" : "Get started"}
+                    </a>
                 </div>
             </div>
         );

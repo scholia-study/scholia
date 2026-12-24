@@ -8,4 +8,6 @@
 export type VerifyEmailParams = {
     /** Verification token */
     token: string;
+    /** Site path to offer once verified */
+    redirect?: string;
 };
