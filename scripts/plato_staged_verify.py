@@ -93,6 +93,7 @@ def expected_files(corpus):
         container = i + 1 < len(rows) and rows[i + 1][1] > depth
         if container:
             group = slugify(label).removeprefix("the_conversation_with_")
+            group = re.sub("^book_", "bk_", group)
             name = f"{i + 1:03}_{group}.md"
         elif depth:
             name = f"{i + 1:03}_{group}_{slugify(label)}.md"

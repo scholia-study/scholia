@@ -82,6 +82,7 @@ pub const DIALOGUES: &[&Dialogue] = &[
     &crate::plato32::DIALOGUE,
     &crate::plato33::DIALOGUE,
     &crate::plato34::DIALOGUE,
+    &crate::plato36::DIALOGUE,
 ];
 
 pub const NARRATED: &[&Dialogue] = &[
@@ -171,11 +172,18 @@ impl Dialogue {
 
 /// `The Conversation with Polus` is slugged `polus`: the slug is a URL segment,
 /// an ltree label and a filename prefix, and the bare name serves all three.
+/// `Book I` is slugged `bk_i`, as in the *Republic*.
 fn node_slug(division: &Division) -> String {
     let slug = slugify(division.label);
-    match slug.strip_prefix("the_conversation_with_") {
-        Some(name) if division.depth == 0 => name.to_string(),
-        _ => slug,
+    if division.depth > 0 {
+        return slug;
+    }
+    if let Some(name) = slug.strip_prefix("the_conversation_with_") {
+        return name.to_string();
+    }
+    match slug.strip_prefix("book_") {
+        Some(number) => format!("bk_{number}"),
+        None => slug,
     }
 }
 
@@ -222,6 +230,21 @@ mod tests {
             "callicles_speech_nature_against_convention"
         );
         assert_eq!(slugify("Is Rhetoric a Craft?"), "is_rhetoric_a_craft");
+    }
+
+    #[test]
+    fn group_headings_are_slugged_short() {
+        let slug = |label, depth| {
+            node_slug(&Division {
+                stephanus: "1a",
+                depth,
+                label,
+                opens: Opening::Section,
+            })
+        };
+        assert_eq!(slug("The Conversation with Polus", 0), "polus");
+        assert_eq!(slug("Book IV", 0), "bk_iv");
+        assert_eq!(slug("Book Learning", 1), "book_learning");
     }
 
     #[test]
