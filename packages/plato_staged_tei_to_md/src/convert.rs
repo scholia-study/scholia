@@ -78,6 +78,7 @@ pub struct Ctx {
     pub doubted: Vec<(String, String, String)>,
     last_report_idx: Option<usize>,
     said_depth: usize,
+    opening_book: bool,
 }
 
 static WS_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\s+").unwrap());
@@ -295,7 +296,9 @@ fn record_quote_report(node: &Node, ctx: &mut Ctx, kind: QuoteKind) {
 fn render_said(attrs: &HashMap<String, String>, children: &[Node], ctx: &mut Ctx) -> Vec<Piece> {
     let said_index = ctx.said_index;
     ctx.said_index += 1;
-    let is_merge = attrs.get("rend").map(String::as_str) == Some("merge");
+    // A speech carried over from the book before is named again.
+    let opens_book = std::mem::take(&mut ctx.opening_book);
+    let is_merge = !opens_book && attrs.get("rend").map(String::as_str) == Some("merge");
     let speaker = attrs
         .get("who")
         .map(|w| w.trim_start_matches('#').to_string())
@@ -385,6 +388,9 @@ pub fn render_block(nodes: &[Node], ctx: &mut Ctx) -> Vec<Piece> {
             } => match name.as_str() {
                 "div" => {
                     validate_div_shape(attrs);
+                    if attrs.get("subtype").map(String::as_str) == Some("book") {
+                        ctx.opening_book = true;
+                    }
                     out.extend(render_block(children, ctx));
                 }
                 "head" => {}
@@ -976,6 +982,22 @@ mod tests {
             .count();
         assert_eq!(turn_starts, 1);
         assert_eq!(ctx.said_index, 2, "both <said> elements still counted");
+    }
+
+    #[test]
+    fn a_book_opening_on_a_merge_names_the_speaker_again() {
+        let mut ctx = Ctx::default();
+        let pieces = render_block(
+            &nodes(
+                r##"<div type="textpart" subtype="book" n="8"><said who="#Ἀθηναῖος"><label>ΑΘ.</label> πρῶτον.</said></div><div type="textpart" subtype="book" n="9"><said who="#Ἀθηναῖος" rend="merge"><label>ΑΘ.</label> δεύτερον.</said><said who="#Ἀθηναῖος" rend="merge"><label>ΑΘ.</label> τρίτον.</said></div>"##,
+            ),
+            &mut ctx,
+        );
+        assert_eq!(
+            render_speeches(&pieces).matches("@ Ἀθηναῖος").count(),
+            2,
+            "once in each book"
+        );
     }
 
     #[test]
