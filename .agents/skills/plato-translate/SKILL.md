@@ -451,8 +451,8 @@ headings. Thirteen letters: no speaker lines, and no exchange dashes.
 
 ### plato36 — *Laws*
 
-Books I to IX so far: 182 files, of which `001`, `019`, `036`, `055`, `072`, `088`, `114`,
-`140` and `160` carry only front matter and a book heading. Three speakers, Clinias (Κλεινίας), Megillus and the Athenian. Many
+Twelve books in 246 files, of which `001`, `019`, `036`, `055`, `072`, `088`, `114`,
+`140`, `160`, `183`, `207` and `226` carry only front matter and a book heading. Three speakers, Clinias (Κλεινίας), Megillus and the Athenian. Many
 files open inside a long speech and then have no speaker line, as the Greek does.
 
 - The terminology is settled for all twelve books. Read its advisory part first: the
@@ -470,6 +470,11 @@ files open inside a long speech and then have no speaker line, as the Greek does
 - Books VII to IX move between advice, law and argument. A law is a rule: say who may do what, and
   what follows, in the order of the Greek, with every number, "or" and "unless". In Book IX "willingly", "unwillingly",
   "voluntary" and "involuntary" carry the argument.
+- Book X is argument (884a–907d), then law. The three errors about the gods, "older" of soul, and the words for
+  motion must stay the same from step to step. In 903b–905d the Athenian speaks to one young man: "you", singular.
+- Books XI and XII are mostly law, in long speeches; from 960b the talk is again quick question and answer.
+- In file 193 quick exchanges stand inside a paragraph, each turn set off by a spaced dash ` — `. Keep those dashes;
+  every other dash is closed up.
 - Full forms in the main ("do not", "it is"); a contraction here and there does no harm.
-- Verse lines stand in files 006, 039, 041, 057, 066, 109 and 127. When a phrase of Tyrtaeus or Theognis comes
+- Verse lines stand in files 006, 039, 041, 057, 066, 109, 127 and 203. When a phrase of Tyrtaeus or Theognis comes
   back in the prose, use the same English words as in the `| ` line.

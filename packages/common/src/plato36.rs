@@ -1,9 +1,6 @@
 //! Canonical data for plato36 — Plato's *Laws* (Νόμοι) in John Burnet's critical
 //! text, with an English translation edition locked 1:1 to it. The twelve books are
 //! the work's own; the divisions inside them and their titles are Scholia's.
-//!
-//! The work is published in stages: later books are appended to [`TOC`], and the
-//! descriptions say which are there.
 
 use crate::staged::{Dialogue, Division, Opening};
 
@@ -29,8 +26,7 @@ of this edition are Scholia's own.";
 
 const ABOUT: &str = "Plato's Laws (Νόμοι) in the Greek text constituted by John Burnet for the Oxford \
 Classical Texts, 1907. Burnet's editorial brackets are kept: ⟨ ⟩ marks what he supplied, [ ] \
-what he judged interpolated.\n\nThis edition so far holds Books I to IX of the twelve. The \
-others will follow.\n\nThe division into twelve books comes down with the text. The divisions \
+what he judged interpolated.\n\nThe division into twelve books comes down with the text. The divisions \
 inside each book, and their English titles, are Scholia's. Burnet prints no such \
 divisions and none are transmitted with the text; they are offered as an aid to navigation, \
 not as part of the work.\n\nBurnet's text is in the public domain. Only the divisions and \
@@ -39,8 +35,7 @@ Library, Tufts University.\n\nThe digital edition on Scholia is a community-driv
 corrections are welcome.";
 
 const ABOUT_EN: &str = "An English reading translation of Plato's Laws, prepared from the Greek text of Burnet's \
-Platonis Opera, Tomus V (Oxford, 1907).\n\nThis edition so far holds Books I to IX of the \
-twelve. The others will follow.\n\nThe divisions inside each book and their titles are \
+Platonis Opera, Tomus V (Oxford, 1907).\n\nThe divisions inside each book and their titles are \
 Scholia's.\n\nThis translation is Scholia's own work, licensed CC BY-NC-ND 4.0. A community \
 project published by Scholia Sodalitas; corrections are welcome.";
 
@@ -780,7 +775,7 @@ pub const TOC: &[Division] = &[
     Division {
         stephanus: "796e",
         depth: 1,
-        label: "Children’s Games Must Not Change",
+        label: "Children's Games Must Not Change",
         opens: Opening::Speech("τὸ τοίνυν τούτοις ἑξῆς"),
     },
     Division {
@@ -1086,7 +1081,7 @@ pub const TOC: &[Division] = &[
     Division {
         stephanus: "872c",
         depth: 1,
-        label: "Killing One’s Own Kin",
+        label: "Killing One's Own Kin",
         opens: Opening::Sentence("ἐὰν δὲ δὴ γίγνηται"),
     },
     Division {
@@ -1136,5 +1131,389 @@ pub const TOC: &[Division] = &[
         depth: 1,
         label: "Violence against Parents",
         opens: Opening::Sentence("νόμοι δέ, ὡς ἔοικεν"),
+    },
+    Division {
+        stephanus: "884a",
+        depth: 0,
+        label: "Book X",
+        opens: Opening::Section,
+    },
+    Division {
+        stephanus: "884a",
+        depth: 1,
+        label: "Violence against What Is Sacred",
+        opens: Opening::Section,
+    },
+    Division {
+        stephanus: "885c",
+        depth: 1,
+        label: "What the Unbelievers Say",
+        opens: Opening::Speech("ταῦτα τάχ’ ἂν ἐρεσχηλοῦντες"),
+    },
+    Division {
+        stephanus: "886e",
+        depth: 1,
+        label: "Should We Defend the Law?",
+        opens: Opening::Speech("τί οὖν δή; τί λέγομεν"),
+    },
+    Division {
+        stephanus: "887c",
+        depth: 1,
+        label: "A Word to a Young Man",
+        opens: Opening::Speech("εὐχήν μοι δοκεῖ"),
+    },
+    Division {
+        stephanus: "888d",
+        depth: 1,
+        label: "Nature, Chance and Craft",
+        opens: Opening::Speech("παντάπασι μὲν οὖν, ὦ Μέγιλλέ τε"),
+    },
+    Division {
+        stephanus: "889e",
+        depth: 1,
+        label: "Gods by Convention",
+        opens: Opening::Speech("θεούς, ὦ μακάριε"),
+    },
+    Division {
+        stephanus: "890b",
+        depth: 1,
+        label: "What the Lawgiver Should Do",
+        opens: Opening::Speech("ἀληθῆ μέντοι λέγεις, ὦ Κλεινία"),
+    },
+    Division {
+        stephanus: "891b",
+        depth: 1,
+        label: "Soul before Body",
+        opens: Opening::Speech("ἀλλὰ δὴ λέγε μοι πάλιν"),
+    },
+    Division {
+        stephanus: "892d",
+        depth: 1,
+        label: "Crossing the River",
+        opens: Opening::Speech("φυλάττωμεν δὴ παντάπασιν"),
+    },
+    Division {
+        stephanus: "893b",
+        depth: 1,
+        label: "Ten Kinds of Motion",
+        opens: Opening::Speech("ἄγε δή, θεὸν"),
+    },
+    Division {
+        stephanus: "894b",
+        depth: 1,
+        label: "The Motion That Moves Itself",
+        opens: Opening::Speech("ἔστω τοίνυν ἡ μὲν ἕτερα"),
+    },
+    Division {
+        stephanus: "895c",
+        depth: 1,
+        label: "What Soul Is",
+        opens: Opening::Speech("ὁπότε δὴ τοίνυν ἐνταῦθά"),
+    },
+    Division {
+        stephanus: "896d",
+        depth: 1,
+        label: "Good Soul and Bad Soul",
+        opens: Opening::Speech("ἆρ’ οὖν τὸ μετὰ τοῦτο ὁμολογεῖν"),
+    },
+    Division {
+        stephanus: "897d",
+        depth: 1,
+        label: "The Motion of Reason",
+        opens: Opening::Speech("τίνα οὖν δὴ νοῦ κίνησις"),
+    },
+    Division {
+        stephanus: "898c",
+        depth: 1,
+        label: "Everything Is Full of Gods",
+        opens: Opening::Speech("κάλλιστα, ὦ Κλεινία, ὑπήκουσας"),
+    },
+    Division {
+        stephanus: "899d",
+        depth: 1,
+        label: "Do the Gods Neglect Us?",
+        opens: Opening::Speech("τούτοις μὲν τοίνυν ἡμῖν"),
+    },
+    Division {
+        stephanus: "900c",
+        depth: 1,
+        label: "The Gods Are Not Idle",
+        opens: Opening::Speech("ἀλλ’ οὐδὲν τάχ’ ἂν"),
+    },
+    Division {
+        stephanus: "902b",
+        depth: 1,
+        label: "Great Things and Small",
+        opens: Opening::Speech("ἤδη τοίνυν σμικρὰ"),
+    },
+    Division {
+        stephanus: "903a",
+        depth: 1,
+        label: "The Part and the Whole",
+        opens: Opening::Speech("δοκοῦμεν δέ μοι νῦν"),
+    },
+    Division {
+        stephanus: "904a",
+        depth: 1,
+        label: "Every Soul in Its Place",
+        opens: Opening::Speech("ὧδε. ἐπειδὴ κατεῖδεν"),
+    },
+    Division {
+        stephanus: "905d",
+        depth: 1,
+        label: "Can the Gods Be Bribed?",
+        opens: Opening::Speech("φέρε δὴ πρὸς θεῶν"),
+    },
+    Division {
+        stephanus: "907d",
+        depth: 1,
+        label: "The Law on Impiety",
+        opens: Opening::Speech("μετὰ τὸ προοίμιον"),
+    },
+    Division {
+        stephanus: "909d",
+        depth: 1,
+        label: "No Private Shrines",
+        opens: Opening::Sentence("κοινὸν δ’ ἐπὶ τούτοις"),
+    },
+    Division {
+        stephanus: "913a",
+        depth: 0,
+        label: "Book XI",
+        opens: Opening::Section,
+    },
+    Division {
+        stephanus: "913a",
+        depth: 1,
+        label: "Buried Treasure and Lost Things",
+        opens: Opening::Section,
+    },
+    Division {
+        stephanus: "914e",
+        depth: 1,
+        label: "Slaves and Freedmen",
+        opens: Opening::Sentence("ἀγέτω τὸν ἑαυτοῦ"),
+    },
+    Division {
+        stephanus: "916d",
+        depth: 1,
+        label: "False Goods",
+        opens: Opening::Sentence("ὁ δὲ ἀλλαττόμενος"),
+    },
+    Division {
+        stephanus: "918a",
+        depth: 1,
+        label: "The Good Name of Trade",
+        opens: Opening::Sentence("κιβδήλοις δ’ ἐπιτηδεύμασιν"),
+    },
+    Division {
+        stephanus: "920d",
+        depth: 1,
+        label: "Craftsmen and Their Word",
+        opens: Opening::Sentence("ὅσα τις ἂν ὁμολογῶν"),
+    },
+    Division {
+        stephanus: "922a",
+        depth: 1,
+        label: "The Anger of the Dying",
+        opens: Opening::Sentence("τὰ μὲν δὴ μέγιστα"),
+    },
+    Division {
+        stephanus: "922e",
+        depth: 1,
+        label: "Making a Will",
+        opens: Opening::Speech("τὸν λόγον τοῦτον, ὠγαθέ"),
+    },
+    Division {
+        stephanus: "924c",
+        depth: 1,
+        label: "When There Is No Will",
+        opens: Opening::Sentence("ὃς δ’ ἂν μηδὲν"),
+    },
+    Division {
+        stephanus: "926d",
+        depth: 1,
+        label: "Orphans and Guardians",
+        opens: Opening::Sentence("νῦν δὴ τοῖς ὀρφανοῖς"),
+    },
+    Division {
+        stephanus: "928d",
+        depth: 1,
+        label: "Fathers and Sons at Odds",
+        opens: Opening::Sentence("διαφοραὶ πατέρων"),
+    },
+    Division {
+        stephanus: "929e",
+        depth: 1,
+        label: "Husbands and Wives",
+        opens: Opening::Sentence("ἐὰν δὲ ἀνὴρ καὶ"),
+    },
+    Division {
+        stephanus: "930e",
+        depth: 1,
+        label: "Honouring Parents",
+        opens: Opening::Sentence("γονέων δὲ ἀμελεῖν"),
+    },
+    Division {
+        stephanus: "932e",
+        depth: 1,
+        label: "Poisons and Spells",
+        opens: Opening::Sentence("ὅσα τις ἄλλος ἄλλον"),
+    },
+    Division {
+        stephanus: "933e",
+        depth: 1,
+        label: "Why Punishment Is Given",
+        opens: Opening::Sentence("ὅσα τις ἂν ἕτερος"),
+    },
+    Division {
+        stephanus: "934c",
+        depth: 1,
+        label: "Madness, Abuse and Ridicule",
+        opens: Opening::Sentence("μαινόμενος δὲ ἄν"),
+    },
+    Division {
+        stephanus: "936b",
+        depth: 1,
+        label: "Beggars and Damage by Slaves",
+        opens: Opening::Sentence("οἰκτρὸς δ’ οὐχ"),
+    },
+    Division {
+        stephanus: "936e",
+        depth: 1,
+        label: "Witnesses",
+        opens: Opening::Sentence("ἐάν τις ἑκὼν"),
+    },
+    Division {
+        stephanus: "937d",
+        depth: 1,
+        label: "Advocates for Hire",
+        opens: Opening::Sentence("πολλῶν δὲ ὄντων"),
+    },
+    Division {
+        stephanus: "941a",
+        depth: 0,
+        label: "Book XII",
+        opens: Opening::Section,
+    },
+    Division {
+        stephanus: "941a",
+        depth: 1,
+        label: "False Envoys",
+        opens: Opening::Section,
+    },
+    Division {
+        stephanus: "941b",
+        depth: 1,
+        label: "Stealing from the City",
+        opens: Opening::Sentence("κλοπὴ μὲν χρημάτων"),
+    },
+    Division {
+        stephanus: "942a",
+        depth: 1,
+        label: "Never without a Commander",
+        opens: Opening::Sentence("στρατιῶν δὲ ἕνεκα"),
+    },
+    Division {
+        stephanus: "945b",
+        depth: 1,
+        label: "The Auditors",
+        opens: Opening::Sentence("εὐθύνων δὴ πέρι"),
+    },
+    Division {
+        stephanus: "948b",
+        depth: 1,
+        label: "Oaths in Court",
+        opens: Opening::Sentence("Ῥαδαμάνθυος δὲ περὶ"),
+    },
+    Division {
+        stephanus: "949e",
+        depth: 1,
+        label: "Travel Abroad",
+        opens: Opening::Sentence("πόλει δέ, ἥτις"),
+    },
+    Division {
+        stephanus: "951c",
+        depth: 1,
+        label: "The Observer's Report",
+        opens: Opening::Speech("τῇδε. πρῶτον μὲν"),
+    },
+    Division {
+        stephanus: "952d",
+        depth: 1,
+        label: "Four Kinds of Visitor",
+        opens: Opening::Sentence("ὁ μὲν οὖν ἐκδημῶν"),
+    },
+    Division {
+        stephanus: "953e",
+        depth: 1,
+        label: "Sureties, Searches and Claims",
+        opens: Opening::Sentence("ἐγγύην, ἣν ἂν"),
+    },
+    Division {
+        stephanus: "955c",
+        depth: 1,
+        label: "Gifts, Taxes and Offerings",
+        opens: Opening::Sentence("τοὺς τῇ πατρίδι"),
+    },
+    Division {
+        stephanus: "956b",
+        depth: 1,
+        label: "Courts and Judges",
+        opens: Opening::Sentence("ὅτε δὲ μέρη"),
+    },
+    Division {
+        stephanus: "958c",
+        depth: 1,
+        label: "Funerals",
+        opens: Opening::Sentence("ἀνδρὶ δὴ τὸ μετὰ"),
+    },
+    Division {
+        stephanus: "960c",
+        depth: 1,
+        label: "Making the Laws Last",
+        opens: Opening::Speech("καλῶς, ὦ ξένε, λέγεις· πρὸς"),
+    },
+    Division {
+        stephanus: "961a",
+        depth: 1,
+        label: "The Nocturnal Council",
+        opens: Opening::Speech("ἆρ’ οὐκ εἴπομεν ὅτι"),
+    },
+    Division {
+        stephanus: "962b",
+        depth: 1,
+        label: "The One Aim",
+        opens: Opening::Speech("δεῖ δὴ καὶ τὰ νῦν"),
+    },
+    Division {
+        stephanus: "963a",
+        depth: 1,
+        label: "Virtue Is One and Four",
+        opens: Opening::Speech("οὐκοῦν τό γ’ ἡμέτερον"),
+    },
+    Division {
+        stephanus: "964b",
+        depth: 1,
+        label: "The Eyes and the Mind of the City",
+        opens: Opening::Speech("μεῖζον δή τι νομοθέτῃ"),
+    },
+    Division {
+        stephanus: "965b",
+        depth: 1,
+        label: "Seeing the One in the Many",
+        opens: Opening::Speech("ἰτέον ἄρα ἐπί"),
+    },
+    Division {
+        stephanus: "966c",
+        depth: 1,
+        label: "Knowing the Gods",
+        opens: Opening::Speech("μῶν οὖν οὐχ ἓν"),
+    },
+    Division {
+        stephanus: "968b",
+        depth: 1,
+        label: "Founding the Council",
+        opens: Opening::Speech("καὶ μὴν πρός γε τὸ τοιοῦτον"),
     },
 ];

@@ -25,7 +25,7 @@ And rightly so?
 
 @ Athenian
 
-Perhaps; but let us see that, if all things are fine that partake of justice, then all things include for us the things we undergo as well, which are pretty nearly equal in number to the things we do.
+Perhaps; but let us see that, if all things are fine that partake of justice, then among them all we must count the things we undergo as well, which are pretty nearly equal in number to the things we do.
 
 @ Clinias
 

@@ -105,7 +105,7 @@ Everyone will agree on this too, that it should be done in safety.
 
 @ Athenian
 
-And would you make use of it, leading them into these fears and testing them in the midst of these experiences, so as to compel them to become fearless, {{{ 648c }}} by exhorting and admonishing and honouring them, but dishonouring whoever would not obey you by being in all things such as you prescribed? And would you let off without penalty the man who had trained himself well and courageously, but impose a penalty on the one who had done it badly? Or would you not use it at all, although you had no other complaint to bring against the drink?
+And would you make use of the drink, leading them into these fears and testing them in the midst of these experiences, so as to compel them to become fearless, {{{ 648c }}} by exhorting and admonishing and honouring them, but dishonouring whoever would not obey you by being in all things such as you prescribed? And would you let off without penalty the man who had trained himself well and courageously, but impose a penalty on the one who had done it badly? Or would you not use it at all, although you had no other complaint to bring against the drink?
 
 @ Clinias
 

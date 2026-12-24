@@ -25,7 +25,7 @@ What is that?
 
 @ Athenian
 
-That god, and together with god chance and the right moment, steer all human affairs, every one of them. It is a gentler thing, however, {{{ 709c }}} to grant that a third must attend on these, namely craft; for at the critical moment of a storm, to have the helmsman's craft there to help, or not to have it, I for one would count a great advantage. Or what do you say?
+That all human affairs, every one of them, are steered by god, and together with god by chance and the right moment. It is a gentler thing, however, {{{ 709c }}} to grant that a third must attend on these, namely craft; for at the critical moment of a storm, to have the helmsman's craft there to help, or not to have it, I for one would count a great advantage. Or what do you say?
 
 @ Clinias
 

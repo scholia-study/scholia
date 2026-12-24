@@ -2,8 +2,7 @@
 
 Governed renderings for the English *Laws*, enforced by
 `scripts/plato_staged_terminology_gate.py`. This file is the only place the
-decisions live. They hold for all twelve books, including those not yet
-translated. Terms shared with the other dialogues follow the `TERMINOLOGY.md`
+decisions live. They hold for all twelve books. Terms shared with the other dialogues follow the `TERMINOLOGY.md`
 of `assets/plato1` to `assets/plato35`.
 
 `stem` is a regex matched at the start of a word against accent-folded Greek.
@@ -103,7 +102,7 @@ of `assets/plato1` to `assets/plato35`.
 | δικαστής | δικαστ(ησ\|ου\|ῃ\|ην\|αι\|ων\|αισ\|ασ)(?!\w) | judge | judge | * | |
 | νυκτερινὸς σύλλογος | νυκτεριν | Nocturnal Council | nocturnal | * | 908a, 968a. |
 | δοκιμασία | δοκιμασ | scrutiny | scrutin | * | 753d and after. |
-| εὔθυνα | ευθυν(α\|ασ\|αν\|ων\|αισ) | audit | audit | * | Book XII. |
+| εὔθυνα, εὔθυνος | ευθυν(α\|ασ\|αν\|ων\|αισ\|οσ\|ον\|οι\|ουσ\|οισ)(?!\w) | audit, auditor | audit | * | Book XII. The auditors themselves, 945b–948b. |
 | κλῆρος | κληρο(σ\|ν\|υ\|ι\|ισ\|υσ)(?!\w) | lot, allotment | lot | * | |
 | μέτοικος | μετοικ | resident foreigner | resident | * | |
 | ἀσέβεια | ασεβ | impiety | impi | * | Book X. |
@@ -131,6 +130,17 @@ of `assets/plato1` to `assets/plato35`.
 | γραμματιστής | γραμματιστ | reading teacher | reading | * | 812a–b. |
 | πυρρίχη | πυρριχ | Pyrrhic | pyrrhic | * | 815a, 816b. The dance of war. |
 | ἑορτή | εορτ | festival | festival | * | Book VIII. |
+| κίνησις | κινησ(ισ\|ιν\|εωσ\|ει\|εισ\|εων\|εσι)(?!\w) | motion | motion\|mov | * | 893b–898c. The verb κινεῖν is 'move'. |
+| ὀρφανός | ορφαν | orphan | orphan | * | 924b–928d. |
+| διαθήκη | διαθηκ | will | will | * | 922b–924b. |
+| φαρμακεία | φαρμακ(ει(?!αισ)\|ευ(?!σεσ)) | poisoning | poison | * | 932e–933e, with drugs or with spells. At 845d–e water is drugged. |
+| κίβδηλος | κιβδηλ | counterfeit, adulterated | counterfeit\|adulterat\|false\|fals\|spurious | * | 916d–918a. |
+| μάρτυς, μαρτυρεῖν | μαρτυ | witness, give evidence | witness\|evidence\|testi | * | 936e–937c. |
+| διαιτητής | διαιτητ | arbitrator | arbitrat | * | 926a, 956c. |
+| ἐγγύη, ἐγγυητής | εγγυ(η(?!ν δε)\|α(ται\|σθω)) | surety | suret | * | 953e. The ἐγγύη of 774e is a betrothal. |
+| ἀθλοθέτης | αθλοθετ | judge of the contests | judge | * | 764d. |
+| κυβερνήτης | κυβερνητ(η\|α\|ων) | helmsman | helmsm | * | |
+| μάντις | μαντ(ις\|ιν\|εις\|εων\|εσι) | diviner | diviner | * | |
 | κάπηλος | καπηλ | retail trade | retail | * | |
 | θεός | - | god | - | - | 'The god' with the article, never 'God'. |
 
@@ -244,6 +254,39 @@ the same thesis was put: no one is unjust willingly. ἑκούσιος and ἀκ
 'keep away' or 'be kept away' from holy places. ὀφλεῖν is 'be convicted', ἐπεξιέναι 'prosecute',
 προαγορεύειν 'make proclamation'. θυμός and ὀργή are both 'anger'; where they stand together, ὀργή is
 'rage'.
+
+**The proofs about the gods** (884a–907d). κίνησις is 'motion' and κινεῖν 'move'; ἡ αὐτὴ αὑτὴν κινοῦσα 'the motion that
+moves itself'. γένεσις is 'coming to be', φθορά 'destruction', μεταβολή 'change', οὐσία 'being', λόγος beside ὄνομα and
+οὐσία 'account' (895d). φύσις, τύχη and τέχνη are 'nature', 'chance' and 'craft', in that order (888e–890a). πρεσβύτερος
+of soul is 'older', not 'prior'. ἐπιμελεῖσθαι is 'care for' and ἀμελεῖν 'neglect', all through 899d–905d. παραιτητός is
+'can be won over', and δῶρα are 'gifts'. The three errors are fixed at 885b: that the gods do not exist, that they
+exist but do not care for human beings, and that they are easily won over by sacrifices and prayers. They come back in these words at 888c,
+899d, 905d, 907b and 908b. ἄθεος is 'godless'.
+
+**The three prisons** (908a). σωφρονιστήριον is 'House of Moderation'. It stands beside the place where the Nocturnal
+Council meets.
+
+**Property and trade** (913a–922a). ἀναιρεῖσθαι is 'take up', κινεῖν of what is laid down 'move': 'do not move what
+should not be moved'. ἀπελεύθερος is 'freedman', καπηλεία 'retail trade', ἐμπορία 'commerce', πανδοκεῖον
+'inn'. ὁμολογία is 'agreement', συμβόλαια 'contracts' or 'dealings'.
+
+**The household** (922a–932d). κληρονόμος is 'heir', ἐπίκληρος 'heiress', ἀγχιστεία 'nearness of kin', ἐπίτροπος
+'guardian', without a capital, and always 'the Guardians of the Laws' in full where the two could be confused. ἀποκηρύττειν is
+'disown'. ἄγαλμα of parents is 'image' (930e–931e).
+
+**Spells** (933a–e). φαρμακεία is 'poisoning' in both kinds, the one that harms body by body and the one that works by
+'sorcery' (μαγγανεία), 'charms' (ἐπῳδαί) and 'binding spells' (καταδέσεις).
+
+**The courts** (936c–938c, 948b–949b, 956b–958c). συνδικεῖν is 'plead for another', σύνδικος 'advocate', ἐπισκήπτεσθαι
+'denounce', διαιτητής 'arbitrator'. The 'chosen judges' are αἱρετοὶ δικασταί.
+
+**Travel** (949e–953e). θεωρός is 'observer', and θεωροί sent to a festival or a god 'sacred envoys'. πρεσβευτής is 'envoy', κῆρυξ
+'herald'. ξενηλασία is 'the expulsion of strangers', and ξένος here 'stranger' or, of one received in the city, 'visitor'.
+
+**The Nocturnal Council** (951d–952b, 961a–969d). σύλλογος is 'council' where it is this body, 'gathering' elsewhere, and
+νυκτερινός 'nocturnal'. It meets from first light until sunrise. σκοπός is 'aim', σωτηρία 'preservation' and σωτήρ 'preserver'
+(960b–962c), and νοῦς 'reason'. The four virtues and 'the one' in them (963a–966b) are named as in 631c–d. ἰδέα is
+'form'. The pun of νοῦς and νόμος at 957c is translated straight, as at 714a.
 
 ## Register
 

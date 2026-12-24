@@ -97,7 +97,7 @@ Which, then, would befit godlike men? Would it be that of the choruses?
 
 @ Clinias
 
-We Cretans at any rate, stranger, and our friend's people here, could not sing any other song than the one we learned in the choruses and grew used to singing.
+We Cretans at any rate, stranger, and our friend's people here, could not sing any other song than the one we learnt in the choruses and grew used to singing.
 
 @ Athenian
 

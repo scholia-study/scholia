@@ -1,7 +1,7 @@
 # plato36 — curation notes
 
 Plato's *Laws*, Greek reading edition plus a clean-room English translation
-locked 1:1 to it. Books I to IX are here. The last three follow.
+locked 1:1 to it. All twelve books are here.
 
 ## Provenance
 
@@ -11,7 +11,7 @@ locked 1:1 to it. Books I to IX are here. The last three follow.
 | Transcription | Perseus Digital Library, `canonical-greekLit` |
 | File | `data/tlg0059/tlg034/tlg0059.tlg034.perseus-grc2.xml` |
 | Perseus commit | `7d430e754771db61a4ae6dc3e79965bf937623e9` |
-| Page images | archive.org `p1operarecognovitb05platuoft` (Books I to VIII), `p2operarecognovitb05platuoft` (Book IX) |
+| Page images | archive.org `p1operarecognovitb05platuoft` (Books I to VIII), `p2operarecognovitb05platuoft` (Books IX to XII) |
 | Taken | 2026-12-24 |
 
 `plato_staged_tei_to_md` is run once for each stage, with `--through-book` naming the
@@ -40,6 +40,9 @@ page.
 - 817a: the dash after the question mark is closed up, as printed.
 - 820e: `οὐκοῦν νῦν, ὦ ξένε` belongs to the Athenian, as Burnet prints it, although it is he who is usually called stranger.
 - 853a: Book IX opens in the middle of the Athenian's talk, and the transcription does not name him there. The print does, and so does this edition.
+- 893b to 894a: the Athenian answers his own questions, and Burnet sets each change of voice off with a dash. The dashes are kept with a space on both sides, as in the other dialogues that have them, so that each question and answer is a sentence.
+- 898a: `κινήσεοιν`, as printed, for `κινησέοιν`.
+- 935e: `ᾧ δ’ ἐξέστω`, as printed. The transcription brackets the δ’.
 - Burnet prints a dagger, his mark for a corrupt reading, at 722c (`μάχην`). The word stands as printed and the dagger is left out, as in the *Republic*.
 
 ## Conventions

@@ -53,7 +53,7 @@ And is such a man, we say, in the worst possible state?
 
 @ Clinias
 
-By far.
+By far the worst.
 
 @ Athenian
 

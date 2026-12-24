@@ -17,7 +17,7 @@ What you say must be granted.
 
 @ Athenian
 
-First, then, the children's chorus, which belongs to the Muses, would most correctly come in first, to sing such things publicly with all seriousness to the whole city; second would come the chorus of those up to thirty years old, calling on Paean as witness to the truth of what is said, and praying him to be {{{ 664d }}} gracious to the young and to persuade them. And then a third group, those over thirty years old up to sixty, must sing too; but those beyond that age—for they are no longer able to bear the strain of song—are to be left to be tellers of tales about the same characters, with inspired voice.
+First, then, the children's chorus, which belongs to the Muses, would most correctly come in first, to sing such things publicly with all seriousness to the whole city; second would come the chorus of those up to thirty years old, calling on Paean as witness to the truth of what is said, and praying him to be {{{ 664d }}} gracious to the young and to persuade them. And then a third group, those over thirty years old up to sixty, must sing too; but those beyond that age—for they are no longer able to bear the strain of song—are to be left to be tellers of tales about the same kinds of character, with inspired voice.
 
 @ Clinias
 

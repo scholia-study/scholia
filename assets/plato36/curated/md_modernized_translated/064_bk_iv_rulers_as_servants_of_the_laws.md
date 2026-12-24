@@ -65,7 +65,7 @@ Which claims?
 
 @ Athenian
 
-Those we were examining earlier, as to who should rule whom. And it appeared that parents should rule their offspring, the older the younger, and the well-born the low-born, and there were a good many others, if we remember, and some stood in the way of others; and among {{{ 715a }}} them was this one in particular, and we said, I believe, that Pindar, in accordance with nature, drives home the most violent act as just, as he puts it.
+Those we were examining earlier, as to who should rule whom. And it appeared that parents should rule their offspring, the older the younger, and the well-born the low-born, and there were a good many others, if we remember, and some stood in the way of others; and among {{{ 715a }}} them was this one in particular, and we said, I believe, that Pindar drives home the most violent act, making it just in accordance with nature, as he puts it.
 
 @ Clinias
 

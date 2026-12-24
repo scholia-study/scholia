@@ -1,11 +1,11 @@
 ---
 position: 123
-label: "Children’s Games Must Not Change"
+label: "Children's Games Must Not Change"
 depth: 1
 page_stephanus: "796e"
 ---
 
-## Children’s Games Must Not Change
+## Children's Games Must Not Change
 
 @ Ἀθηναῖος
 

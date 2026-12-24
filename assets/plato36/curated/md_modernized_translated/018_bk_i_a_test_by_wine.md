@@ -41,7 +41,7 @@ That is likely, at any rate.
 
 @ Athenian
 
-Then it is in those experiences which naturally make us exceptionally confident and bold that we ought, it seems, to practise being as little shameless and as little brimming with audacity as possible, {{{ 649d }}} but fearful of ever daring to say or suffer or even do anything shameful.
+Then it is in those experiences which naturally make us exceptionally confident and bold that we ought, it seems, to practise being as little shameless and as little brimming with boldness as possible, {{{ 649d }}} but fearful of ever daring to say or suffer or even do anything shameful.
 
 @ Clinias
 
