@@ -44,6 +44,11 @@ struct Cli {
     out_dir: Option<PathBuf>,
     #[arg(long)]
     report: Option<PathBuf>,
+    /// Read the source no further than the end of this book, for a work
+    /// published in stages: the last division would otherwise run on to the end
+    /// of the whole work.
+    #[arg(long)]
+    through_book: Option<u32>,
     /// Report the source's shape and exit without writing markdown. The element
     /// set is verified either way — `xml::parse_body` refuses anything outside
     /// it.
@@ -81,7 +86,7 @@ fn run(cli: &Cli) -> Result<(), String> {
         ));
     }
 
-    let result = convert_tei_file(dialogue, &tei_file)?;
+    let result = convert_tei_file(dialogue, &tei_file, cli.through_book)?;
     write_files(&out_dir, &result.files);
     write_report(
         &or_asset(&cli.report, "derived/quotations_report.tsv"),
@@ -110,15 +115,26 @@ fn yaml_escape(s: &str) -> String {
     s.replace('\\', "\\\\").replace('"', "\\\"")
 }
 
-fn convert_tei_file(dialogue: &Dialogue, tei_path: &Path) -> Result<ConversionResult, String> {
+fn convert_tei_file(
+    dialogue: &Dialogue,
+    tei_path: &Path,
+    through_book: Option<u32>,
+) -> Result<ConversionResult, String> {
     let xml = fs::read_to_string(tei_path)
         .map_err(|e| format!("failed to read TEI file {}: {e}", tei_path.display()))?;
-    convert_tei_str(dialogue, &xml)
+    convert_tei_str(dialogue, &xml, through_book)
 }
 
-fn convert_tei_str(dialogue: &Dialogue, xml: &str) -> Result<ConversionResult, String> {
+fn convert_tei_str(
+    dialogue: &Dialogue,
+    xml: &str,
+    through_book: Option<u32>,
+) -> Result<ConversionResult, String> {
     let body_span = xml::extract_body(xml)?;
-    let nodes = xml::parse_body(body_span)?;
+    let mut nodes = xml::parse_body(body_span)?;
+    if let Some(last) = through_book {
+        convert::drop_books_after(&mut nodes, last)?;
+    }
 
     let narrated = staged::narrated_by_corpus(dialogue.corpus).is_some();
     let mut ctx = Ctx::default();
@@ -532,7 +548,10 @@ mod tests {
             );
             return None;
         }
-        Some(convert_tei_file(gorgias(), Path::new(REAL_TEI)).expect("conversion should succeed"))
+        Some(
+            convert_tei_file(gorgias(), Path::new(REAL_TEI), None)
+                .expect("conversion should succeed"),
+        )
     }
 
     #[test]
@@ -774,6 +793,7 @@ mod tests {
         let result = convert_tei_str(
             &two_divisions(Opening::Speech("τί δ\u{2BC} οὔ")),
             TWO_TURNS_IN_ONE_SECTION,
+            None,
         )
         .unwrap();
         assert_eq!(result.division_opening_said_indices, vec![0, 1]);
@@ -790,7 +810,8 @@ mod tests {
         assert!(
             convert_tei_str(
                 &two_divisions(Opening::Speech("οὐδαμῶς")),
-                TWO_TURNS_IN_ONE_SECTION
+                TWO_TURNS_IN_ONE_SECTION,
+                None
             )
             .is_err()
         );
@@ -818,6 +839,7 @@ mod tests {
         convert_tei_str(
             &divisions_at_1e_and_2a(Opening::Sentence(words)),
             ONE_LONG_SPEECH,
+            None,
         )
     }
 
@@ -844,7 +866,7 @@ mod tests {
         let dialogue = divisions_at_1e_and_2a(Opening::Sentence("ὦ παῖδες"));
         let xml = r##"<body><said who="#Σωκράτης"><milestone unit="section" resp="Stephanus" n="1e"/><label>ΣΩ.</label> ἔλεγον δὲ τάδε— <milestone unit="section" resp="Stephanus" n="SECOND"/> <milestone ed="P" unit="para"/>ὦ παῖδες, ἀκούετε.</said></body>"##
             .replace("SECOND", dialogue.toc[1].stephanus);
-        let files = convert_tei_str(&dialogue, &xml).unwrap().files;
+        let files = convert_tei_str(&dialogue, &xml, None).unwrap().files;
         assert!(files[0].1.ends_with("ἔλεγον δὲ τάδε—\n"));
         assert!(files[1].1.ends_with("}}} ὦ παῖδες, ἀκούετε.\n"));
     }
@@ -858,10 +880,26 @@ mod tests {
         let shared = dialogue.toc[1].stephanus;
         let xml = r##"<body><div type="textpart" subtype="letter" n="1"><p><milestone unit="section" resp="Stephanus" n="1e"/>ἀρχή. <milestone unit="section" resp="Stephanus" n="SHARED"/>πρῶτον.</p></div><div type="textpart" subtype="letter" n="2"><p><milestone unit="section" resp="Stephanus" n="SHARED"/>δεύτερον.</p></div></body>"##
             .replace("SHARED", shared);
-        let files = convert_tei_str(&dialogue, &xml).unwrap().files;
+        let files = convert_tei_str(&dialogue, &xml, None).unwrap().files;
         let marker = format!("{{{{{{ {shared} }}}}}}");
         assert_eq!(files[0].1.matches(&marker).count(), 1);
         assert!(files[1].1.ends_with("\n\nδεύτερον.\n"));
+    }
+
+    #[test]
+    fn a_staged_work_is_read_no_further_than_the_book_asked_for() {
+        let xml = r##"<body><div type="edition"><div type="textpart" subtype="book" n="1"><said who="#Ἀθηναῖος"><milestone unit="section" resp="Stephanus" n="2a"/>ναί.</said></div><div type="textpart" subtype="book" n="2"><said who="#Ἀθηναῖος"><milestone unit="section" resp="Stephanus" n="2b"/>πάνυ.</said></div></div></body>"##;
+        let markers = |last| {
+            let mut nodes = xml::parse_body(xml::extract_body(xml).unwrap()).unwrap();
+            convert::drop_books_after(&mut nodes, last)?;
+            Ok::<_, String>(convert::find_markers(&convert::render_block(
+                &nodes,
+                &mut Ctx::default(),
+            )))
+        };
+        assert_eq!(markers(1).unwrap(), ["2a"]);
+        assert_eq!(markers(2).unwrap(), ["2a", "2b"]);
+        assert!(markers(3).is_err());
     }
 
     #[test]
@@ -869,7 +907,7 @@ mod tests {
         let xml = r##"<body><said who="#Σωκράτης"><milestone unit="section" resp="Stephanus" n="2a"/><label>ΣΩ.</label> πρῶτον.</said><p><add><said who="#Κρίτων"><milestone unit="section" resp="Stephanus" n="2b"/><label>ΚΡ.</label> ναί.</said></add></p></body>"##;
         let mut dialogue = two_divisions(Opening::Section);
         dialogue.toc = &dialogue.toc[..1];
-        let files = convert_tei_str(&dialogue, xml).unwrap().files;
+        let files = convert_tei_str(&dialogue, xml, None).unwrap().files;
         assert!(
             files[0].1.ends_with("@ Κρίτων\n\n{{{ 2b }}} ⟨ναί.⟩\n"),
             "{}",

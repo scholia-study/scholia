@@ -158,9 +158,47 @@ fn validate_div_shape(attrs: &HashMap<String, String>) {
     match (t, subtype, resp) {
         (Some("edition"), None, None) => {}
         (Some("textpart"), Some("section"), Some("perseus")) => {}
-        (Some("textpart"), Some("letter"), None) => {}
+        (Some("textpart"), Some("letter" | "book"), None) => {}
         other => panic!("unexpected <div> shape: type/subtype/resp = {other:?}"),
     }
+}
+
+/// Removes the books after `last`. The one named must be in the source.
+pub fn drop_books_after(nodes: &mut Vec<Node>, last: u32) -> Result<(), String> {
+    let mut found = false;
+    keep_books(nodes, last, &mut found)?;
+    found
+        .then_some(())
+        .ok_or_else(|| format!("the source has no book {last}"))
+}
+
+fn keep_books(nodes: &mut Vec<Node>, last: u32, found: &mut bool) -> Result<(), String> {
+    let mut kept = Vec::with_capacity(nodes.len());
+    for mut node in nodes.drain(..) {
+        if let Node::Element {
+            name,
+            attrs,
+            children,
+        } = &mut node
+            && name == "div"
+        {
+            if attrs.get("subtype").map(String::as_str) == Some("book") {
+                let n = attrs.get("n").map_or("", String::as_str);
+                let n: u32 = n
+                    .parse()
+                    .map_err(|_| format!("book with the number {n:?}"))?;
+                *found |= n == last;
+                if n > last {
+                    continue;
+                }
+            } else {
+                keep_books(children, last, found)?;
+            }
+        }
+        kept.push(node);
+    }
+    *nodes = kept;
+    Ok(())
 }
 
 /// Concatenates every descendant text node verbatim, ignoring markup. Used
@@ -213,7 +251,7 @@ pub fn render_inline(nodes: &[Node], ctx: &mut Ctx) -> String {
                     record_doubted(node, name, ctx);
                     out.push_str(&render_inline(children, ctx));
                 }
-                "term" | "emph" | "persName" | "placeName" | "name" | "rs" => {
+                "q" | "term" | "emph" | "persName" | "placeName" | "name" | "rs" => {
                     out.push_str(&render_inline(children, ctx))
                 }
                 other => panic!("unexpected inline element <{other}> nested inside add/del/l"),
