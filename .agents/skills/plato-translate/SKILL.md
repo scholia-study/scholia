@@ -159,6 +159,34 @@ apostrophe: Socrates', Zeus'.
    `scripts/plato_staged_leakage_gate.py <corpus>`, and sends back failures as
    text from OUR file only.
 
+## For the orchestrator: one work from start to finish
+
+Translators and readers can skip this section. It holds for Aristotle too. The wiring is in `add-corpus`.
+
+1. **Collate the Greek** once it is converted, against page images of Burnet (archive.org; the item is named in each
+   `CURATION_NOTES.md`). Perseus has misprints and stray paragraph breaks, and in the *Protagoras* (346c) a whole
+   clause was missing, so look for omissions too. What worked: machine-read two different scans, and look at the
+   page image only where they disagree with our text. Record each correction in `CURATION_NOTES.md`, Burnet's
+   daggers included, which are left out of the text. Division titles are our own; a division never breaks a
+   sentence or one of Burnet's paragraphs.
+2. **Set up the controls** in `control/`, never committed: the Loeb English from the same Perseus folder, Jowett
+   from Gutenberg, Horan from platonicfoundation.org. Only the leakage gate reads them. No translator or reader
+   may see them or the gate's output.
+3. **Translate** with Sonnet agents, one owner per file; never move files between running agents. Have them run
+   `kit/check.py <corpus> <file prefix>`, which compares English and Greek block by block and needs no other
+   file to exist. A new narrated work must be added to `NARRATED` in `scripts/plato_staged_structs.py`.
+4. **Review** with Opus readers, two per work and independent of each other, one of them starting from the last file;
+   five at most at one time. Brief them from `kit/reader-brief.md`. For a long work add a last round on small shares, and
+   readers who each follow one topic (offices, formulas, cross-references) through the whole.
+5. **Judge every finding against the Greek before you apply it**: some are wrong, and about one in seven was a
+   duplicate or was not applied. `kit/show.py` lists a findings file, `kit/apply.py` applies the accepted ones and can
+   take a better wording of your own. Then run `check.py` and the three gates again.
+6. **Test on a scratch database**, never the local one: import both editions into an empty database, import again (expect
+   "no changes"), and, if the text is already published, also import the committed version first and the
+   new one over it, then compare sentence ids. A fresh import does not show that an update would be refused.
+
+Run `just struct <corpus>` before `plato_staged_verify.py`: it reads the built JSON and passes on a stale one.
+
 ## The dialogues
 
 ### plato2 — *Gorgias*
