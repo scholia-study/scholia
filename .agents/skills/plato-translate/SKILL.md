@@ -305,7 +305,7 @@ argument. Probably not Plato's.
 
 ### plato23 — *Epinomis*
 
-8 files, two speakers who talk (the Athenian and Cleinias). Most files open
+8 files, two speakers who talk (the Athenian and Clinias). Most files open
 inside a long speech and then have no speaker line, as the Greek does. The Greek
 is tangled and in places doubtful: translate what stands, and report the places.
 
@@ -448,3 +448,24 @@ headings. Thirteen letters: no speaker lines, and no exchange dashes.
   dialect is prose inside the sentence.
 - The Twelfth ends with an ancient reader's note in round brackets, the only pair in the
   text: "(…)", one sentence. Keep the brackets.
+
+### plato36 — *Laws*
+
+Books I to VI so far: 113 files, of which `001`, `019`, `036`, `055`, `072` and `088` carry
+only front matter and a book heading. Three speakers, Clinias (Κλεινίας), Megillus and the Athenian. Many
+files open inside a long speech and then have no speaker line, as the Greek does.
+
+- The terminology is settled for all twelve books. Read its advisory part first: the
+  victory over oneself, reverence and shame, the choral art, due measure.
+- The Athenian interrupts himself, answers questions he has put, and imagines other
+  people speaking (629a–630c, 648a–649b, 662c–663a, 709e–710b, 715e–718a, 719a–e,
+  772e–773e). Their words are direct address, without
+  quotation marks.
+- The sentences are the longest in Plato, one over 170 words. Keep each whole and build it
+  from clear English clauses. A sentence that breaks its construction in the Greek may be
+  mended in English, but nothing in it may be dropped.
+- Book V is a single speech by the Athenian, but for one reply at 747e, and the laws
+  themselves (from 735a) are drafted in the infinitive or the imperative: write them as rules,
+  "is to", "must", "let". Every number is exact.
+- Verse lines stand in files 006, 039, 041, 057, 066 and 109. When a phrase of Tyrtaeus or Theognis comes
+  back in the prose, use the same English words as in the `| ` line.
