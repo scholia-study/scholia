@@ -1,0 +1,16 @@
+---
+position: 135
+label: "Comedy and Tragedy"
+depth: 1
+page_stephanus: "816d"
+---
+
+## Comedy and Tragedy
+
+The account, then, of the performances of beautiful bodies and noble souls in the choral art, such as we said they ought to be, has now been completed; but the performances of ugly bodies and ideas, and of those who have turned to the comic pieces that aim at laughter, whether in speech and song or in dance and in the comic imitations of all of these, we are obliged to watch and to get to know; for without the laughable it is not possible to learn about the serious, nor {{{ 816e }}} about any opposite without its opposite, if one is to be sensible, yet to practise both is again not possible, if one is to have even a small share of virtue, but for this very reason one must learn these things, so as never through ignorance to do or say anything laughable when one ought not, and one must assign the imitation of such things to slaves and to foreigners working for hire, and never show any seriousness about them whatever, nor should any free person, woman or man, be seen learning them, and there must always be something new appearing in these imitations. Let all the playthings, then, that have to do with laughter, which we all call {{{ 817a }}} comedy, be settled in this way, both in law and in argument; but as for the serious poets, as they call them, those of ours who deal with tragedy, suppose some of them should ever come to us and ask something like this: Strangers, may we visit your city and country or not, and may we carry and bring our poetry there, or what have you decided to do about such things? — What, then, would be the right answer for us to give to these divine men? {{{ 817b }}} To me it seems that we should say this: Most excellent of strangers, we are ourselves, so far as we are able, poets of a tragedy that is at once the finest and the best; at any rate our whole constitution has been framed as an imitation of the finest and best life, which we at least say is really the truest tragedy. You, then, are poets, and we too are poets of the same things, your rivals in the craft and your competitors in the finest of dramas, which only true law is by nature able to bring to completion, as {{{ 817c }}} our hope is; so do not imagine that we shall ever so easily allow you to pitch your stage among us in the market place and bring on actors with fine voices, who speak louder than we do, and permit you to harangue children and women and the whole populace, saying about the same practices not the same things as we do, but for the most part the very opposite on most points. For we should be pretty well completely {{{ 817d }}} mad, both we and the whole of any city that allowed you to do what has just been described, before the officials had judged whether or not what you have composed is fit and suitable to be spoken in public. So now, you children sprung from the soft Muses, first show your songs to the officials alongside ours, and if what you say appears to be the same or even better, we will grant you a chorus, but if not, my friends, we could never do so. {{{ 817e }}}
+
+Let these, then, be the customs laid down by law concerning all the choral art and instruction in it, those for slaves apart and those for masters apart, if you agree.
+
+@ Clinias
+
+Of course we agree, as things now stand.

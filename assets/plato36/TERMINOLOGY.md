@@ -35,7 +35,7 @@ of `assets/plato1` to `assets/plato35`.
 | παιδεία | παιδει(?!ων οικοδ) | education | educat | * | As plato1. The παίδεια of 643b are toy houses. |
 | παιδεύειν | (πε)?παιδευ | educate | educat | * | |
 | παιδιά | - | play | - | - | Set against σπουδή, 'seriousness'. |
-| παίγνιον | παιγνι | plaything | plaything | * | 644d, 803c. |
+| παίγνιον | παιγνι | plaything | plaything\|sport | * | 644d, 803c. The 'armed sports' of 796b are the one exception. |
 | ἡδονή | ηδον | pleasure | pleasure | * | |
 | λύπη | λυπ(η\|ησ\|ῃ\|ην\|αι\|ων\|αισ\|ασ)(?!\w) | pain | pain | * | |
 | ἐπιθυμία | επιθυμι | desire | desire | * | |
@@ -80,7 +80,7 @@ of `assets/plato1` to `assets/plato35`.
 | τύραννος | τυρανν | tyrant | tyran | * | |
 | βασιλεύς | βασιλ(ευ(σ\|σι)\|ε(α\|ων\|ασ\|ωσ\|ι)\|ησ\|ει\|ευ)(?!\w) | king | king | * | |
 | ἄρχων | αρχοντ | ruler | ruler\|rul\|official\|office | * | 'Official' of a city's yearly magistrates. |
-| τιμή, τιμᾶν | (τιμ(η\|ησ\|ῃ\|ην\|αι\|ασ\|αισ)(?!\w)\|τιμησ\|τιμωμ) | honour | honour | * | 696b–698a, 726a–734e. |
+| τιμή, τιμᾶν | (τιμ(η\|ησ\|ῃ\|ην\|αι\|ασ\|αισ)(?!\w)\|τιμησ\|τιμωμ) | honour | honour\|assess\|valu\|pay | * | 696b–698a, 726a–734e. Of goods and fines, 'value', 'payment' or 'assessment' (744e, 845a, 878e). |
 | ζημία | ζημι | penalty | penalt\|punish\|loss | * | |
 | κόλασις, κολάζειν | κολα(σ\|ζ) | correction, correct | correct\|punish | * | |
 | τιμωρία | τιμωρ | punishment, vengeance | punish\|veng\|aveng\|help | * | |
@@ -116,6 +116,22 @@ of `assets/plato1` to `assets/plato35`.
 | ἦθος | ηθ(οσ\|η\|ων\|εσι\|εσιν\|ουσ\|ει)(?!\w) | character | character\|way | * | |
 | τύχη | - | chance, fortune | - | - | |
 | δόξα | δοξ(α\|ησ\|αν\|αι\|ων\|αισ\|ασ)(?!\w) | opinion | opinion\|reput\|glory\|fame | * | |
+| ἑκών, ἑκούσιος | εκ(ουσι\|οντ\|ων(?!\w)) | willingly, voluntary | will\|volunt | * | See below. |
+| ἄκων, ἀκούσιος | ακ(ουσι\|οντ(οσ\|α\|ασ\|εσ\|ων\|ι)(?!\w)\|ων(?!\w)) | unwillingly, involuntary | unwill\|involunt\|against\|not will | * | See below. |
+| φόνος, φονεύς | φον(ο\|ε) | killing, killer | kill\|murder\|blood | * | See below. |
+| αὐτόχειρ | αυτοχειρ | with his own hand | own hand | * | Book IX. Set against the one who planned it. |
+| ἱεροσυλία | ιεροσυλ | temple robbery | templ | * | 853d–857b. |
+| κλοπή, κλέπτειν | (κλοπ\|κλεπτ) | theft, steal | theft\|thie\|steal\|stole | * | 857a–b, 874b–c. |
+| τραῦμα, τιτρώσκειν | (τραυμα\|τρωσ(?!ι)\|ετρωσ) | wound | wound | * | 874e–879b. |
+| αἰκία | αικια | assault | assault | * | 879b–882c. |
+| βλάβη, βλάπτειν | (βλαβ\|βλαπτ) | harm, damage | harm\|damag\|injur\|hurt | * | 'Harm' in 861e–863a, where it is set against injustice; 'damage' to property. |
+| θυμός | θυμ(οσ\|ου\|ῳ\|ον)(?!\w) | anger | anger\|angr\|spirit\|passion | * | 'Anger' in Book IX, one of the three causes of wrongdoing. |
+| προπηλακισμός | προπηλακ | insult | insult | * | 866e. |
+| κιθαριστής | κιθαριστ | lyre teacher | lyre | * | 812b–813a. |
+| γραμματιστής | γραμματιστ | reading teacher | reading | * | 812a–b. |
+| πυρρίχη | πυρριχ | Pyrrhic | pyrrhic | * | 815a, 816b. The dance of war. |
+| ἑορτή | εορτ | festival | festival | * | Book VIII. |
+| κάπηλος | καπηλ | retail trade | retail | * | |
 | θεός | - | god | - | - | 'The god' with the article, never 'God'. |
 
 ## The advisory entries
@@ -198,6 +214,36 @@ is 'my excellent friend', ὦ θαυμάσιε 'my remarkable friend', ὦ φί�
 **Athens and Attica**: Ἀττικός 'Attic', Ἀθηναῖος 'Athenian' (626d turns on it).
 Λακεδαίμων is 'Lacedaemon', Σπάρτη 'Sparta', Κνωσός 'Cnossos', Ἴλιον 'Ilium', Τροία
 'Troy'. The speakers are the Athenian, Clinias and Megillus.
+
+**The schooling** (788a–822d). τροφός is 'nurse', παιδαγωγός 'attendant', the slave who takes a child to
+school, and διδάσκαλος 'teacher'. ἄγραφα νόμιμα are 'unwritten customs'. The dances (814d–816d): the kind
+for war is the 'Pyrrhic', the kind for peace the 'Emmeleia'; ὀρχεῖσθαι is 'dance', and σχῆμα still 'posture'.
+σπουδή and παιδιά at 803b–804b are 'seriousness' and 'play', and the human being is again
+the god's 'plaything' (644d).
+
+**Measuring** (817e–820d). μετρητά and ἄμετρα πρὸς ἄλληλα are 'commensurable' and 'incommensurable with each
+other', but where the speaker shows it step by step, 'can be measured against each other'. μῆκος, πλάτος
+and βάθος are 'length', 'breadth' and 'depth'. πλανᾶσθαι of the stars is 'wander', and πλανητά 'wanderers'.
+
+**ἔρως** (835d–842a) is 'love', ἐραστής 'lover', φίλον 'dear' or 'friend'. φήμη at 838c–d is what everyone says
+in public with one voice: 'what everyone says', or 'the common voice'.
+
+**The farm laws** (842e–846c). Ζεὺς ὅριος is 'Zeus of Boundaries'. γενναῖος of grapes and figs is 'choice', the
+fruit eaten fresh, and ἄγροικος 'common', the fruit for storing and pressing.
+
+**Willing and unwilling** (859c–864c). ἑκών and ἄκων of the person are 'willingly' and 'unwillingly', as at 731c, where
+the same thesis was put: no one is unjust willingly. ἑκούσιος and ἀκούσιος of the deed are
+'voluntary' and 'involuntary'. The two pairs belong together, and the argument turns on them, so never
+'intentional' or 'accidental'. ἀδικία is 'injustice', ἀδίκημα 'injustice' or 'wrong', βλάβη 'harm', and ἁμάρτημα 'error' or
+'fault'. Harm is not injustice: that is the point.
+
+**Killing** (865a–874d). φόνος is 'killing', and 'murder' only where it is voluntary and unjust (869e–874b). ἀκούσιος
+φόνος is 'involuntary killing'. αὐτόχειρ 'with his own hand', βούλευσις and ἐπιβουλή 'planning' and 'plotting', ἐκ
+προνοίας 'by forethought', ἀπροβουλεύτως 'without planning'. καθαίρεσθαι is 'be purified', καθαρός 'clean',
+μίασμα 'pollution'. φεύγειν and φυγή are 'go into exile' and 'exile'; ἀειφυγία 'exile for life'. εἴργεσθαι is
+'keep away' or 'be kept away' from holy places. ὀφλεῖν is 'be convicted', ἐπεξιέναι 'prosecute',
+προαγορεύειν 'make proclamation'. θυμός and ὀργή are both 'anger'; where they stand together, ὀργή is
+'rage'.
 
 ## Register
 

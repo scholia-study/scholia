@@ -451,15 +451,15 @@ headings. Thirteen letters: no speaker lines, and no exchange dashes.
 
 ### plato36 — *Laws*
 
-Books I to VI so far: 113 files, of which `001`, `019`, `036`, `055`, `072` and `088` carry
-only front matter and a book heading. Three speakers, Clinias (Κλεινίας), Megillus and the Athenian. Many
+Books I to IX so far: 182 files, of which `001`, `019`, `036`, `055`, `072`, `088`, `114`,
+`140` and `160` carry only front matter and a book heading. Three speakers, Clinias (Κλεινίας), Megillus and the Athenian. Many
 files open inside a long speech and then have no speaker line, as the Greek does.
 
 - The terminology is settled for all twelve books. Read its advisory part first: the
   victory over oneself, reverence and shame, the choral art, due measure.
 - The Athenian interrupts himself, answers questions he has put, and imagines other
   people speaking (629a–630c, 648a–649b, 662c–663a, 709e–710b, 715e–718a, 719a–e,
-  772e–773e). Their words are direct address, without
+  772e–773e, 810c–811a, 817a–d, 823d–824a, 829e, 854b–c, 857d–e, 860e–861c, 875e–876a). Their words are direct address, without
   quotation marks.
 - The sentences are the longest in Plato, one over 170 words. Keep each whole and build it
   from clear English clauses. A sentence that breaks its construction in the Greek may be
@@ -467,5 +467,9 @@ files open inside a long speech and then have no speaker line, as the Greek does
 - Book V is a single speech by the Athenian, but for one reply at 747e, and the laws
   themselves (from 735a) are drafted in the infinitive or the imperative: write them as rules,
   "is to", "must", "let". Every number is exact.
-- Verse lines stand in files 006, 039, 041, 057, 066 and 109. When a phrase of Tyrtaeus or Theognis comes
+- Books VII to IX move between advice, law and argument. A law is a rule: say who may do what, and
+  what follows, in the order of the Greek, with every number, "or" and "unless". In Book IX "willingly", "unwillingly",
+  "voluntary" and "involuntary" carry the argument.
+- Full forms in the main ("do not", "it is"); a contraction here and there does no harm.
+- Verse lines stand in files 006, 039, 041, 057, 066, 109 and 127. When a phrase of Tyrtaeus or Theognis comes
   back in the prose, use the same English words as in the `| ` line.

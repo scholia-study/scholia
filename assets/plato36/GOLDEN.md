@@ -5,16 +5,16 @@ a deliberate edit with a reason.
 
 | value | expected |
 |---|---:|
-| toc nodes | 113 |
-| Stephanus markers | 751 |
-| total sentences | 1926 |
-| median words/sentence | 17 |
+| toc nodes | 182 |
+| Stephanus markers | 1191 |
+| total sentences | 2884 |
+| median words/sentence | 18 |
 | max words/sentence | 197 |
 
 Sentences are the quotable ones: `speaker` and `heading` blocks are excluded.
 
 | speaker | English | turns |
 |---|---|---:|
-| Κλεινίας | Clinias | 418 |
-| Μέγιλλος | Megillus | 95 |
-| Ἀθηναῖος | Athenian | 497 |
+| Κλεινίας | Clinias | 607 |
+| Μέγιλλος | Megillus | 109 |
+| Ἀθηναῖος | Athenian | 698 |

@@ -1,0 +1,16 @@
+---
+position: 122
+label: "Wrestling and Dancing"
+depth: 1
+page_stephanus: "795d"
+---
+
+## Wrestling and Dancing
+
+The lessons would in practice fall, one might say, into two kinds, those concerned with the body belonging to physical training, and those meant to give the soul a good spirit belonging to music. Physical training in turn has two parts, {{{ 795e }}} dancing and wrestling. And of dancing, one kind is that of performers who imitate the language of the Muse, preserving both what is magnificent and what is free in it, while the other, for the sake of good condition, nimbleness and beauty, gives to the limbs and parts of the body itself their fitting degree of bending and stretching, and renders to each of them its own rhythmical movement, which is at the same time spread throughout the whole of the dance and duly accompanies it. And, what is more, as for wrestling, the {{{ 796a }}} tricks that Antaeus or Cercyon put together as part of their craft for the sake of a useless rivalry, or Epeius or Amycus in boxing, since they are of no use for the business of war, do not deserve the distinction of being discussed; but the movements that come from upright wrestling, from working the neck, hands and sides free, practised with a will to win and with steadiness, with a graceful strength and for the sake of health, these, being useful for every purpose, are not to be passed over, but are to be enjoined both on the pupils and on those who are to {{{ 796b }}} teach them, when we come to that point in our laws, the teachers to bestow all such things with good will, and the pupils to receive them with gratitude. Nor should we pass over such imitations in the choruses as it is fitting to imitate, in this country the armed sports of the Curetes, and in Lacedaemon those of the Dioscuri. And our own Maiden and Mistress, I suppose, delighting in the play of the choral art, did not think it right to sport with empty hands, but, adorned in {{{ 796c }}} a full suit of armour, to go through her dance in that way; and it would be altogether fitting for boys and girls alike to imitate this, honouring the grace of the goddess, both for use in war and for the sake of festivals. And it would be right for boys, from the very first and for as long as they do not yet go to war, to be always decked out with arms and horses when they make their approaches and processions to all the gods, offering their supplications, in quicker or slower dances and marching, to gods {{{ 796d }}} and the children of gods. And contests too, and preliminary contests, if they are to be held for any purpose, must be held for no other than these; for these are useful both in peace and in war, to the constitution and to private households, whereas other bodily exertions and games and serious efforts, Megillus and Clinias, are not for free men.
+
+The physical training that I said in our first discussions we ought to go through I have now pretty well gone through, and there it is, complete; but if you have any better scheme than this, put it {{{ 796e }}} before us all and tell us.
+
+@ Clinias
+
+It is not easy, stranger, to set these things aside and find others better than these to say about physical training and contests alike.
