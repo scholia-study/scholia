@@ -15,5 +15,5 @@ Sentences are the quotable ones: `speaker` and `heading` blocks are excluded.
 
 | speaker | English | turns |
 |---|---|---:|
-| Κλεινίας | Cleinias | 14 |
+| Κλεινίας | Clinias | 14 |
 | Ἀθηναῖος | Athenian | 14 |

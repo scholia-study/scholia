@@ -9,9 +9,9 @@ page_stephanus: "980c"
 
 @ Athenian
 
-It is necessary, then, it seems, for me first, since those before us portrayed it badly, to give a better portrayal of the birth of gods and of living things, following the earlier account, and taking up {{{ 980d }}} what I undertook to say against the impious, declaring that there are gods who care for all things, small and great, and that they are pretty well impossible to talk round where matters of justice are concerned—if, that is, you remember, Cleinias; for you did take notes—and indeed what was said then was very true; and the greatest of those things was this, that soul, all of it, is older than body, all of it—do you remember? Or surely this at least?—for what is better and more ancient and more godlike {{{ 980e }}} is plausibly older than what is new and younger and less honoured, and in every way what rules is older than what is ruled, and what leads than what is led, altogether. Let's take this much, then, that soul is older than body. {{{ 981a }}} And if this is so, then our first point about the first thing in the coming to be would be pretty well established as the more persuasive; and let's set it down that the beginning of the beginning is the more seemly, and that we are most rightly setting foot on the greatest matters of wisdom concerning the birth of gods.
+It is necessary, then, it seems, for me first, since those before us portrayed it badly, to give a better portrayal of the birth of gods and of living things, following the earlier account, and taking up {{{ 980d }}} what I undertook to say against the impious, declaring that there are gods who care for all things, small and great, and that they are pretty well impossible to talk round where matters of justice are concerned—if, that is, you remember, Clinias; for you did take notes—and indeed what was said then was very true; and the greatest of those things was this, that soul, all of it, is older than body, all of it—do you remember? Or surely this at least?—for what is better and more ancient and more godlike {{{ 980e }}} is plausibly older than what is new and younger and less honoured, and in every way what rules is older than what is ruled, and what leads than what is led, altogether. Let's take this much, then, that soul is older than body. {{{ 981a }}} And if this is so, then our first point about the first thing in the coming to be would be pretty well established as the more persuasive; and let's set it down that the beginning of the beginning is the more seemly, and that we are most rightly setting foot on the greatest matters of wisdom concerning the birth of gods.
 
-@ Cleinias
+@ Clinias
 
 Let this be said as well as we're able.
 
@@ -19,7 +19,7 @@ Let this be said as well as we're able.
 
 Come now, shall we say that this is most truly called a living thing according to nature, when a single combination of soul and body, coming together, gives birth to a single form?
 
-@ Cleinias
+@ Clinias
 
 Rightly. {{{ 981b }}}
 
@@ -27,7 +27,7 @@ Rightly. {{{ 981b }}}
 
 Such a thing, then, is most justly called a living thing?
 
-@ Cleinias
+@ Clinias
 
 Yes.
 
