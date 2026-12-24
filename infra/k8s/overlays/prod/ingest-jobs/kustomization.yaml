@@ -94,4 +94,5 @@ resources:
   - ingest-plato33.yaml
   - ingest-plato34.yaml
   - ingest-plato35.yaml
+  - ingest-plato36.yaml
   - ingest-links.yaml
