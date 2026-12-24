@@ -1,0 +1,12 @@
+---
+position: 101
+label: "The Overseer of Education"
+depth: 1
+page_stephanus: "765d"
+---
+
+## The Overseer of Education
+
+There remains, among the matters we spoke of before, the official who is overseer of the whole education of both females and males. Let there be one man to govern these matters too according to the laws, not less than fifty years of age and the father of legitimate children, preferably of both sons and daughters, or if not, of one or the other; and let both the man chosen {{{ 765e }}} and the man who chooses him consider that this office is by far the greatest of the highest offices in the city. For in every growing thing the first shoot, if it has made a good start, has the most decisive power to bring it to the fitting completion of the virtue proper to its nature, both in other plants and in animals tame {{{ 766a }}} and wild and in human beings; and man, as we say, is a tame creature, and yet, while with right education and a fortunate nature he tends to become the most godlike and the tamest of animals, if he is reared inadequately or badly he is the most savage of all that the earth brings forth. For these reasons the lawgiver must not let the rearing of children become a secondary matter or a sideline, and since the first step must be that the man who is to take care of them should be well chosen, he must appoint for them as overseer, and set over them, whoever in the city is best in every way, as far as {{{ 766b }}} he possibly can. Accordingly, all the officials except the council and the presiding councillors are to go to the temple of Apollo and cast a secret vote for whichever of the Guardians of the Laws each thinks would best govern the affairs of education; and whoever receives the most votes, after being scrutinized by the other officials who chose him, apart from the Guardians of the Laws, is to hold office for five years, and in the sixth another is to be chosen to this office in {{{ 766c }}} the same way.
+
+If anyone holding a public office dies before his term has expired, with more than thirty days still to run, those whose proper concern it was are to appoint another to the office in the same way. And if a guardian of orphans dies, the relatives on the father's and mother's side who are living in the city, as far as the children of cousins, are to appoint another within {{{ 766d }}} ten days, or each is to be fined a drachma a day until they have appointed the guardian for the children.

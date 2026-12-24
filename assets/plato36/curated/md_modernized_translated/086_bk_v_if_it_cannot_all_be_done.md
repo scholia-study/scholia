@@ -1,0 +1,10 @@
+---
+position: 86
+label: "If It Cannot All Be Done"
+depth: 1
+page_stephanus: "745e"
+---
+
+## If It Cannot All Be Done
+
+But we must by all means bear in mind something like this, that all the things that have now been said are never likely to meet with circumstances so favourable that they all come about just as {{{ 746a }}} described, with men who will not be annoyed at such a way of living together, but will put up with having their money fixed and measured for their whole life, and the begetting of children as we have stated it for each, and with being deprived of gold and of the other things which it is clear from what has now been said that the lawgiver is going to command, and further, with the middle positions of country and town that he has stated, and the dwellings all round in a circle, almost as though he were telling dreams, or moulding a city and citizens, so to speak, out of wax. Now {{{ 746b }}} such objections are in a way not badly put, and one ought to go over with oneself the following answer. Once more, then, the one who is giving the laws says this to us: In these discussions, my friends, do not suppose that it has escaped me either that what is now being said is in some way a true account. But in every case of things that are to be, I think the most just course is this, that the one who displays the model of what the undertaking ought to be should leave out nothing of what is finest and truest, but that the one for whom {{{ 746c }}} any of these things turns out to be impossible to achieve should steer clear of that particular thing and not do it, but should contrive to bring about whatever among the remaining things is nearest to it and by nature most akin to what ought to be done, and should let the lawgiver bring his intention to completion, and only when that has been done should he then examine, together with him, both which of the things said are expedient and what in the lawgiving goes against the grain; for surely even the maker of the meanest thing, if he is to be of any account, must in every way produce {{{ 746d }}} something that is consistent with itself.
