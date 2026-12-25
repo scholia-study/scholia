@@ -39,7 +39,7 @@ images:
   - name: ghcr.io/scholia-study/scholia-api
     newTag: main-7270726
   - name: ghcr.io/scholia-study/scholia-web
-    newTag: main-7270726
+    newTag: main-1640480
   - name: ghcr.io/scholia-study/scholia-proxy
     newTag: main-ae88d54
 
