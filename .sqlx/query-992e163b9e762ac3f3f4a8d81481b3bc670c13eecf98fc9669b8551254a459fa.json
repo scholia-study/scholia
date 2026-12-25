@@ -74,7 +74,7 @@
         "parameters": {
             "Left": ["Text", "Int4", "Int4", "Int4", "Int4", "Int4", "Int4"]
         },
-        "nullable": [false, true, false, null, true, true, true]
+        "nullable": [false, true, false, null, false, false, null]
     },
     "hash": "992e163b9e762ac3f3f4a8d81481b3bc670c13eecf98fc9669b8551254a459fa"
 }
