@@ -2468,6 +2468,13 @@ pub async fn batch_get_sentences(
         // (one marker per page of prose, sometimes on a heading with no
         // sentence_number) rarely contain. first_ref = page in force at
         // the range start, last_ref = at the range end.
+        //
+        // A marker partway through the opening sentence is not yet in force
+        // where the quotation starts, so it counts only when nothing but
+        // numbering or punctuation precedes it. Likewise a marker after the
+        // last word of the closing sentence belongs to the text that follows.
+        // A book whose first marker falls in that sentence has nothing earlier
+        // to cite and takes that one.
         struct CitePartRow {
             template: String,
             inline_template: Option<String>,
@@ -2479,7 +2486,13 @@ pub async fn batch_get_sentences(
             r#"WITH marks AS (
                    SELECT pm.system_id, pm.ref_value, pm.sort_order AS m_ord,
                           tn.sort_order AS n_ord, cb.position::INT4 AS b_pos,
-                          s.position::INT4 AS s_pos
+                          s.position::INT4 AS s_pos,
+                          btrim(left(s.text, COALESCE(pm.char_offset, 0)),
+                                ' §0123456789.,:()[]⟨⟩„“”‚‘’«»—–') = ''
+                              AS opens_sentence,
+                          btrim(substr(s.text, COALESCE(pm.char_offset, 0) + 1),
+                                ' .,:;?!…·()[]⟨⟩"„“”‚‘’«»—–') = ''
+                              AS closes_sentence
                    FROM page_markers pm
                    JOIN sentences s ON s.id = pm.sentence_id
                    JOIN books b ON b.id = s.book_id
@@ -2496,14 +2509,24 @@ pub async fn batch_get_sentences(
                    SELECT m.ref_value FROM marks m
                    WHERE m.system_id = rs.id
                      AND (m.n_ord, m.b_pos, m.s_pos) <= ($2::INT4, $3::INT4, $4::INT4)
-                   ORDER BY m.n_ord DESC, m.b_pos DESC, m.s_pos DESC, m.m_ord DESC
+                   ORDER BY (m.opens_sentence
+                             OR (m.n_ord, m.b_pos, m.s_pos)
+                                < ($2::INT4, $3::INT4, $4::INT4)) DESC,
+                            m.n_ord DESC, m.b_pos DESC, m.s_pos DESC,
+                            CASE WHEN m.opens_sentence
+                                      OR (m.n_ord, m.b_pos, m.s_pos)
+                                         < ($2::INT4, $3::INT4, $4::INT4)
+                                 THEN -m.m_ord ELSE m.m_ord END
                    LIMIT 1
                ) f ON true
                JOIN LATERAL (
                    SELECT m.ref_value FROM marks m
                    WHERE m.system_id = rs.id
                      AND (m.n_ord, m.b_pos, m.s_pos) <= ($5::INT4, $6::INT4, $7::INT4)
-                   ORDER BY m.n_ord DESC, m.b_pos DESC, m.s_pos DESC, m.m_ord DESC
+                   ORDER BY (m.closes_sentence AND NOT m.opens_sentence
+                             AND (m.n_ord, m.b_pos, m.s_pos)
+                                 = ($5::INT4, $6::INT4, $7::INT4)),
+                            m.n_ord DESC, m.b_pos DESC, m.s_pos DESC, m.m_ord DESC
                    LIMIT 1
                ) l ON true
                WHERE rs.cite_priority IS NOT NULL
