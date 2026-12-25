@@ -7,6 +7,9 @@
 
 export interface LibraryStats {
     authors: number;
-    languages: number;
+    /** Approved links, both between passages and to outside works. */
+    references: number;
+    /** Across every edition, translations included. */
+    sentences: number;
     works: number;
 }

@@ -1,0 +1,25 @@
+{
+    "db_name": "PostgreSQL",
+    "query": "SELECT (SELECT COUNT(*) FROM sentences) AS \"sentences!\",\n                  (SELECT COUNT(*) FROM resources\n                   WHERE review_status = 'approved' AND archived_at IS NULL) AS \"references!\"",
+    "describe": {
+        "columns": [
+            {
+                "ordinal": 0,
+                "name": "sentences!",
+                "type_info": "Int8",
+                "origin": "Expression"
+            },
+            {
+                "ordinal": 1,
+                "name": "references!",
+                "type_info": "Int8",
+                "origin": "Expression"
+            }
+        ],
+        "parameters": {
+            "Left": []
+        },
+        "nullable": [null, null]
+    },
+    "hash": "20cdc613fe60da20b9a930ef32db5a5fd11ed4b85b2d5500ef0956a1ec51fec9"
+}

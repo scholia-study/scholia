@@ -7461,15 +7461,21 @@
             },
             "LibraryStats": {
                 "type": "object",
-                "required": ["works", "authors", "languages"],
+                "required": ["works", "authors", "sentences", "references"],
                 "properties": {
                     "authors": {
                         "type": "integer",
                         "format": "int64"
                     },
-                    "languages": {
+                    "references": {
                         "type": "integer",
-                        "format": "int64"
+                        "format": "int64",
+                        "description": "Approved links, both between passages and to outside works."
+                    },
+                    "sentences": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "Across every edition, translations included."
                     },
                     "works": {
                         "type": "integer",

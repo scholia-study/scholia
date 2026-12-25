@@ -383,32 +383,21 @@ pub async fn get_library(pool: &PgPool) -> Result<LibraryResponse, AppError> {
 
     let authors_count: i64 = groups.iter().filter(|g| g.primary_kind == "author").count() as i64;
 
-    let mut langs: HashSet<String> = HashSet::new();
-    for g in &groups {
-        for w in &g.books {
-            for v in &w.versions {
-                langs.insert(v.language.clone());
-            }
-        }
-    }
-    // Self-named singletons have no listed works; pick up languages from
-    // the host books row directly.
-    for g in &groups {
-        if g.primary_kind == "self"
-            && g.books.is_empty()
-            && let Some(book) = book_rows.iter().find(|b| b.source_id.to_string() == g.id)
-        {
-            langs.insert(book.language.clone());
-        }
-    }
-    let languages_count: i64 = langs.len() as i64;
+    let totals = sqlx::query!(
+        r#"SELECT (SELECT COUNT(*) FROM sentences) AS "sentences!",
+                  (SELECT COUNT(*) FROM resources
+                   WHERE review_status = 'approved' AND archived_at IS NULL) AS "references!""#,
+    )
+    .fetch_one(pool)
+    .await?;
 
     Ok(LibraryResponse {
         groups,
         stats: LibraryStats {
             works: works_count,
             authors: authors_count,
-            languages: languages_count,
+            sentences: totals.sentences,
+            references: totals.references,
         },
     })
 }

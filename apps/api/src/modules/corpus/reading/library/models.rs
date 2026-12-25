@@ -91,5 +91,8 @@ pub struct LibraryVersion {
 pub struct LibraryStats {
     pub works: i64,
     pub authors: i64,
-    pub languages: i64,
+    /// Across every edition, translations included.
+    pub sentences: i64,
+    /// Approved links, both between passages and to outside works.
+    pub references: i64,
 }

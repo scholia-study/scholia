@@ -24,6 +24,7 @@ import type {
 } from "../api/model";
 import { DevServerNotice } from "../components/DevServerNotice";
 import { InfoLinks } from "../components/InfoLinks";
+import { LibraryStatsCounter } from "../components/LibraryStatsCounter";
 import { StarMark } from "../components/StarMark";
 import {
     accentFor,
@@ -1125,11 +1126,7 @@ function AboutPanel({
                 line that catches your eye, and see where it leads.
             </p>
             <IntroVideoButton />
-            {stats && (
-                <p className="text-xs text-stone-400 mt-4 pt-4 border-t border-stone-200">
-                    {formatStats(stats)}
-                </p>
-            )}
+            <LibraryStatsCounter stats={stats} />
             <InfoLinks
                 className="text-sm mt-6 flex flex-wrap gap-x-4 gap-y-1 text-stone-500"
                 trailing={
@@ -1245,17 +1242,6 @@ function countWorks(groups: LibraryGroup[]): number {
         (sum, g) => sum + (g.primary_kind === "self" ? 1 : g.books.length),
         0,
     );
-}
-
-function plural(n: number, singular: string, pluralForm: string) {
-    return `${n} ${n === 1 ? singular : pluralForm}`;
-}
-
-function formatStats(stats: LibraryStats) {
-    return [
-        plural(stats.works, "work", "works"),
-        plural(stats.languages, "language", "languages"),
-    ].join(" · ");
 }
 
 /**
