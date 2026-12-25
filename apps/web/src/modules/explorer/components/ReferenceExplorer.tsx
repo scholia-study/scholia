@@ -3,11 +3,27 @@ import { useMemo, useState } from "react";
 import type { ReferenceGraphResponse } from "../../../api/model";
 import { StarMark } from "../../../components/StarMark";
 import { GENRE_RAMPS, SCRIPTURE_ACCENT, type WorkGenre } from "../../../genre";
+import {
+    isFiltering,
+    type LibraryFilter,
+    LibraryFilterFields,
+    NO_FILTER,
+} from "../../library";
+import {
+    filterableWorks,
+    filterReferences,
+    filterSources,
+    referenceFilterOptions,
+} from "../filter";
 import { buildGraph } from "../graph";
 import { layoutGraph } from "../layout";
 import type { Target } from "../scene";
+import { type ShelfFilter, shelfFilters } from "../shelf";
+import { ShelfFilterField } from "./CommentaryShelf";
+import { ExplorerMenu, MenuSection, MenuSwitch } from "./ExplorerMenu";
 import { ExplorerPanel } from "./ExplorerPanel";
 import { ExplorerStage } from "./ExplorerStage";
+import { FilterHint } from "./FilterHint";
 import { LineageStage } from "./LineageStage";
 
 export type ExplorerView = "galaxy" | "lineage";
@@ -55,6 +71,8 @@ export function ReferenceExplorer({
     const [expandedWorkIds, setExpandedWorkIds] = useState<ReadonlySet<string>>(
         new Set(),
     );
+    const [filter, setFilter] = useState<LibraryFilter>(NO_FILTER);
+    const [sources, setSources] = useState<ShelfFilter[]>([]);
     const [showExternal, setShowExternal] = useState(true);
     const [isMap, setIsMap] = useState(false);
     const [isFree, setIsFree] = useState(false);
@@ -65,11 +83,21 @@ export function ReferenceExplorer({
     // Server and first client render report false, keeping hydration stable.
     const isWide = useMediaQuery("(min-width:1024px)");
 
-    const graph = useMemo(
-        () => buildGraph(data, { expandedWorkIds, showExternal }),
-        [data, expandedWorkIds, showExternal],
+    const options = useMemo(() => referenceFilterOptions(data), [data]);
+    const sourceOptions = useMemo(() => shelfFilters(data.works), [data]);
+    const filtered = useMemo(
+        () => filterReferences(data, filter),
+        [data, filter],
     );
-    // A chosen source leaves the graph when external sources are hidden.
+    const shown = useMemo(
+        () => filterSources(filtered, sources),
+        [filtered, sources],
+    );
+    const graph = useMemo(
+        () => buildGraph(shown, { expandedWorkIds, showExternal }),
+        [shown, expandedWorkIds, showExternal],
+    );
+    // A chosen work leaves the graph when it is filtered out or hidden.
     const isPresent =
         chosen &&
         (chosen.type === "node" ? graph.nodes : graph.links).has(chosen.id);
@@ -99,64 +127,136 @@ export function ReferenceExplorer({
         if (node?.expandable || node?.partSlug) toggleExpanded(node.workId);
     };
 
-    const graphControls = (
-        <>
-            {compilations.map((work) => (
-                <ToggleButton
-                    key={work.work_id}
-                    pressed={expandedWorkIds.has(work.work_id)}
-                    onClick={() => toggleExpanded(work.work_id)}
-                >
-                    {work.title} by book
-                </ToggleButton>
-            ))}
-            {hasExternal && (
-                <ToggleButton
-                    pressed={showExternal}
-                    onClick={() => setShowExternal(!showExternal)}
-                >
-                    External sources
-                </ToggleButton>
+    const shownCount = filterableWorks(filtered).length;
+    const totalCount = filterableWorks(data).length;
+    const isCommentaryFiltered = showExternal && sources.length > 0;
+    const clearFilters = () => {
+        setFilter(NO_FILTER);
+        setSources([]);
+    };
+
+    const menu = (
+        <ExplorerMenu label="Filters">
+            {isWide && (
+                <MenuSection title="View">
+                    <fieldset className="flex">
+                        <legend className="sr-only">View</legend>
+                        {VIEWS.map(({ value, label }) => (
+                            <button
+                                key={value}
+                                type="button"
+                                aria-pressed={view === value}
+                                onClick={() => onViewChange(value)}
+                                className="flex-1 cursor-pointer border border-stone-300 bg-white px-3 py-1 text-xs text-stone-600 first-of-type:rounded-l last:rounded-r last:border-l-0 hover:text-stone-900 aria-pressed:border-stone-800 aria-pressed:bg-stone-800 aria-pressed:text-white"
+                            >
+                                {label}
+                            </button>
+                        ))}
+                    </fieldset>
+                    {!isLineage && (
+                        <div className="mt-2">
+                            <MenuSwitch checked={isMap} onChange={setIsMap}>
+                                Flat map
+                            </MenuSwitch>
+                            <MenuSwitch checked={isFree} onChange={setIsFree}>
+                                Free camera
+                            </MenuSwitch>
+                            <MenuSwitch
+                                checked={isSpinPaused}
+                                onChange={setIsSpinPaused}
+                            >
+                                Pause rotation
+                            </MenuSwitch>
+                            <MenuSwitch
+                                checked={showLinks}
+                                onChange={setShowLinks}
+                            >
+                                Links
+                            </MenuSwitch>
+                        </div>
+                    )}
+                </MenuSection>
             )}
-        </>
+            <MenuSection title="Works">
+                <LibraryFilterFields
+                    filter={filter}
+                    onChange={setFilter}
+                    {...options}
+                />
+                <div className="mt-2">
+                    {compilations.map((work) => (
+                        <MenuSwitch
+                            key={work.work_id}
+                            checked={expandedWorkIds.has(work.work_id)}
+                            onChange={() => toggleExpanded(work.work_id)}
+                        >
+                            {work.title} by book
+                        </MenuSwitch>
+                    ))}
+                </div>
+            </MenuSection>
+            {hasExternal && (
+                <MenuSection title="Commentaries">
+                    <MenuSwitch
+                        checked={showExternal}
+                        onChange={setShowExternal}
+                    >
+                        External sources
+                    </MenuSwitch>
+                    {showExternal && (
+                        <div className="mt-1">
+                            <ShelfFilterField
+                                options={sourceOptions}
+                                value={sources}
+                                onChange={setSources}
+                            />
+                        </div>
+                    )}
+                </MenuSection>
+            )}
+        </ExplorerMenu>
     );
 
-    const sharedControls = (
-        <>
-            <fieldset className="mr-2 flex">
-                <legend className="sr-only">View</legend>
-                {VIEWS.map(({ value, label }) => (
-                    <button
-                        key={value}
-                        type="button"
-                        aria-pressed={view === value}
-                        onClick={() => onViewChange(value)}
-                        className="cursor-pointer border border-stone-300 bg-white px-3 py-1 text-xs text-stone-600 first-of-type:rounded-l last:rounded-r last:border-l-0 hover:text-stone-900 aria-pressed:border-stone-800 aria-pressed:bg-stone-800 aria-pressed:text-white"
-                    >
-                        {label}
-                    </button>
-                ))}
-            </fieldset>
-            {graphControls}
-        </>
+    const status = (isFiltering(filter) || isCommentaryFiltered) && (
+        <p className="mt-1.5 flex justify-between gap-3 text-xs text-stone-500">
+            <span aria-live="polite">
+                {shownCount} of {totalCount} works
+                {isCommentaryFiltered && ", chosen commentaries"}
+            </span>
+            <button
+                type="button"
+                onClick={clearFilters}
+                className="shrink-0 cursor-pointer hover:text-stone-900 hover:underline"
+            >
+                Clear filters
+            </button>
+        </p>
     );
 
     return (
         <div className="flex flex-col bg-white lg:h-[calc(100dvh-3rem)] lg:flex-row">
             {!isWide ? (
-                <>
-                    <div className="hidden flex-1 lg:block" />
-                    <div className="flex flex-wrap gap-2 px-5 pt-5 lg:hidden">
-                        {graphControls}
-                    </div>
-                </>
+                <div className="hidden flex-1 lg:block" />
             ) : isLineage ? (
                 <div className="flex h-[85dvh] min-w-0 flex-1 flex-col lg:h-auto">
                     <LineageStage
-                        controls={sharedControls}
                         graph={graph}
                         selection={selection}
                         showCommentary={hasExternal && showExternal}
+                        isCommentaryFiltered={isCommentaryFiltered}
+                        hint={
+                            !isFiltering(filter) && (
+                                <FilterHint
+                                    eras={options.eras}
+                                    onChoose={(era) =>
+                                        setFilter({
+                                            ...NO_FILTER,
+                                            eras: new Set([era]),
+                                        })
+                                    }
+                                />
+                            )
+                        }
                         onSelect={setSelection}
                     />
                 </div>
@@ -175,33 +275,6 @@ export function ReferenceExplorer({
                         onOpen={openNode}
                         onOpenLineage={() => onViewChange("lineage")}
                     />
-                    <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-                        {sharedControls}
-                        <ToggleButton
-                            pressed={isMap}
-                            onClick={() => setIsMap(!isMap)}
-                        >
-                            Flat map
-                        </ToggleButton>
-                        <ToggleButton
-                            pressed={isFree}
-                            onClick={() => setIsFree(!isFree)}
-                        >
-                            Free camera
-                        </ToggleButton>
-                        <ToggleButton
-                            pressed={isSpinPaused}
-                            onClick={() => setIsSpinPaused(!isSpinPaused)}
-                        >
-                            Pause rotation
-                        </ToggleButton>
-                        <ToggleButton
-                            pressed={showLinks}
-                            onClick={() => setShowLinks(!showLinks)}
-                        >
-                            Links
-                        </ToggleButton>
-                    </div>
                     <div className="pointer-events-none absolute right-4 bottom-4 left-4 flex flex-wrap justify-between gap-x-6 gap-y-1 text-xs text-stone-500">
                         <ul className="flex flex-wrap gap-x-4">
                             {legend.map(({ genre, label, color }) => (
@@ -232,30 +305,11 @@ export function ReferenceExplorer({
                 <ExplorerPanel
                     graph={graph}
                     selection={selection}
+                    menu={menu}
+                    status={status}
                     onSelect={setSelection}
                 />
             </aside>
         </div>
-    );
-}
-
-function ToggleButton({
-    pressed,
-    onClick,
-    children,
-}: {
-    pressed: boolean;
-    onClick: () => void;
-    children: React.ReactNode;
-}) {
-    return (
-        <button
-            type="button"
-            aria-pressed={pressed}
-            onClick={onClick}
-            className="cursor-pointer rounded border border-stone-300 bg-white px-3 py-1 text-xs text-stone-600 hover:text-stone-900 aria-pressed:border-stone-800 aria-pressed:bg-stone-800 aria-pressed:text-white"
-        >
-            {children}
-        </button>
     );
 }

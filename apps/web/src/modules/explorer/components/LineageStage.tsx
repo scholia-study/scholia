@@ -18,8 +18,8 @@ import {
 } from "../graph";
 import { type Box, layoutLineage, lineWidth, type Size } from "../lineage";
 import type { Target } from "../scene";
-import { type ShelfFilter, shelfEntries, shelfFilters } from "../shelf";
-import { CommentaryShelf, ShelfFilterField } from "./CommentaryShelf";
+import { shelfEntries } from "../shelf";
+import { CommentaryShelf } from "./CommentaryShelf";
 
 type Tone = "plain" | "quiet" | "refers-to" | "referenced-by" | "faded";
 
@@ -42,22 +42,22 @@ const LINE_FADE_AND_MOVE =
     "transition-[--fade,stroke,d] duration-500 ease-out motion-reduce:transition-none";
 
 const MAX_TEXT_SCALE = 1.35;
-/** Narrower cards need all their room for the title. */
-const ROOMY_CARD_WIDTH = 200;
 
 interface LineageStageProps {
-    controls: ReactNode;
     graph: ExplorerGraph;
     selection: Target | null;
     showCommentary: boolean;
+    isCommentaryFiltered: boolean;
+    hint: ReactNode;
     onSelect: (target: Target | null) => void;
 }
 
 export function LineageStage({
-    controls,
     graph,
     selection,
     showCommentary,
+    isCommentaryFiltered,
+    hint,
     onSelect,
 }: LineageStageProps) {
     const rootRef = useRef<HTMLDivElement>(null);
@@ -75,7 +75,6 @@ export function LineageStage({
         layout.stretch.x,
         layout.stretch.y,
     );
-    const filterOptions = useMemo(() => shelfFilters(graph), [graph]);
     const strongest = useMemo(
         () =>
             Math.max(
@@ -86,7 +85,6 @@ export function LineageStage({
             ),
         [graph],
     );
-    const [filters, setFilters] = useState<ShelfFilter[]>([]);
     const tones = useMemo(() => tonesFor(graph, selection), [graph, selection]);
 
     const selectedId = selection?.type === "node" ? selection.id : undefined;
@@ -95,12 +93,11 @@ export function LineageStage({
         () =>
             shelfEntries(graph, {
                 subjectId,
-                filters,
                 selectedId: graph.nodes.get(selectedId ?? "")?.external
                     ? selectedId
                     : undefined,
             }),
-        [graph, subjectId, filters, selectedId],
+        [graph, subjectId, selectedId],
     );
 
     const sourceLinks = useMemo(
@@ -133,7 +130,7 @@ export function LineageStage({
     return (
         <div
             ref={rootRef}
-            className="relative flex min-h-0 flex-1 flex-col overflow-hidden"
+            className="relative flex min-h-0 flex-1 flex-col overflow-hidden pt-4"
         >
             <svg
                 aria-hidden="true"
@@ -151,21 +148,11 @@ export function LineageStage({
                     />
                 ))}
             </svg>
-            <div className="flex flex-wrap items-start gap-2 px-4 pt-4 pb-3">
-                {controls}
-                {showCommentary && (
-                    <ShelfFilterField
-                        options={filterOptions}
-                        value={filters}
-                        onChange={setFilters}
-                    />
-                )}
-            </div>
             {showCommentary && (
                 <CommentaryShelf
                     entries={entries}
                     subject={graph.nodes.get(subjectId ?? "")}
-                    isFiltered={filters.length > 0}
+                    isFiltered={isCommentaryFiltered}
                     strongest={strongest}
                     scale={shelfScale(stageSize)}
                     isFaded={(id) => isSourceFaded(graph, selection, id)}
@@ -229,6 +216,7 @@ export function LineageStage({
                             ),
                         )}
                     </svg>
+                    {hint}
                     {layout.eras.map(({ label, y }) => (
                         <span
                             key={label}
@@ -322,7 +310,6 @@ function WorkCard({
 }: CardProps) {
     const opacity = opacityOf(tone);
     const surname = node.author?.split(" ").at(-1);
-    const isRoomy = box.width >= ROOMY_CARD_WIDTH;
     return (
         <button
             type="button"
@@ -330,25 +317,22 @@ function WorkCard({
             aria-pressed={selected}
             title={node.title}
             onClick={onClick}
-            className={`absolute flex cursor-pointer flex-col items-center justify-center rounded-[3px] text-center leading-tight text-fixed-white starting:fade-0 ${isMoving ? FADE_AND_MOVE : FADE} ${opacity} ${isRoomy ? "px-11" : "pr-0.5 pl-3.5"} ${selected ? "outline-2 outline-offset-2 outline-stone-800" : ""}`}
+            className={`absolute flex cursor-pointer flex-col items-center justify-center rounded-[3px] text-center leading-tight text-fixed-white starting:fade-0 ${isMoving ? FADE_AND_MOVE : FADE} ${opacity} ${selected ? "outline-2 outline-offset-2 outline-stone-800" : ""}`}
             style={{
                 left: box.x,
                 top: box.y,
                 width: box.width,
                 height: box.height,
-                fontSize: 10.5 * textScale,
+                fontSize: 9.5 * textScale,
+                paddingInline: 40 * textScale,
                 backgroundColor: node.color,
                 backgroundImage: BAR_SHEEN,
             }}
         >
             <Tooling edge="left" />
-            {isRoomy && <Tooling edge="right" />}
-            {isRoomy && (
-                <>
-                    <GiltStar node={node} className="left-5" />
-                    <GiltStar node={node} className="right-5" />
-                </>
-            )}
+            <Tooling edge="right" />
+            <GiltStar node={node} className="left-5" />
+            <GiltStar node={node} className="right-5" />
             <span className="line-clamp-2">{node.label}</span>
             {surname && (
                 <span className="max-w-full truncate text-[0.95em] opacity-80">

@@ -2,6 +2,7 @@ import ArrowBackOutlined from "@mui/icons-material/ArrowBackOutlined";
 import { Link } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
 import type { ResourceType } from "../../../api/model";
+import { StarMark } from "../../../components/StarMark";
 import {
     type ExplorerGraph,
     type ExplorerLink,
@@ -22,24 +23,41 @@ interface PanelProps {
 export function ExplorerPanel({
     graph,
     selection,
+    menu,
+    status,
     onSelect,
-}: PanelProps & { selection: Target | null }) {
+}: PanelProps & {
+    selection: Target | null;
+    menu: ReactNode;
+    /** What the filters leave, while any is set. */
+    status: ReactNode;
+}) {
     const node =
         selection?.type === "node" ? graph.nodes.get(selection.id) : undefined;
     const link =
         selection?.type === "link" ? graph.links.get(selection.id) : undefined;
     return (
-        <div className="p-5 text-sm text-stone-700">
-            {(node || link) && (
-                <button
-                    type="button"
-                    onClick={() => onSelect(null)}
-                    className="mb-4 flex cursor-pointer items-center gap-1.5 text-xs text-stone-500 hover:text-stone-900 hover:underline"
-                >
-                    <ArrowBackOutlined sx={{ fontSize: 18 }} />
-                    All works
-                </button>
-            )}
+        <div className="px-5 pb-5 text-sm text-stone-700">
+            <header className="z-10 mb-2 bg-white pt-4 pb-2 lg:sticky lg:top-0">
+                <div className="flex items-center justify-between gap-3">
+                    {node || link ? (
+                        <button
+                            type="button"
+                            onClick={() => onSelect(null)}
+                            className="flex cursor-pointer items-center gap-1.5 text-xs text-stone-500 hover:text-stone-900 hover:underline"
+                        >
+                            <ArrowBackOutlined sx={{ fontSize: 18 }} />
+                            All works
+                        </button>
+                    ) : (
+                        <h1 className="text-lg font-bold text-stone-900">
+                            Reference Explorer
+                        </h1>
+                    )}
+                    {menu}
+                </div>
+                {status}
+            </header>
             {node ? (
                 <NodeDetails node={node} graph={graph} onSelect={onSelect} />
             ) : link ? (
@@ -64,9 +82,6 @@ function Directory({ graph, onSelect }: PanelProps) {
     );
     return (
         <>
-            <h1 className="mb-2 text-lg font-bold text-stone-900">
-                Reference Explorer
-            </h1>
             <p className="mb-5 leading-relaxed text-stone-600">
                 How the texts on Scholia refer to one another. The oldest stand
                 at the foot and later ones grow above them. The thicker a line,
@@ -200,14 +215,14 @@ function LinkDetails({
             onClick={() => onSelect({ type: "node", id: node.id })}
             className="flex w-full cursor-pointer items-baseline gap-2 text-left text-base font-bold text-stone-900 hover:underline"
         >
-            <Swatch color={node.color} className="size-2 rounded-full" />
+            <NodeMark node={node} />
             {node.title}
         </button>
     );
     return (
         <>
             {end(citing)}
-            <p className="my-1 pl-4 text-xs text-stone-500">refers to</p>
+            <p className="my-1 pl-6 text-xs text-stone-500">refers to</p>
             {end(cited)}
             <div className="mt-5 mb-2 flex h-1.5 gap-0.5">
                 {KINDS.map(({ type, color }) => (
@@ -295,7 +310,7 @@ function NodeRow({
                 onClick={onClick}
                 className="relative flex w-full cursor-pointer items-baseline gap-2 py-1 text-left hover:text-stone-950 hover:underline"
             >
-                <Swatch color={node.color} className="size-2 rounded-full" />
+                <NodeMark node={node} />
                 <span className="min-w-0 flex-1">{node.label}</span>
                 <span className="text-xs tabular-nums text-stone-500">
                     {count}
@@ -303,12 +318,29 @@ function NodeRow({
                 {share !== undefined && (
                     <Swatch
                         color={node.color}
-                        className="absolute bottom-0 left-4 h-px opacity-50"
-                        width={`calc(${share} * (100% - 1rem))`}
+                        className="absolute bottom-0 left-6 h-px opacity-50"
+                        width={`calc(${share} * (100% - 1.5rem))`}
                     />
                 )}
             </button>
         </li>
+    );
+}
+
+/** The star of a work's genre; a commentary has none, so it gets a dot. */
+function NodeMark({ node }: { node: ExplorerNode }) {
+    return (
+        <span className="flex h-5 w-4 shrink-0 items-center justify-center self-start">
+            {node.external ? (
+                <Swatch color={node.color} className="size-2 rounded-full" />
+            ) : (
+                <StarMark
+                    genre={node.genre}
+                    color={node.color}
+                    className="size-4 dark:brightness-[2.2]"
+                />
+            )}
+        </span>
     );
 }
 

@@ -1,6 +1,6 @@
 import CloseOutlined from "@mui/icons-material/CloseOutlined";
 import SearchOutlined from "@mui/icons-material/SearchOutlined";
-import { type ReactNode, useRef, useState } from "react";
+import { type ReactNode, type RefObject, useRef, useState } from "react";
 import { StarMark } from "../../../components/StarMark";
 import {
     type Era,
@@ -149,49 +149,95 @@ export function LibraryFilterBar({
                         : "pointer-events-none -translate-y-1 opacity-0"
                 }`}
             >
-                <div className="space-y-3 bg-white p-4">
-                    <label className="mx-auto flex w-1/2 items-center gap-2 border-b border-stone-300 pb-1.5 text-stone-500 focus-within:border-stone-700">
-                        <SearchOutlined sx={{ fontSize: 18 }} />
-                        <input
-                            type="search"
-                            ref={inputRef}
-                            value={filter.query}
-                            onChange={(e) =>
-                                onChange({ ...filter, query: e.target.value })
-                            }
-                            onKeyDown={(e) => {
-                                if (e.key === "Escape" || e.key === "Enter")
-                                    close();
-                            }}
-                            placeholder="Search works and authors"
-                            aria-label="Search works and authors"
-                            className="min-w-0 flex-1 bg-transparent text-sm text-stone-900 outline-none placeholder:text-stone-400 [&::-webkit-search-cancel-button]:hidden"
-                        />
-                    </label>
-                    <div className="flex flex-wrap items-center justify-center gap-1.5">
-                        {genres.map((genre) => (
-                            <Chip
-                                key={genre}
-                                pressed={filter.genres.has(genre)}
-                                onClick={() => toggleGenre(genre)}
-                            >
-                                <GenreStar genre={genre} />
-                                {GENRE_LABELS[genre]}
-                            </Chip>
-                        ))}
-                    </div>
-                    <div className="flex flex-wrap items-center justify-center gap-1.5">
-                        {eras.map((era) => (
-                            <Chip
-                                key={era}
-                                pressed={filter.eras.has(era)}
-                                onClick={() => toggleEra(era)}
-                            >
-                                {ERA_LABELS[era]}
-                            </Chip>
-                        ))}
-                    </div>
+                <div className="bg-white p-4">
+                    <LibraryFilterFields
+                        filter={filter}
+                        onChange={onChange}
+                        genres={genres}
+                        eras={eras}
+                        isCentred
+                        inputRef={inputRef}
+                        onDone={close}
+                    />
                 </div>
+            </div>
+        </div>
+    );
+}
+
+/** The search field, genres and eras, wherever they are shown. */
+export function LibraryFilterFields({
+    filter,
+    onChange,
+    genres,
+    eras,
+    isCentred = false,
+    inputRef,
+    onDone,
+}: {
+    filter: LibraryFilter;
+    onChange: (filter: LibraryFilter) => void;
+    genres: WorkGenre[];
+    eras: Era[];
+    isCentred?: boolean;
+    inputRef?: RefObject<HTMLInputElement | null>;
+    /** Enter or Escape in the search field. */
+    onDone?: () => void;
+}) {
+    const row = `flex flex-wrap items-center gap-1.5 ${isCentred ? "justify-center" : ""}`;
+    return (
+        <div className="space-y-3">
+            <label
+                className={`flex items-center gap-2 border-b border-stone-300 pb-1.5 text-stone-500 focus-within:border-stone-700 ${isCentred ? "mx-auto w-1/2" : ""}`}
+            >
+                <SearchOutlined sx={{ fontSize: 18 }} />
+                <input
+                    type="search"
+                    ref={inputRef}
+                    value={filter.query}
+                    onChange={(e) =>
+                        onChange({ ...filter, query: e.target.value })
+                    }
+                    onKeyDown={(e) => {
+                        if (e.key === "Escape" || e.key === "Enter") onDone?.();
+                    }}
+                    placeholder="Search works and authors"
+                    aria-label="Search works and authors"
+                    className="min-w-0 flex-1 bg-transparent text-sm text-stone-900 outline-none placeholder:text-stone-400 [&::-webkit-search-cancel-button]:hidden"
+                />
+            </label>
+            <div className={row}>
+                {genres.map((genre) => (
+                    <Chip
+                        key={genre}
+                        pressed={filter.genres.has(genre)}
+                        onClick={() =>
+                            onChange({
+                                ...filter,
+                                genres: toggled(filter.genres, genre),
+                            })
+                        }
+                    >
+                        <GenreStar genre={genre} />
+                        {GENRE_LABELS[genre]}
+                    </Chip>
+                ))}
+            </div>
+            <div className={row}>
+                {eras.map((era) => (
+                    <Chip
+                        key={era}
+                        pressed={filter.eras.has(era)}
+                        onClick={() =>
+                            onChange({
+                                ...filter,
+                                eras: toggled(filter.eras, era),
+                            })
+                        }
+                    >
+                        {ERA_LABELS[era]}
+                    </Chip>
+                ))}
             </div>
         </div>
     );

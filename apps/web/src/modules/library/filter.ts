@@ -30,6 +30,15 @@ function fold(text: string): string {
     return text.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase();
 }
 
+/** Finds every word of the query somewhere among the fields. */
+export function textMatcher(query: string) {
+    const terms = fold(query).split(/\s+/).filter(Boolean);
+    return (...fields: (string | null | undefined)[]) => {
+        const haystack = fold(fields.filter(Boolean).join(" "));
+        return terms.every((term) => haystack.includes(term));
+    };
+}
+
 function workEra(work: LibraryWork): Era | null {
     return work.publication_year == null ? null : eraOf(work.publication_year);
 }
@@ -39,11 +48,7 @@ export function filterLibrary(
     filter: LibraryFilter,
 ): LibraryGroup[] {
     if (!isFiltering(filter)) return groups;
-    const terms = fold(filter.query).split(/\s+/).filter(Boolean);
-    const matchesText = (...fields: (string | null | undefined)[]) => {
-        const haystack = fold(fields.filter(Boolean).join(" "));
-        return terms.every((term) => haystack.includes(term));
-    };
+    const matchesText = textMatcher(filter.query);
 
     return groups.flatMap((group) => {
         if (filter.genres.size > 0) {
@@ -78,21 +83,27 @@ export function filterLibrary(
     });
 }
 
-/** The genres and eras the library holds, in display order. */
-export function filterOptions(groups: LibraryGroup[]): {
+export interface FilterOptions {
     genres: WorkGenre[];
     eras: Era[];
-} {
-    const genres = new Set(groups.map((g) => genreOf(g.primary_label)));
-    const eras = new Set(
+}
+
+/** The genres and eras the library holds, in display order. */
+export function filterOptions(groups: LibraryGroup[]): FilterOptions {
+    return optionsAmong(
+        groups.map((g) => genreOf(g.primary_label)),
         groups
             .filter((g) => g.primary_kind !== "self")
             .flatMap((g) => g.books.map(workEra))
             .filter((era): era is Era => era != null),
     );
+}
+
+/** Each genre and era once, in display order. */
+export function optionsAmong(genres: WorkGenre[], eras: Era[]): FilterOptions {
     return {
-        genres: GENRE_ORDER.filter((genre) => genres.has(genre)),
-        eras: ERA_ORDER.filter((era) => eras.has(era)),
+        genres: GENRE_ORDER.filter((genre) => genres.includes(genre)),
+        eras: ERA_ORDER.filter((era) => eras.includes(era)),
     };
 }
 

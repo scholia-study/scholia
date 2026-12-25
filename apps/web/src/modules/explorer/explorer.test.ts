@@ -1,9 +1,15 @@
 import { describe, expect, it } from "vitest";
 import type { ReferenceGraphResponse } from "../../api/model";
+import { type LibraryFilter, NO_FILTER } from "../library";
+import {
+    filterReferences,
+    filterSources,
+    referenceFilterOptions,
+} from "./filter";
 import { buildGraph, formatYear } from "./graph";
 import { layoutGraph, yearHeights } from "./layout";
 import { layoutLineage } from "./lineage";
-import { shelfEntries, shelfFilters } from "./shelf";
+import { type ShelfFilter, shelfEntries, shelfFilters } from "./shelf";
 
 const data: ReferenceGraphResponse = {
     works: [
@@ -234,6 +240,44 @@ describe("layoutLineage", () => {
     });
 });
 
+describe("filterReferences", () => {
+    const ids = (filter: Partial<LibraryFilter>) =>
+        filterReferences(data, { ...NO_FILTER, ...filter }).works.map(
+            (w) => w.work_id,
+        );
+
+    it("leaves everything in place when nothing is set", () => {
+        expect(filterReferences(data, NO_FILTER)).toBe(data);
+    });
+
+    it("keeps the undated ground under the works that match", () => {
+        const shown = ids({ query: "milton" });
+        expect(shown).toContain("milton");
+        expect(shown).toContain("bible");
+        expect(shown).not.toContain("republic");
+        expect(ids({ eras: new Set(["ancient"]) })).toContain("republic");
+        expect(ids({ eras: new Set(["ancient"]) })).not.toContain("milton");
+    });
+
+    it("keeps a commentary only while it refers to a shown work", () => {
+        for (const query of ["milton", "republic", "nothing at all"]) {
+            const { works, edges } = filterReferences(data, {
+                ...NO_FILTER,
+                query,
+            });
+            for (const source of works.filter((w) => !w.book_slug)) {
+                expect(
+                    edges.some((e) => e.citing_work_id === source.work_id),
+                ).toBe(true);
+            }
+        }
+    });
+
+    it("offers no choice for the ground, which always stays", () => {
+        expect(referenceFilterOptions(data).genres).not.toContain("scripture");
+    });
+});
+
 describe("the commentary shelf", () => {
     const source = (id: string, author: string, year: number) => ({
         work_id: id,
@@ -249,26 +293,25 @@ describe("the commentary shelf", () => {
         resource_type: "allusion" as const,
         count,
     });
-    const graph = buildGraph(
-        {
-            works: [
-                ...data.works.filter((w) => w.book_slug),
-                source("early", "Ann Lee", 1950),
-                source("late", "Ann Lee", 2000),
-                source("other", "Bo Ek", 1970),
-            ],
-            edges: [
-                cites("early", "milton", 1),
-                cites("late", "milton", 9),
-                cites("other", "republic", 4),
-            ],
-        },
-        collapsed,
-    );
-    const ids = (options: Partial<Parameters<typeof shelfEntries>[1]>) =>
-        shelfEntries(graph, {
+    const shelved: ReferenceGraphResponse = {
+        works: [
+            ...data.works.filter((w) => w.book_slug),
+            source("early", "Ann Lee", 1950),
+            source("late", "Ann Lee", 2000),
+            source("other", "Bo Ek", 1970),
+        ],
+        edges: [
+            cites("early", "milton", 1),
+            cites("late", "milton", 9),
+            cites("other", "republic", 4),
+        ],
+    };
+    const ids = (
+        options: Partial<Parameters<typeof shelfEntries>[1]>,
+        chosen: ShelfFilter[] = [],
+    ) =>
+        shelfEntries(buildGraph(filterSources(shelved, chosen), collapsed), {
             subjectId: null,
-            filters: [],
             ...options,
         }).map((e) => e.node.id);
 
@@ -277,14 +320,19 @@ describe("the commentary shelf", () => {
         expect(ids({ subjectId: "milton" })).toEqual(["late", "early"]);
     });
 
-    it("narrows to chosen authors and works, keeping the selected source", () => {
-        const options = shelfFilters(graph);
+    it("narrows to chosen authors and works", () => {
+        const options = shelfFilters(shelved.works);
         const lee = options.filter((o) => o.label === "Ann Lee");
         const other = options.filter((o) => o.value === "other");
         expect(lee).toMatchObject([{ type: "author", count: 2 }]);
-        expect(ids({ filters: lee })).toEqual(["early", "late"]);
-        expect(ids({ filters: [...lee, ...other] })).toHaveLength(3);
-        expect(ids({ filters: other, selectedId: "early" })).toEqual([
+        expect(ids({}, lee)).toEqual(["early", "late"]);
+        expect(ids({}, [...lee, ...other])).toHaveLength(3);
+        expect(ids({ subjectId: "milton" }, other)).toEqual([]);
+    });
+
+    it("keeps the selected source beside a work it never mentions", () => {
+        expect(ids({ subjectId: "milton", selectedId: "other" })).toEqual([
+            "late",
             "early",
             "other",
         ]);

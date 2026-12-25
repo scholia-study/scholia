@@ -155,7 +155,7 @@ export function ShelfFilterField({
             multiple
             size="small"
             limitTags={2}
-            className="w-full sm:ml-auto sm:w-72"
+            fullWidth
             sx={{
                 "& .MuiInputBase-root, & .MuiChip-root": {
                     fontFamily: "inherit",
@@ -187,7 +187,7 @@ export function ShelfFilterField({
                     {...params}
                     variant="standard"
                     placeholder={
-                        value.length === 0 ? "Filter by author or work" : ""
+                        value.length === 0 ? "Filter commentaries" : ""
                     }
                     slotProps={{
                         ...params.slotProps,

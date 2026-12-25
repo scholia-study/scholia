@@ -7,8 +7,9 @@ import type { ExplorerGraph, ExplorerLink, ExplorerNode } from "./graph";
 import { PERIODS, periodIndexOf } from "./layout";
 import { linkStrength } from "./strength";
 
-const CARD_WIDTH = 144;
-const CARD_HEIGHT = 46;
+/** Wide enough for the gilt stars either side of a title. */
+const CARD_WIDTH = 200;
+const CARD_HEIGHT = 40;
 const GROUND_HEIGHT = 36;
 /** A compilation opened up stands as a row of upright books. */
 const PART_HEIGHT = 102;
