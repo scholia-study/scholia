@@ -62,18 +62,13 @@ struct EdgeRow {
 async fn fetch_edges(pool: &PgPool) -> Result<Vec<EdgeRow>, AppError> {
     // A row is read from its anchor, so `referenced_by` (only ever an external
     // source, ADR 0016) is turned round here to make every edge citing → cited.
+    // The parts are joined in place: as a CTE the planner takes them for a
+    // handful of rows and rescans them for every link.
     let rows = sqlx::query_as!(
         EdgeRow,
         r#"WITH work_of AS (
                SELECT id AS source_id, COALESCE(translation_of_id, id) AS work_id
                FROM sources
-           ),
-           part_of AS (
-               SELECT n.id AS node_id, part.slug
-               FROM toc_nodes part
-               JOIN toc_nodes n ON n.book_id = part.book_id
-                               AND subpath(n.path, 0, 1) = part.path
-               WHERE part.depth = 0 AND part.source_id IS NOT NULL
            ),
            ends AS (
                SELECT r.direction, r.resource_type,
@@ -84,10 +79,20 @@ async fn fetch_edges(pool: &PgPool) -> Result<Vec<EdgeRow>, AppError> {
                FROM resources r
                JOIN books ab ON ab.id = r.book_id
                JOIN work_of anchor ON anchor.source_id = ab.source_id
-               LEFT JOIN part_of anchor_part ON anchor_part.node_id = r.anchor_node_id
+               LEFT JOIN toc_nodes anchor_node ON anchor_node.id = r.anchor_node_id
+               LEFT JOIN toc_nodes anchor_part
+                      ON anchor_part.book_id = anchor_node.book_id
+                     AND anchor_part.path = subpath(anchor_node.path, 0, 1)
+                     AND anchor_part.depth = 0
+                     AND anchor_part.source_id IS NOT NULL
                LEFT JOIN sentences t ON t.id = r.target_sentence_start_id
                LEFT JOIN books tb ON tb.id = t.book_id
-               LEFT JOIN part_of target_part ON target_part.node_id = t.node_id
+               LEFT JOIN toc_nodes target_node ON target_node.id = t.node_id
+               LEFT JOIN toc_nodes target_part
+                      ON target_part.book_id = target_node.book_id
+                     AND target_part.path = subpath(target_node.path, 0, 1)
+                     AND target_part.depth = 0
+                     AND target_part.source_id IS NOT NULL
                JOIN work_of other ON other.source_id = COALESCE(tb.source_id, r.source_id)
                WHERE r.review_status = 'approved' AND r.archived_at IS NULL
            ),
