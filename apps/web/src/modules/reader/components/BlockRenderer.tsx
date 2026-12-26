@@ -26,6 +26,7 @@ import {
     useSentenceSelection,
 } from "../context/selection";
 import { sentenceKey, sentenceMatchesKey } from "../keys";
+import { lineMarkerHidden } from "../lineMarkers";
 import { markerCitation } from "../markerCitation";
 import { referenceMarkClass, underlineText } from "../markText";
 import { FootnotePopover } from "./FootnotePopover";
@@ -47,20 +48,6 @@ export interface MarginSettings {
  * are content, not a reference system, but they share the gutter plumbing.
  */
 export const MARGIN_NOTES_SLUG = "notes";
-
-/**
- * Line-number markers can be thinned to every Nth line via the reader display
- * pref: line 1 always shows, then multiples of the interval. Other systems
- * (verse, page) and non-numeric refs are never thinned.
- */
-function lineMarkerHiddenByInterval(
-    pm: PageMarkerResponse,
-    interval: number,
-): boolean {
-    if (pm.system_slug !== "line" || interval <= 1) return false;
-    const n = Number.parseInt(pm.ref_value, 10);
-    return Number.isFinite(n) && n !== 1 && n % interval !== 0;
-}
 
 interface SentenceGroup {
     /** Indented-run index, or null for the normal paragraph flow. */
@@ -461,12 +448,7 @@ export function Sentence({
         if (!marginSettings || marginSettings.enabledSystems.size === 0)
             continue;
         if (!marginSettings.enabledSystems.has(pm.system_slug)) continue;
-        if (
-            lineMarkerHiddenByInterval(
-                pm,
-                marginSettings.lineNumberInterval ?? 1,
-            )
-        )
+        if (lineMarkerHidden(pm, marginSettings.lineNumberInterval ?? 1))
             continue;
         const side = marginSettings.systemSides[pm.system_slug] ?? "right";
         if (side === "left") {
@@ -614,12 +596,7 @@ function HeadingSentence({
     ) {
         for (const pm of sentence.page_markers) {
             if (!marginSettings.enabledSystems.has(pm.system_slug)) continue;
-            if (
-                lineMarkerHiddenByInterval(
-                    pm,
-                    marginSettings.lineNumberInterval ?? 1,
-                )
-            )
+            if (lineMarkerHidden(pm, marginSettings.lineNumberInterval ?? 1))
                 continue;
             const side = marginSettings.systemSides[pm.system_slug] ?? "right";
             if (side === "left") {
@@ -910,7 +887,7 @@ export function Block({
                     if (!marginSettings.enabledSystems.has(pm.system_slug))
                         continue;
                     if (
-                        lineMarkerHiddenByInterval(
+                        lineMarkerHidden(
                             pm,
                             marginSettings.lineNumberInterval ?? 1,
                         )
@@ -1010,7 +987,7 @@ export function Block({
                     if (!marginSettings.enabledSystems.has(pm.system_slug))
                         continue;
                     if (
-                        lineMarkerHiddenByInterval(
+                        lineMarkerHidden(
                             pm,
                             marginSettings.lineNumberInterval ?? 1,
                         )
