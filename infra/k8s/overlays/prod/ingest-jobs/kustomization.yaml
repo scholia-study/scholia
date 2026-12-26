@@ -95,4 +95,5 @@ resources:
   - ingest-plato34.yaml
   - ingest-plato35.yaml
   - ingest-plato36.yaml
+  - ingest-aristotle1.yaml
   - ingest-links.yaml
