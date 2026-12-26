@@ -106,6 +106,8 @@ needed; that's the point.)
 
 ## 7. Docs
 
+- [ ] New author: `GENRE_BY_AUTHOR` in `apps/web/src/genre.ts` — without an
+  entry the spine and reader bar stay grey (`unclassified`)
 - [ ] `docs/architecture/overview.md` — add the corpus to its genre
       parser's `--corpus` list (both diagrams + prose)
 - [ ] `CLAUDE.md` — corpus mentions in the packages section
