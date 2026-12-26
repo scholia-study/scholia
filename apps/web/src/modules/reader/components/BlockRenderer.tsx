@@ -26,10 +26,11 @@ import {
     useSentenceSelection,
 } from "../context/selection";
 import { sentenceKey, sentenceMatchesKey } from "../keys";
-import { lineMarkerHidden } from "../lineMarkers";
 import { markerCitation } from "../markerCitation";
+import { type MarkersBySide, visibleMarkers } from "../markerPlacement";
 import { referenceMarkClass, underlineText } from "../markText";
 import { FootnotePopover } from "./FootnotePopover";
+import { insertMarkers } from "./MarginMark";
 
 export interface MarginSettings {
     enabledSystems: Set<string>;
@@ -80,42 +81,75 @@ function groupSentencesBySegment(
     return groups;
 }
 
+/** Numbers beside a whole block or verse line, where no word anchors them. */
 function MarginNotes({
     markers,
-    side,
     vAlign = "top",
 }: {
-    markers: PageMarkerResponse[];
-    side: "left" | "right";
+    markers: MarkersBySide;
     /**
-     * "top" anchors the note at the start of its container (paragraphs, where
-     * the container spans many lines). "center" vertically centres it within
-     * the container — used for verse, where each line is its own one-line box,
-     * so the number sits level with the line instead of riding its top edge.
+     * "top" anchors the note at the start of its container (a figure or cast
+     * list, where the container spans many lines). "center" vertically centres
+     * it within the container — used for verse, where each line is its own
+     * one-line box.
      */
     vAlign?: "top" | "center";
 }) {
-    return (
-        <span
-            className={`absolute flex gap-1 whitespace-nowrap text-[10px] text-stone-400 select-none ${
-                side === "left"
-                    ? "right-full mr-2 justify-end"
-                    : "left-full ml-2 justify-start"
-            } ${vAlign === "center" ? "inset-y-0 items-center" : ""}`}
-            style={{ lineHeight: "inherit" }}
-        >
-            {[...markers]
-                .sort((a, b) => a.system_slug.localeCompare(b.system_slug))
-                .map((pm, i) => (
-                    <span
-                        key={`${pm.system_slug}-${pm.ref_value}-${i}`}
-                        title={markerCitation(pm)}
-                    >
-                        {(pm.margin_prefix ?? "") + pm.ref_value}
-                    </span>
-                ))}
-        </span>
-    );
+    return (["left", "right"] as const).map((side) => {
+        const own = markers[side];
+        if (!own) return null;
+        return (
+            <span
+                key={side}
+                className={`absolute flex gap-1 whitespace-nowrap text-[10px] text-stone-400 select-none ${
+                    side === "left"
+                        ? "right-full mr-2 justify-end"
+                        : "left-full ml-2 justify-start"
+                } ${vAlign === "center" ? "inset-y-0 items-center" : ""}`}
+                style={{ lineHeight: "inherit" }}
+            >
+                {[...own]
+                    .sort((a, b) => a.system_slug.localeCompare(b.system_slug))
+                    .map((pm, i) => (
+                        <span
+                            key={`${pm.system_slug}-${pm.ref_value}-${i}`}
+                            title={markerCitation(pm)}
+                        >
+                            {(pm.margin_prefix ?? "") + pm.ref_value}
+                        </span>
+                    ))}
+            </span>
+        );
+    });
+}
+
+/**
+ * The numbers to print for a sentence. Any on the side its margin notes take
+ * go in with the notes, which would otherwise cover them.
+ */
+function useMarginMarkers(
+    pageMarkers: PageMarkerResponse[],
+    sentence: SentenceResponse,
+    settings: MarginSettings | undefined,
+) {
+    return useMemo(() => {
+        const visible = visibleMarkers(
+            pageMarkers.filter((pm) => pm.system_slug !== "verse"),
+            settings,
+        );
+        if (
+            !sentence.margin_notes?.length ||
+            !settings?.enabledSystems.has(MARGIN_NOTES_SLUG)
+        ) {
+            return { beside: visible };
+        }
+        const notesSide = settings.systemSides[MARGIN_NOTES_SLUG] ?? "right";
+        return {
+            beside: { ...visible, [notesSide]: undefined } as MarkersBySide,
+            withNotes: visible[notesSide],
+            notesSide,
+        };
+    }, [pageMarkers, sentence, settings]);
 }
 
 /**
@@ -425,47 +459,22 @@ export function Sentence({
         referenceCounts.get(sentence.sentence_number ?? -1),
     );
 
-    let leftMarkers: PageMarkerResponse[] | undefined;
-    let rightMarkers: PageMarkerResponse[] | undefined;
-    let inlineMarkers: PageMarkerResponse[] | undefined;
-
+    // Verse-style markers (Bible) render inline as a tiny superscript before
+    // the sentence text; every other system stands in the margin. The "verse"
+    // detection is by system slug for now — ref_type is on
+    // `reference_systems` in the schema but not yet surfaced through
+    // PageMarkerResponse; revisit if a second inline system shows up.
     const markersForRender = displayPageMarkers ?? sentence.page_markers;
-    // Verse-style markers (Bible) render inline as a tiny superscript
-    // before the sentence text. Margin positioning would stack different
-    // verses on the same line of wrapped text on top of each other (e.g.
-    // 1:2 and 1:3 both end up at the same y). Page-style markers (Kant
-    // pagination) keep the existing margin layout governed by
-    // marginSettings. The "verse" detection is by system slug for now —
-    // ref_type is on `reference_systems` in the schema but not yet
-    // surfaced through PageMarkerResponse; revisit if a second inline
-    // system shows up.
-    for (const pm of markersForRender) {
-        if (pm.system_slug === "verse") {
-            if (!inlineMarkers) inlineMarkers = [];
-            inlineMarkers.push(pm);
-            continue;
-        }
-        if (!marginSettings || marginSettings.enabledSystems.size === 0)
-            continue;
-        if (!marginSettings.enabledSystems.has(pm.system_slug)) continue;
-        if (lineMarkerHidden(pm, marginSettings.lineNumberInterval ?? 1))
-            continue;
-        const side = marginSettings.systemSides[pm.system_slug] ?? "right";
-        if (side === "left") {
-            if (!leftMarkers) leftMarkers = [];
-            leftMarkers.push(pm);
-        } else {
-            if (!rightMarkers) rightMarkers = [];
-            rightMarkers.push(pm);
-        }
-    }
-
-    const marginNotes = sentence.margin_notes;
-    const showMarginNotes =
-        !!marginNotes?.length &&
-        !!marginSettings?.enabledSystems.has(MARGIN_NOTES_SLUG);
-    const marginNotesSide =
-        marginSettings?.systemSides[MARGIN_NOTES_SLUG] ?? "right";
+    const inlineMarkers = markersForRender.filter(
+        (pm) => pm.system_slug === "verse",
+    );
+    const markers = useMarginMarkers(
+        markersForRender,
+        sentence,
+        marginSettings,
+    );
+    // Verse lines are boxes of their own, and center their numbers on them.
+    const centered = markerVAlign === "center";
 
     const savedState = sentenceSavedState(
         sentence.sentence_number,
@@ -492,6 +501,18 @@ export function Sentence({
             showOriginal && sentence.original_html
                 ? sentence.original_html
                 : sentence.html;
+        const underline = markClass ? underlineText(markClass) : undefined;
+        const placeMarkers = insertMarkers(
+            sentence,
+            centered ? {} : markers.beside,
+            html === sentence.original_html,
+            (text) =>
+                markClass && text.trim() ? (
+                    <span className={markClass}>{text}</span>
+                ) : (
+                    text
+                ),
+        );
         return parse(html, {
             replace: (domNode) => {
                 if (domNode instanceof Element && domNode.name === "sup") {
@@ -513,41 +534,26 @@ export function Sentence({
                         );
                     }
                 }
-                if (markClass) return underlineText(markClass)(domNode);
+                return placeMarkers(domNode) ?? underline?.(domNode);
             },
         });
-    }, [showOriginal, sentence, onSelect, markClass]);
+    }, [showOriginal, sentence, onSelect, markClass, centered, markers]);
 
     return (
         <>
             {showBookmarks && savedState === "noted" && !isCompanion && (
                 <NoteMarker />
             )}
-            {leftMarkers &&
-                !(showMarginNotes && marginNotesSide === "left") && (
-                    <MarginNotes
-                        markers={leftMarkers}
-                        side="left"
-                        vAlign={markerVAlign}
-                    />
-                )}
-            {rightMarkers &&
-                !(showMarginNotes && marginNotesSide === "right") && (
-                    <MarginNotes
-                        markers={rightMarkers}
-                        side="right"
-                        vAlign={markerVAlign}
-                    />
-                )}
-            {showMarginNotes && (
+            {centered && (
+                <MarginNotes markers={markers.beside} vAlign="center" />
+            )}
+            {markers.notesSide && sentence.margin_notes && (
                 <MarginNoteGutter
-                    notes={marginNotes}
-                    side={marginNotesSide}
+                    notes={sentence.margin_notes}
+                    side={markers.notesSide}
                     showOriginal={showOriginal}
                     compact={marginSettings?.marginNotesCompact}
-                    markers={
-                        marginNotesSide === "left" ? leftMarkers : rightMarkers
-                    }
+                    markers={markers.withNotes}
                     language={language}
                 />
             )}
@@ -560,7 +566,7 @@ export function Sentence({
                 onClick={(e) => onSelect(sentence, e.shiftKey)}
                 className={`cursor-pointer transition-colors rounded-sm ${highlightClass}`}
             >
-                {inlineMarkers?.map((pm, i) => (
+                {inlineMarkers.map((pm, i) => (
                     <sup
                         key={`${pm.system_slug}-${pm.ref_value}-${i}`}
                         className="text-[0.65em] text-stone-400 mr-0.5 select-none"
@@ -586,64 +592,36 @@ function HeadingSentence({
     marginSettings?: MarginSettings;
     language: string;
 }) {
-    let leftMarkers: PageMarkerResponse[] | undefined;
-    let rightMarkers: PageMarkerResponse[] | undefined;
-
-    if (
-        marginSettings &&
-        marginSettings.enabledSystems.size > 0 &&
-        sentence.page_markers.length > 0
-    ) {
-        for (const pm of sentence.page_markers) {
-            if (!marginSettings.enabledSystems.has(pm.system_slug)) continue;
-            if (lineMarkerHidden(pm, marginSettings.lineNumberInterval ?? 1))
-                continue;
-            const side = marginSettings.systemSides[pm.system_slug] ?? "right";
-            if (side === "left") {
-                if (!leftMarkers) leftMarkers = [];
-                leftMarkers.push(pm);
-            } else {
-                if (!rightMarkers) rightMarkers = [];
-                rightMarkers.push(pm);
-            }
-        }
-    }
-
-    const marginNotes = sentence.margin_notes;
-    const showMarginNotes =
-        !!marginNotes?.length &&
-        !!marginSettings?.enabledSystems.has(MARGIN_NOTES_SLUG);
-    const marginNotesSide =
-        marginSettings?.systemSides[MARGIN_NOTES_SLUG] ?? "right";
+    const markers = useMarginMarkers(
+        sentence.page_markers,
+        sentence,
+        marginSettings,
+    );
+    const html =
+        showOriginal && sentence.original_html
+            ? sentence.original_html
+            : sentence.html;
 
     return (
         <>
-            {leftMarkers &&
-                !(showMarginNotes && marginNotesSide === "left") && (
-                    <MarginNotes markers={leftMarkers} side="left" />
-                )}
-            {rightMarkers &&
-                !(showMarginNotes && marginNotesSide === "right") && (
-                    <MarginNotes markers={rightMarkers} side="right" />
-                )}
-            {showMarginNotes && (
+            {markers.notesSide && sentence.margin_notes && (
                 <MarginNoteGutter
-                    notes={marginNotes}
-                    side={marginNotesSide}
+                    notes={sentence.margin_notes}
+                    side={markers.notesSide}
                     showOriginal={showOriginal}
                     compact={marginSettings?.marginNotesCompact}
-                    markers={
-                        marginNotesSide === "left" ? leftMarkers : rightMarkers
-                    }
+                    markers={markers.withNotes}
                     language={language}
                 />
             )}
             <span lang={language}>
-                {parse(
-                    showOriginal && sentence.original_html
-                        ? sentence.original_html
-                        : sentence.html,
-                )}
+                {parse(html, {
+                    replace: insertMarkers(
+                        sentence,
+                        markers.beside,
+                        html === sentence.original_html,
+                    ),
+                })}
             </span>{" "}
         </>
     );
@@ -876,35 +854,6 @@ export function Block({
                     ? block.original_html
                     : block.html;
 
-            let leftMarkers: PageMarkerResponse[] | undefined;
-            let rightMarkers: PageMarkerResponse[] | undefined;
-            if (
-                anchor &&
-                marginSettings &&
-                marginSettings.enabledSystems.size > 0
-            ) {
-                for (const pm of anchor.page_markers) {
-                    if (!marginSettings.enabledSystems.has(pm.system_slug))
-                        continue;
-                    if (
-                        lineMarkerHidden(
-                            pm,
-                            marginSettings.lineNumberInterval ?? 1,
-                        )
-                    )
-                        continue;
-                    const side =
-                        marginSettings.systemSides[pm.system_slug] ?? "right";
-                    if (side === "left") {
-                        if (!leftMarkers) leftMarkers = [];
-                        leftMarkers.push(pm);
-                    } else {
-                        if (!rightMarkers) rightMarkers = [];
-                        rightMarkers.push(pm);
-                    }
-                }
-            }
-
             const isSelected = anchor
                 ? sentenceMatchesKey(anchor, selectedSentenceId)
                 : false;
@@ -913,12 +862,12 @@ export function Block({
             return (
                 <div className="relative py-4">
                     {showBookmarks && figureSaved === "noted" && <NoteMarker />}
-                    {leftMarkers && (
-                        <MarginNotes markers={leftMarkers} side="left" />
-                    )}
-                    {rightMarkers && (
-                        <MarginNotes markers={rightMarkers} side="right" />
-                    )}
+                    <MarginNotes
+                        markers={visibleMarkers(
+                            anchor?.page_markers,
+                            marginSettings,
+                        )}
+                    />
                     <div
                         data-sentence-key={
                             anchor ? sentenceKey(anchor) : undefined
@@ -976,44 +925,18 @@ export function Block({
             // Page markers ride the margin in both cases.
             const anchor = block.sentences[0];
             const isDirection = anchor?.sentence_number != null;
-            let leftMarkers: PageMarkerResponse[] | undefined;
-            let rightMarkers: PageMarkerResponse[] | undefined;
-            if (
-                anchor &&
-                marginSettings &&
-                marginSettings.enabledSystems.size > 0
-            ) {
-                for (const pm of anchor.page_markers) {
-                    if (!marginSettings.enabledSystems.has(pm.system_slug))
-                        continue;
-                    if (
-                        lineMarkerHidden(
-                            pm,
-                            marginSettings.lineNumberInterval ?? 1,
-                        )
-                    )
-                        continue;
-                    const side =
-                        marginSettings.systemSides[pm.system_slug] ?? "right";
-                    if (side === "left") {
-                        if (!leftMarkers) leftMarkers = [];
-                        leftMarkers.push(pm);
-                    } else {
-                        if (!rightMarkers) rightMarkers = [];
-                        rightMarkers.push(pm);
-                    }
-                }
-            }
             return (
                 <div
                     lang={language}
                     className="relative pb-3 italic text-stone-500 leading-[var(--reader-line-height)] [&_ul]:list-none [&_ul]:pl-0 [&_ul]:not-italic"
                 >
-                    {leftMarkers && (
-                        <MarginNotes markers={leftMarkers} side="left" />
-                    )}
-                    {rightMarkers && (
-                        <MarginNotes markers={rightMarkers} side="right" />
+                    {!isDirection && (
+                        <MarginNotes
+                            markers={visibleMarkers(
+                                anchor?.page_markers,
+                                marginSettings,
+                            )}
+                        />
                     )}
                     {isDirection ? (
                         <Sentence
@@ -1024,6 +947,7 @@ export function Block({
                             )}
                             showOriginal={showOriginal}
                             onSelect={onSelectSentence}
+                            marginSettings={marginSettings}
                             nodeSourceRef={nodeSourceRef}
                             language={language}
                         />

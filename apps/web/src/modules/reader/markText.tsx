@@ -13,6 +13,15 @@ export function referenceMarkClass(count: number | undefined): string {
     return "reference-mark";
 }
 
+/** The text of `node`, unless it belongs to a verse or footnote number. */
+export function bodyText(node: DOMNode): string | undefined {
+    if (node.type !== "text" || !("data" in node)) return;
+    for (let p = node.parent; p; p = p.parent) {
+        if ("name" in p && p.name === "sup") return;
+    }
+    return node.data;
+}
+
 /**
  * `html-react-parser` replacement that underlines the text of a sentence with
  * references. It wraps each run of text rather than the whole sentence: an
@@ -21,12 +30,8 @@ export function referenceMarkClass(count: number | undefined): string {
  */
 export function underlineText(className: string) {
     return (node: DOMNode): ReactElement | undefined => {
-        if (node.type !== "text" || !("data" in node) || !node.data.trim()) {
-            return;
-        }
-        for (let p = node.parent; p; p = p.parent) {
-            if ("name" in p && p.name === "sup") return;
-        }
-        return <span className={className}>{node.data}</span>;
+        const text = bodyText(node);
+        if (!text?.trim()) return;
+        return <span className={className}>{text}</span>;
     };
 }
