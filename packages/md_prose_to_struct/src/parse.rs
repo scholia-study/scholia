@@ -10,10 +10,11 @@ use std::sync::LazyLock;
 // spans multiple volumes of one edition in a single system (hegel2's GW
 // pages: 21.68, 11.241, 12.5). A venue-qualified `VENUE vol:page` form spans
 // several distinct periodicals in one system, where volume numbers alone
-// would collide (peirce1: PSM 12:1, Monist 2:533, JSP 2:103).
+// would collide (peirce1: PSM 12:1, Monist 2:533, JSP 2:103). A Bekker line
+// adds a line number to the column letter (aristotle1: 1094a18).
 static AA_MARKER_RE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
-        r"\{\{\{\s*([A-Za-z]+ [0-9]+:[0-9]+|[0-9]+\.[0-9]+|[0-9]+[a-z]?|[IVXLCDM]+|[ivxlcdm]+)\s*\}\}\}",
+        r"\{\{\{\s*([A-Za-z]+ [0-9]+:[0-9]+|[0-9]+\.[0-9]+|[0-9]+(?:[a-z][0-9]*)?|[IVXLCDM]+|[ivxlcdm]+)\s*\}\}\}",
     )
     .unwrap()
 });
@@ -402,6 +403,16 @@ mod tests {
         assert_eq!(markers[0].value, "7");
         assert_eq!(markers[1].kind, MarkerKind::BEdition);
         assert_eq!(markers[1].value, "VII");
+    }
+
+    #[test]
+    fn test_strip_bekker_line_marker() {
+        let (text, markers) = strip_markers("{{{ 1094a18 }}} εἰ δή τι {{{ 1094a20 }}} τέλος");
+        assert_eq!(text, "εἰ δή τι τέλος");
+        assert!(markers.iter().all(|m| m.kind == MarkerKind::Aa));
+        assert_eq!(markers[0].value, "1094a18");
+        assert_eq!(markers[1].value, "1094a20");
+        assert_eq!(markers[1].char_offset, 9);
     }
 
     #[test]

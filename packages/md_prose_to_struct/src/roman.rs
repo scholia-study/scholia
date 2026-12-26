@@ -63,6 +63,43 @@ pub fn block_sort_order_subpage(value: &str) -> i32 {
     block_sort_order(value) * 10
 }
 
+/// How a corpus's primary marker values map to a sort order.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MarkerSort {
+    /// Whole pages: Arabic, Roman, dotted or venue-qualified.
+    Page,
+    /// Stephanus sections: `327a`…`327e` are five places within page 327,
+    /// not reprints of it.
+    Subpage,
+    /// Bekker lines: `1094a5`.
+    BekkerLine,
+}
+
+impl MarkerSort {
+    pub fn order(self, value: &str) -> i32 {
+        match self {
+            MarkerSort::Page => block_sort_order(value),
+            MarkerSort::Subpage => block_sort_order_subpage(value),
+            MarkerSort::BekkerLine => bekker_sort_order(value),
+        }
+    }
+}
+
+/// `1094a18` → 1_094_018, `1094b1` → 1_094_101. Anything else is a hard
+/// error: a mistyped reference must not silently sort to 0.
+fn bekker_sort_order(value: &str) -> i32 {
+    let parse = || {
+        let at = value.find(['a', 'b'])?;
+        let page: i32 = value[..at].parse().ok()?;
+        let column = i32::from(value.as_bytes()[at] - b'a');
+        let line: i32 = value[at + 1..].parse().ok()?;
+        (1..100)
+            .contains(&line)
+            .then_some(page * 1000 + column * 100 + line)
+    };
+    parse().unwrap_or_else(|| panic!("{value:?} is not a Bekker page, column and line"))
+}
+
 /// Sort key for a `§` marker: `"20"` is the section itself (200), `"20 A"`
 /// its first Remark run (201), `"20 A2"`..`"20 A9"` a later run (202..209) —
 /// so the Remarks sort after their § and before the next one. Anything else
@@ -240,5 +277,34 @@ mod subpage_tests {
         assert_eq!(block_sort_order("247b"), 247);
         assert_eq!(block_sort_order("247"), 247);
         assert_eq!(block_sort_order("248"), 248);
+    }
+}
+
+#[cfg(test)]
+mod bekker_tests {
+    use super::*;
+
+    #[test]
+    fn lines_stay_ordered_across_columns_and_pages() {
+        let refs = [
+            "1094a1", "1094a5", "1094a18", "1094b1", "1094b35", "1095a1", "1181b23",
+        ];
+        let orders: Vec<i32> = refs
+            .iter()
+            .map(|r| MarkerSort::BekkerLine.order(r))
+            .collect();
+        assert!(orders.windows(2).all(|w| w[0] < w[1]), "{orders:?}");
+    }
+
+    #[test]
+    #[should_panic(expected = "is not a Bekker")]
+    fn column_without_line_is_rejected() {
+        MarkerSort::BekkerLine.order("1094a");
+    }
+
+    #[test]
+    #[should_panic(expected = "is not a Bekker")]
+    fn unknown_column_is_rejected() {
+        MarkerSort::BekkerLine.order("1094c5");
     }
 }

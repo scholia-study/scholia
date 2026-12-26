@@ -32,9 +32,7 @@ use crate::model::*;
 use crate::parse::{
     MARGIN_SENTINEL_RE, MARGIN_TOKEN_RE, MarkerKind, ParsedBlock, ParsedBlockType, strip_markers,
 };
-use crate::roman::{
-    block_sort_order, block_sort_order_subpage, roman_to_int, section_remark_sort_order,
-};
+use crate::roman::{MarkerSort, roman_to_int, section_remark_sort_order};
 use crate::separator::build_separator_block;
 
 /// Regex to find `<sup>NUMBER</sup>` in rendered HTML (only footnote refs produce these).
@@ -160,7 +158,7 @@ struct BlockCtx<'a> {
     aa_system_slug: &'a str,
     edition_system_slug: &'a str,
     edition_sort_arabic_fallback: bool,
-    subpage_letter_sort: bool,
+    marker_sort: MarkerSort,
     section_remark_sort: bool,
     remark_fences: bool,
 }
@@ -272,7 +270,7 @@ pub fn build_output(corpus: &Corpus, mode: Mode, parsed_files: &[ParsedFile]) ->
         aa_system_slug: corpus.aa_system_slug,
         edition_system_slug: corpus.edition_system_slug,
         edition_sort_arabic_fallback: corpus.edition_sort_arabic_fallback,
-        subpage_letter_sort: corpus.subpage_letter_sort,
+        marker_sort: corpus.marker_sort,
         section_remark_sort: corpus.section_remark_sort,
         remark_fences: corpus.remark_fences,
     };
@@ -713,11 +711,7 @@ fn build_block(
 
         let (system_slug, sort_order) = match marker.kind {
             MarkerKind::Aa => {
-                let order = if ctx.subpage_letter_sort {
-                    block_sort_order_subpage(&marker.value)
-                } else {
-                    block_sort_order(&marker.value)
-                };
+                let order = ctx.marker_sort.order(&marker.value);
                 (ctx.aa_system_slug, order)
             }
             MarkerKind::BEdition if ctx.section_remark_sort => (
@@ -909,7 +903,7 @@ mod tests {
             aa_system_slug: "aa_iii",
             edition_system_slug: "b_edition",
             edition_sort_arabic_fallback: false,
-            subpage_letter_sort: false,
+            marker_sort: MarkerSort::Page,
             section_remark_sort: false,
             remark_fences: false,
         }

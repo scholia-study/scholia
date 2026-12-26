@@ -4,6 +4,7 @@
 //! new prose corpus (e.g. hegel1) = a new `common::<corpus>` module + a builder
 //! arm here — never a new parser.
 
+use crate::roman::MarkerSort;
 use text_struct::model::{BookData, NodeSource, ReferenceSystemData};
 
 /// One flattened TOC row: (flat_index, page, depth, label, slug_override).
@@ -93,10 +94,8 @@ pub struct Corpus {
     /// forbids a translation build. Source mode reads one layer for such a
     /// corpus; translation mode is unaffected.
     pub single_layer_source: bool,
-    /// The marker value's letter suffix is part of the address, not a
-    /// duplicate-page disambiguator: Stephanus `327a`…`327e` are five distinct
-    /// places within page 327 and must sort in that order (plato1).
-    pub subpage_letter_sort: bool,
+    /// How the primary system's marker values sort.
+    pub marker_sort: MarkerSort,
     /// `{{ N }}` / `{{ N A }}` section markers sort as N×10 / N×10+rank
     /// (hegel4's §§ and the Remark that follows each), not as page numbers.
     pub section_remark_sort: bool,
@@ -282,7 +281,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 enum_label_splits: false,
                 greek_splitter: false,
                 single_layer_source: false,
-                subpage_letter_sort: false,
+                marker_sort: MarkerSort::Page,
                 section_remark_sort: false,
                 remark_fences: false,
                 node_source: None,
@@ -391,7 +390,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 enum_label_splits: false,
                 greek_splitter: false,
                 single_layer_source: false,
-                subpage_letter_sort: false,
+                marker_sort: MarkerSort::Page,
                 section_remark_sort: false,
                 remark_fences: false,
                 node_source: None,
@@ -497,7 +496,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 enum_label_splits: false,
                 greek_splitter: false,
                 single_layer_source: false,
-                subpage_letter_sort: false,
+                marker_sort: MarkerSort::Page,
                 section_remark_sort: false,
                 remark_fences: false,
                 node_source: None,
@@ -603,7 +602,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 enum_label_splits: false,
                 greek_splitter: false,
                 single_layer_source: false,
-                subpage_letter_sort: false,
+                marker_sort: MarkerSort::Page,
                 section_remark_sort: false,
                 remark_fences: false,
                 node_source: None,
@@ -700,7 +699,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 enum_label_splits: false,
                 greek_splitter: false,
                 single_layer_source: false,
-                subpage_letter_sort: false,
+                marker_sort: MarkerSort::Page,
                 section_remark_sort: false,
                 remark_fences: false,
                 node_source: None,
@@ -797,7 +796,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 enum_label_splits: false,
                 greek_splitter: false,
                 single_layer_source: false,
-                subpage_letter_sort: false,
+                marker_sort: MarkerSort::Page,
                 section_remark_sort: false,
                 remark_fences: false,
                 node_source: None,
@@ -915,7 +914,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 enum_label_splits: false,
                 greek_splitter: false,
                 single_layer_source: false,
-                subpage_letter_sort: false,
+                marker_sort: MarkerSort::Page,
                 section_remark_sort: false,
                 remark_fences: false,
                 node_source: None,
@@ -1017,7 +1016,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 enum_label_splits: false,
                 greek_splitter: false,
                 single_layer_source: false,
-                subpage_letter_sort: false,
+                marker_sort: MarkerSort::Page,
                 section_remark_sort: false,
                 remark_fences: false,
                 node_source: None,
@@ -1120,7 +1119,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 enum_label_splits: false,
                 greek_splitter: false,
                 single_layer_source: false,
-                subpage_letter_sort: false,
+                marker_sort: MarkerSort::Page,
                 section_remark_sort: false,
                 remark_fences: false,
                 node_source: None,
@@ -1188,7 +1187,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 enum_label_splits: false,
                 greek_splitter: false,
                 single_layer_source: false,
-                subpage_letter_sort: false,
+                marker_sort: MarkerSort::Page,
                 section_remark_sort: false,
                 remark_fences: false,
                 node_source: None,
@@ -1254,7 +1253,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 enum_label_splits: false,
                 greek_splitter: false,
                 single_layer_source: false,
-                subpage_letter_sort: false,
+                marker_sort: MarkerSort::Page,
                 section_remark_sort: false,
                 remark_fences: false,
                 node_source: None,
@@ -1322,7 +1321,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 enum_label_splits: false,
                 greek_splitter: false,
                 single_layer_source: false,
-                subpage_letter_sort: false,
+                marker_sort: MarkerSort::Page,
                 section_remark_sort: false,
                 remark_fences: false,
                 node_source: None,
@@ -1388,7 +1387,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 enum_label_splits: false,
                 greek_splitter: false,
                 single_layer_source: false,
-                subpage_letter_sort: false,
+                marker_sort: MarkerSort::Page,
                 section_remark_sort: false,
                 remark_fences: false,
                 node_source: None,
@@ -1454,7 +1453,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 enum_label_splits: false,
                 greek_splitter: false,
                 single_layer_source: false,
-                subpage_letter_sort: false,
+                marker_sort: MarkerSort::Page,
                 section_remark_sort: false,
                 remark_fences: false,
                 node_source: None,
@@ -1530,10 +1529,97 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 enum_label_splits: true,
                 greek_splitter: false,
                 single_layer_source: false,
-                subpage_letter_sort: false,
+                marker_sort: MarkerSort::Page,
                 section_remark_sort: false,
                 remark_fences: false,
                 node_source: Some(peirce1_node_source),
+                translation_slugs: None,
+            })
+        }
+        "aristotle1" => {
+            use common::aristotle1::{filenames, meta, toc};
+            let toc_entries = toc::flat_toc_entries();
+            Some(Corpus {
+                name: "aristotle1",
+                book: book_data(if translation {
+                    BookSpec {
+                        slug: meta::BOOK_SLUG_EN,
+                        title: meta::BOOK_TITLE_EN,
+                        author: meta::AUTHOR,
+                        language: meta::LANGUAGE_EN,
+                        source: meta::SOURCE_EN,
+                        year: meta::YEAR_EN,
+                        about: meta::ABOUT_EN,
+                        licence: meta::LICENCE_EN,
+                        imprint: Imprint {
+                            publisher: Some(meta::PUBLISHER_EN),
+                            place: None,
+                            volume: None,
+                            edition: None,
+                            original_year: Some(meta::ORIGINAL_YEAR),
+                            original_year_circa: meta::ORIGINAL_YEAR_CIRCA,
+                        },
+                    }
+                } else {
+                    BookSpec {
+                        slug: meta::BOOK_SLUG,
+                        title: meta::BOOK_TITLE,
+                        author: meta::AUTHOR,
+                        language: meta::LANGUAGE,
+                        source: meta::SOURCE,
+                        year: meta::YEAR,
+                        about: meta::ABOUT,
+                        licence: meta::LICENCE,
+                        imprint: Imprint {
+                            publisher: Some(meta::PUBLISHER),
+                            place: Some(meta::PUBLICATION_PLACE),
+                            volume: None,
+                            edition: None,
+                            original_year: Some(meta::ORIGINAL_YEAR),
+                            original_year_circa: meta::ORIGINAL_YEAR_CIRCA,
+                        },
+                    }
+                }),
+                reference_systems: vec![ReferenceSystemData {
+                    slug: meta::LINE_SYSTEM_SLUG.to_string(),
+                    label: meta::LINE_SYSTEM_LABEL.to_string(),
+                    ref_type: meta::LINE_SYSTEM_REF_TYPE.to_string(),
+                    cite_priority: Some(meta::LINE_CITE_PRIORITY),
+                    cite_template: Some(meta::LINE_CITE_TEMPLATE.to_string()),
+                    inline_cite_template: None,
+                    margin_prefix: None,
+                }],
+                toc_reviewed: toc_entries.clone(),
+                toc_modernized: toc_entries,
+                toc_en: None,
+                filenames: filenames::all_filenames(),
+                position_number: filenames::position_number,
+                slugify: filenames::slugify,
+                modernized_dir: meta::MODERNIZED_DIR.to_string(),
+                reviewed_dir: String::new(),
+                translated_dir: meta::TRANSLATED_DIR.to_string(),
+                output_file: if translation {
+                    meta::TRANSLATION_OUTPUT_FILE.to_string()
+                } else {
+                    meta::OUTPUT_FILE.to_string()
+                },
+                figure_label: "Figure",
+                printed_figure_numbers: false,
+                aa_system_slug: meta::LINE_SYSTEM_SLUG,
+                edition_system_slug: "",
+                edition_sort_arabic_fallback: false,
+                marker_labels: ("Bekker", "(none)"),
+                source_splitter_en: true,
+                strong_colon_splits: false,
+                paren_protected_splits: false,
+                reference_protected_splits: false,
+                enum_label_splits: false,
+                greek_splitter: true,
+                single_layer_source: true,
+                marker_sort: MarkerSort::BekkerLine,
+                section_remark_sort: false,
+                remark_fences: false,
+                node_source: None,
                 translation_slugs: None,
             })
         }
@@ -1628,7 +1714,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 enum_label_splits: false,
                 greek_splitter: true,
                 single_layer_source: true,
-                subpage_letter_sort: true,
+                marker_sort: MarkerSort::Subpage,
                 section_remark_sort: false,
                 remark_fences: false,
                 node_source: None,
@@ -1744,7 +1830,7 @@ pub fn by_name(name: &str, translation: bool) -> Option<Corpus> {
                 enum_label_splits: false,
                 greek_splitter: false,
                 single_layer_source: false,
-                subpage_letter_sort: false,
+                marker_sort: MarkerSort::Page,
                 section_remark_sort: true,
                 remark_fences: true,
                 node_source: None,
@@ -1858,7 +1944,7 @@ fn narrated_dialogue(d: &'static common::staged::Dialogue, translation: bool) ->
         enum_label_splits: false,
         greek_splitter: true,
         single_layer_source: true,
-        subpage_letter_sort: true,
+        marker_sort: MarkerSort::Subpage,
         section_remark_sort: false,
         remark_fences: false,
         node_source: None,
