@@ -48,7 +48,8 @@ See ADR 0006.
                           darwin1|darwin2|darwin3|
                           darwin4|peirce1|plato1|
                           plato25|plato26|plato27|
-                          plato28|plato29|plato35
+                          plato28|plato29|plato35|
+                          aristotle1
                           [--translation|--single]  --single = one curated
                                                     layer, no orthography pair
   md_poetry_to_struct   --corpus shakespeare1|milton1  verse: line-per-sentence,
@@ -87,7 +88,7 @@ See ADR 0006.
   ─────────────────────────────────────────────────────────────────────────
   common                sentence splitters (de/en/grc/structural) · per-corpus
                         data modules (kant0..5, hegel1..4, hobbes1,
-                        darwin1, darwin2, darwin3, darwin4, peirce1, plato1..24, shakespeare1, milton1,
+                        darwin1, darwin2, darwin3, darwin4, peirce1, plato1..36, aristotle1, shakespeare1, milton1,
                         ibsen1) · drama (the shared drama node shape) ·
                         textmatch · epub tooling
   reconcile             align / deps / hash / keys / orchestrate — the
@@ -103,7 +104,7 @@ flowchart TB
         direction LR
         ocr["kant1_ocr_to_lines"] --> lines["kant1_lines_to_elements"] --> elem["kant1_elements_to_md"]
         tei["ibsen1_xml_to_md<br/>kant0_tei_to_md"]
-        greek["plato1_tei_to_md<br/>plato_staged_tei_to_md"]
+        greek["plato1_tei_to_md<br/>plato_staged_tei_to_md<br/>aristotle_tei_to_md"]
     end
 
     curated[("assets/&lt;corpus&gt;/curated/<br/>human-reviewed MD — tracked")]
@@ -111,7 +112,7 @@ flowchart TB
 
     subgraph parsers ["genre parsers (corpus = config)"]
         direction LR
-        prose["md_prose_to_struct<br/>--corpus kant0|kant1|kant2|kant3|kant4|kant5|hegel1|hegel2|hegel3|hegel4|hobbes1|darwin1|darwin2|darwin3|darwin4|peirce1|plato1|plato25|plato26|plato27|plato28|plato29|plato35"]
+        prose["md_prose_to_struct<br/>--corpus kant0|kant1|kant2|kant3|kant4|kant5|hegel1|hegel2|hegel3|hegel4|hobbes1|darwin1|darwin2|darwin3|darwin4|peirce1|plato1|plato25|plato26|plato27|plato28|plato29|plato35|aristotle1"]
         poetry["md_poetry_to_struct<br/>--corpus shakespeare1|milton1"]
         drama["md_drama_to_struct<br/>--corpus ibsen1|plato2|…|plato24|plato30|…|plato34|plato36"]
     end

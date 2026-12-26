@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Terminology gate for the English of a staged Plato dialogue.
+"""Terminology gate for the English of a staged Plato dialogue, or of Aristotle.
 
     python3 scripts/plato_staged_terminology_gate.py <corpus>
 
@@ -26,8 +26,8 @@ English block with different sentence counts fail the run: past that point
 sentence N no longer faces sentence N, and nothing there could be checked.
 
 The table's scope column names the conversations a term is governed in, for a
-dialogue grouped into them (plato2: gorgias / polus / callicles); elsewhere it
-is `*`.
+dialogue grouped into them (plato2: gorgias / polus / callicles), or the books of a
+work in books (aristotle1: book_iii); elsewhere it is `*`.
 """
 
 import argparse

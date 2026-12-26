@@ -59,8 +59,8 @@ case "$corpus" in
         # original-orthography layer to pair against.
         cargo run -p md_prose_to_struct -- --corpus "$corpus" --single
         ;;
-    plato1|plato25|plato26|plato27|plato28|plato29|plato35)
-        # Single-layer Greek source (Burnet's constituted text has no
+    plato1|plato25|plato26|plato27|plato28|plato29|plato35|aristotle1)
+        # Single-layer Greek source (Burnet's or Bywater's constituted text has no
         # original-orthography companion) plus a parity-locked English
         # translation. The corpus flag puts the source build in single mode,
         # so no --single here — that flag would forbid the translation build.

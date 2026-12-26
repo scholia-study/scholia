@@ -1,0 +1,10 @@
+---
+position: 3
+label: "2. The Highest Good Belongs to Politics"
+depth: 1
+page_bekker: "1094a18"
+---
+
+## 2. The Highest Good Belongs to Politics
+
+{{{ 1094a18 }}} Suppose, then, that among the things we can do there is some end which we want for itself, wanting everything else on its account, and that we do not {{{ 1094a20 }}} choose everything for the sake of something further (for that way the series would run on without limit, leaving our desire empty and pointless); then clearly this end must be the good, and the best thing of all. {{{ 1094a22 }}} Surely, then, the knowledge of it has a great bearing on how we live too, and, like archers who have a target to look at, we should stand a better chance of hitting on what is needed? {{{ 1094a24 }}} If {{{ 1094a25 }}} so, we must try to grasp, in outline at least, what it is and to which of the kinds of knowledge or capacities it belongs. {{{ 1094a26 }}} It would seem to belong to the one that has the most authority and is most of all a master over the others. {{{ 1094a27 }}} And politics appears to be of this sort; for it is politics that ordains which kinds of knowledge there need to be in cities, {{{ 1094b1 }}} and which of them each group of people should learn, and up to what point; and we see that even the most highly honoured capacities, such as generalship, household management and rhetoric, come under it; and since politics makes use of the remaining [practical] kinds of knowledge, {{{ 1094b5 }}} and further lays down by law what people should do and what they should refrain from, its end would include the ends of the others, so that this end would be the human good. {{{ 1094b7 }}} For even if the good is the same for one person and for a city, the good of the city appears to be at any rate a greater and more complete thing both to attain and to preserve; for while one may be well content to secure it even for one person {{{ 1094b10 }}} alone, it is finer and more godlike to secure it for a nation and for cities. Our inquiry, then, which is a kind of politics, aims at these things.

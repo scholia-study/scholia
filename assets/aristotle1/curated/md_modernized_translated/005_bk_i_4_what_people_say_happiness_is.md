@@ -1,0 +1,14 @@
+---
+position: 5
+label: "4. What People Say Happiness Is"
+depth: 1
+page_bekker: "1095a14"
+---
+
+## 4. What People Say Happiness Is
+
+{{{ 1095a14 }}} Let us resume and say, since all knowing and every decision desires {{{ 1095a15 }}} some good, what it is that we say politics aims at, and what is the highest of all the goods that can be achieved in action. {{{ 1095a17 }}} On its name, then, there is very wide agreement: the many and refined people alike call it happiness, and suppose that living well and doing well are the same thing as {{{ 1095a20 }}} being happy; but as to what happiness is, they are in dispute, and the many do not explain it in the way the wise do. {{{ 1095a22 }}} For the many say it is one of the plain and obvious things, such as pleasure, wealth or honour, different people naming different ones—and often even the same person says different things, since when he has fallen ill he says it is health, and when he is poor, {{{ 1095a25 }}} wealth; and being conscious of their own ignorance, people admire those who say something grand that is beyond them. {{{ 1095a26 }}} Some, however, used to think that besides these many goods there is another, existing in itself, which is also the cause of all these being good. {{{ 1095a28 }}} Now to examine every opinion is perhaps somewhat pointless; it is enough to examine those that are most {{{ 1095a30 }}} widely current or that seem to have some reason in them. Let us not fail to notice that arguments which proceed from starting points differ from those which lead to starting points. {{{ 1095a32 }}} For Plato too was right to raise this difficulty, and to ask whether the way leads from the starting points or towards them, as {{{ 1095b1 }}} on a racecourse one may run from the judges to the far end or back again. {{{ 1095b2 }}} For we must begin from things that are known, and things are known in two ways: some are known to us, others are known without qualification. {{{ 1095b3 }}} Perhaps, then, we at any rate must begin from the things known to us. {{{ 1095b4 }}} That is why anyone who is to listen adequately {{{ 1095b5 }}} to discussions of what is fine and just, and of political matters in general, must have been well brought up in his habits. {{{ 1095b6 }}} For the starting point is the fact that something is so, and if this is sufficiently evident, there will be no further need of the reason why; and a person so brought up either has the starting points or could easily get them. {{{ 1095b8 }}} As for the person to whom neither of these applies, let him hear the words of Hesiod:
++ {{{ 1095b10 }}} That man is best of all who thinks out all things for himself,
++ {{{ 1095b11 }}} and good in turn is he who is persuaded by one who speaks well.
++ {{{ 1095b12 }}} But he who neither thinks for himself nor, hearing another,
++ {{{ 1095b13 }}} takes it to heart, that one is a useless man.
