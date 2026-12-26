@@ -3,7 +3,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: ingest-aristotle1-bootstrap
+  name: ingest-aristotle1-8132da81f602
   labels:
     ingest: aristotle1
   annotations:
@@ -31,7 +31,7 @@ spec:
             - name: CORPUS
               value: aristotle1
             - name: DERIVED_HASH
-              value: ""
+              value: "8132da81f602"
             - name: NTFY_URL
               valueFrom:
                 secretKeyRef:
